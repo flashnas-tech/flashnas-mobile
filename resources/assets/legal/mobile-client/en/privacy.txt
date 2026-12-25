@@ -1,0 +1,65 @@
+FlashNAS Privacy Policy
+Revision Date: December 19, 2026
+Version: 20261219-1
+Contact Email: {{contactEmail}}
+
+This policy explains what information FlashNAS processes, why it is needed and how you can ask to access or delete it.
+
+1. What this policy covers
+This policy covers the FlashNAS mobile app and its feature pages. The computer or device you choose to connect to is your NAS. This policy distinguishes information handled on your phone, on your NAS and by online services. The desktop software has its own privacy policy.
+
+2. Information on your phone and NAS
+Sign-in. Your phone sends sign-in details to the NAS you select. The NAS stores user IDs, usernames, nicknames, password verification data and permissions. Your phone stores saved devices, account associations, session credentials and preferences so you can reconnect and switch accounts.
+Files and photos. Your phone and NAS exchange file contents when you browse, transfer or back up files. They process file names, paths, sizes, dates and album membership. Original photos may contain location information, which backups may preserve.
+Browsing and Tasks: The mobile device and NAS store file directory records, thumbnail previews, temporary copies, and task records to display content, locate files, and continue transfers.
+Photo and file backups stay on the NAS you choose. FlashNAS online services do not host your photo library. Section 5 covers attachments you choose to send.
+The app reads a connection code or link locally. It may contain the device name, a persistent identifier, addresses and private Tailcat connection details. Once connected, the app verifies the NAS identity and updates addresses directly from that NAS. Your phone saves connection details for later use. Share only with trusted people. Exporting again does not revoke older copies.
+
+3. Downloads, purchases and license lookup
+When you request documents, version information, software or components, the source you use, such as Cloudflare, may receive your IP address, the time, the resource requested and necessary error details. Platform and version help match files. FlashNAS Cloud counts installer downloads started through its public endpoint. This count cannot tell us how many installations or people there are.
+Current versions do not register devices with Cloud, send heartbeats or automatically report NAS addresses. Some earlier versions send an installation ID to authenticate requests before checking for updates or submitting feedback. The compatibility service does not use it to build a device profile.
+Public sales have not opened. Once they do, Creem will handle checkout, payments and receipts. To check orders, deliver or resend certificates, look up licenses and handle refunds or disputes, we may process the purchase email address, order reference, transaction status and linked certificate record. No FlashNAS cloud account is required. The NAS verifies the certificate offline without registering the device with Cloud for activation. Cloudflare Turnstile checks browser and network signals to prevent automated requests when you request or resend an email code for purchase or recovery, or ask us to resend a certificate. Browsing, checking an order, downloading a certificate and the first automatic delivery after payment do not trigger this check. Resend processes the recipient address, code or certificate attachment and delivery status. The trial starts automatically when the first administrator’s personal folder is ready. The NAS stores the dates locally. The current term is 30 days. Check the expiry time on the NAS. There is no automatic charge.
+
+4. How system permissions are used
+Photos and videos. The app can select, display and back up only the media your phone allows it to access. You can limit access to a selection of photos.
+Photo locations. Android may ask for access to original media locations so the app can preserve existing location information. This permission is not used for continuous tracking.
+The camera scans the NAS connection code locally on your phone. Camera images are not uploaded to Cloud.
+Local network and connectivity. The app finds and connects to your NAS and checks whether you are on Wi-Fi or mobile data. Some Android versions require location permission and location services to read the Wi-Fi name. We use this to identify the network, not to track your movements.
+Files. You use the system file picker to choose files to upload or a location for downloads.
+Notifications. The app shows progress for uploads, downloads and backups.
+When you choose Paste, the app reads the relevant text, such as a connection link or a code issued by an external remote access provider. It does not continuously read the clipboard in the background.
+Manage permissions in your phone settings. Turning off a permission affects the corresponding feature and leaves files already backed up to the NAS in place.
+
+5. Diagnostics and feedback
+When you submit feedback, FlashNAS Cloud and our support team process the description, time, platform, version, submission ID, installation ID and any related NAS ID to investigate the problem, link the reports and show their status. These basic details are sent even without logs.
+Phone logs and crash records are optional. If you connect as an administrator, you can separately ask the NAS to send its own diagnostic logs for the same issue. The NAS can continue sending reports in the background once it has queued them. Feedback does not enable automatic reporting or cloud device discovery.
+Logs are not attached by default. If you upload an attachment, the service also processes its name, size, checksum and contents to check file integrity and troubleshoot the problem.
+Local operation and error logs may include versions, device identifiers, times, network addresses, file paths, transfer results and crash details. Exporting creates a local file only. Review it and remove sensitive data first. Do not send passwords, connection codes, complete certificates or unrelated personal files.
+If you email support, your email service, our receiving service and support staff process your sender address, message and chosen attachments to respond and troubleshoot. If you use system sharing, the app you choose also receives the shared content.
+
+6. Components and external services
+Scan QR Code: Android uses ZXing and CameraX to process local QR code scanning.
+Local Records and Background Tasks: Room, DataStore, and SQLite save local records; WorkManager schedules Android background tasks.
+Playback and Feature Pages: Media3 and WebView/WKWebView are used for content playback and displaying mini-program pages.
+Network and Compressed Files: Ktor and platform network components send requests to the selected NAS, FlashNAS Cloud, or the content address being used; ZIPFoundation handles iOS compressed files.
+These components are used to implement the functions described above. Currently, they are not integrated with advertising or personal usage habit analysis. When you actively use system sharing, external links, or the “Contact us” option, the corresponding recipient will process the information you submit according to their own rules.
+If you enable remote access or sync, third-party discovery or relay services may process network addresses, device identifiers and connection data, and may relay traffic. Supported Android folders can sync both ways with the NAS. On iPhone, use album backup. Two-way sync propagates changes and deletions to the other device.
+
+7. Retention and security
+Your files stay on the NAS drives you choose. Downloads go to the location you select on your phone or computer. Your phone and NAS also keep sign-in, task, browsing and operating records according to the relevant feature and cleanup settings.
+When a support ticket closes, Cloud normally deletes attachments sent by the phone and NAS. We retain the report text, replies, linked identifiers and handling history as needed. Removing a local entry does not retract delivered content or cancel a task the NAS has accepted. Support emails and copies you export are managed separately.
+Services retain the information they need to process requests, fulfill orders, provide support or comply with the law. Information is deleted or anonymized only when it is no longer needed for the purpose of processing and the law does not require further retention. Payment and email providers apply their own privacy policies.
+We protect information using measures such as access control, credential protection, and log filtering. Public Cloud access uses HTTPS for encrypted transmission; whether NAS connections are encrypted depends on the connection method and configuration you use. In the event of a security incident, we will take necessary actions and notify affected users in accordance with legal requirements.
+
+8. How to access, correct or delete information
+Adjust permissions in your phone settings and manage network consent in Me → Settings. Withdrawing consent stops related new requests and background tasks. Requests already sent may still complete. Removing a connection or uninstalling the app does not delete NAS accounts or files. Contact the NAS administrator about that data.
+To access, copy, correct or delete information we process, email {{contactEmail}} and identify the records and your request. We verify only what is needed to confirm ownership, never ask for passwords or tokens and respond within the applicable legal time limit. We explain any refusal or legal duty to retain data. You may complain to a regulator or seek other legal remedies.
+
+9. Children and young people
+Before using our services and providing personal information, minors should read this policy under the guidance of their guardians and obtain the guardian's consent as required by applicable law.
+If you are a parent or guardian and believe we processed a child’s information without the required permission, contact {{contactEmail}}. We will review your request and handle or delete the information as required by law.
+
+10. Policy updates and contact
+When important changes occur to the categories of information, their purposes, recipients, or your rights, we will update this policy and provide appropriate notifications; if re-consent is required by law, we will seek it separately, and reading, silence, or switching languages will not be considered consent.
+When the App restarts, it will first check the published version of the terms and privacy policy over the network; if a new version exists, the full text will be displayed for you to choose whether to agree again. This query does not carry NAS login credentials or device IDs, but the network service will receive the source IP and necessary request information. When Cloud is temporarily unavailable, the consent saved locally remains valid.
+For questions, complaints, or information processing requests, please contact {{contactEmail}}.

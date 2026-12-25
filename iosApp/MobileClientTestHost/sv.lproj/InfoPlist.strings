@@ -1,0 +1,7 @@
+"NSPhotoLibraryUsageDescription" = "När du väljer att söka igenom eller bläddra i biblioteket läser appen de album, bilder och videor som du har gett åtkomst till.";
+"NSCameraUsageDescription" = "När du väljer Skanna används kameran för att läsa enhetens QR-kod för inloggning.";
+"NSLocalNetworkUsageDescription" = "När du startar en sökning eller anslutning använder appen det lokala nätverket för att hitta och ansluta till enheter.";
+
+"NSPhotoLibraryAddUsageDescription" = "När du väljer Spara i Bilder sparas den valda bilden i ditt bildbibliotek.";
+
+"NSLocationWhenInUseUsageDescription" = "Platsåtkomst behövs för att visa namnet på det aktuella wifi-nätverket i anslutningsinformationen. Din plats samlas inte in.";

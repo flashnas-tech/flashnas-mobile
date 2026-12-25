@@ -1,0 +1,5 @@
+"NSPhotoLibraryUsageDescription" = "Lea álbumes autorizados, fotos y videos cuando elija escanear o navegar.";
+"NSCameraUsageDescription" = "Escanee un código QR de inicio de sesión de dispositivo cuando elija Escanear.";
+"NSLocalNetworkUsageDescription" = "Descubra y conecte a dispositivos en su red local al iniciar el descubrimiento o conectar.";
+"NSPhotoLibraryAddUsageDescription" = "Guarde la foto seleccionada en su biblioteca de fotos cuando elija Guardar en Fotos.";
+"NSLocationWhenInUseUsageDescription" = "Permita el acceso a la ubicación para mostrar el nombre actual de Wi-Fi en los detalles de conexión. Su ubicación no se recopila.";

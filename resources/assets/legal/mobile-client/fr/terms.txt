@@ -1,0 +1,56 @@
+Conditions d'utilisation de FlashNAS
+Date de révision : 19 décembre 2026
+Version : 20261219-1
+Email de contact : {{contactEmail}}
+
+Bienvenue sur FlashNAS. Les informations ci-dessous décrivent les services fournis par le logiciel, ainsi que vos droits et responsabilités respectifs par rapport à nous. La propriété des documents est détaillée à la section 5, et les responsabilités concernant les services sont décrites à la section 8.
+
+1. À quoi s'applique la présente convention
+La présente convention définit les règles d'utilisation, les droits sur les fichiers et les responsabilités en matière de services pour l'application mobile FlashNAS et ses pages fonctionnelles. Le NAS pour ordinateur dispose de ses propres conditions d'utilisation.
+Lors de la première utilisation du client ou lors de la mise à jour d'une version de la convention, le texte intégral est fourni à votre lecture, vous permettant de choisir de donner votre accord ou non. La lecture, le changement de langue ou la fermeture de la page ne constituent pas un accord. En l'absence d'accord, les fonctions de connexion au réseau ne sont pas activées.
+
+2. Quels services FlashNAS propose-t-il
+L'application mobile permet de se connecter au NAS, de consulter les fichiers et les albums, de télécharger et d'uploader, de sauvegarder les photos du téléphone, ainsi que d'utiliser les fonctionnalités telles que les caméras et le partage réseau. Ici, le NAS désigne l'ordinateur que vous avez choisi de connecter, et les fichiers sont stockés sur le disque dur de cet ordinateur.
+Les services en ligne donnent accès à la documentation publique ainsi qu’aux logiciels, composants et mises à jour disponibles en téléchargement. Vos fichiers et sauvegardes restent sur le NAS de votre choix. L’achat et la consultation de licences en ligne ne sont pas encore ouverts au public.
+Vous pouvez signaler un problème dans le logiciel ou contacter le support par e-mail. Vous décidez séparément de joindre ou non des données de diagnostic. L’acceptation de ces conditions n’envoie aucun journal.
+Une panne peut interrompre les téléchargements, les achats ou la consultation de licence. Vous pouvez toujours utiliser les fichiers locaux si le NAS est accessible, que votre compte est valide et que les fonctionnalités requises sont disponibles. Le NAS vérifie un certificat de licence perpétuelle existant hors ligne.
+
+3. Comptes et mots de passe
+Les comptes NAS sont gérés par le NAS correspondant. Le nom d'utilisateur, le mot de passe et l'espace personnel font partie du système de comptes de ce NAS. L'administrateur peut créer des comptes pour d'autres utilisateurs et définir leurs droits d'accès.
+En cas d'oubli du mot de passe NAS, ouvrez FlashNAS sur l'ordinateur où le NAS est installé, puis accédez à "Plus → Réglages → Réinitialiser le mot de passe", sélectionnez le compte et définissez un nouveau mot de passe. Aucun ancien mot de passe n'est requis ; cela s'applique également au compte administrateur. Toute personne capable d'utiliser l'interface de l'ordinateur peut effectuer cette réinitialisation. Après réinitialisation, le compte doit se reconnecter.
+Sous Linux, une personne habilitée peut exécuter sudo flashnas et choisir 3 pour réinitialiser le mot de passe d’un compte NAS. Le mot de passe Linux reste inchangé.
+Un code de connexion ou un lien fournit uniquement des détails de connexion. Il ne peut pas remplacer la connexion à un compte. Partagez-le uniquement avec des personnes de confiance. L'exportation à nouveau n'invalide pas les copies existantes.
+
+4. Règles d'utilisation
+Vous pouvez utiliser FlashNAS pour accéder aux appareils et aux données que vous possédez ou que vous avez le droit d'utiliser. Lorsque vous téléversez, sauvegardez ou partagez des fichiers appartenant à d'autres personnes, vous devez obtenir les autorisations appropriées et respecter la vie privée et les droits de propriété intellectuelle des autres.
+Il est interdit d'utiliser ce service pour effectuer des accès non autorisés, des attaques réseau, la propagation de logiciels malveillants, des arnaques ou toute autre activité illégale. Lors du traitement des plaintes relatives aux violations ou à la sécurité, nous prenons uniquement les mesures nécessaires dans la mesure autorisée par les compétences et la loi ; la présente convention ne nous confère aucun droit de consulter ou de supprimer des fichiers de votre NAS à notre guise.
+
+5. Propriété des fichiers et service de sauvegarde
+Les fichiers restent votre propriété ou celle du titulaire d’origine. Pour accomplir vos opérations, le logiciel lit et transfère les fichiers, et génère les enregistrements et les copies temporaires nécessaires à la navigation et à la recherche de fichiers. Cela ne nous accorde pas le droit d'utiliser vos fichiers à des fins publicitaires, d'entraîner des modèles ou de les vendre.
+L’envoi de fichiers et la sauvegarde d'albums sauvegardent le contenu sur le disque dur NAS que vous avez choisi. Le disque dur et l'environnement de stockage sont gérés par le propriétaire ou l'administrateur du NAS. FlashNAS fournit des fonctions de transfert et de stockage de fichiers, mais ne fournit pas de services de maintenance du disque dur, de récupération de données perdues ou de reprise après sinistre. Les responsabilités du logiciel conformément à la loi sont traitées conformément à la section 8.
+
+6. Licence du logiciel et services externes
+Le logiciel FlashNAS ainsi que ses composants tiers sont protégés par leurs propriétaires respectifs et soumis à leurs licences respectives. L'utilisation du logiciel ne transfère pas ces droits et ne limite pas les droits déjà accordés par les licences open source tierces.
+Lorsque vous ouvrez activement un lien externe, utilisez la fonction de partage du système ou soumettez des informations via la rubrique « Nous contacter », le service concerné recevra le contenu correspondant et le traitera selon ses propres règles. Nous ne garantissons pas les services externes et ne nous en dégageons pas ainsi de la responsabilité légale qui incombe à FlashNAS.
+L'accès à distance et la synchronisation peuvent utiliser des services tiers. Vérifiez d'abord leurs conditions et leurs frais. Les dossiers Android compatibles se synchronisent dans les deux sens avec le NAS. Sur iPhone, utilisez la sauvegarde des albums. Avec la synchronisation bidirectionnelle, les modifications et les suppressions effectuées d'un côté affectent également l'autre côté.
+
+7. Licences, achats et mises à jour
+L’essai démarre dès que le dossier personnel du premier administrateur est prêt. Le NAS enregistre les dates localement. La durée actuelle est de 30 jours. Vérifiez l’échéance sur le NAS. Aucun débit automatique.
+À la fin de l’essai, sans licence valide, l’écriture est limitée. Vous pouvez toujours consulter et télécharger les fichiers existants selon vos droits. Un certificat valide peut être importé depuis l’interface de gestion locale. Sur téléphone, seuls les administrateurs connectés à ce NAS peuvent l’importer. Les autres membres peuvent uniquement consulter l’état de la licence.
+À l’ouverture des ventes, aucun compte cloud FlashNAS ne sera nécessaire. Avant de payer, vérifiez le prix, la portée de la licence, les droits aux mises à jour et les conditions de livraison et de remboursement. Creem fournit le reçu. Le certificat de licence perpétuelle est livré séparément. Conservez l’original pour la vérification hors ligne après réinstallation ou changement d’ordinateur. Accepter ces conditions n’autorise ni débit ni renouvellement automatique.
+Chaque licence perpétuelle couvre la version compatible achetée sur un seul NAS à la fois. Si vous changez de NAS, cessez d’utiliser cette licence sur l’ancien. Le reçu ne peut pas être importé comme certificat. La licence ne garantit pas l’accès à toutes les versions futures.
+En cas de certificat manquant, de certificat ou logiciel inutilisable ou de double débit, écrivez depuis l’adresse utilisée pour l’achat à celle de la section 10. Précisez la référence de commande et le problème. Après vérification, nous vous aiderons à corriger le problème, renverrons l’original ou traiterons le remboursement via Creem. Si nous ne pouvons honorer la commande, nous vous rembourserons intégralement. Tout double débit confirmé sera remboursé.
+Une demande de remboursement ou un litige peut suspendre la livraison de la commande concernée. Nous examinons les remboursements partiels et les litiges article par article. Dès confirmation du remboursement intégral, la licence correspondante prend fin et vous devez cesser de l’utiliser. Le certificat ne sera plus émis, téléchargeable ni renvoyé. Une copie enregistrée peut encore être validée hors ligne. Nous ne supprimons pas vos fichiers à distance.
+Les mises à jour peuvent affecter les fonctionnalités ou la compatibilité. Nous expliquerons les changements importants et solliciterons un nouveau consentement lorsque la loi l'exige. Vos droits légaux des consommateurs restent inchangés.
+
+8. Maintenance des services et responsabilités
+Nous mettrons en œuvre des mesures raisonnables pour maintenir le logiciel et les services associés, et traiterons les pannes connues et les problèmes de sécurité. Le logiciel peut présenter des pannes ou des interruptions ; l'état du réseau, des services tiers ou du matériel peut également affecter l'utilisation. En cas de problème, nous vous aiderons dans la mesure de nos propres services.
+Chaque partie assume la responsabilité conformément à la législation applicable et à sa propre faute. Les responsabilités que la loi impose ne sont pas exonérées par le présent accord ; vos droits en tant que consommateur, y compris le droit de faire des plaintes et de porter des actions en justice, ne sont pas limités par le présent accord.
+
+9. Gestion des données après l'arrêt de l'utilisation
+La déconnexion, la suppression d'une connexion enregistrée ou la désinstallation de l'application ne ferment pas votre compte NAS et ne suppriment pas les fichiers du lecteur NAS.
+L'administrateur du NAS peut aider avec les comptes locaux et les fichiers. Les commandes, les retours des utilisateurs et les courriels d’assistance sont gérés séparément. Pour les demandes concernant ces enregistrements, contactez-nous conformément à la section 8 de la politique de confidentialité. La fin des services en ligne ne change pas la propriété de vos fichiers et n'invalide pas une licence perpétuelle que vous avez déjà obtenue.
+
+10. Nous contacter et résoudre les litiges
+Adressez vos questions, réclamations ou signalements d’atteinte à vos droits à {{contactEmail}}. Précisez la plateforme, la version, l’heure, les étapes suivies, le message affiché et votre demande. N’envoyez ni mot de passe, ni identifiants de connexion, ni certificat complet. Pour une atteinte à vos droits, joignez un justificatif et les éléments permettant de retrouver le contenu.
+Les deux parties peuvent d'abord tenter de résoudre le litige par la négociation. Si la négociation échoue, vous pouvez toujours porter plainte conformément à la loi ou demander à des institutions telles que les tribunaux compétents. Le présent accord n’impose pas le recours exclusif à l’arbitrage. La nullité d'une clause conformément à la loi n'affecte pas les autres clauses valides.

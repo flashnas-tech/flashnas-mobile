@@ -1,0 +1,7 @@
+<resources>
+    <!-- Explicit native theme: no legacy action bar over edge-to-edge content. -->
+    <style name="MobileAppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

@@ -1,0 +1,2 @@
+// Optional local signing/tool settings. This file is ignored by Git.
+#include? "Local.xcconfig"

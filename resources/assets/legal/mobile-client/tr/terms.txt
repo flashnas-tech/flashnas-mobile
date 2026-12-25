@@ -1,0 +1,56 @@
+FlashNAS Hizmet Şartları
+Revizyon Tarihi: 19 Aralık 2026
+Sürüm: 20261219-1
+İletişim E-postası: {{contactEmail}}
+
+FlashNAS'a hoş geldiniz. Aşağıda, yazılımın sunduğu hizmetler ile sizin ve bizim hak ve sorumluluklarımız açıklanmaktadır. Dosya sahipliği için Bölüm 5'e, hizmet sorumlulukları için Bölüm 8'e bakın.
+
+1. Bu Sözleşme neyi kapsar?
+Bu Sözleşme, FlashNAS mobil istemcisi ve işlevsel sayfaları için kullanım kurallarını, dosya haklarını ve hizmet sorumluluklarını belirler. Masaüstü NAS'ın kendi Hizmet Şartları vardır.
+İstemci ilk kez kullanıldığında veya Sözleşme'nin yeni bir sürümü yayınlandığında, kabul edip etmemeye karar vermeniz için tam metin incelemenize sunulacaktır. Okumak, dil değiştirmek veya sayfayı kapatmak kabul anlamına gelmez. Kabul etmezseniz ilgili ağ işlevleri etkinleştirilmeyecektir.
+
+2. FlashNAS hangi hizmetleri sunar?
+Mobil istemci, NAS cihazlarına bağlanmak, dosyaları ve albümleri görüntülemek, içerik yüklemek ve indirmek, mobil fotoğraf albümlerini yedeklemek ve kameralar, ağ paylaşımı ve daha fazlası için özellik sayfalarına erişmek için kullanılır. Buradaki NAS, bağlanmayı seçtiğiniz ve dosyalarının sabit sürücüsünde saklandığı bilgisayarı ifade eder.
+Çevrimiçi hizmetlerimiz herkese açık belgeleri ve indirilebilen yazılım, bileşen ve güncellemeleri sunar. Kişisel dosyalarınız ve yedekleriniz seçtiğiniz NAS üzerinde saklanır. Satın alma ve çevrimiçi lisans sorgulama henüz halka açık değildir.
+Sorunu yazılım içinden bildirebilir veya destek ekibine e-posta gönderebilirsiniz. Tanılama verilerini ekleyip eklemeyeceğinize ayrıca karar verirsiniz. Bu koşulları kabul ettiğinizde günlükler gönderilmez.
+Bir kesinti, indirmeleri, satın alımları veya lisans sorgulamasını kesintiye uğratabilir. NAS erişilebilirse, hesabınız geçerliyse ve gerekli özellikler mevcutsa yerel dosyaları kullanmaya devam edebilirsiniz. NAS, mevcut bir süresiz lisans sertifikasını çevrimdışı olarak doğrular.
+
+3. Hesap ve Şifre
+NAS hesapları, ilgili NAS tarafından yönetilir. Kullanıcı adları, şifreler ve kişisel alanlar bu NAS'ın hesap sistemine aittir. Yöneticiler, diğer kullanıcılar için hesap oluşturabilir ve erişim kapsamlarını belirleyebilir.
+NAS şifrenizi unuttuğunuzda, NAS'ın kurulu olduğu bilgisayarda FlashNAS'ı açın, "Diğer → Ayarlar → Kullanıcı parolasını sıfırla" bölümüne gidin, hesabı seçin ve yeni bir şifre belirleyin. Eski şifre gerekmez; bu durum yönetici hesabı için de geçerlidir. Bilgisayar arayüzünü kullanabilen herkes bu sıfırlamayı gerçekleştirebilir. Sıfırlamadan sonra hesap için yeni bir giriş yapılması gerekir.
+Linux’ta gerekli yetkilere sahip kişiler sudo flashnas komutunu çalıştırıp 3 seçeneğiyle NAS hesabının parolasını sıfırlayabilir. Linux parolası değişmez.
+Bir bağlantı kodu veya bağlantı yalnızca bağlantı ayrıntılarını sağlar. Hesap oturum açma işleminin yerini alamaz. Yalnızca güvendiğiniz kişilerle paylaşın. Tekrar dışa aktarmak mevcut kopyaları geçersiz kılmaz.
+
+4. Kullanım Kuralları
+FlashNAS'ı, sahip olduğunuz veya kullanmaya yetkili olduğunuz cihazlara ve verilere erişmek için kullanabilirsiniz. Başkalarına ait dosyaları yüklerken, yedeklerken veya paylaşırken gerekli izni almalı ve gizlilik ile fikri mülkiyet haklarına saygı göstermelisiniz.
+Bu hizmeti yetkisiz erişim, ağ saldırıları, zararlı program dağıtımı, dolandırıcılık veya diğer yasa dışı faaliyetleri gerçekleştirmek için kullanmamalısınız. İhlal veya güvenlik şikayetlerini ele alırken, yalnızca yetki ve yasanın izin verdiği kapsamda gerekli önlemleri alacağız; bu Sözleşme, NAS dosyalarınızı keyfi olarak görüntüleme veya silme hakkını bize vermez.
+
+5. Dosya Mülkiyeti ve Yedekleme Hizmetleri
+Dosyalar, sizin veya orijinal hak sahibinin mülkiyetinde kalır. İşlemlerinizi tamamlamak için yazılım dosyaları okur ve aktarır, küçük resimleri görüntülemek ve dosyaları bulmak için gerekli kayıtları ve geçici kopyaları oluşturur. Bu durum, dosyalarınızı reklam, model eğitimi veya satış amacıyla kullanma hakkını bize vermez.
+Yükleme ve Albüm yedekleme, seçtiğiniz NAS sürücüsüne içerik kaydeder. Sürücü ve depolama ortamı, NAS sahibi veya yöneticisi tarafından yönetilir. FlashNAS dosya aktarımı ve depolama işlevleri sunar ancak disk bakımı, kayıp veri kurtarma veya felaket kurtarma hizmetleri sağlamaz. Yazılımın kendi sorumluluğu, yine de 8. Bölüm'e göre ele alınacaktır.
+
+6. Yazılım Lisansı ve Harici Hizmetler
+FlashNAS yazılımı ve üçüncü taraf bileşenleri, ilgili hak sahiplerine aittir ve kendi lisanslarına tabidir. Yazılımı kullanmak bu hakları devretmez ve üçüncü taraf açık kaynak lisanslarının size tanıdığı hakları sınırlamaz.
+Harici bağlantıları aktif olarak açtığınızda, sistem paylaşımını kullandığınızda veya “Bize ulaşın” seçeneği üzerinden bilgi gönderdiğinizde, seçilen hizmet ilgili içeriği alacak ve kendi kurallarına göre işleyecektir. Harici hizmetler adına garanti vermiyoruz ve bu durum FlashNAS'ı kendi yasal sorumluluklarından muaf tutmaz.
+Uzak erişim ve senkronizasyon üçüncü taraf hizmetleri kullanabilir. Önce şartlarını ve ücretlerini kontrol edin. Desteklenen Android klasörleri NAS ile çift yönlü eşitlenir. iPhone’da albümleri yedekleyebilirsiniz. İki yönlü senkronizasyonda, her iki taraftaki değişiklikler ve silmeler diğer tarafı da etkiler.
+
+7. Lisanslar, satın almalar ve güncellemeler
+İlk yöneticinin kişisel klasörü hazır olduğunda deneme otomatik başlar. NAS tarihleri yerel olarak kaydeder. Süre şu anda 30 gündür. Bitiş saatini NAS üzerinden kontrol edin. Otomatik ücret alınmaz.
+Deneme süresi bittiğinde geçerli lisans yoksa yazma işlemleri kısıtlanır. Mevcut dosyaları önceki izinlerinizle görüntüleyebilir ve indirebilirsiniz. Yerel yönetim arayüzünden geçerli bir sertifika içe aktarılabilir. Telefonda yalnızca bu NAS’a bağlı bir yönetici sertifikayı içe aktarabilir. Diğer üyeler yalnızca lisans durumunu görebilir.
+Satış başladığında FlashNAS bulut hesabı olmadan satın alabilirsiniz. Ödeme öncesinde fiyatı, lisans kapsamını, güncelleme haklarını, teslim ve iade koşullarını inceleyin. Makbuzu Creem düzenler. Süresiz lisans sertifikası ayrıca gönderilir. Yeniden kurulum veya bilgisayar değişikliğinde çevrimdışı doğrulama için özgün dosyayı yedekleyin. Koşulları kabul etmek tahsilat veya otomatik yenileme izni vermez.
+Her süresiz lisans, satın aldığınız uyumlu sürümü aynı anda yalnızca bir NAS üzerinde kullanmanıza izin verir. NAS değiştirirken eski cihazda bu lisansı kullanmayı bırakın. Makbuz sertifika olarak içe aktarılamaz. Lisansın gelecekteki tüm sürümleri kapsayacağı garanti edilmez.
+Sertifika ulaşmazsa, sertifika veya yazılım çalışmazsa ya da iki kez ücret alınırsa satın alırken kullandığınız e-posta adresinden 10. bölümdeki adrese sipariş numarasını ve açıklamayı gönderin. İnceledikten sonra sorunu çözmeye yardımcı olur, özgün sertifikayı tekrar gönderir veya Creem üzerinden iade işlemi yaparız. Yükümlülüğümüzü yerine getiremezsek tutarın tamamını, mükerrer tahsilat doğrulanırsa fazla tutarı iade ederiz.
+İade talebi veya uyuşmazlık incelenirken ilgili siparişin teslimatı duraklatılabilir. Kısmi iadeler ve uyuşmazlıklar ayrı ayrı değerlendirilir. Tam iade onaylandığında ilgili lisans sona erer ve kullanımını durdurmanız gerekir. Sertifikayı artık düzenlemeyiz, indirmeye sunmayız veya tekrar göndermeyiz. Kayıtlı kopya çevrimdışı doğrulamadan geçmeye devam edebilir. Dosyalarınızı uzaktan silmeyiz.
+Güncellemeler özellikleri veya uyumluluğu etkileyebilir. Yasalar gerektirdiğinde, önemli değişiklikleri açıklayacak ve yeniden onay isteyeceğiz. Yasal tüketici haklarınız etkilenmez.
+
+8. Hizmet Bakımı ve Sorumluluk
+Yazılımı ve eşlik eden hizmetleri sürdürmek, bilinen hataları ve güvenlik sorunlarını gidermek için makul önlemler alacağız. Yazılım hatalar veya kesintiler yaşayabilir; ağ koşulları, üçüncü taraf hizmetler ve donanım durumu kullanımı etkileyebilir; sorunlar durumunda, kendi hizmetlerimiz kapsamında destek sağlayacağız.
+Her taraf, yürürlükteki yasalara ve kendi kusuruna göre sorumluluk taşır. Yasaların gerektirdiği sorumluluklar bu Sözleşme ile kaldırılamaz; şikayet ve dava açma hakkı da dahil olmak üzere tüketici haklarınız bu Sözleşme ile sınırlandırılmaz.
+
+9. Kullanım Sonrası Veriler Nasıl İşlenir
+Oturumu kapatmak, kayıtlı bir bağlantıyı kaldırmak veya uygulamayı kaldırmak, NAS hesabınızı kapatmaz veya NAS sürücüsündeki dosyaları silmez.
+NAS yöneticisi, yerel hesaplar ve dosyalar konusunda yardımcı olabilir. Siparişler, kullanıcı geri bildirimleri ve destek e-postaları ayrı olarak yönetilir. Bu kayıtlarla ilgili talepleriniz için gizlilik politikasının 8. bölümü kapsamında bizimle iletişime geçin. Çevrimiçi hizmetlerin sonlandırılması, dosyalarınızın mülkiyetini değiştirmez veya daha önce elde ettiğiniz süresiz lisansı geçersiz kılmaz.
+
+10. Bize Ulaşın ve Uyuşmazlık Çözümü
+Soru, şikâyet ve ihlal bildirimlerini {{contactEmail}} adresine gönderin. Platformu, sürümü, zamanı, adımları, mesajı ve talebinizi belirtin. Parola, bağlantı kimlik bilgileri veya sertifikanın tamamını göndermeyin. İhlal bildirimine hak sahipliği belgesini ve içeriği belirlemeye yetecek bilgileri ekleyin.
+Uyuşmazlıklar öncelikle taraflar arasında müzakere yoluyla çözülebilir. Müzakerenin başarısız olması halinde, yasalara uygun olarak şikayette bulunabilir veya yetkili bir mahkemeye ya da başka bir kuruma başvuru yapabilirsiniz. Bu Sözleşme, münhasır tahkim öngörmez. Bir hükmün yasalara aykırı olması, diğer hükümlerin geçerliliğini etkilemez.

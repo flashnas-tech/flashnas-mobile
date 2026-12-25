@@ -1,0 +1,66 @@
+{
+  "zh": [
+    "上次同步的 NAS 未知。请核对两端位置。",
+    "保留文件，重新同步"
+  ],
+  "zh-Hant": [
+    "上次同步的 NAS 未知。請核對兩端位置。",
+    "保留檔案，重新同步"
+  ],
+  "en": [
+    "Previous NAS unknown. Check both folders.",
+    "Keep files and sync again"
+  ],
+  "de": [
+    "Vorheriges NAS unbekannt. Beide Ordner prüfen.",
+    "Dateien behalten und erneut synchronisieren"
+  ],
+  "es": [
+    "NAS anterior desconocido. Revisa ambas carpetas.",
+    "Conservar archivos y volver a sincronizar"
+  ],
+  "fr": [
+    "NAS précédent inconnu. Vérifiez les deux dossiers.",
+    "Garder les fichiers et synchroniser à nouveau"
+  ],
+  "it": [
+    "NAS precedente sconosciuto. Verifica entrambe le cartelle.",
+    "Mantieni i file e sincronizza di nuovo"
+  ],
+  "ja": [
+    "以前の同期先 NAS は不明です。両方のフォルダを確認してください。",
+    "ファイルを残して再同期"
+  ],
+  "ko": [
+    "이전 NAS를 알 수 없습니다. 두 폴더를 확인하세요.",
+    "파일 유지 및 다시 동기화"
+  ],
+  "pt-BR": [
+    "NAS anterior desconhecido. Confira as duas pastas.",
+    "Manter arquivos e sincronizar de novo"
+  ],
+  "ru": [
+    "Предыдущий NAS неизвестен. Проверьте обе папки.",
+    "Сохранить файлы и синхронизировать заново"
+  ],
+  "nl": [
+    "Vorige NAS onbekend. Controleer beide mappen.",
+    "Bestanden behouden en opnieuw synchroniseren"
+  ],
+  "pl": [
+    "Nieznany poprzedni NAS. Sprawdź oba foldery.",
+    "Zachowaj pliki i synchronizuj ponownie"
+  ],
+  "sv": [
+    "Föregående NAS-enhet är okänd. Kontrollera båda mapparna.",
+    "Behåll filer och synkronisera igen"
+  ],
+  "tr": [
+    "Önceki NAS bilinmiyor. İki klasörü de kontrol edin.",
+    "Dosyaları koru ve yeniden eşitle"
+  ],
+  "uk": [
+    "Попередній NAS невідомий. Перевірте обидві папки.",
+    "Зберегти файли й синхронізувати знову"
+  ]
+}

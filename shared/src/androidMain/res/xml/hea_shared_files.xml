@@ -1,0 +1,5 @@
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- No database, token, work/offline tree or broad external root is shareable. -->
+    <cache-path name="explicit_exports" path="mobile-client/share/" />
+    <cache-path name="app_installer" path="mobile-client/app-update/" />
+</paths>

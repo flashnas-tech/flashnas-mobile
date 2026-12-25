@@ -1,0 +1,1170 @@
+"host.title" = "Тест клієнта iOS";
+"host.scope" = "Перевірка можливостей нативного SwiftUI та KMP / SKIE: альбоми, QR, вхід, віддалені файли, зображення, відтворення й mDNS.";
+"host.status" = "Стан";
+"section.shared" = "Спільний стан і скасування";
+"shared.phase" = "Етап";
+"shared.revision" = "Редакція";
+"shared.onboarding" = "Ознайомлення завершено (збережено)";
+"shared.probe" = "Почати 10-секундну перевірку скасування";
+"action.cancel" = "Скасувати";
+"section.photos" = "Фототека";
+"photos.access" = "Доступ";
+"photos.authorize" = "Запитати доступ до фотографій";
+"photos.manage_limited" = "Змінити вибрані фото";
+"photos.settings" = "Відкрити налаштування застосунку";
+"photos.scan" = "Сканувати метадані доступних об’єктів фототеки";
+"photos.images" = "Зображення";
+"photos.videos" = "Відео";
+"photos.albums" = "Альбоми";
+"photos.export_report" = "Експортувати звіт про вміст";
+"photos.report_note" = "Звіт містить ідентифікатори й дати об’єктів без даних самих фото. За обмеженого доступу враховуються лише видимі об’єкти. Вони можуть повторюватися в різних альбомах. Після змін у фототеці повторіть сканування.";
+"section.media" = "Локальні медіа та файли";
+"media.pick_photo" = "Вибрати фото або відео";
+"media.pick_file" = "Вибрати файл";
+"media.export" = "Поділитися вибраним файлом або зберегти його";
+"media.note" = "Вибрані файли копіюються з обмеженням 2 ГіБ. Розмір перегляду зображень обмежено. Підтримувані аудіо й відео відкриваються в системному програвачі. iOS може видаляти тимчасові файли.";
+"section.storage" = "Сховище й діагностика";
+"storage.export_logs" = "Експортувати журнали роботи";
+"storage.clear_cache" = "Очистити кеш тестового застосунку";
+"storage.confirm_clear" = "Очистити лише відновлюваний кеш тестового застосунку?";
+"storage.note" = "Очищення кешу не змінює налаштувань, звітів і вибраних тимчасових файлів. Облікові дані зберігаються в пам’яті без використання В’язки ключів.";
+"section.pending" = "Перевірити згодом";
+"pending.description" = "Ще не перевірено кілька облікових записів, передавання й резервні копії, сповіщення, зйомку та запис, пари Live Photos і планування у фоні. Для перевірки камери, зміни мережі й блокування екрана потрібен iPhone.";
+"phase.idle" = "Бездіяльність";
+"phase.ready" = "Готово";
+"phase.waiting" = "Очікування (10 секунд)";
+"phase.completed" = "Завершено";
+"phase.cancelled" = "Скасовано";
+"phase.failed" = "Помилка";
+"access.not_determined" = "Не запитано";
+"access.full" = "Повний доступ";
+"access.limited" = "Лише вибрані фото";
+"access.denied" = "Відмовлено";
+"access.restricted" = "Обмежено системою";
+"status.idle" = "Готово до ініціалізації";
+"status.scanning" = "Сканування…";
+"status.completed" = "Сканування завершено";
+"status.imported" = "Файл імпортовано";
+"status.cache_cleared" = "Кеш очищено";
+"error.storage_unavailable" = "Сховище недоступне";
+"error.storage_write_failed" = "Не вдалося записати у сховище";
+"error.permission_denied" = "Потрібен дозвіл";
+"error.library_changed" = "Фототека або доступ змінилися. Повторіть сканування";
+"error.operation_cancelled" = "Операцію скасовано";
+"error.media_unavailable" = "Файл або медіа недоступні";
+"error.file_too_large" = "Файл перевищує обмеження тестового застосунку у 2 ГіБ";
+"error.operation_failed" = "Операція не вдалася. Повторіть спробу або перевірте журнали";
+"section.network" = "Мережа та виявлення mDNS";
+"section.remote" = "Доступ до хмари, вхід і віддалені файли";
+"section.remote_files" = "Віддалені файли";
+"section.remote_albums" = "Віддалені альбоми";
+"section.remote_preview" = "Віддалений перегляд і відтворення";
+"section.local_albums" = "Альбоми пристрою";
+"remote.instructions" = "Відскануйте код, знайдіть ім’я або код доступу чи виберіть mDNS або пряму адресу. Виберіть кінцеву точку й увійдіть. Сеанси залишаються в пам’яті.";
+"remote.access_name" = "Ім’я доступу";
+"remote.access_code" = "Код доступу";
+"remote.resolve" = "Знайти ім’я доступу в хмарі постачальника";
+"remote.direct_url" = "Пряма адреса (http://LAN-IP:port)";
+"remote.use_direct" = "Використати пряму адресу";
+"remote.endpoint" = "Кінцева точка служби";
+"remote.choose" = "Виберіть кінцеву точку";
+"remote.user" = "Ім’я користувача";
+"remote.password" = "Пароль";
+"remote.login" = "Перевірити ідентичність служби й увійти";
+"remote.logout" = "Вийти";
+"remote.path" = "Віддалений каталог / точний шлях до файлу";
+"remote.list" = "Показати віддалені файли й метадані";
+"remote.parent" = "Батьківський каталог";
+"remote.more" = "Завантажити наступну сторінку";
+"remote.empty" = "Список порожній";
+"remote.albums" = "Показати віддалені альбоми";
+"remote.all_media" = "Усі фото й відео";
+"remote.stat" = "Перевірити вказаний віддалений шлях";
+"remote.thumbnail" = "Отримати віддалену мініатюру";
+"remote.original" = "Отримати оригінал зображення із сервера";
+"remote.play" = "Відтворити віддалені медіа";
+"remote.stop" = "Зупинити відтворення";
+"remote.select_file" = "Виберіть файл зі списку файлів або альбомів вище.";
+"remote.media_note" = "Для перемотування скористайтеся системними елементами керування. Потрібні підтримка Range на сервері та сумісний із системою кодек. Списки відтворення не перекодовуються. Перегляд оригіналів обмежено 4096 пікселями.";
+"remote.idle" = "Виберіть службу й увійдіть";
+"remote.working" = "Обробка…";
+"remote.completed" = "Запит виконано";
+"remote.candidate_selected" = "Кінцеву точку вибрано. Увійдіть, щоб продовжити";
+"remote.signed_out" = "Вихід виконано";
+"qr.scan" = "Сканувати камерою";
+"qr.image" = "Вибрати зображення з QR-кодом";
+"qr.content" = "Вставити посилання з QR-коду";
+"qr.parse" = "Заповнити форму з посилання";
+"qr.ready" = "Дані QR-коду заповнено. Знайдіть або виберіть адресу й увійдіть";
+"library.albums" = "Показати альбоми пристрою";
+"library.all" = "Усі видимі фотографії та відео";
+"library.note" = "По 100 об’єктів на сторінку в межах наданого доступу. Вибір фото або відео може спричинити завантаження з iCloud. Після змін оновіть фототеку.";
+"discovery.start" = "Почати виявлення mDNS";
+"discovery.stop" = "Зупинити пошук";
+"discovery.idle" = "Виявлення не розпочато";
+"discovery.searching" = "Пошук пристроїв у локальній мережі…";
+"discovery.empty" = "Пристроїв не знайдено. Повторіть спробу або введіть пряму адресу";
+"discovery.stopped" = "Пошук зупинено. Виберіть пристрій вище";
+"discovery.note" = "Пошук триває до 30 секунд. Дозвольте доступ до локальної мережі й підключіться до тієї ж мережі, що й сервер. Вибір результату не виконує автоматичний вхід.";
+"network.unknown" = "Стан мережі невідомий";
+"network.offline" = "Система повідомляє, що мережа недоступна";
+"network.wifi" = "Поточна мережа: Wi-Fi";
+"network.cellular" = "Поточна мережа: мобільна";
+"network.available" = "Мережа доступна (доступність служби ще не перевірено)";
+"error.brand_missing" = "Конфігурація бренду відсутня або не збігається. Перевірте результат збірки";
+"error.missing_access" = "Введіть ім’я доступу";
+"error.invalid_response" = "Відповідь служби не відповідає очікуваному протоколу";
+"error.access_lookup_failed" = "Не знайдено підключення для цієї назви служби. Перевірте назву або відскануйте QR-код NAS.";
+"error.no_candidates" = "Не вибрано кінцеву точку. Знайдіть підключення або вкажіть пряму адресу";
+"error.missing_credentials" = "Введіть ім’я користувача й пароль";
+"error.identity_mismatch" = "Ідентичність пристрою не збігається. Вхід зупинено";
+"error.unauthenticated" = "Автентифікація не вдалася. Увійдіть знову. Збережений вміст залишився.";
+"error.http_failed" = "Помилка запиту HTTP. Код стану наведено нижче";
+"error.response_too_large" = "Відповідь перевищує ліміт читання тестового застосунку";
+"error.invalid_path" = "Недійсний шлях. Вкажіть логічний шлях у /spaces/{spaceId}/files/";
+"error.rpc_failed" = "Служба повернула помилку. Код наведено нижче";
+"error.invalid_address" = "Недійсна адреса. Вкажіть адресу HTTPS або локальну адресу HTTP без шляху чи запиту";
+"error.invalid_qr" = "Не знайдено одного дійсного QR-коду чи посилання для входу";
+"error.unsupported_qr" = "Цей QR-код не містить посилання для входу чи запрошення. Активація недоступна";
+"error.camera_unavailable" = "Камера недоступна. Виберіть зображення з QR-кодом або вставте посилання для підключення.";
+"error.camera_stopped" = "Роботу камери призупинено. Відскануйте ще раз.";
+"error.discovery_failed" = "Не вдалося виконати пошук mDNS. Перевірте дозвіл на доступ до локальної мережі та з’єднання";
+"error.playback_failed" = "Не вдалося відтворити. Перевірте автентифікацію, підтримку Range і кодек";
+"error.range_unsupported" = "Сервер не підтримує потрібне читання Range";
+"error.network_failed" = "Не вдалося підключитися. Перевірте мережу й адресу. Для локального з’єднання дозвольте доступ до локальної мережі в Параметрах.";
+"remote.media_path" = "Шлях доступу до віддалених медіа";
+"remote.media_path_note" = "Для перегляду зображення або відтворення медіа вставте той самий шлях /spaces/{spaceId}/files/, що й на Android. Поле також заповнюється після вибору файлу нижче.";
+"remote.connection_options" = "Сканування камерою, зображення QR, вставлене посилання і пряма адреса";
+"media.thumbnail" = "Переглянути вибране зображення";
+"media.play" = "Відтворити вибрані локальні медіа";
+"media.pause" = "Призупинити відтворення";
+"media.resume" = "Продовжити відтворення";
+"media.seek" = "Перемотати на 10 секунд уперед";
+"action.close" = "Закрити";
+"remote.layout" = "Режим перегляду файлів";
+"remote.layout_list" = "Список";
+"remote.layout_grid" = "Значки";
+"remote.folder" = "Папка";
+"remote.video" = "Відео";
+"remote.open_folder" = "Відкрити папку";
+"remote.select_media" = "Відкрити зображення або відтворити медіа. Для інших файлів показати відомості";
+"remote.thumbnail_unavailable" = "Мініатюра недоступна. Файл усе ще можна вибрати";
+
+"tab.files" = "Файли";
+"tab.albums" = "Альбоми";
+"tab.transfers" = "Передавання";
+"tab.backup" = "Резервне копіювання";
+"tab.account" = "Обліковий запис";
+"account.signed_out" = "Вхід не виконано";
+"account.connect" = "Сканувати / Підключитися до сервера";
+"account.refresh_entitlement" = "Оновити стан активації та пробного періоду";
+"account.open_offline" = "Відкрити цей обліковий запис офлайн";
+"account.notifications" = "Увімкнути сповіщення про з’єднання й завдання";
+"account.advanced" = "Розширена діагностика";
+"account.pending_note" = "Стан активації, пробного періоду та сповіщення про завдання ще недоступні. Офлайн відкривається останній перевірений обліковий запис без мережевого входу.";
+"account.entitlement_pending" = "Перевірка стану активації та пробного періоду в iOS ще недоступна.";
+"account.notifications_pending" = "Сповіщення про з’єднання й завдання в iOS ще недоступні. Цей пункт не запитує дозволів і не надсилає сповіщень.";
+"app.not_connected" = "Ще не підключено";
+"app.login_required" = "Спершу підключіться до сервера й увійдіть на вкладці «Обліковий запис».";
+"app.refresh" = "Оновити";
+"app.preview_unavailable" = "Для цього типу файлів перегляд недоступний.";
+"albums.remote" = "Альбоми на сервері";
+"albums.local" = "Альбоми пристрою";
+"action.done" = "Готово";
+"transfers.pending" = "Завдання вивантаження й завантаження в iOS ще недоступні. Тут не можна створювати передавання або керувати ними. Перегляд зображень і відтворення відео у Файлах не є завданнями передавання.";
+"backup.pending" = "Завдання резервного копіювання й планування у фоні в iOS ще недоступні. Переглядайте фото на пристрої в Альбомах або створіть звіт у розділі «Обліковий запис → Розширена діагностика». Ці дії не вивантажують фото й не створюють резервних копій.";
+
+"transfer.foreground" = "Передавання файлів на передньому плані. Відновлення у фоні, пауза, продовження й експорт папок у ZIP ще недоступні.";
+"transfer.destination" = "Цільова папка";
+"transfer.upload" = "Вибрати й вивантажити файл";
+"transfer.download" = "Завантажити вибраний файл";
+"transfer.force_refresh" = "Примусово оновити із сервера";
+"transfer.export" = "Експортувати завантажений файл";
+"transfer.uploading" = "Вивантаження…";
+"transfer.downloading" = "Завантаження…";
+"transfer.failed" = "Передавання не вдалося або його скасовано";
+"transfer.rpc_probe" = "Надіслати пріоритетний тестовий запит JSON-RPC";
+
+"account.offline_mode" = "Обліковий запис офлайн · Для мережевих дій увійдіть знову";
+
+"error.offline_account_missing" = "Немає збереженого перевіреного облікового запису. Спершу увійдіть онлайн.";
+
+"error.offline_not_cached" = "Цей вміст не збережено. Для завантаження підключіться до сервера.";
+
+"error.online_required" = "Для цієї дії потрібно ввійти онлайн.";
+
+"error.local_content_missing" = "Збереженого вмісту немає. Підключіться, щоб отримати його знову.";
+
+"error.no_verified_endpoint" = "Сервер недоступний. Збережений вміст і далі доступний.";
+
+"error.storage_or_transport_failed" = "Не вдалося оновити вміст. Попередню копію збережено.";
+
+"cache.saved_pages" = "Показано збережені сторінки. Це не повний поточний список із сервера. Для інших сторінок потрібне з’єднання.";
+
+"cache.refreshing" = "Оновлення каталогу";
+
+"cache.saved_page" = "Збережена сторінка";
+
+"cache.online_page" = "Сторінку отримано із сервера";
+
+"cache.page" = "Сторінка %d";
+
+"cache.save_failed" = "Показано, але зберегти для перегляду офлайн не вдалося.";
+
+"cache.loading_original" = "Під час завантаження оригіналу показано збережену мініатюру…";
+
+"cache.original_unavailable" = "Оригінал недоступний. Показано збережену мініатюру.";
+
+"error.content_invalidated" = "Вміст змінився під час завантаження. Відкрийте його ще раз.";
+
+"error.metadata_invalidated" = "Каталог змінився під час оновлення. Збережені сторінки залишилися. Оновіть знову.";
+
+// New-server onboarding
+"ios.change_password" = "Змінити пароль";
+"ios.new_password" = "Новий пароль";
+"product.space_waiting" = "Попросіть адміністратора виділити вам особистий простір.";
+"ios.setup_title" = "Налаштуйте особистий простір";
+"ios.setup_note" = "Виберіть папку на комп’ютері. У вашій особистій папці буде створено папки «Завантаження» й «Документи».";
+"ios.nickname" = "Псевдонім (необов’язково)";
+"ios.choose_parent" = "Виберіть папку на комп’ютері";
+"ios.directory_name" = "Назва особистої папки";
+"ios.finish_setup" = "Завершити налаштування";
+"ios.setup_unavailable" = "Цей сервер не приймає запити на налаштування.";
+"ios.register_title" = "Створити обліковий запис адміністратора";
+"ios.login_title" = "Увійти";
+"ios.confirm_password" = "Підтвердити пароль";
+"ios.select_current" = "Використати цю папку";
+"error.password_confirmation_mismatch" = "Паролі не збігаються.";
+"error.personal_space_required" = "Спершу налаштуйте особистий простір.";
+"error.password_change_required" = "Змініть пароль, щоб продовжити.";
+"error.registration_disabled" = "Реєстрацію закрито. Увійдіть у свій обліковий запис.";
+
+// Product UI aligned with prototype R33 and current onboarding
+"product.tab.files" = "Файли";
+"product.tab.photos" = "Фотографії";
+"product.tab.apps" = "Ще";
+"product.tab.mine" = "Я";
+"product.computers" = "Мої комп’ютери";
+"product.connection_details" = "Відомості про підключення";
+"product.personal_space" = "Особистий простір";
+"product.search" = "Пошук";
+"product.upload" = "Вивантажити файли";
+"product.new_folder" = "Нова папка";
+"product.add" = "Додати";
+"product.select" = "Вибрати";
+"product.more_actions" = "Інші дії";
+"product.tasks" = "Історія завдань";
+"product.connect" = "Підключитися до комп’ютера";
+"product.connect_intro" = "Підключіться до комп’ютера вдома чи в студії, щоб будь-коли переглядати файли й фотографії.";
+"product.connected" = "Підключено";
+"product.frequent" = "Загальні";
+"product.local_storage" = "Офлайн і сховище";
+"product.backup_group" = "Резервне копіювання";
+"product.backup" = "Резервне копіювання альбомів";
+"product.help_settings" = "Довідка та налаштування";
+"product.help" = "Посібник користувача";
+"product.feedback" = "Відгуки та підтримка";
+"product.settings" = "Налаштування";
+"product.logout" = "Вийти з цього облікового запису";
+"product.management" = "Керування";
+"product.management_note" = "Сеанси, активність і користувачі";
+"product.remote_access" = "Підключення й доступ";
+"product.remote_access_note" = "Підключайтеся до цього комп’ютера поза домом";
+"product.remote_download" = "Віддалені завантаження";
+"product.remote_download_note" = "Завантажуйте на комп’ютер, навіть коли телефон вимкнено";
+"product.nvr" = "Камери";
+"product.nvr_note" = "Прямий ефір і записи";
+"product.unavailable" = "Зараз недоступно";
+"product.capability_pending" = "Ця функція поки недоступна в iOS.";
+"product.connect_title" = "Підключіться до комп’ютера";
+"product.connect_note" = "Відкрийте програму на комп’ютері й підключіться за QR-кодом або іменем доступу. Також можна знайти комп’ютери поблизу.";
+"product.scan" = "Сканувати QR-код";
+"product.scan_note" = "Скористайтеся камерою або виберіть зображення";
+"product.code" = "Швидкий доступ";
+"product.code_note" = "Введіть дані, показані на комп’ютері";
+"product.nearby" = "Знайти комп’ютери поблизу";
+"product.nearby_note" = "Потрібен доступ до локальної мережі";
+"product.direct" = "Ввести адресу";
+"product.direct_note" = "IP-адреса або доменне ім’я, порт";
+"product.connection_help" = "Допомога з підключенням";
+"product.help_computer" = "Перевірте комп’ютер";
+"product.help_computer_note" = "Не переводьте комп’ютер у режим сну й залиште програму відкритою.";
+"product.help_connection" = "Перевірте з’єднання";
+"product.help_connection_note" = "Переконайтеся, що телефон підключено до мережі й вибраний спосіб з’єднання доступний. Для пошуку поблизу потрібна та сама локальна мережа та дозвіл на доступ до неї.";
+"product.help_login" = "Перевірте вхід";
+"product.help_login_note" = "Якщо сеанс завершився, увійдіть знову. Локально збережений вміст залишиться доступним.";
+"product.appearance_language" = "Вигляд і мова";
+"product.page.language" = "Мова";
+"product.appearance" = "Вигляд";
+"product.system" = "Як у системі";
+"product.light" = "Світлий";
+"product.dark" = "Темний";
+"product.about" = "Про застосунок";
+"product.network_access" = "Згода на доступ до мережі";
+"product.revoke_consent_title" = "Відкликати доступ до мережі?";
+"product.revoke_consent" = "Відкликати";
+"product.revoke_consent_note" = "Мережеві запити й фонові передавання буде зупинено. Локальний вміст залишиться.";
+"product.version" = "Версія";
+"product.terms" = "Умови надання послуг";
+"product.privacy" = "Політика конфіденційності";
+"product.help_same_network" = "Перевірте локальну мережу";
+"product.help_same_network_note" = "Підключіть телефон і комп’ютер до однієї мережі. Коли з’явиться запит, дозвольте доступ до локальної мережі.";
+"product.help_address" = "Перевірте адресу";
+"product.help_address_note" = "Використайте адресу й порт із програми на комп’ютері. Для адреси HTTPS потрібен чинний сертифікат.";
+"product.feedback_note" = "Експортуйте наявні журнали діагностики, щоб зберегти їх або надіслати службі підтримки.";
+"product.export_logs" = "Експортувати діагностичні дані";
+"product.feedback_pending" = "Надсилання відгуків онлайн поки недоступне.";
+"product.add_computer" = "Додати комп’ютер";
+"product.computer" = "Комп’ютер";
+"product.address" = "Адреса";
+"product.consent_title" = "Конфіденційність та умови";
+"product.consent_note" = "Ознайомтеся з умовами та політикою конфіденційності. Локальними функціями можна користуватися й без згоди. Перед підключенням ми запитаємо ще раз.";
+"product.agree" = "Погодитися й продовжити";
+"product.decline" = "Не зараз, продовжити локально";
+"product.storage_devices" = "Накопичувачі";
+"product.empty_folder" = "Тут поки нічого немає";
+"product.empty_folder_note" = "Щоб почати, вивантажте файл.";
+"product.file_category" = "Категорія файлу";
+"product.all" = "Усі";
+"product.documents" = "Документи";
+"product.sort" = "Сортувати";
+"product.modified" = "Дата зміни";
+"product.name" = "Назва";
+"product.ascending" = "За зростанням";
+"product.favorites" = "Улюблене";
+"product.trash" = "Кошик";
+"product.view_mode" = "Перемкнути між списком і сіткою";
+"product.details" = "Відомості";
+"product.download" = "Завантажити";
+"product.backup_start" = "Створити резервну копію";
+"product.my_albums" = "Мої альбоми";
+"product.filter.all" = "Усі";
+"product.filter.photo" = "Фотографії";
+"product.filter.video" = "Відео";
+"product.no_photos" = "Тут ще немає фото";
+"product.login_to" = "Увійти на";
+"product.connect_by_code" = "Підключитися за назвою пристрою";
+"product.connect_by_address" = "Підключитися за адресою";
+"product.device_name" = "Назва пристрою";
+"product.device_name_hint" = "Назва на комп’ютері";
+"product.access_code" = "Код доступу";
+"product.access_code_hint" = "Код на комп’ютері";
+"product.show" = "Показати";
+"product.hide" = "Приховати";
+"product.address_auto" = "Застосунок знайде адресу підключення";
+"product.host" = "IP-адреса або домен";
+"product.protocol" = "Протокол";
+"product.port" = "Порт";
+"product.user_hint" = "Ім’я користувача на комп’ютері";
+"product.password_hint" = "Введіть пароль";
+"product.login" = "Увійти й підключитися";
+"product.search_nearby" = "Шукати в локальній мережі";
+"product.search_hint" = "Шукати файли, документи, альбоми чи фото";
+"product.search_scope" = "Шукати лише серед завантажених файлів";
+"product.active" = "Виконується";
+"product.finished" = "Завершено";
+"product.no_tasks" = "Немає записів про завдання";
+"product.tasks_note" = "Тут з’являться завершені завантаження.";
+"product.backup_range" = "Доступ до фотографій";
+"product.backup_location" = "Місце зберігання копій";
+"product.connect_for_location" = "Місце резервного копіювання не налаштовано";
+"product.auto_backup" = "Автоматичне копіювання";
+"product.wifi_only" = "Копіювати лише через Wi-Fi";
+"product.backup_pending" = "Резервне копіювання фото в iOS поки недоступне. Ви можете переглядати вміст комп’ютера.";
+"product.backup_now" = "Створити копію зараз";
+"product.page.connect" = "Додати комп’ютер";
+"product.page.direct" = "Увійти на комп’ютері";
+"product.page.code" = "Увійти на комп’ютері";
+"product.page.nearby" = "Знайти комп’ютери поблизу";
+"product.page.scan" = "Сканувати QR-код";
+"product.page.computers" = "Мої комп’ютери";
+"product.page.tasks" = "Історія завдань";
+"product.page.backup" = "Резервне копіювання";
+"product.page.storage" = "Офлайн і сховище";
+"product.page.search" = "Пошук";
+"product.page.settings" = "Налаштування";
+"product.page.about" = "Про застосунок";
+"product.page.help" = "Допомога з підключенням";
+"product.page.feedback" = "Відгуки та підтримка";
+"product.page.unavailable" = "Зараз недоступно";
+
+/* Personal space setup */
+"product.first_admin_note" = "На цьому комп’ютері ще немає облікових записів. Для продовження створіть перший обліковий запис адміністратора.";
+"product.register_continue" = "Створити обліковий запис і продовжити";
+"product.setup_intro" = "Виберіть місце для особистих файлів на цьому комп’ютері.";
+"product.nickname_hint" = "Типово використовується ім’я користувача";
+"product.location" = "Місце збереження";
+"product.use_existing_folder" = "Використати наявну папку";
+"product.existing_folder_index" = "Наявні файли буде збережено та проіндексовано.";
+"product.location_note" = "У цьому місці буде створено нову особисту папку.";
+"product.default_folders" = "Містить папки «Завантаження» й «Документи».";
+
+"product.page.devices" = "Накопичувачі";
+"product.mini_failed" = "Не вдалося відкрити. Спробуйте ще раз.";
+"product.retry" = "Повторити";
+"product.loading" = "Завантаження…";
+"product.load_failed" = "Не вдалося завантажити";
+"product.download_complete" = "Завантаження завершено";
+"product.download_failed" = "Помилка завантаження";
+"product.cancel" = "Скасувати";
+"product.view_result" = "Переглянути результат";
+"product.preview" = "Перегляд";
+"product.task.active" = "Виконується";
+"product.task.finished" = "Завершено";
+"product.task.failed" = "Помилка";
+"product.task.cancelled" = "Скасовано";
+"product.page.management" = "Керування";
+"product.page.access" = "Підключення й доступ";
+"product.page.download" = "Віддалені завантаження";
+"product.page.nvr" = "Камери";
+
+"product.mini_locale" = "uk";
+"product.close" = "Закрити";
+
+"product.direct_connection" = "Пряме з’єднання";
+
+"product.filter.favorites" = "Улюблене";
+
+"product.unknown_date" = "Невідома дата";
+
+
+"product.network.wifi" = "Wi-Fi";
+"product.network.cellular" = "Мобільна мережа";
+"product.network.wired" = "Ethernet";
+"product.network.offline" = "Мережа недоступна";
+"product.network.available" = "Мережа";
+"product.network.unknown" = "Перевірка мережі";
+"product.server_channel" = "Мітка сервера";
+"network.wired" = "Поточна мережа: Ethernet";
+
+"product.computer_info" = "Відомості про комп’ютер";
+"product.server_version" = "Версія сервера";
+"product.unfinished_transfers" = "Незавершені передавання";
+"product.network_interface" = "Мережа телефона";
+"product.network_name" = "Назва мережі";
+"product.system_not_provided" = "Система не надала даних";
+"product.connection_route" = "Поточне з’єднання";
+"product.connection_status" = "Стан з’єднання";
+"product.back" = "Назад";
+"product.preview_failed" = "Не вдалося відкрити перегляд.";
+
+"product.search.all" = "Усі";
+
+"product.search.files" = "Файли";
+
+"product.search.documents" = "Документи";
+
+"product.search.albums" = "Альбоми";
+
+"product.search.media" = "Фотографії";
+
+"product.search_history" = "Історія пошуку";
+
+"product.search_clear_history" = "Очистити";
+
+"product.search_remove_history" = "Вилучити з історії";
+
+"product.search_clear_confirm" = "Очистити історію пошуку цього облікового запису?";
+
+"product.search_clear_input" = "Очистити текст пошуку";
+
+"product.search_empty" = "Немає результатів";
+
+"product.search_view_all" = "Показати всі результати";
+
+"product.load_more" = "Завантажити ще";
+
+"product.search_too_long" = "Запит задовгий. Використайте не більше 200 символів.";
+
+"product.album_back" = "Назад до альбомів";
+"product.album_info" = "Відомості про альбом";
+"product.album_name" = "Назва";
+"product.album_content" = "Вміст";
+
+"product.albums_empty" = "Альбомів ще немає";
+"product.favorites_empty" = "В улюбленому ще нічого немає";
+"product.media_filter_empty" = "Немає відповідних фотографій або відео";
+"product.show_all" = "Показати все";
+"product.album_more_to_search" = "Доступні інші об’єкти. Продовжте завантаження, щоб перевірити результати фільтра.";
+
+"product.refreshing" = "Оновлення…";
+"product.refreshed" = "Оновлено";
+"product.refresh_failed_kept" = "Не вдалося оновити. Попередній вміст збережено.";
+
+"product.preview_previous" = "Попередній об’єкт";
+"product.preview_next" = "Наступний об’єкт";
+"product.preview_position" = "%d із %d";
+
+"product.orientation_landscape" = "Горизонтально";
+
+"product.orientation_auto" = "Автообертання";
+
+"product.orientation_unavailable" = "Не вдалося змінити орієнтацію в цьому вікні.";
+
+"product.preview_page_failed" = "Не вдалося завантажити наступний об’єкт.";
+
+"product.parent_directory" = "Батьківський каталог";
+"product.directory_path" = "Шлях до папки";
+
+"product.page.favorites" = "Улюблене";
+"product.favorite" = "Додати до улюбленого";
+"product.unfavorite" = "Вилучити з улюбленого";
+"product.favorite_added" = "Додано до улюбленого.";
+"product.favorite_removed" = "Вилучено з улюбленого. Оригінальний файл не змінено.";
+"product.favorite_failed" = "Не вдалося оновити улюблене. Оновіть список і спробуйте ще раз.";
+"product.file_favorites_note" = "Додавайте файли чи папки через їхнє меню. Додавання до улюбленого не завантажує файлів для роботи офлайн.";
+"product.favorites_load_failed" = "Не вдалося завантажити улюблене. Показані об’єкти залишилися.";
+"product.public_space" = "Спільний простір";
+
+"product.size" = "Розмір";
+"product.sort_direction" = "Напрямок сортування";
+"product.descending" = "За спаданням";
+"product.newest_first" = "Спочатку найновіші";
+"product.oldest_first" = "Спочатку найстаріші";
+"product.largest_first" = "Спочатку найбільші";
+"product.smallest_first" = "Спочатку найменші";
+"product.show_hidden" = "Показати приховані файли";
+
+"product.original_image" = "Оригінал";
+"product.view_original" = "Переглянути оригінал · %@";
+"product.zoom_image" = "Збільшити";
+"product.fit_image" = "Припасувати зображення";
+"product.media_location" = "Місце";
+"product.media_information" = "Відомості";
+"product.dimensions" = "Розміри";
+"product.offline_status" = "Доступність офлайн";
+"product.original_cached" = "Доступно офлайн";
+"product.original_not_cached" = "Вмісту немає в кеші";
+"product.cache_unknown" = "Не перевірено";
+"product.share" = "Поділитися";
+"product.save_photo" = "Зберегти у Фото";
+"product.photo_saved" = "Збережено у Фото";
+"product.photo_album_access_denied" = "Щоб зберегти в однойменний альбом, відкрийте Параметри, торкніться «Фото» й виберіть обмежений або повний доступ.";
+"product.photo_add_denied" = "Дозвольте додавання фото в Параметрах і спробуйте ще раз.";
+"product.export_failed" = "Не вдалося експортувати файл. Повторіть спробу.";
+
+"product.no_more_data" = "Більше даних немає";
+
+"product.device_count" = "Пристроїв: %d";
+"product.no_storage_devices" = "Немає накопичувачів";
+"product.device_count_one" = "%d пристрій";
+"product.storage_usage" = "Використано %@ із %@";
+"product.storage_no_access" = "Немає доступних папок";
+"product.storage_capacity_unknown" = "Місткість невідома";
+
+"product.storage_data_only" = "Використання локального сховища";
+"product.storage_scope_note" = "Охоплює всі збережені облікові записи й спільні дані застосунку за розміром файлів. Системні показники можуть відрізнятися.";
+"product.storage_observed" = "Оновлено о";
+"product.storage_breakdown" = "Відомості про сховище";
+"product.storage_breakdown_pending" = "Підсумки за категоріями поки недоступні. Загальний обсяг вище включає всі локальні дані застосунку.";
+"product.storage_clear" = "Очистити кеш";
+"product.storage_clear_pending" = "Очищення кешу поки недоступне. Завантажений вміст збережено.";
+"product.storage_refresh" = "Оновити відомості про сховище";
+
+"product.consent_save_failed" = "Не вдалося зберегти вибір. Спробуйте ще раз.";
+"product.legal_english" = "Політика конфіденційності й умови цієї версії відображаються англійською.";
+"product.guide_open_failed" = "Не вдалося відкрити посібник. Перевірте налаштування браузера й повторіть спробу.";
+"product.legal_unavailable" = "Відомості про угоду недоступні. Локальні функції залишаються доступними.";
+"error.credential_storage_failed" = "Не вдалося безпечно зберегти дані входу. Спробуйте ще раз або перевірте інсталяцію застосунку.";
+"error.credential_unavailable" = "Дані входу тимчасово недоступні. Розблокуйте пристрій і спробуйте ще раз.";
+"error.session_index_corrupt" = "Не вдалося прочитати збережені дані облікового запису. Їх збережено. Експортуйте журнали діагностики.";
+"error.authentication_required" = "Увійдіть у цей обліковий запис знову.";
+
+"error.invalid_password" = "Поточний пароль неправильний.";
+
+"product.notification_review_tasks" = "Відкрийте застосунок, щоб перевірити завдання.";
+
+"product.pause" = "Призупинити";
+
+"product.resume" = "Продовжити";
+
+"product.task.paused" = "Призупинено";
+
+"product.task.queued" = "У черзі";
+
+"product.task.waiting" = "Очікування повторної спроби";
+
+"product.task.authentication" = "Увійдіть, щоб продовжити";
+
+"product.result_unavailable" = "Локальний результат недоступний.";
+
+"product.notification_account_required" = "Щоб переглянути завдання, увійдіть на комп’ютер і в обліковий запис, пов’язані із цим сповіщенням.";
+
+"product.page.trash" = "Кошик";
+
+"product.create" = "Створити";
+
+"product.delete" = "Видалити";
+
+"product.rename" = "Перейменувати";
+
+"product.move_to_trash" = "Перемістити до кошика?";
+
+"product.file_operation_done" = "Операцію завершено";
+
+"product.file_operation_failed" = "Не вдалося підтвердити операцію. Оновіть і перевірте результат перед повторною спробою.";
+
+"product.personal_trash" = "Особистий кошик";
+
+"product.system_trash" = "Системний кошик";
+
+"product.system_trash_help" = "Це системний кошик цього комп’ютера. Тут можна відновити об’єкти або видалити їх назавжди.\n\nВідновлені об’єкти повертаються в початкові розташування.";
+
+"product.trash_empty" = "Кошик порожній";
+
+"product.restore" = "Відновити";
+
+"product.permanent_delete" = "Видалити назавжди";
+
+"product.permanent_delete_warning" = "Цю дію не можна скасувати.";
+
+"product.original_location" = "Початкове розташування";
+
+"product.deleted_at" = "Видалено";
+
+"product.original_location_unknown" = "Початкове розташування невідоме";
+"product.trash_permission_required" = "Для керування системним кошиком потрібні права адміністратора цього комп’ютера.";
+"product.trash_operation_unsupported" = "Поточний сервер поки не підтримує цю дію з кошиком.";
+"product.trash_item_missing" = "Цього об’єкта вже немає в кошику. Оновіть список.";
+
+"product.recycle_action" = "Перемістити в кошик";
+
+"product.public_trash" = "Спільний кошик";
+
+
+
+"product.restored_as" = "Відновлено як: %@";
+
+"product.copy_to" = "Копіювати до…";
+
+"product.move_to" = "Перемістити до…";
+
+"product.copy_here" = "Копіювати сюди";
+
+"product.move_here" = "Перемістити сюди";
+
+"product.file_conflict" = "Об’єкт із такою назвою вже існує";
+
+"product.file_conflict_message" = "Якщо зберегти обидва, буде використано нову назву, а наявний об’єкт залишиться.";
+
+"product.keep_both" = "Зберегти обидва";
+
+"product.skip_item" = "Пропустити";
+
+"product.choose_another_location" = "Вибрати інше місце";
+
+"product.file_transferred_to" = "Завершено: %@";
+
+"product.recent_destination_unavailable" = "Остання папка недоступна. Виберіть папку.";
+"product.transfer_path_missing" = "Вихідний об’єкт або цільова папка вже не існує. Виберіть знову.";
+"product.file_operation_uncertain" = "Операція не вдалася або результат не підтверджено. Перевірте джерело й місце призначення.";
+"product.restore_original_unavailable" = "Цей сервер не може відновити об’єкт у початковому місці. Об’єкт залишається в кошику.";
+"product.restore_original_failed" = "Не вдалося підтвердити відновлення в початковому місці. Перед повторною спробою оновіть кошик і перевірте початкову папку.";
+"product.refresh_trash" = "Оновити кошик";
+"product.select_destination" = "Виберіть місце призначення";
+"product.folder_name_exists" = "Тут уже є об’єкт із такою назвою. Виберіть іншу.";
+"product.folder_name_invalid" = "Недійсна назва папки. Змініть її та спробуйте ще раз.";
+"product.destination_permission_required" = "У вас немає дозволу на запис тут. Виберіть папку з правом запису.";
+"product.preparing_share" = "Підготовка файлу до поширення…";
+
+"product.file_type" = "Тип";
+
+"error.invalid_file_name" = "Введіть дійсну назву без скісних рисок і керівних символів.";
+
+"product.open_location" = "Відкрити папку з об’єктом";
+
+// Native file multiselection results; no success notifications.
+"product.selection_done" = "Завершити вибір";
+"product.select_all_displayed" = "Вибрати показані";
+"product.selected" = "Вибрано";
+"product.not_selected" = "Не вибрано";
+"product.batch_results" = "Результати операції";
+"product.batch_status.success" = "Завершено";
+"product.batch_status.failed" = "Помилка";
+"product.batch_status.pending" = "Не оброблено";
+"product.batch_status.uncertain" = "Результат потребує перевірки";
+"product.batch_status.skipped" = "Пропущено через конфлікт назв";
+
+"product.name_exists" = "Об’єкт із такою назвою вже існує. Виберіть іншу назву.";
+
+/* Local user guide, separate from connection troubleshooting. */
+"product.page.guide" = "Посібник користувача";
+
+/* Photo access status and explicit system actions. */
+"product.photo_access" = "Доступ до фотографій";
+"access.unknown" = "Не вдалося визначити";
+
+"product.task_control_unconfirmed" = "Не вдалося підтвердити дію. Перевірте стан завдання.";
+
+"product.file_folder" = "Папка";
+"product.format_unknown" = "Невідомо";
+
+"product.accounts_load_failed" = "Не вдалося завантажити збережені облікові записи";
+"product.accounts_empty" = "Немає доданих комп’ютерів";
+
+"product.file_operation_rejected" = "Операцію відхилено. Перевірте назву чи розташування.";
+
+"product.directory_created" = "Створено: %@";
+"product.batch_status.queued" = "У черзі";
+"product.batch_count.success" = "Успішно: %d";
+"product.batch_count.failed" = "Помилок: %d";
+"product.batch_count.pending" = "Очікують: %d";
+"product.batch_count.uncertain" = "Перевірити: %d";
+"product.batch_count.skipped" = "Пропущено: %d";
+"product.batch_count.queued" = "У черзі: %d";
+
+"product.search_location_failed" = "Розташування недоступне";
+
+"product.folders_first" = "Спочатку папки";
+
+"product.deleted_by" = "Хто видалив";
+
+"product.new_album" = "Новий альбом";
+"product.album_name_invalid" = "Введіть назву альбому довжиною від 1 до 100 символів.";
+"product.album_create_failed" = "Не вдалося створити альбом. Повторіть спробу.";
+"product.album_create_uncertain" = "Не вдалося підтвердити створення. Перед повторною спробою перевірте список альбомів.";
+
+"product.trash_help" = "Відомості про перегляд і відновлення";
+"product.understood" = "Зрозуміло";
+
+
+"product.refresh_size" = "Оновити розмір";
+
+"product.preview_location" = "Місце";
+
+"product.preview_details" = "Відомості";
+
+"product.album_empty" = "У цьому альбомі ще немає фотографій";
+
+"product.album_upload_location" = "Місце вивантаження";
+
+"product.permissions_privacy" = "Дозволи та конфіденційність";
+
+"product.task_notifications" = "Сповіщення";
+"product.permission_allowed" = "Дозволено";
+
+"product.permission_denied" = "Не дозволено";
+
+"product.consent_accepted" = "Згоду надано · можна відкликати";
+
+"product.consent_local" = "Немає згоди · лише локально";
+
+"product.display_mode" = "Режим відображення";
+
+"product.about_app" = "Про %@";
+
+
+"product.backup_tag" = "Мітка резервної копії";
+
+"product.source_albums" = "Вихідні альбоми";
+
+"product.charging_backup" = "Автоматична копія лише під час заряджання";
+
+"product.backup_records" = "Історія резервного копіювання";
+
+"product.not_available" = "Поки недоступно";
+
+"product.backup_unavailable" = "Резервне копіювання фото в iOS ще недоступне.";
+
+"product.storage_saved" = "Збережений вміст";
+
+"product.storage_cache" = "Тимчасовий кеш";
+
+"product.storage_transfers" = "Тимчасові дані передавання";
+
+"product.storage_other" = "Інші дані застосунку";
+
+"product.task_kind.all" = "Усі типи";
+
+"product.task_kind.upload" = "Вивантажити";
+
+"product.task_kind.download" = "Завантажити";
+
+"product.task_kind.backup" = "Резервне копіювання альбомів";
+
+"product.logout_confirm" = "Вийти з цього облікового запису?";
+
+"product.logout_note" = "Завдання зупиняться. Локальна історія перегляду й кеш збережуться.";
+
+"product.task_state" = "Стан";
+
+"product.task_details" = "Відомості про завдання";
+
+"product.search_computers" = "Пошук комп’ютерів або облікових записів";
+
+"product.accounts_no_match" = "Відповідних комп’ютерів або облікових записів немає";
+
+"product.clear_search" = "Очистити пошук";
+
+"product.storage_released" = "Звільнено %@";
+"product.storage_partial" = "Деякі файли кешу пропущено, бо їх змінено або вони використовуються.";
+"product.storage_confirm" = "Очистити перевірений тимчасовий кеш усіх облікових записів, приблизно %@. Збережений вміст, незавершені передавання, облікові записи й журнали залишаться.";
+
+"product.backup_default_tag" = "Типово";
+"product.choose_source_albums" = "Вибрати вихідні альбоми";
+"product.selected_source_albums" = "Вибрано альбомів: %d";
+"product.no_source_albums" = "Немає доступних вихідних альбомів";
+"product.backup_new_tag" = "Нова мітка";
+"product.backup_config_failed" = "Не вдалося прочитати або зберегти налаштування резервного копіювання. Повторіть спробу.";
+"product.backup_execution_pending" = "Налаштування можна зберегти. Створення резервної копії ще недоступне.";
+"product.backup_location_note" = "Після збереження розташування фіксується. Для іншого місця використайте нову мітку.";
+
+"product.backup_permission_needed" = "Дозвольте доступ до фото, щоб вибрати вихідні альбоми.";
+
+"product.storage_unclassified" = "Некласифіковані дані";
+
+"product.backup_scanning" = "Перевірка фото для резервного копіювання";
+"product.backup_on" = "Увімк.";
+"product.backup_off" = "Вимк.";
+"product.backup_waiting_access" = "Потребує уваги";
+"product.backup_running" = "Резервне копіювання";
+"product.backup_finished" = "Резервне копіювання завершено";
+"product.backup_summary" = "Завершено %d із %d · Уже скопійовано: %d";
+"product.backup_run_failed" = "Резервне копіювання не завершено. Перевірте завдання або повторіть спробу.";
+"product.backup_pause" = "Призупинити копіювання";
+"product.backup_resume" = "Продовжити копіювання";
+
+"product.backup_history" = "Історія резервного копіювання";
+
+"product.backup_access_full" = "Усі фотографії";
+"product.backup_count" = "Скопійовано фото й відео: %d із %d";
+
+"product.storage_excludes_app" = "Без урахування інсталяції застосунку";
+
+"product.storage_explanation" = "Кеш містить мініатюри, попередні перегляди й невикористовувані тимчасові файли. Їх можна отримати знову. Потрібні для передавання файли та збережений вміст залишаться. Інші дані застосунку включають налаштування, записи й системні дані. Розмір інсталяції застосунку не враховано.";
+
+"product.storage_reclaimable" = "Можна звільнити";
+
+"product.storage_scope" = "Очистити кеш усіх комп’ютерів і облікових записів. Передавання й збережені файли залишаться.";
+
+"product.device_id" = "Ідентифікатор пристрою";
+
+"product.wifi_permission" = "Потрібен доступ до геопозиції";
+
+"product.wifi_location_off" = "Служби геолокації вимкнено";
+
+"product.wifi_read" = "Прочитати назву мережі";
+
+"product.wifi_settings" = "Відкрити налаштування";
+
+"product.current_address" = "Поточна адреса";
+
+"product.relay_connection" = "Ретранслятор";
+"product.connection_unavailable" = "Немає підключення";
+
+"product.download_album" = "Завантажити альбом";
+"product.download_album_message" = "%@.zip";
+
+"product.saved_to_album" = "Збережено в системному альбомі «%@»";
+"product.download_queued" = "Додано до завантажень";
+"error.album_empty" = "Альбом порожній";
+
+"product.task_cancel_title" = "Скасувати це завдання?";
+"product.task.permission" = "Очікування дозволу";
+
+"product.pause_all" = "Призупинити все";
+"product.resume_all" = "Продовжити все";
+"product.retry_all" = "Повторити всі";
+"product.cancel_all" = "Скасувати все";
+"product.backup_bulk_scope" = "Усі завдання резервного копіювання для поточного облікового запису";
+
+"product.backup_config_load_failed" = "Не вдалося завантажити налаштування резервного копіювання. Повторіть спробу.";
+
+"product.feedback_message" = "Опишіть проблему";
+"product.feedback_app_logs" = "Додати журнали телефона й звіти про збої";
+"product.feedback_server_logs" = "Також надіслати журнали пристрою";
+"product.feedback_checking" = "Перевірка з’єднання із сервером…";
+"product.feedback_desktop" = "Підключіться до пристрою, щоб додати його журнали.";
+"product.feedback_consent" = "Буде надіслано опис, відомості про пристрій і вибрані діагностичні дані.";
+"product.feedback_sending" = "Надсилання…";
+"product.feedback_failed" = "Надсилання з телефона не завершено. Повторіть спробу або експортуйте журнали.";
+"product.feedback_unavailable" = "Надсилання відгуку з телефона недоступне. Можна експортувати журнали.";
+"product.feedback_nas_ready" = "Журнали пристрою надіслано.";
+"product.feedback_nas_queued" = "NAS прийняв запит і надішле журнали у фоновому режимі.";
+"product.feedback_nas_failed" = "Не вдалося підтвердити доставку журналів пристрою. Перевірте з’єднання й спробуйте ще раз.";
+"product.feedback_submit" = "Надіслати відгук";
+"product.feedback_sent" = "Відгук про застосунок надіслано";
+
+"product.feedback_resume" = "Продовжити надсилання";
+"product.feedback_status" = "Переглянути стан";
+"product.feedback_remove" = "Видалити";
+"product.feedback_remove_title" = "Видалити цей відгук?";
+"product.feedback_remove_note" = "Запис буде видалено лише з цього пристрою. Надісланий відгук не відкликається. Завдання, прийняті NAS, триватимуть.";
+"product.feedback_remove_failed" = "Не вдалося видалити запис. Спробуйте ще раз.";
+"product.feedback_retired" = "Початковий відгук видалено. Щоб продовжити, створіть новий.";
+"product.feedback_attachment_removed" = "Вкладення з діагностикою NAS видалено.";
+"product.feedback_new" = "Новий відгук";
+
+
+"product.updates_group" = "Оновлення";
+"product.server_updates" = "Оновлення сервера";
+"product.update_waiting" = "Очікування служби";
+"product.update_current" = "Остання версія";
+"product.update_unavailable" = "Немає відповідного оновлення";
+"product.update_on_nas" = "Перевірте наявність оновлень на NAS, а потім знову відкрийте цей мінізастосунок.";
+"product.update_failed" = "Не вдалося підтвердити оновлення. Повторіть спробу.";
+"product.update_apply" = "Оновити й перезапустити";
+"product.update_check" = "Перевірити оновлення";
+
+"product.mini_search" = "Пошук функцій";
+"product.mini_details" = "Відомості про функцію";
+"product.mini_bundled" = "Вбудовано";
+"product.mini_version_failed" = "Не вдалося завантажити відомості про версію";
+"product.mini_open" = "Відкрити";
+
+"product.network" = "Мережевий спільний доступ";
+"product.page.network" = "Мережевий спільний доступ";
+"product.network_note" = "SMB і WebDAV на цьому NAS";
+
+"product.upload_queued" = "Додано до вивантажень";
+
+// Shared licensing page
+"product.license_title" = "Пробний період і активація";
+"product.license_until" = "Дійсна до";
+"product.license_pending" = "Підтвердження результату. Незабаром оновіть.";
+"product.license_rejected" = "Запит відхилено. Перевірте й спробуйте ще раз.";
+"product.license_input" = "Введіть код активації ще раз.";
+"product.license_failed" = "Не вдалося отримати стан ліцензії. Повторіть спробу.";
+"product.license_refresh" = "Оновити стан";
+"product.license_start" = "Почати пробний період";
+"product.license_code" = "Код активації";
+"product.license_activate" = "Активувати";
+"product.license_unknown" = "Стан ліцензії невідомий";
+"product.license_active" = "Активовано";
+"product.trial_info" = "Про пробний період";
+"product.trial_expired_access" = "Файли на цьому NAS доступні лише для читання. Ви можете переглядати й завантажувати наявні файли в межах своїх прав. Передавання на NAS, резервне копіювання, синхронізація, віддалене завантаження та NVR недоступні.";
+"product.trial_contact_admin" = "Зверніться до адміністратора для активації NAS.";
+"product.trial_personal_folder" = "Коли особиста папка адміністратора буде готова, почнеться безкоштовний пробний період (%d дн.).";
+"product.trial_personal_folder_unspecified" = "Коли особиста папка адміністратора буде готова, автоматично почнеться безкоштовний пробний період.";
+"product.license_unstarted" = "Пробний період не розпочато";
+"product.license_expired" = "Пробний період завершився";
+"product.license_remaining" = "Залишок пробного періоду: %lld хв";
+
+"product.upload_media" = "Вивантажити фото або відео";
+"product.album_upload_media" = "Передати фото або відео";
+
+"product.upload_phone_media" = "Вивантажити з Фото";
+
+"product.upload_local_media" = "Вивантажити локальні медіа";
+
+"product.choose_album" = "Вибрати альбом";
+
+"product.operation_failed" = "Не вдалося завершити операцію. Повторіть спробу.";
+
+
+
+
+
+
+"product.license_days" = "Залишок пробного періоду: %lld дн. %lld год";
+
+"product.license_hours" = "Залишок пробного періоду: %lld год %lld хв";
+
+"product.legal_updated_title" = "Умови та політику конфіденційності оновлено";
+
+"product.mini_order_edit" = "Змінити порядок";
+"product.mini_order_done" = "Готово";
+"product.mini_order_reset" = "Відновити типові параметри";
+"product.mini_order_up" = "Перемістити вгору";
+"product.mini_order_down" = "Перемістити вниз";
+"product.mini_order_load_failed" = "Не вдалося завантажити порядок. Спробуйте ще раз.";
+"product.mini_order_save_failed" = "Не вдалося зберегти порядок. Спробуйте ще раз.";
+"product.sync" = "Простір синхронізації";
+"product.sync_note" = "Двостороння синхронізація файлів із NAS";
+
+"product.p2p_authorize" = "Отримати дані підключення";
+"product.p2p_clear" = "Очистити дані з’єднання P2P";
+"product.p2p_clear_hint" = "Усі облікові записи в застосунку втратять P2P-доступ до цього сервера. Файли й облікові записи залишаться. Для повторної авторизації увійдіть у локальній мережі.";
+
+"error.p2p_local_login_required" = "Підключіться до тієї ж локальної мережі й увійдіть на NAS, щоб зберегти P2P-доступ. Якщо на NAS стара версія, оновіть її.";
+
+"product.page.sync" = "Простір синхронізації";
+"cache.viewing_local" = "Офлайн · Перегляд локального кешу";
+"cache.video_connect" = "Відео немає в кеші. Для відтворення підключіться до NAS.";
+"cache.play_video" = "Відтворити відео";
+
+"product.nas_disconnected" = "З’єднання з NAS розірвано";
+
+"product.play_motion" = "Відтворити рухоме фото";
+"product.filter.motion" = "Рухомі фото";
+"product.upload_done" = "Файл вивантажено";
+"product.backup_completed_label" = "Скопійовано";
+"product.backup_remaining_label" = "Залишилося";
+"product.backup_waiting_network" = "Очікування мережі";
+
+"product.restoring_connection" = "Відновлення останнього з’єднання…";
+"error.invalid_login_credentials" = "Неправильне ім’я користувача або пароль";
+
+"product.album_not_found" = "Не вдалося знайти цей альбом.";
+
+"product.signin_ended" = "Попередній вхід більше не дійсний. Введіть пароль, щоб підключитися знову.";
+
+"playback.original" = "Відтворення оригіналу";
+"playback.compatible" = "Відтворення в режимі сумісності";
+
+"product.saved_computers" = "Раніше підключені комп’ютери";
+
+"product.share_connection" = "Поділитися підключенням";
+"product.share_qr" = "QR-код підключення";
+"product.share_copied" = "Посилання скопійовано";
+"product.share_copy_failed" = "Не вдалося скопіювати";
+"product.share_scan" = "Відскануйте в %@ для підключення";
+"product.share_copy" = "Копіювати посилання";
+"product.share_stale" = "Востаннє оновлено %@. Адреси могли змінитися.";
+"product.share_use_saved" = "Використати збережену копію";
+"product.share_missing" = "Не вдалося отримати всі дані підключення.";
+"product.share_private" = "Діліться цим приватним посиланням лише з тими, кому довіряєте.";
+"product.share_qr_long" = "Посилання задовге для QR-коду. Скопіюйте його.";
+"product.connection_addresses" = "Адреси підключення";
+
+"product.save_live_photo" = "Зберегти Live Photo";
+"product.save_still_photo" = "Зберегти лише нерухоме фото";
+
+"product.reanalyze" = "Проаналізувати знову";
+"product.reanalyze_folder" = "Повторно проаналізувати медіа";
+"product.reanalyze_album" = "Повторно проаналізувати цей альбом";
+"product.reanalyze_all" = "Усі медіафайли";
+"library.grid_all_media" = "Усі медіафайли";
+"product.reanalyze_album_all" = "Усі фото й відео";
+"product.reanalyze_images" = "Лише фотографії";
+"product.reanalyze_videos" = "Лише відео";
+"product.reanalyze_audio" = "Лише аудіо";
+"product.reanalyze_recursive" = "Включити підпапки";
+"product.reanalyze_submitted" = "Додано до фонових завдань";
+"library.collection" = "Колекція";
+"library.new_collection" = "Нова колекція";
+"library.edit_collection" = "Керувати колекцією";
+"library.collection_name" = "Назва колекції";
+"library.collection_info" = "Колекції";
+"library.collection_remove" = "Видалити колекцію";
+"library.collection_remove_note" = "Усі альбоми й оригінальні файли залишаться.";
+"library.collection_add_future" = "Автоматично додавати нові альбоми";
+"library.collection_no_target" = "Без колекції";
+"library.collection_auto" = "Автоматичний колаж";
+"library.collection_icon" = "Лише значок";
+"library.collection_pick_cover" = "Вибрати обкладинку";
+"library.collection_up" = "Перемістити вгору";
+"library.collection_down" = "Перемістити вниз";
+"library.collection_remove_member" = "Вилучити з колекції";
+"library.collection_albums" = "Альбоми";
+"library.collection_save" = "Зберегти";
+"library.collection_failed" = "Не вдалося зберегти. Оновіть і спробуйте ще раз.";
+"library.collection_retry" = "Завантажити повторно";
+"library.collection_create_here" = "Створити й додати до колекції";
+"library.folder_album" = "Створити альбом із папки";
+"library.album_merge" = "Об’єднати в один альбом";
+"library.album_split" = "Створити окремий альбом для кожної папки";
+"library.album_auto_track" = "Автоматично додавати нові фото й відео";
+"library.album_show_in_all" = "Показувати в розділі «Усі»";
+"library.folder_album_accepted" = "Папку передано. NAS упорядковує альбом.";
+"library.preview_open" = "Відкрити в іншому застосунку";
+"library.preview_save_as" = "Зберегти як";
+"library.preview_remove" = "Вилучити локальний перегляд";
+"library.preview_remove_note" = "Буде очищено лише кеш перегляду цього облікового запису. Оригінали на NAS, файли офлайн і експортовані копії залишаться.";
+"library.preview_replace" = "Завантажити знову й замінити";
+"library.preview_files" = "Локальні перегляди";
+"library.preview_ready" = "Готово на цьому пристрої";
+"library.preview_missing" = "Перегляд тут недоступний";
+"library.preview_info" = "Відомості";
+"library.preview_local" = "Поточний обліковий запис";
+"library.external_missing" = "Жоден застосунок не може відкрити цей файл. Спробуйте зберегти його або поділитися ним.";
+"library.download_added" = "Додано до черги завантажень";
+"library.download_saved" = "Збережено до";
+"library.file_preparing" = "Підготовка файлу…";
+"library.open_file" = "Відкрити";
+"library.nas_test" = "Приєднати цей NAS до тестування";
+"library.nas_plan_retry" = "Не вдалося прочитати налаштування NAS. Спробуйте ще раз.";
+"library.notice_progress" = "Перебіг передавання";
+"library.notice_failure" = "Сповіщення про помилки";
+"library.notice_settings" = "Налаштування сповіщень";
+"library.download_failed_hint" = "Завантажити не вдалося. Повторіть спробу в розділі «Завдання».";
+"library.saved_in_tasks" = "Збережено в розділі «Завдання › Завантаження»";
+"library.jump_to_year" = "Перейти до року…";
+"library.select_year" = "Виберіть рік";
+"library.year_jump_offline" = "Підключіться до NAS і повторіть спробу.";
+"library.grid_month" = "Місяці";
+"library.grid_day" = "Дні";
+"library.grid_photos" = "Фотографії";
+"product.feedback_collecting" = "Підготовка журналів…";
+"product.feedback_uploading" = "Вивантаження діагностичних даних…";
+"product.feedback_waiting_nas" = "Запит на надсилання журналів із пристрою…";
+"product.feedback_transmitting" = "Надсилання відгуку…";
+"product.replay" = "Повторити";
+"product.replay_opening" = "Повторити початкову анімацію";
+"library.nas_saving" = "Збереження налаштувань NAS…";
+"library.nas_unchanged" = "Не вдалося змінити налаштування NAS. Показане значення залишається чинним.";
+"product.feedback_status_unavailable" = "Зараз неможливо перевірити доставку журналів пристрою.";
+"product.license_import" = "Імпортувати сертифікат ліцензії";
+"product.license_invalid_certificate" = "Виберіть чинний файл сертифіката розміром до 16 КіБ.";
+"product.connection_paste" = "Вставити посилання для підключення";
+"product.connection_paste_hint" = "Використати посилання, скопійоване з NAS";
+"product.connection_invalid" = "Відскануйте QR-код або вставте дійсне посилання для підключення.";
+"product.connection_nas" = "Підключитися до NAS";
+"product.license_clock" = "Перевірте дату й час на NAS.";
+"product.path_pending" = "Підключено, маршрут не підтверджено";
+"product.view_saved_addresses" = "Переглянути збережені адреси";
+"product.saved_addresses" = "Збережені адреси";
+"product.lan_addresses" = "Адреси локальної мережі";
+"product.lan_only_hint" = "Доступні лише в тій самій локальній мережі, що й комп’ютер.";
+"product.public_addresses" = "Зовнішні адреси";
+"product.addresses_stale" = "Не вдалося оновити. Показано останні збережені адреси.";
+"product.addresses_failed" = "Не вдалося отримати адреси. Оновіть список.";
+"product.addresses_empty" = "Немає збережених адрес.";
+
+"mobile_remove_local_account" = "Вилучити цей обліковий запис із телефона";
+"mobile_forget_device" = "Забути цей пристрій";
+"mobile_remove_local_account_note" = "Видаляє всі дані цього облікового запису з програми на телефоні. Параметри підключення, інші облікові записи, оригінали на NAS і телефоні та експортовані файли залишаться.";
+"mobile_forget_device_note" = "Видаляє всі дані цього пристрою з програми на телефоні, включно з обліковими записами й підключеннями. Оригінали на NAS і телефоні та експортовані файли залишаться.";
+"mobile_account_with_number" = "%1$@ (%2$@)";
+"mobile_numbered_account" = "%2$@, Номер облікового запису %1$@";
+"mobile_current_label" = "Поточний";
+"mobile_removal_tasks" = "Надсилання %1$d · Резервні копії %2$d · Сканування альбомів %3$d";
+"mobile_removal_files" = "Спершу збережіть — надсилання %1$d · синхронізація %2$d · офлайн %3$d";
+"mobile_removal_saved" = "Збережено та перевірено файлів: %1$d";
+"mobile_removal_save" = "Зберегти у «Файли»";
+"mobile_removal_save_failed" = "Не всі файли збережено. Перевірте вільне місце й дозволи. Нічого не видалено.";
+"mobile_removal_unreadable" = "Не вдалося перевірити всі файли. Нічого не видалено. Повторіть перевірку.";
+"mobile_removal_source" = "Не вдалося перевірити деякі оригінали. Перевірте доступ до файлів або повторіть завдання.";
+"mobile_removal_stop_note" = "Перелічені завдання буде зупинено. Оригінали поза програмою залишаться на телефоні.";
+"mobile_removal_stop_device" = "Зупинити завдання та забути пристрій";
+"mobile_removal_stop_account" = "Зупинити завдання й видалити обліковий запис";
+"mobile_removal_check_again" = "Перевірити ще раз";
+"mobile_removal_private" = "Деякі файли ще не передано або вони є лише у програмі. Спочатку передайте їх або збережіть в іншому місці.";
+"mobile_removal_shared" = "Інші пристрої використовують папку синхронізації цього облікового запису. Перегляньте пов’язані пристрої у відомостях про синхронізацію та збережіть оригінали.";
+"mobile_removal_changed" = "Дані облікового запису або пристрою змінилися. Перевірте їх перед повторним підтвердженням.";
+"mobile_removal_incomplete" = "Вилучено не все. Спробуйте ще раз.";
+"library.join_testing" = "Долучитися до тестування";
+"library.leave_testing" = "Вийти з тестування";
+"error.connection_clipboard" = "Вставте посилання для підключення або виберіть зображення з QR-кодом.";
+"product.p2p_information" = "Дані P2P-з’єднання";
+"product.p2p_saved" = "Збережено";
+"product.p2p_missing" = "Не збережено";
+"product.p2p_cleared" = "Очищено";
+"product.p2p_unavailable" = "Не вдалося прочитати";
+"product.p2p_reading" = "Читання…";
+"product.p2p_acquiring" = "Отримання відомостей…";
+"product.p2p_restore" = "Відновити автоматичне отримання";
+"product.remove_download_history" = "Вилучити записи";
+"product.clear_download_history" = "Очистити історію завдань";
+"product.task_cancel_action" = "Скасувати завдання";
+"product.tasks_cancel_action" = "Скасувати завдання";
+
+"product.scan_instructions" = "Наведіть рамку на QR-код комп’ютера або виберіть зображення з кодом.";
+"product.scan_from_image" = "Сканувати зображення";
+"product.start_scanning" = "Відкрити камеру";
+"product.share_save" = "Зберегти";
+
+"product.move_system_trash" = "Перемістити до системного кошика";
+"product.album_import_library" = "Зберегти до фототеки";
+"product.album_import_empty" = "У цьому альбомі ще немає фотографій";
+"product.album_import_folder" = "Вибрати папку";
+"product.album_import_open_settings" = "Відкрити налаштування";
+"product.album_import_permission" = "Дозвольте доступ до фото в налаштуваннях і повторіть спробу.";
+"product.album_import_zip" = "Зберегти як ZIP";
+"product.album_import_extract" = "Відкрийте ZIP-архів, щоб розпакувати фото й відео.";
+"product.album_import_complete" = "Альбом збережено";
+"product.album_import_partial" = "Альбом збережено частково";
+"product.album_import_failed" = "Не вдалося зберегти альбом";
+"product.album_import_skipped" = "Порожні альбоми пропущено";
+"product.album_import_progress" = "Збережено";
+"product.album_import_group" = "Додавання до альбому не підтверджено. Перевірте доступ до фото й повторіть спробу.";

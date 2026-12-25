@@ -1,0 +1,56 @@
+Warunki korzystania z usługi FlashNAS
+Data aktualizacji: 19 grudnia 2026 r.
+Wersja: 20261219-1
+Adres e-mail do kontaktu: {{contactEmail}}
+
+Witamy w usłudze FlashNAS. Poniżej opisano usługi świadczone przez oprogramowanie oraz Twoje prawa i obowiązki, a także nasze. Właścicielstwo plików opisano w sekcji 5, a odpowiedzialność za usługi w sekcji 8.
+
+1. Zakres stosowania niniejszej Umowy
+Niniejsza Umowa określa zasady korzystania, prawa do plików oraz odpowiedzialność za usługi w przypadku mobilnego klienta FlashNAS i jego funkcjonalnych stron. Desktopowy serwer NAS posiada własne Warunki korzystania z usługi.
+Przy pierwszym uruchomieniu klienta lub przy publikacji nowej wersji Umowy pełny tekst zostanie udostępniony do Twojej weryfikacji, abyś mógł/mogła zdecydować, czy akceptujesz jego warunki. Samo przeczytanie, zmiana języka lub zamknięcie strony nie stanowi akceptacji. Jeśli nie akceptujesz warunków, odpowiednie funkcje sieciowe nie zostaną włączone.
+
+2. Jakie usługi oferuje FlashNAS?
+Mobilny klient służy do łączenia się z urządzeniami NAS, przeglądania plików i albumów, przesyłania i pobierania treści, tworzenia kopii zapasowych albumów zdjęć na urządzeniu mobilnym oraz dostępu do stron funkcjonalnych, takich jak kamery, udostępnianie w sieci i inne. Termin „NAS” odnosi się tutaj do komputera, z którym wybierasz połączenie, a pliki są przechowywane na jego dysku twardym.
+W internecie udostępniamy publiczną dokumentację oraz dostępne oprogramowanie, składniki i aktualizacje. Pliki osobiste i kopie zapasowe są na wybranym NAS. Zakupy i sprawdzanie licencji online nie są jeszcze publicznie dostępne.
+Możesz zgłosić problem w programie lub wysłać e-mail do pomocy technicznej. O dołączeniu danych diagnostycznych decydujesz osobno. Akceptacja warunków nie powoduje wysłania dzienników.
+Awaria może przerwać pobieranie, zakupy lub wyszukiwanie licencji. Nadal możesz korzystać z plików lokalnych, jeśli NAS jest osiągalny, Twoje konto jest ważne i wymagane funkcje są dostępne. NAS weryfikuje istniejący certyfikat licencji wieczystej offline.
+
+3. Konto i hasło
+Konta NAS są zarządzane przez odpowiedni serwer NAS. Nazwy użytkowników, hasła i przestrzenie osobiste należą do systemu kont tego serwera NAS. Administratorzy mogą tworzyć konta dla innych użytkowników i określać zakres ich dostępu.
+W przypadku zapomnienia hasła do serwera NAS możesz otworzyć aplikację FlashNAS na komputerze, na którym zainstalowano serwer NAS, przejść do „Więcej → Ustawienia → Zresetuj hasło użytkownika”, wybrać konto i ustawić nowe hasło. Nie jest wymagane stare hasło; dotyczy to również konta administratora. Reset może wykonać każdy, kto ma dostęp do interfejsu tego komputera. Po zresetowaniu hasła konieczne jest ponowne zalogowanie się do konta.
+W systemie Linux osoba z odpowiednimi uprawnieniami może uruchomić sudo flashnas i wybrać 3, aby zresetować hasło do konta NAS. Hasło do systemu Linux pozostanie bez zmian.
+Kod połączenia lub link zapewnia jedynie szczegóły połączenia. Nie zastępuje logowania do konta. Udostępniaj go tylko osobom, którym ufasz. Ponowne wyeksportowanie go nie unieważnia istniejących kopii.
+
+4. Zasady korzystania
+Możesz korzystać z FlashNAS w celu dostępu do urządzeń i danych, które posiadasz lub do których masz autoryzację. Przy przesyłaniu, tworzeniu kopii zapasowych lub udostępnianiu plików należących do innych osób musisz uzyskać niezbędną autoryzację oraz przestrzegać ich praw do prywatności i własności intelektualnej.
+Nie wolno wykorzystywać tej usługi do nieautoryzowanego dostępu, ataków sieciowych, rozpowszechniania złośliwego oprogramowania, oszustw ani innych nielegalnych działań. Przy rozpatrywaniu skarg dotyczących naruszeń praw lub bezpieczeństwa podejmiemy jedynie działania niezbędne w granicach dopuszczalnych przez uprawnienia i prawo; niniejsza Umowa nie przyznaje nam prawa do dowolnego przeglądania ani usuwania Twoich plików na serwerze NAS.
+
+5. Własność plików i usługi tworzenia kopii zapasowych
+Pliki pozostają Twoją własnością lub własnością pierwotnego posiadacza praw. W celu realizacji Twoich operacji oprogramowanie odczytuje i przesyła pliki oraz tworzy rekordy i kopie tymczasowe niezbędne do przeglądania miniatur i lokalizowania plików. Nie przyznaje to nam prawa do wykorzystywania Twoich plików w celach reklamowych, trenowania modeli ani sprzedaży.
+Przesyłanie plików i tworzenie kopii zapasowych albumów zapisują treści na wybranym przez Ciebie dysku serwera NAS. Dysk i środowisko przechowywania są zarządzane przez właściciela lub administratora serwera NAS. FlashNAS zapewnia funkcje przesyłania i przechowywania plików, ale nie świadczy usług konserwacji dysków, odzyskiwania utraconych danych ani usług awaryjnych. Odpowiedzialność samego oprogramowania jest nadal regulowana zgodnie z sekcją 8.
+
+6. Licencja na oprogramowanie i usługi zewnętrzne
+Oprogramowanie FlashNAS oraz jego komponenty firm trzecich są własnością odpowiednich właścicieli praw i podlegają ich odpowiednim licencjom. Korzystanie z oprogramowania nie przenosi tych praw ani nie ogranicza praw przyznanych Ci przez licencje open-source firm trzecich.
+Gdy aktywnie otwierasz linki zewnętrzne, korzystasz z udostępniania systemowego lub przesyłasz informacje za pośrednictwem opcji „Skontaktuj się z nami”, wybrana usługa otrzyma odpowiednie treści i przetworzy je zgodnie ze swoimi zasadami. Nie składamy gwarancji w imieniu usług zewnętrznych, ani w ten sposób nie zwalniamy FlashNAS z jego własnych obowiązków prawnych.
+Zdalny dostęp i synchronizacja mogą korzystać z usług stron trzecich. Najpierw sprawdź ich warunki i opłaty. Obsługiwane foldery Androida synchronizują się dwukierunkowo z NAS. Na iPhonie można tworzyć kopie albumów. Przy synchronizacji dwukierunkowej zmiany i usunięcia po jednej stronie wpływają również na drugą.
+
+7. Licencje, zakupy i aktualizacje
+Okres próbny rozpoczyna się automatycznie, gdy folder osobisty pierwszego administratora jest gotowy. NAS zapisuje daty lokalnie. Obecnie okres wynosi 30 dni. Sprawdź termin na NAS. Bez automatycznych opłat.
+Po zakończeniu okresu próbnego bez ważnej licencji zapis jest ograniczony. Nadal można wyświetlać i pobierać istniejące pliki zgodnie z dotychczasowymi uprawnieniami. Ważny certyfikat można zaimportować w lokalnym panelu zarządzania. Na telefonie może to zrobić tylko administrator połączony z tym NAS-em. Pozostali członkowie mogą jedynie sprawdzić stan licencji.
+Po rozpoczęciu sprzedaży zakup nie będzie wymagał konta w chmurze FlashNAS. Przed zapłatą sprawdź cenę, zakres licencji, prawa do aktualizacji oraz zasady dostawy i zwrotów. Creem wystawia potwierdzenie płatności. Certyfikat licencji wieczystej dostarczamy oddzielnie. Zachowaj kopię oryginału do weryfikacji offline po ponownej instalacji lub zmianie komputera. Akceptacja warunków nie upoważnia do pobrania opłaty ani automatycznego odnowienia.
+Każda licencja bezterminowa obejmuje zakupioną zgodną wersję na jednym urządzeniu NAS naraz. Przy zmianie urządzenia należy przestać używać tej licencji na poprzednim NAS-ie. Potwierdzenia płatności nie można zaimportować jako certyfikatu. Licencja nie gwarantuje dostępu do wszystkich przyszłych wersji.
+Jeśli certyfikat nie dotarł, certyfikat lub program nie działa albo naliczono podwójną opłatę, wyślij z adresu użytego przy zakupie numer zamówienia i opis na adres z punktu 10. Po weryfikacji pomożemy usunąć problem, ponownie wyślemy oryginał lub zlecimy zwrot przez Creem. Jeśli nie możemy wywiązać się z umowy, zwrócimy całą kwotę. Zwrócimy też potwierdzone podwójne opłaty.
+Podczas rozpatrywania zwrotu lub sporu możemy wstrzymać dostawę dla danego zamówienia. Częściowe zwroty i spory oceniamy indywidualnie. Po potwierdzeniu pełnego zwrotu licencja wygasa i należy zaprzestać jej używania. Kończymy wydawanie, udostępnianie do pobrania i ponowną wysyłkę certyfikatu. Zapisana kopia może nadal przechodzić weryfikację offline. Nie usuwamy zdalnie plików.
+Aktualizacje mogą wpływać na funkcje lub kompatybilność. Wyjaśnimy istotne zmiany i uzyskamy ponowną zgodę, jeśli wymagają tego przepisy prawa. Twoje ustawowe prawa konsumenta pozostają nienaruszone.
+
+8. Utrzymanie usługi i odpowiedzialność
+Podejmujemy rozsądne działania w celu utrzymania oprogramowania i towarzyszących usług oraz usuwania znanych błędów i problemów z bezpieczeństwem. Oprogramowanie może doświadczać błędów lub przerw w działaniu, a warunki sieciowe, usługi firm trzecich oraz stan sprzętu mogą również wpływać na korzystanie; w przypadku problemów będziemy pomagać w zakresie naszych własnych usług.
+Każda ze stron ponosi odpowiedzialność zgodnie z obowiązującymi przepisami prawa i własnym zawinieniem. Odpowiedzialności wymaganej przez prawo nie można wyłączyć niniejszą Umową; Twoje prawa jako konsumenta, w tym prawo do składania skarg i dochodzenia roszczeń przed sądem, nie są ograniczone niniejszą Umową.
+
+9. Jak dane są przetwarzane po zakończeniu korzystania
+Wylogowanie, usunięcie zapisanego połączenia lub odinstalowanie aplikacji nie zamyka konta NAS ani nie usuwa plików z dysku NAS.
+Administrator NAS-a może pomóc w zarządzaniu kontami lokalnymi i plikami. Zamówienia, opinie użytkowników i korespondencja e-mail z działem pomocy są obsługiwane oddzielnie. W sprawach dotyczących tych danych skontaktuj się z nami zgodnie z punktem 8 polityki prywatności. Zakończenie usług online nie zmienia własności Twoich plików ani nie unieważnia licencji wieczystej, którą już uzyskałeś.
+
+10. Kontakt z nami i rozwiązywanie sporów
+Pytania, skargi i zgłoszenia naruszeń kieruj na {{contactEmail}}. Podaj platformę, wersję, czas, wykonane kroki, komunikat i oczekiwane rozwiązanie. Nie przesyłaj haseł, danych uwierzytelniających ani całego certyfikatu. Przy naruszeniu dołącz dowód praw i informacje pozwalające znaleźć treść.
+Spory mogą być najpierw rozwiązywane poprzez negocjacje między stronami. Jeśli negocjacje nie przyniosą rezultatu, nadal możesz złożyć skargę zgodnie z prawem lub zwrócić się do sądu lub innego organu właściwego do rozstrzygania sporów. Niniejsza Umowa nie przewiduje wyłącznego arbitrażu. Jeśli postanowienie jest nieważne na mocy prawa, nie wpływa to na ważność pozostałych postanowień.

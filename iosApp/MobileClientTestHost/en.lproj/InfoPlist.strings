@@ -1,0 +1,7 @@
+"NSPhotoLibraryUsageDescription" = "Read authorized albums, photos and videos when you choose to scan or browse.";
+"NSCameraUsageDescription" = "Scan a device login QR code when you choose Scan.";
+"NSLocalNetworkUsageDescription" = "Discover and connect to devices on your local network when you start discovery or connect.";
+
+"NSPhotoLibraryAddUsageDescription" = "Save the selected photo to your photo library when you choose Save to Photos.";
+
+"NSLocationWhenInUseUsageDescription" = "Allow location access to display the current Wi-Fi name in connection details. Your location is not collected.";

@@ -1,0 +1,5 @@
+"NSPhotoLibraryUsageDescription" = "Lire les albums, photos et vidéos autorisés lorsque vous choisissez de scanner ou de parcourir.";
+"NSCameraUsageDescription" = "Scanner un code QR de connexion de périphérique lorsque vous choisissez Scanner.";
+"NSLocalNetworkUsageDescription" = "Découvrir et se connecter aux périphériques sur votre réseau local lorsque vous lancez la découverte ou vous connectez.";
+"NSPhotoLibraryAddUsageDescription" = "Enregistrer la photo sélectionnée dans votre bibliothèque photo lorsque vous choisissez Enregistrer dans Photos.";
+"NSLocationWhenInUseUsageDescription" = "Autoriser l'accès à l'emplacement pour afficher le nom du Wi-Fi actuel dans les détails de connexion. Votre emplacement n'est pas collecté.";

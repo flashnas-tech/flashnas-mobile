@@ -1,0 +1,39 @@
+name: "Suggest a feature / 功能建议"
+description: "Explain what you want to do in FlashNAS Mobile. 说明希望在移动端完成的事情。"
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing requests first. Keep personal data, connection details, photos and raw logs out of this form. [Security reports](https://github.com/flashnas-tech/flashnas-mobile/blob/main/SECURITY.md) and [personal support requests](https://flashnas.tech/en/support/) belong in private channels.
+
+        请先搜索已有建议。不要在表单中填写个人信息、连接信息，或附上私人照片和原始日志。[安全报告](https://github.com/flashnas-tech/flashnas-mobile/blob/main/SECURITY.md#zh-hans)和[个人求助](https://flashnas.tech/zh-Hans/support/)请私下提交。
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "Platform / 平台"
+      options:
+        - "Both / 两端"
+        - Android
+        - iOS
+        - "Build tools or documentation / 构建工具或文档"
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: "What are you trying to do? / 你希望完成什么？"
+      description: "Describe what gets in the way today. 请说明当前遇到的困难。"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "Desired outcome / 希望达到的效果"
+      description: "Give an example using fictional data. 请用虚构数据举例。"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives you have tried / 已尝试的其他方法"

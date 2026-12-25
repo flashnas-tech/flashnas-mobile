@@ -1,0 +1,15 @@
+package com.hea.cli.mobile.client
+
+import kotlinx.serialization.json.JsonObject
+
+/** Community clients use local NAS connections. No Cloud transport is installed. */
+@Suppress("UNUSED_PARAMETER")
+internal class ClientCloud(platform: FeedbackPlatform, endpoint: String, rawMaterial: String,
+                          checkContext: suspend () -> Unit = {}) {
+    suspend fun resolve(name: String, expectedDeviceId: String?, normalize: (String, Boolean) -> String): List<ClientEndpoint> =
+        fail("no_candidates")
+    suspend fun discoverServer(name: String, normalize: (String, Boolean) -> String,
+        localConnection: suspend (String) -> DiscoveredTailcatConnection?): DiscoveredServer = fail("no_candidates")
+    suspend fun distribution(method: String, params: JsonObject): JsonObject = fail("no_candidates")
+    suspend fun downloadProof(url: String): String = fail("no_candidates")
+}

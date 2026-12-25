@@ -1,0 +1,4 @@
+headers = tailcat.h flashnas_sync.h
+headerFilter = tailcat.h flashnas_sync.h
+package = com.hea.cli.native.tailcat
+staticLibraries = libflashnas_mobile.a

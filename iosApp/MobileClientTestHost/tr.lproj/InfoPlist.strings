@@ -1,0 +1,7 @@
+"NSPhotoLibraryUsageDescription" = "Tarama veya göz atma seçeneğini kullandığınızda yalnızca erişim izni verdiğiniz albümler, fotoğraflar ve videolar okunur.";
+"NSCameraUsageDescription" = "Tara’yı seçtiğinizde cihazın oturum açma QR kodunu okumak için kamera kullanılır.";
+"NSLocalNetworkUsageDescription" = "Arama veya bağlantı başlattığınızda uygulama yerel ağınızdaki cihazları bulur ve onlara bağlanır.";
+
+"NSPhotoLibraryAddUsageDescription" = "Fotoğraflar’a Kaydet’i seçtiğinizde seçili fotoğraf arşivinize kaydedilir.";
+
+"NSLocationWhenInUseUsageDescription" = "Geçerli Wi-Fi ağının adını bağlantı ayrıntılarında göstermek için konum erişimi gerekir. Konumunuz toplanmaz.";

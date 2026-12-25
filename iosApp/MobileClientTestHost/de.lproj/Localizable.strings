@@ -1,0 +1,1150 @@
+// Product strings; legacy diagnostic strings use the English development region.
+
+// Product UI aligned with prototype R33 and current onboarding
+"product.tab.files" = "Dateien";
+"product.tab.photos" = "Fotos";
+"product.tab.apps" = "Mehr";
+"product.tab.mine" = "Ich";
+"product.computers" = "Meine Computer";
+"product.connection_details" = "Verbindungsdetails";
+"product.personal_space" = "Persönlicher Bereich";
+"product.search" = "Suchen";
+"product.upload" = "Dateien hochladen";
+"product.new_folder" = "Neuer Ordner";
+"product.add" = "Hinzufügen";
+"product.select" = "Auswählen";
+"product.more_actions" = "Weitere Aktionen";
+"product.tasks" = "Aufgabenverlauf";
+"product.connect" = "Computer verbinden";
+"product.connect_intro" = "Verbinde deinen Computer zu Hause oder im Studio, um jederzeit Dateien und Fotos anzusehen.";
+"product.connected" = "Verbunden";
+"product.frequent" = "Allgemein";
+"product.local_storage" = "Offline und Speicher";
+"product.backup_group" = "Sicherung";
+"product.backup" = "Albensicherung";
+"product.help_settings" = "Hilfe und Einstellungen";
+"product.help" = "Anleitung";
+"product.feedback" = "Feedback und Support";
+"product.settings" = "Einstellungen";
+"product.logout" = "Von diesem Konto abmelden";
+"product.management" = "Verwaltung";
+"product.management_note" = "Sitzungen, Aktivitäten und Benutzer";
+"product.remote_access" = "Verbindung und Zugriff";
+"product.remote_access_note" = "Auch unterwegs mit diesem Computer verbinden";
+"product.remote_download" = "Remote-Downloads";
+"product.remote_download_note" = "Auf den Computer laden, auch wenn das Handy aus ist";
+"product.nvr" = "Kameras";
+"product.nvr_note" = "Livebild und Aufnahmen";
+"product.unavailable" = "Derzeit nicht verfügbar";
+"product.capability_pending" = "Diese Funktion ist unter iOS noch nicht verfügbar.";
+"product.connect_title" = "Verbinde deinen Computer";
+"product.connect_note" = "Öffne die Computer-App und verwende den QR-Code oder Zugriffsnamen. Computer im lokalen Netzwerk können ebenfalls gefunden werden.";
+"product.scan" = "QR-Code scannen";
+"product.scan_note" = "Kamera verwenden oder Bild auswählen";
+"product.code" = "Schnellzugriff";
+"product.code_note" = "Die am Computer angezeigten Angaben eingeben";
+"product.nearby" = "Computer in der Nähe finden";
+"product.nearby_note" = "Zugriff auf das lokale Netzwerk erforderlich";
+"product.direct" = "Adresse eingeben";
+"product.direct_note" = "IP-Adresse oder Domain und Port";
+"product.connection_help" = "Hilfe bei Verbindungsproblemen";
+"product.help_computer" = "Computer prüfen";
+"product.help_computer_note" = "Der Computer darf nicht im Ruhezustand sein. Die Computer-App muss laufen.";
+"product.help_connection" = "Verbindung prüfen";
+"product.help_connection_note" = "Prüfe die Netzwerkverbindung des Handys und die gewählte Verbindungsmethode. Für die Suche in der Nähe sind dasselbe lokale Netzwerk und die Berechtigung für den lokalen Netzwerkzugriff erforderlich.";
+"product.help_login" = "Anmeldung prüfen";
+"product.help_login_note" = "Melde dich nach Ablauf der Sitzung erneut an. Gespeicherte lokale Inhalte bleiben verfügbar.";
+"product.appearance_language" = "Darstellung und Sprache";
+"product.page.language" = "Sprache";
+"product.appearance" = "Darstellung";
+"product.system" = "Systemeinstellung";
+"product.light" = "Hell";
+"product.dark" = "Dunkel";
+"product.about" = "Über";
+"product.network_access" = "Netzwerkzustimmung";
+"product.revoke_consent_title" = "Netzwerkzugriff widerrufen?";
+"product.revoke_consent" = "Widerrufen";
+"product.revoke_consent_note" = "Netzwerkanfragen und Übertragungen im Hintergrund werden gestoppt. Lokale Inhalte bleiben erhalten.";
+"product.version" = "Version";
+"product.terms" = "Nutzungsbedingungen";
+"product.privacy" = "Datenschutzerklärung";
+"product.help_same_network" = "Lokales Netzwerk prüfen";
+"product.help_same_network_note" = "Verbinde Handy und Computer mit demselben Netzwerk und erlaube den lokalen Netzwerkzugriff.";
+"product.help_address" = "Computeradresse prüfen";
+"product.help_address_note" = "Verwende die Adresse und den Port aus der Computer-App. HTTPS erfordert ein gültiges Zertifikat.";
+"product.feedback_note" = "Vorhandene Diagnoseprotokolle speichern oder mit dem Support teilen.";
+"product.export_logs" = "Diagnosepaket exportieren";
+"product.feedback_pending" = "Online-Feedback ist noch nicht verfügbar.";
+"product.add_computer" = "Computer hinzufügen";
+"product.computer" = "Computer";
+"product.address" = "Adresse";
+"product.consent_title" = "Datenschutz und Bedingungen";
+"product.consent_note" = "Bitte lies die Bedingungen und Datenschutzerklärung. Lokale Funktionen bleiben ohne Zustimmung nutzbar. Vor dem Verbinden fragen wir erneut.";
+"product.agree" = "Zustimmen und fortfahren";
+"product.decline" = "Jetzt nicht, lokal fortfahren";
+"product.storage_devices" = "Speichergeräte";
+"product.empty_folder" = "Hier ist noch nichts";
+"product.empty_folder_note" = "Lade eine Datei hoch, um zu beginnen.";
+"product.file_category" = "Dateikategorie";
+"product.all" = "Alle";
+"product.documents" = "Dokumente";
+"product.sort" = "Sortieren";
+"product.modified" = "Änderungsdatum";
+"product.name" = "Name";
+"product.ascending" = "Aufsteigend";
+"product.favorites" = "Favoriten";
+"product.trash" = "Papierkorb";
+"product.view_mode" = "Liste oder Raster wechseln";
+"product.details" = "Details";
+"product.download" = "Herunterladen";
+"product.backup_start" = "Sichern";
+"product.my_albums" = "Meine Alben";
+"product.filter.all" = "Alle";
+"product.filter.photo" = "Fotos";
+"product.filter.video" = "Video";
+"product.no_photos" = "Hier sind noch keine Fotos";
+"product.login_to" = "Anmelden bei";
+"product.connect_by_code" = "Mit Gerätenamen verbinden";
+"product.connect_by_address" = "Mit Adresse verbinden";
+"product.device_name" = "Gerätename";
+"product.device_name_hint" = "Am Computer angezeigter Name";
+"product.access_code" = "Zugangscode";
+"product.access_code_hint" = "Am Computer angezeigter Code";
+"product.show" = "Anzeigen";
+"product.hide" = "Ausblenden";
+"product.address_auto" = "Die App ermittelt die Verbindungsadresse";
+"product.host" = "IP-Adresse oder Domain";
+"product.protocol" = "Protokoll";
+"product.port" = "Port";
+"product.user_hint" = "Benutzername auf dem Computer";
+"product.password_hint" = "Passwort eingeben";
+"product.login" = "Anmelden und verbinden";
+"product.search_nearby" = "Lokales Netzwerk durchsuchen";
+"product.search_hint" = "Dateien, Dokumente, Alben oder Fotos suchen";
+"product.search_scope" = "Nur in geladenen Dateien suchen";
+"product.active" = "In Bearbeitung";
+"product.finished" = "Abgeschlossen";
+"product.no_tasks" = "Keine Aufgaben";
+"product.tasks_note" = "Abgeschlossene Downloads werden hier angezeigt.";
+"product.backup_range" = "Fotozugriff";
+"product.backup_location" = "Sicherungsort";
+"product.connect_for_location" = "Sicherungsort nicht konfiguriert";
+"product.auto_backup" = "Automatische Sicherung";
+"product.wifi_only" = "Nur über WLAN sichern";
+"product.backup_pending" = "Fotosicherung ist unter iOS noch nicht verfügbar. Inhalte des Computers bleiben zugänglich.";
+"product.backup_now" = "Jetzt sichern";
+"product.page.connect" = "Computer hinzufügen";
+"product.page.direct" = "Am Computer anmelden";
+"product.page.code" = "Am Computer anmelden";
+"product.page.nearby" = "Computer in der Nähe finden";
+"product.page.scan" = "QR-Code scannen";
+"product.page.computers" = "Meine Computer";
+"product.page.tasks" = "Aufgabenverlauf";
+"product.page.backup" = "Fotosicherung";
+"product.page.storage" = "Offline und Speicher";
+"product.page.search" = "Suchen";
+"product.page.settings" = "Einstellungen";
+"product.page.about" = "Über";
+"product.page.help" = "Hilfe bei Verbindungsproblemen";
+"product.page.feedback" = "Feedback und Support";
+"product.page.unavailable" = "Derzeit nicht verfügbar";
+
+/* Personal space setup */
+"product.first_admin_note" = "Auf diesem Computer gibt es noch kein Konto. Erstelle das erste Administratorkonto.";
+"product.register_continue" = "Konto erstellen und fortfahren";
+"product.setup_intro" = "Wähle, wo deine persönlichen Dateien auf diesem Computer gespeichert werden.";
+"product.nickname_hint" = "Leer lassen, um den Benutzernamen zu verwenden";
+"product.location" = "Speicherort";
+"product.use_existing_folder" = "Vorhandenen Ordner verwenden";
+"product.existing_folder_index" = "Vorhandene Dateien bleiben erhalten und werden indiziert.";
+"product.location_note" = "An diesem Ort wird ein neuer persönlicher Ordner erstellt.";
+"product.default_folders" = "Die Ordner Downloads und Documents werden angelegt.";
+"ios.change_password" = "Passwort ändern";
+"ios.new_password" = "Neues Passwort";
+"product.space_waiting" = "Bitte die Administration, dir einen persönlichen Speicher zuzuweisen.";
+"ios.setup_title" = "Persönlichen Bereich einrichten";
+"ios.nickname" = "Anzeigename (optional)";
+"ios.choose_parent" = "Ordner auf dem Computer wählen";
+"ios.directory_name" = "Name des persönlichen Ordners";
+"ios.finish_setup" = "Einrichtung abschließen";
+"ios.register_title" = "Administratorkonto erstellen";
+"ios.confirm_password" = "Passwort bestätigen";
+"ios.select_current" = "Diesen Ordner verwenden";
+"remote.user" = "Benutzername";
+"remote.password" = "Passwort";
+"remote.logout" = "Abmelden";
+"remote.parent" = "Übergeordneter Ordner";
+"remote.more" = "Mehr laden";
+"action.close" = "Schließen";
+"action.done" = "Fertig";
+"app.refresh" = "Aktualisieren";
+"account.offline_mode" = "Offline";
+"account.open_offline" = "Dieses Konto offline öffnen";
+"account.advanced" = "Diagnose";
+"photos.access" = "Fotozugriff";
+"photos.authorize" = "Fotozugriff erlauben";
+"qr.image" = "QR-Code aus einem Bild lesen";
+"error.password_confirmation_mismatch" = "Die Passwörter stimmen nicht überein.";
+
+"product.page.devices" = "Speichergeräte";
+"product.mini_failed" = "Öffnen fehlgeschlagen. Bitte erneut versuchen.";
+"product.retry" = "Erneut versuchen";
+"product.loading" = "Wird geladen …";
+"product.load_failed" = "Laden fehlgeschlagen";
+"product.download_complete" = "Download abgeschlossen";
+"product.download_failed" = "Download fehlgeschlagen";
+"product.cancel" = "Abbrechen";
+"product.view_result" = "Ergebnis ansehen";
+"product.preview" = "Vorschau";
+"product.task.active" = "In Bearbeitung";
+"product.task.finished" = "Abgeschlossen";
+"product.task.failed" = "Fehlgeschlagen";
+"product.task.cancelled" = "Abgebrochen";
+"product.page.management" = "Verwaltung";
+"product.page.access" = "Verbindung und Zugriff";
+"product.page.download" = "Remote-Downloads";
+"product.page.nvr" = "Kameras";
+
+"product.mini_locale" = "de";
+"product.close" = "Schließen";
+
+"product.direct_connection" = "Direktverbindung";
+
+"product.filter.favorites" = "Favoriten";
+
+"product.unknown_date" = "Datum unbekannt";
+
+
+"product.network.wifi" = "WLAN";
+"product.network.cellular" = "Mobilfunk";
+"product.network.wired" = "Ethernet";
+"product.network.offline" = "Netzwerk nicht verfügbar";
+"product.network.available" = "Netzwerk";
+"product.network.unknown" = "Netzwerk wird geprüft";
+"product.server_channel" = "Serverlabel";
+"network.wired" = "Aktuelles Netzwerk: Ethernet";
+
+"product.computer_info" = "Computerinformationen";
+"product.server_version" = "Serverversion";
+"product.unfinished_transfers" = "Unvollständige Übertragungen";
+"product.network_interface" = "Handynetzwerk";
+"product.network_name" = "Netzwerkname";
+"product.system_not_provided" = "Vom System nicht bereitgestellt";
+"product.connection_route" = "Aktuelle Verbindung";
+"product.connection_status" = "Verbindungsstatus";
+"product.back" = "Zurück";
+"product.preview_failed" = "Die Vorschau konnte nicht geöffnet werden.";
+
+"product.search.all" = "Alle";
+
+"product.search.files" = "Dateien";
+
+"product.search.documents" = "Dokumente";
+
+"product.search.albums" = "Alben";
+
+"product.search.media" = "Fotos";
+
+"product.search_history" = "Suchverlauf";
+
+"product.search_clear_history" = "Leeren";
+
+"product.search_remove_history" = "Aus dem Verlauf entfernen";
+
+"product.search_clear_confirm" = "Suchverlauf dieses Kontos leeren?";
+
+"product.search_clear_input" = "Suchtext leeren";
+
+"product.search_empty" = "Keine Ergebnisse";
+
+"product.search_view_all" = "Alle Ergebnisse anzeigen";
+
+"product.load_more" = "Mehr laden";
+
+"product.search_too_long" = "Suchtext zu lang. Bitte höchstens 200 Zeichen verwenden.";
+
+"product.album_back" = "Zurück zu Alben";
+"product.album_info" = "Albuminformationen";
+"product.album_name" = "Name";
+"product.album_content" = "Inhalt";
+
+"product.albums_empty" = "Noch keine Alben";
+"product.favorites_empty" = "Noch keine Favoriten";
+"product.media_filter_empty" = "Keine passenden Fotos oder Videos";
+"product.show_all" = "Alle anzeigen";
+"product.album_more_to_search" = "Weitere Inhalte sind verfügbar. Laden Sie weiter, um diesen Filter zu prüfen.";
+
+"product.refreshing" = "Wird aktualisiert …";
+"product.refreshed" = "Aktualisiert";
+"product.refresh_failed_kept" = "Aktualisierung fehlgeschlagen. Bisherige Inhalte bleiben erhalten.";
+
+"product.preview_previous" = "Vorheriges Element";
+"product.preview_next" = "Nächstes Element";
+"product.preview_position" = "%d von %d";
+
+"product.orientation_landscape" = "Querformat";
+
+"product.orientation_auto" = "Automatische Drehung";
+
+"product.orientation_unavailable" = "Die Ausrichtung kann in diesem Fenster nicht geändert werden.";
+
+"product.preview_page_failed" = "Das nächste Element konnte nicht geladen werden.";
+
+"product.parent_directory" = "Übergeordneter Ordner";
+"product.directory_path" = "Ordnerpfad";
+
+"product.page.favorites" = "Favoriten";
+"product.favorite" = "Zu Favoriten hinzufügen";
+"product.unfavorite" = "Aus Favoriten entfernen";
+"product.favorite_added" = "Zu Favoriten hinzugefügt.";
+"product.favorite_removed" = "Aus Favoriten entfernt. Die Originaldatei bleibt erhalten.";
+"product.favorite_failed" = "Favoriten konnten nicht aktualisiert werden. Aktualisieren Sie die Liste und versuchen Sie es erneut.";
+"product.file_favorites_note" = "Fügen Sie Dateien oder Ordner über ihr Menü hinzu. Favoriten laden keine Dateien zur Offline-Nutzung herunter.";
+"product.favorites_load_failed" = "Favoriten konnten nicht geladen werden. Angezeigte Einträge bleiben erhalten.";
+"product.public_space" = "Öffentlicher Bereich";
+
+"product.size" = "Größe";
+"product.sort_direction" = "Sortierrichtung";
+"product.descending" = "Absteigend";
+"product.newest_first" = "Neueste zuerst";
+"product.oldest_first" = "Älteste zuerst";
+"product.largest_first" = "Größte zuerst";
+"product.smallest_first" = "Kleinste zuerst";
+"product.show_hidden" = "Versteckte Dateien anzeigen";
+
+"product.original_image" = "Original";
+"product.view_original" = "Original ansehen · %@";
+"product.zoom_image" = "Vergrößern";
+"product.fit_image" = "Bild einpassen";
+"product.media_location" = "Ort";
+"product.media_information" = "Informationen";
+"product.dimensions" = "Abmessungen";
+"product.offline_status" = "Offline-Verfügbarkeit";
+"product.original_cached" = "Offline verfügbar";
+"product.original_not_cached" = "Inhalt nicht zwischengespeichert";
+"product.cache_unknown" = "Noch nicht geprüft";
+"product.share" = "Teilen";
+"product.save_photo" = "In Fotos sichern";
+"product.photo_saved" = "In Fotos gesichert";
+"product.photo_album_access_denied" = "Um im gleichnamigen Album zu sichern, öffne in den Einstellungen „Fotos“ und erlaube eingeschränkten oder vollen Zugriff.";
+"product.photo_add_denied" = "Erlaube das Hinzufügen von Fotos in den Einstellungen und versuche es erneut.";
+"product.export_failed" = "Die Datei konnte nicht exportiert werden. Bitte erneut versuchen.";
+
+"product.no_more_data" = "Keine weiteren Daten";
+
+"product.device_count" = "%d Geräte";
+"product.no_storage_devices" = "Keine Speichergeräte";
+"product.device_count_one" = "%d Gerät";
+"product.storage_usage" = "%@ belegt / %@ gesamt";
+"product.storage_no_access" = "Keine zugänglichen Ordner";
+"product.storage_capacity_unknown" = "Speicherkapazität nicht verfügbar";
+
+"product.storage_data_only" = "Lokale Datennutzung";
+"product.storage_scope_note" = "Enthält alle gespeicherten Konten und gemeinsamen App-Daten, gemessen nach Dateigröße. Systemangaben können abweichen.";
+"product.storage_observed" = "Aktualisiert um";
+"product.storage_breakdown" = "Speicherdetails";
+"product.storage_breakdown_pending" = "Die Aufschlüsselung ist noch nicht verfügbar. Die Summe umfasst alle lokalen App-Daten.";
+"product.storage_clear" = "Cache leeren";
+"product.storage_clear_pending" = "Die Cache-Bereinigung ist noch nicht verfügbar. Heruntergeladene Inhalte bleiben erhalten.";
+"product.storage_refresh" = "Speicher aktualisieren";
+
+"product.consent_save_failed" = "Die Auswahl konnte nicht gespeichert werden. Bitte erneut versuchen.";
+"product.legal_english" = "Datenschutzerklärung und Nutzungsbedingungen dieser Version werden auf Englisch angezeigt.";
+"product.guide_open_failed" = "Die Anleitung konnte nicht geöffnet werden. Prüfe die Browsereinstellungen und versuche es erneut.";
+"product.legal_unavailable" = "Die Vertragsinformationen sind nicht verfügbar. Lokale Funktionen bleiben verfügbar.";
+"error.credential_storage_failed" = "Die Anmeldung konnte nicht sicher gespeichert werden. Erneut versuchen oder die App-Installation prüfen.";
+"error.credential_unavailable" = "Anmeldedaten sind vorübergehend nicht verfügbar. Gerät entsperren und erneut versuchen.";
+"error.session_index_corrupt" = "Gespeicherte Kontodaten konnten nicht gelesen werden. Sie wurden erhalten; bitte Diagnoseprotokolle exportieren.";
+"error.authentication_required" = "Bitte erneut bei diesem Konto anmelden.";
+
+"error.invalid_password" = "Das bisherige Passwort ist falsch.";
+
+"product.notification_review_tasks" = "Öffne die App, um die Aufgabe zu prüfen.";
+
+"product.pause" = "Pausieren";
+
+"product.resume" = "Fortsetzen";
+
+"product.task.paused" = "Pausiert";
+
+"product.task.queued" = "In Warteschlange";
+
+"product.task.waiting" = "Warten auf Wiederholung";
+
+"product.task.authentication" = "Zum Fortfahren anmelden";
+
+"product.result_unavailable" = "Das lokale Ergebnis ist nicht verfügbar.";
+
+"product.notification_account_required" = "Melde dich beim Computer und Konto dieser Mitteilung an, um die Aufgaben anzuzeigen.";
+
+"product.page.trash" = "Papierkorb";
+
+"product.create" = "Erstellen";
+
+"product.delete" = "Löschen";
+
+"product.rename" = "Umbenennen";
+
+"product.move_to_trash" = "In den Papierkorb verschieben?";
+
+"product.file_operation_done" = "Vorgang abgeschlossen";
+
+"product.file_operation_failed" = "Vorgang nicht bestätigt. Vor einem erneuten Versuch aktualisieren.";
+
+"product.personal_trash" = "Persönlicher Papierkorb";
+
+"product.system_trash" = "Systempapierkorb";
+
+"product.system_trash_help" = "Hier wird der Systempapierkorb dieses Computers angezeigt. Sie können Elemente wiederherstellen oder endgültig löschen.\n\nWiederhergestellte Elemente kehren an ihren ursprünglichen Ort zurück.";
+
+"product.trash_empty" = "Der Papierkorb ist leer";
+
+"product.restore" = "Wiederherstellen";
+
+"product.permanent_delete" = "Endgültig löschen";
+
+"product.permanent_delete_warning" = "Dies kann nicht rückgängig gemacht werden.";
+
+"product.original_location" = "Ursprünglicher Ort";
+
+"product.deleted_at" = "Gelöscht am";
+
+"product.original_location_unknown" = "Ursprünglicher Ort unbekannt";
+"product.trash_permission_required" = "Zur Verwaltung des Systempapierkorbs sind Administratorrechte für diesen Computer erforderlich.";
+"product.trash_operation_unsupported" = "Dieser Papierkorbvorgang ist auf dem aktuellen Server noch nicht verfügbar.";
+"product.trash_item_missing" = "Dieses Element ist nicht mehr im Papierkorb. Aktualisieren Sie die Liste.";
+
+"product.recycle_action" = "In den Papierkorb";
+
+"product.public_trash" = "Öffentlicher Papierkorb";
+
+
+
+"product.restored_as" = "Wiederhergestellt als: %@";
+
+"product.copy_to" = "Kopieren nach…";
+
+"product.move_to" = "Verschieben nach…";
+
+"product.copy_here" = "Hierher kopieren";
+
+"product.move_here" = "Hierher verschieben";
+
+"product.file_conflict" = "Gleichnamiger Eintrag vorhanden";
+
+"product.file_conflict_message" = "Beide behalten verwendet einen neuen Namen und erhält den vorhandenen Eintrag.";
+
+"product.keep_both" = "Beide behalten";
+
+"product.skip_item" = "Überspringen";
+
+"product.choose_another_location" = "Anderen Ort wählen";
+
+"product.file_transferred_to" = "Abgeschlossen: %@";
+
+"product.recent_destination_unavailable" = "Der letzte Ordner ist nicht verfügbar. Wähle einen Ordner.";
+"product.transfer_path_missing" = "Das Quellelement oder der Zielordner ist nicht mehr vorhanden. Bitte erneut auswählen.";
+"product.file_operation_uncertain" = "Der Vorgang ist fehlgeschlagen oder das Ergebnis konnte nicht bestätigt werden. Quelle und Ziel prüfen.";
+"product.restore_original_unavailable" = "Der aktuelle Server kann dieses Element nicht am ursprünglichen Ort wiederherstellen. Es bleibt im Papierkorb.";
+"product.restore_original_failed" = "Die Wiederherstellung am ursprünglichen Ort konnte nicht bestätigt werden. Aktualisieren Sie den Papierkorb und prüfen Sie den ursprünglichen Ordner, bevor Sie es erneut versuchen.";
+"product.refresh_trash" = "Papierkorb aktualisieren";
+"product.select_destination" = "Ziel auswählen";
+"product.folder_name_exists" = "Hier existiert bereits ein Objekt mit diesem Namen. Wählen Sie einen anderen Namen.";
+"product.folder_name_invalid" = "Der Ordnername ist ungültig. Ändern Sie ihn und versuchen Sie es erneut.";
+"product.destination_permission_required" = "Sie dürfen hier nicht schreiben. Wählen Sie einen beschreibbaren Ordner.";
+"product.preparing_share" = "Datei zum Teilen vorbereiten…";
+
+"product.file_type" = "Typ";
+
+"error.invalid_file_name" = "Gib einen gültigen Namen ohne Schrägstriche oder Steuerzeichen ein.";
+
+"product.open_location" = "Übergeordneten Ordner öffnen";
+
+// Native file multiselection results; no success notifications.
+"product.selection_done" = "Auswahl beenden";
+"product.select_all_displayed" = "Angezeigte wählen";
+"product.selected" = "Ausgewählt";
+"product.not_selected" = "Nicht ausgewählt";
+"product.batch_results" = "Ergebnisse";
+"product.batch_status.success" = "Abgeschlossen";
+"product.batch_status.failed" = "Fehlgeschlagen";
+"product.batch_status.pending" = "Nicht bearbeitet";
+"product.batch_status.uncertain" = "Ergebnis prüfen";
+"product.batch_status.skipped" = "Namenskonflikt übersprungen";
+
+"product.name_exists" = "Ein Eintrag mit diesem Namen ist bereits vorhanden. Bitte einen anderen Namen wählen.";
+
+/* Local user guide, separate from connection troubleshooting. */
+"product.page.guide" = "Anleitung";
+
+/* Photo access status and explicit system actions. */
+"product.photo_access" = "Fotozugriff";
+"access.unknown" = "Derzeit unbekannt";
+"access.not_determined" = "Noch nicht angefragt";
+"access.full" = "Vollständiger Zugriff";
+"access.limited" = "Nur ausgewählte Fotos";
+"access.denied" = "Nicht erlaubt";
+"access.restricted" = "Durch das System eingeschränkt";
+"photos.manage_limited" = "Ausgewählte Fotos ändern";
+"photos.settings" = "App-Einstellungen öffnen";
+
+"product.task_control_unconfirmed" = "Die Aktion konnte nicht bestätigt werden. Prüfe den Aufgabenstatus.";
+
+"product.file_folder" = "Ordner";
+"product.format_unknown" = "Unbekannt";
+
+"product.accounts_load_failed" = "Gespeicherte Konten konnten nicht geladen werden";
+"product.accounts_empty" = "Noch keine Computer hinzugefügt";
+
+"product.file_operation_rejected" = "Vorgang abgelehnt. Name oder Speicherort prüfen.";
+
+"product.directory_created" = "Erstellt: %@";
+"product.batch_status.queued" = "Eingereiht";
+"product.batch_count.success" = "Erfolgreich %d";
+"product.batch_count.failed" = "Fehler %d";
+"product.batch_count.pending" = "Offen %d";
+"product.batch_count.uncertain" = "Prüfen %d";
+"product.batch_count.skipped" = "Übersprungen %d";
+"product.batch_count.queued" = "Eingereiht %d";
+
+"product.search_location_failed" = "Speicherort nicht verfügbar";
+
+"product.folders_first" = "Ordner zuerst";
+
+"product.deleted_by" = "Gelöscht von";
+
+"product.new_album" = "Neues Album";
+"product.album_name_invalid" = "Gib einen Albumnamen mit 1–100 Zeichen ein.";
+"product.album_create_failed" = "Das Album konnte nicht erstellt werden. Bitte erneut versuchen.";
+"product.album_create_uncertain" = "Die Erstellung konnte nicht bestätigt werden. Prüfe vor einem erneuten Versuch die Albumliste.";
+
+"product.trash_help" = "Informationen zum Anzeigen und Wiederherstellen";
+"product.understood" = "Verstanden";
+
+
+"product.refresh_size" = "Größe aktualisieren";
+
+"product.preview_location" = "Speicherort";
+
+"product.preview_details" = "Details";
+
+"product.album_empty" = "Dieses Album enthält noch keine Fotos";
+
+"product.album_upload_location" = "Upload-Ziel";
+
+"product.permissions_privacy" = "Berechtigungen und Datenschutz";
+
+"product.task_notifications" = "Benachrichtigungen";
+"product.permission_allowed" = "Erlaubt";
+
+"product.permission_denied" = "Nicht erlaubt";
+
+"product.consent_accepted" = "Akzeptiert · widerrufbar";
+
+"product.consent_local" = "Nicht akzeptiert · nur lokal";
+
+"product.display_mode" = "Anzeigemodus";
+
+"product.about_app" = "Über %@";
+
+
+"product.backup_tag" = "Sicherungskennzeichnung";
+
+"product.source_albums" = "Quellalben";
+
+"product.charging_backup" = "Automatisch nur beim Laden sichern";
+
+"product.backup_records" = "Sicherungsverlauf";
+
+"product.not_available" = "Noch nicht verfügbar";
+
+"product.backup_unavailable" = "Die Fotosicherung ist unter iOS noch nicht verfügbar.";
+
+"product.storage_saved" = "Aufbewahrte Inhalte";
+
+"product.storage_cache" = "Temporärer Cache";
+
+"product.storage_transfers" = "Übertragungsdateien";
+
+"product.storage_other" = "Andere App-Daten";
+
+"product.task_kind.all" = "Alle Typen";
+
+"product.task_kind.upload" = "Upload";
+
+"product.task_kind.download" = "Download";
+
+"product.task_kind.backup" = "Albensicherung";
+
+"product.logout_confirm" = "Von diesem Konto abmelden?";
+
+"product.logout_note" = "Aufgaben werden angehalten. Lokale Verlaufsdaten und Cache bleiben erhalten.";
+
+"product.task_state" = "Status";
+
+"product.task_details" = "Aufgabendetails";
+
+"product.search_computers" = "Computer oder Konten suchen";
+
+"product.accounts_no_match" = "Keine passenden Computer oder Konten";
+
+"product.clear_search" = "Suche löschen";
+
+"product.storage_released" = "%@ freigegeben";
+"product.storage_partial" = "Einige Cache-Dateien wurden verwendet oder geändert und übersprungen.";
+"product.storage_confirm" = "Bestätigten temporären Cache aller Konten löschen, etwa %@. Gespeicherte Inhalte, laufende Übertragungen, Konten und Protokolle bleiben erhalten.";
+
+"product.backup_default_tag" = "Standard";
+"product.choose_source_albums" = "Quellalben auswählen";
+"product.selected_source_albums" = "%d Alben ausgewählt";
+"product.no_source_albums" = "Keine zugänglichen Quellalben";
+"product.backup_new_tag" = "Neues Label";
+"product.backup_config_failed" = "Sicherungseinstellungen konnten nicht gelesen oder gespeichert werden. Erneut versuchen.";
+"product.backup_execution_pending" = "Einstellungen können gespeichert werden. Die Ausführung ist noch nicht verfügbar.";
+"product.backup_location_note" = "Der Speicherort ist nach dem Speichern festgelegt. Verwenden Sie für einen anderen Ort ein neues Label.";
+
+"product.backup_permission_needed" = "Erlauben Sie den Fotozugriff, um Quellalben auszuwählen.";
+
+"product.storage_unclassified" = "Nicht zugeordnete Daten";
+
+"product.backup_scanning" = "Zu sichernde Fotos werden geprüft";
+"product.backup_on" = "Ein";
+"product.backup_off" = "Aus";
+"product.backup_waiting_access" = "Aktion erforderlich";
+"product.backup_running" = "Sichern";
+"product.backup_finished" = "Sicherung abgeschlossen";
+"product.backup_summary" = "Abgeschlossen %d / %d · Bereits gesichert %d";
+"product.backup_run_failed" = "Sicherung unvollständig. Aufgaben prüfen oder erneut versuchen.";
+"product.backup_pause" = "Sicherung pausieren";
+"product.backup_resume" = "Sicherung fortsetzen";
+
+"product.backup_history" = "Sicherungsverlauf";
+
+"product.backup_access_full" = "Alle Fotos";
+"product.backup_count" = "%d von %d Fotos/Videos gesichert";
+
+"product.storage_excludes_app" = "Ohne App-Installation";
+
+"product.storage_explanation" = "Der Cache enthält Vorschaubilder, Vorschauen und nicht mehr benötigte temporäre Dateien. Inhalte können erneut geladen werden. Übertragungsdateien und gespeicherte Inhalte bleiben erhalten. Andere App-Daten umfassen Einstellungen, Einträge und Systemdaten. Ohne App-Installation.";
+
+"product.storage_reclaimable" = "Freigebbarer Speicher";
+
+"product.storage_scope" = "Cache aller Computer und Konten leeren. Übertragungen und gespeicherte Dateien bleiben erhalten.";
+
+"product.device_id" = "Geräte-ID";
+
+"product.wifi_permission" = "Standortberechtigung erforderlich";
+
+"product.wifi_location_off" = "Standortdienste deaktiviert";
+
+"product.wifi_read" = "Netzwerknamen lesen";
+
+"product.wifi_settings" = "Einstellungen öffnen";
+
+"product.current_address" = "Aktuelle Adresse";
+
+"product.relay_connection" = "Relay";
+"product.connection_unavailable" = "Nicht verbunden";
+
+"product.download_album" = "Album herunterladen";
+"product.download_album_message" = "%@.zip";
+
+"product.saved_to_album" = "Im Systemalbum „%@“ gespeichert";
+"product.download_queued" = "Zu Downloads hinzugefügt";
+"error.album_empty" = "Album ist leer";
+
+"product.task_cancel_title" = "Diese Aufgabe abbrechen?";
+"product.task.permission" = "Warten auf Berechtigung";
+
+"product.pause_all" = "Alle pausieren";
+"product.resume_all" = "Alle fortsetzen";
+"product.retry_all" = "Alle erneut versuchen";
+"product.cancel_all" = "Alle abbrechen";
+"product.backup_bulk_scope" = "Alle Sicherungsaufgaben des aktuellen Kontos";
+
+"product.backup_config_load_failed" = "Die Sicherungseinstellungen konnten nicht geladen werden. Bitte erneut versuchen.";
+
+"product.feedback_message" = "Problembeschreibung";
+"product.feedback_app_logs" = "Smartphone- und Absturzprotokolle anhängen";
+"product.feedback_server_logs" = "Auch Geräteprotokolle senden";
+"product.feedback_checking" = "Serververbindung wird geprüft…";
+"product.feedback_desktop" = "Zum Anhängen von Protokollen mit dem Gerät verbinden.";
+"product.feedback_consent" = "Beim Senden werden Beschreibung und Gerätebezug übermittelt, einschließlich ausgewählter Diagnosedaten.";
+"product.feedback_sending" = "Wird gesendet…";
+"product.feedback_failed" = "Feedback vom Smartphone unvollständig. Erneut versuchen oder Protokolle exportieren.";
+"product.feedback_unavailable" = "Feedback vom Smartphone ist nicht verfügbar. Du kannst die Protokolle exportieren.";
+"product.feedback_nas_ready" = "Geräteprotokolle gesendet.";
+"product.feedback_nas_queued" = "Das NAS hat die Anfrage angenommen und lädt die Protokolle im Hintergrund hoch.";
+"product.feedback_nas_failed" = "Versand der Geräteprotokolle nicht bestätigt. Verbindung prüfen und erneut versuchen.";
+"product.feedback_submit" = "Feedback senden";
+"product.feedback_sent" = "App-Feedback gesendet";
+
+"product.feedback_resume" = "Übermittlung fortsetzen";
+"product.feedback_status" = "Status ansehen";
+"product.feedback_remove" = "Entfernen";
+"product.feedback_remove_title" = "Dieses Feedback entfernen?";
+"product.feedback_remove_note" = "Nur der Eintrag auf diesem Gerät wird entfernt. Gesendetes Feedback bleibt erhalten. Vom NAS angenommene Aufgaben laufen weiter.";
+"product.feedback_remove_failed" = "Eintrag konnte nicht entfernt werden. Bitte erneut versuchen.";
+"product.feedback_retired" = "Die ursprüngliche Rückmeldung wurde entfernt. Bitte erstelle eine neue.";
+"product.feedback_attachment_removed" = "Der NAS-Diagnoseanhang wurde entfernt.";
+"product.feedback_new" = "Neue Rückmeldung";
+
+
+"product.updates_group" = "Updates";
+"product.server_updates" = "Server-Updates";
+"product.update_waiting" = "Warten auf den Dienst";
+"product.update_current" = "Auf dem neuesten Stand";
+"product.update_unavailable" = "Kein passendes Update";
+"product.update_on_nas" = "Prüfe auf deinem NAS, ob Updates verfügbar sind. Öffne danach die Mini-App erneut.";
+"product.update_failed" = "Update nicht bestätigt. Erneut versuchen.";
+"product.update_apply" = "Aktualisieren und neu starten";
+"product.update_check" = "Nach Updates suchen";
+
+"product.mini_search" = "Funktionen suchen";
+"product.mini_details" = "Funktionsdetails";
+"product.mini_bundled" = "Mitgeliefert";
+"product.mini_version_failed" = "Versionsinformationen konnten nicht geladen werden";
+"product.mini_open" = "Öffnen";
+
+"product.network" = "Netzwerkfreigaben";
+"product.page.network" = "Netzwerkfreigaben";
+"product.network_note" = "SMB und WebDAV auf diesem NAS";
+
+"product.upload_queued" = "Zum Hochladen hinzugefügt";
+
+// Shared licensing page
+"product.license_title" = "Testzeit und Aktivierung";
+"product.license_until" = "Gültig bis";
+"product.license_pending" = "Ergebnis wird bestätigt. Bitte gleich aktualisieren.";
+"product.license_rejected" = "Anfrage abgelehnt. Prüfen und erneut versuchen.";
+"product.license_input" = "Aktivierungscode erneut eingeben.";
+"product.license_failed" = "Lizenzstatus konnte nicht geladen werden. Erneut versuchen.";
+"product.license_refresh" = "Status aktualisieren";
+"product.license_start" = "Testzeit starten";
+"product.license_code" = "Aktivierungscode";
+"product.license_activate" = "Aktivieren";
+"product.license_unknown" = "Lizenzstatus unbekannt";
+"product.license_active" = "Aktiviert";
+"product.trial_info" = "Informationen zum Testzeitraum";
+"product.trial_expired_access" = "Dateien auf diesem NAS sind schreibgeschützt. Sie können vorhandene Dateien wie bisher ansehen und herunterladen. Uploads, Backups, Synchronisierung, Remote-Downloads und NVR sind nicht verfügbar.";
+"product.trial_contact_admin" = "Wenden Sie sich zur Aktivierung dieses NAS an den Administrator.";
+"product.trial_personal_folder" = "Die kostenlose Testphase von %d Tagen beginnt, sobald der persönliche Ordner des Administrators eingerichtet ist.";
+"product.trial_personal_folder_unspecified" = "Die kostenlose Testphase beginnt automatisch, sobald der persönliche Ordner des Administrators eingerichtet ist.";
+"product.license_unstarted" = "Testzeit nicht gestartet";
+"product.license_expired" = "Testzeit abgelaufen";
+"product.license_remaining" = "Verbleibende Testzeit: %lld Minuten";
+
+"product.upload_media" = "Fotos oder Videos hochladen";
+"product.album_upload_media" = "Foto oder Video hochladen";
+
+"product.upload_phone_media" = "Aus Fotos hochladen";
+
+"product.upload_local_media" = "Lokale Medien hochladen";
+
+"product.choose_album" = "Album auswählen";
+
+"product.operation_failed" = "Vorgang konnte nicht abgeschlossen werden. Erneut versuchen.";
+
+
+
+
+
+
+"product.license_days" = "Verbleibende Testzeit: %lld T %lld Std";
+
+"product.license_hours" = "Verbleibende Testzeit: %lld Std %lld Min";
+"host.title" = "iOS Client-Test";
+"host.scope" = "Native SwiftUI + KMP / SKIE Machbarkeit: Alben, QR-Code, Anmeldung, entfernte Dateien, Bilder, Wiedergabe und mDNS.";
+"host.status" = "Status";
+"section.shared" = "Geteilter Zustand und Abbruch";
+"shared.phase" = "Phase";
+"shared.revision" = "Revisionsnummer";
+"shared.onboarding" = "Onboarding abgeschlossen (persistiert)";
+"shared.probe" = "10-Sekunden-Abbruchtest starten";
+"action.cancel" = "Abbrechen";
+"section.photos" = "Fotomediathek";
+"photos.scan" = "Sichtbare Bibliotheks-Metadaten scannen";
+"photos.images" = "Bilder";
+"photos.videos" = "Videos";
+"photos.albums" = "Alben";
+"photos.export_report" = "Inventarbericht exportieren";
+"photos.report_note" = "Berichte enthalten Medienkennungen und Datumsangaben, keine Bilddaten. Bei eingeschränktem Zugriff werden nur sichtbare Medien gezählt; Alben können sich überschneiden. Nach Änderungen der Mediathek ist ein neuer Scan nötig.";
+"section.media" = "Lokale Medien und Dateien";
+"media.pick_photo" = "Foto oder Video auswählen";
+"media.pick_file" = "Datei auswählen";
+"media.export" = "Ausgewählte Datei teilen oder speichern";
+"media.note" = "Ausgewählte Dateien werden bis zu einer Größe von 2 GiB kopiert. Bilder erhalten eine größenbegrenzte Vorschau; unterstützte Audio- und Videodateien werden mit dem nativen Player abgespielt. iOS kann temporär ausgewählte Dateien entfernen.";
+"section.storage" = "Speicher und Diagnose";
+"storage.export_logs" = "Laufzeitprotokolle exportieren";
+"storage.clear_cache" = "Test-Host-Cache leeren";
+"storage.confirm_clear" = "Nur wiederherstellbaren Test-Host-Cache leeren?";
+"storage.note" = "Beim Leeren des Caches bleiben Einstellungen, Berichte und temporär ausgewählte Dateien erhalten. Anmeldedaten bleiben im Arbeitsspeicher; sie werden nicht im Schlüsselbund gespeichert.";
+"section.pending" = "Spätere Validierung";
+"pending.description" = "Noch ausstehend: Verwaltung mehrerer Konten, Übertragungen und Sicherung, Benachrichtigungen, Aufnahme, gekoppelte Live Photos und Hintergrundplanung. Kamera-Scans, Netzwerkwechsel und das Verhalten bei gesperrtem Bildschirm erfordern ein iPhone.";
+"phase.idle" = "Inaktiv";
+"phase.ready" = "Bereit";
+"phase.waiting" = "Warten (10 Sekunden)";
+"phase.completed" = "Abgeschlossen";
+"phase.cancelled" = "Abgebrochen";
+"phase.failed" = "Fehlgeschlagen";
+"status.idle" = "Bereit zur Initialisierung";
+"status.scanning" = "Scannen…";
+"status.completed" = "Scan abgeschlossen";
+"status.imported" = "Datei importiert";
+"status.cache_cleared" = "Cache gelöscht";
+"error.storage_unavailable" = "Speicher nicht verfügbar";
+"error.storage_write_failed" = "Schreiben in den Speicher nicht möglich";
+"error.permission_denied" = "Berechtigung erforderlich";
+"error.library_changed" = "Bibliothek oder Zugriff geändert; erneut scannen";
+"error.operation_cancelled" = "Operation abgebrochen";
+"error.media_unavailable" = "Datei oder Medium nicht verfügbar";
+"error.file_too_large" = "Datei überschreitet die 2 GiB-Test-Host-Grenze";
+"error.operation_failed" = "Operation fehlgeschlagen; erneut versuchen oder Protokolle prüfen";
+"section.network" = "Netzwerk und mDNS-Gerätesuche";
+"section.remote" = "Cloud-Zugriff, Anmeldung und entfernte Dateien";
+"section.remote_files" = "Entfernte Dateien";
+"section.remote_albums" = "Entfernte Alben";
+"section.remote_preview" = "Entfernte Vorschau und Wiedergabe";
+"section.local_albums" = "Geräte-Alben";
+"remote.instructions" = "Scannen Sie einen Zugangsnamen oder -code, lösen Sie ihn auf oder wählen Sie mDNS beziehungsweise eine direkte Adresse. Wählen Sie einen Endpunkt und melden Sie sich an. Sitzungen bleiben im Arbeitsspeicher.";
+"remote.access_name" = "Zugriffsname";
+"remote.access_code" = "Zugriffscode";
+"remote.resolve" = "Zugriffsname über Marken-Cloud auflösen";
+"remote.direct_url" = "Direkte Adresse (http://LAN-IP:port)";
+"remote.use_direct" = "Direkte Adresse verwenden";
+"remote.endpoint" = "Service-Endpunkt";
+"remote.choose" = "Endpunkt auswählen";
+"remote.login" = "Service-Identität verifizieren und anmelden";
+"remote.path" = "Serverordner / genauer Dateipfad";
+"remote.list" = "Remote Dateien und Metadaten auflisten";
+"remote.empty" = "Diese Liste ist leer";
+"remote.albums" = "Remote Alben auflisten";
+"remote.all_media" = "Alle Fotos und Videos";
+"remote.stat" = "Angegebenen Serverpfad abfragen";
+"remote.thumbnail" = "Vorschaubild vom Server laden";
+"remote.original" = "Originalbild vom Server laden";
+"remote.play" = "Remote Medien abspielen";
+"remote.stop" = "Wiedergabe stoppen";
+"remote.select_file" = "Eine Datei aus der oben stehenden Datei- oder Albumliste auswählen.";
+"remote.media_note" = "Verwenden Sie die nativen Wiedergabesteuerungen zum Spulen. Erfordert Range-Unterstützung auf dem Server und einen vom System unterstützten Codec; keine Transkodierung von Wiedergabelisten. Die Vorschau von Originalbildern ist auf 4096 Pixel begrenzt.";
+"remote.idle" = "Dienst auswählen und anmelden";
+"remote.working" = "Läuft...";
+"remote.completed" = "Anfrage abgeschlossen";
+"remote.candidate_selected" = "Endpunkt ausgewählt; melden Sie sich an, um fortzufahren";
+"remote.signed_out" = "Abgemeldet";
+"qr.scan" = "Mit Kamera scannen";
+"qr.content" = "QR-Link einfügen";
+"qr.parse" = "Link in Formular parsen";
+"qr.ready" = "QR-Details ausgefüllt; Adresse auflösen oder wählen und sich anmelden";
+"library.albums" = "Geräte-Alben auflisten";
+"library.all" = "Alle sichtbaren Fotos und Videos";
+"library.note" = "100 Elemente pro Seite, innerhalb der erteilten Berechtigungen. Die Auswahl eines Fotos oder Videos kann iCloud-Inhalte herunterladen. Nach Änderungen an der Bibliothek neu laden.";
+"discovery.start" = "mDNS-Gerätesuche starten";
+"discovery.stop" = "Gerätesuche stoppen";
+"discovery.idle" = "Gerätesuche nicht gestartet";
+"discovery.searching" = "LAN-Geräte werden gesucht…";
+"discovery.empty" = "Keine Geräte gefunden; erneut versuchen oder eine direkte Adresse eingeben";
+"discovery.stopped" = "Gerätesuche beendet; wählen Sie oben ein Gerät aus";
+"discovery.note" = "Suche dauert bis zu 30 Sekunden. Zugriff auf das lokale Netzwerk erlauben und dasselbe LAN wie der Server verwenden. Die Auswahl eines Ergebnisses führt nicht zur automatischen Anmeldung.";
+"network.unknown" = "Netzwerkstatus unbekannt";
+"network.offline" = "System meldet Netzwerk nicht verfügbar";
+"network.wifi" = "Aktuelles Netzwerk: Wi-Fi";
+"network.cellular" = "Aktuelles Netzwerk: Mobilfunk";
+"network.available" = "Netzwerk verfügbar (Dienstverfügbarkeit noch nicht verifiziert)";
+"error.brand_missing" = "Markenkonfiguration fehlt oder stimmt nicht überein; Build-Ausgabe prüfen";
+"error.missing_access" = "Einen Zugangsnamen eingeben";
+"error.invalid_response" = "Dienstantwort entspricht nicht dem erwarteten Protokoll";
+"error.access_lookup_failed" = "Für diesen Dienstnamen wurde keine Verbindung gefunden. Prüfe den Namen oder scanne den QR-Code des NAS.";
+"error.no_candidates" = "Kein Endpunkt ausgewählt; Zugangsauflösung durchführen oder direkte Adresse verwenden";
+"error.missing_credentials" = "Benutzername und Passwort eingeben";
+"error.identity_mismatch" = "Geräteidentität stimmt nicht überein; Anmeldung abgebrochen";
+"error.unauthenticated" = "Authentifizierung fehlgeschlagen. Bitte erneut anmelden; gespeicherte Inhalte wurden erhalten.";
+"error.http_failed" = "HTTP-Anfrage fehlgeschlagen; Statuscode unten angezeigt";
+"error.response_too_large" = "Antwort überschreitet das Leselimit des Testhosts";
+"error.invalid_path" = "Ungültiger Pfad; verwenden Sie einen logischen Pfad unter /spaces/{spaceId}/files/";
+"error.rpc_failed" = "Dienst hat einen Fehler zurückgegeben; Code unten angezeigt";
+"error.invalid_address" = "Ungültige Adresse: verwenden Sie eine HTTPS- oder LAN-HTTP-Quelle ohne Pfad oder Abfrage";
+"error.invalid_qr" = "Kein einzelner gültiger Login-QR-Code oder Link gefunden";
+"error.unsupported_qr" = "Dieser QR-Code ist kein Login-/Einladungslink; Aktivierung ist nicht verbunden";
+"error.camera_unavailable" = "Kamera nicht verfügbar. Wähle ein QR-Code-Bild aus oder füge einen Verbindungslink ein.";
+"error.camera_stopped" = "Kamera pausiert. Erneut scannen.";
+"error.discovery_failed" = "mDNS-Entdeckung fehlgeschlagen; prüfen Sie die Berechtigung für das lokale Netzwerk und die Verbindung";
+"error.playback_failed" = "Wiedergabe fehlgeschlagen; prüfen Sie Authentifizierung, Range-Unterstützung und Medienkodierung";
+"error.range_unsupported" = "Der Server unterstützt die erforderlichen Range-Lesevorgänge nicht";
+"error.network_failed" = "Verbindung fehlgeschlagen. Prüfe das Netzwerk und die Adresse. Erlaube für lokale Verbindungen den Zugriff auf das lokale Netzwerk in den Einstellungen.";
+"remote.media_path" = "Zugangsweg zu Medien auf dem Remote-System";
+"remote.media_path_note" = "Fügen Sie den gleichen Medienpfad /spaces/{spaceId}/files/ ein, der auf Android verwendet wurde, um ein Bild anzuzeigen oder Medien abzuspielen. Die Auswahl einer Datei unten füllt dieses Feld auch aus.";
+"remote.connection_options" = "Kamera-Scan, QR-Code, eingefügter Link oder direkte Adresse";
+"media.thumbnail" = "Ausgewähltes Bild anzeigen";
+"media.play" = "Ausgewählte lokale Medien abspielen";
+"media.pause" = "Wiedergabe pausieren";
+"media.resume" = "Wiedergabe fortsetzen";
+"media.seek" = "10 Sekunden vorspulen";
+"remote.layout" = "Anzeigemodus für Dateien";
+"remote.layout_list" = "Liste";
+"remote.layout_grid" = "Symbole";
+"remote.folder" = "Ordner";
+"remote.video" = "Video";
+"remote.open_folder" = "Ordner öffnen";
+"remote.select_media" = "Bild anzeigen oder Medien abspielen; Details für andere Dateien anzeigen";
+"remote.thumbnail_unavailable" = "Miniaturansicht nicht verfügbar; Datei kann dennoch ausgewählt werden";
+"tab.files" = "Dateien";
+"tab.albums" = "Alben";
+"tab.transfers" = "Übertragungen";
+"tab.backup" = "Sicherung";
+"tab.account" = "Konto";
+"account.signed_out" = "Nicht angemeldet";
+"account.connect" = "Scan / Server verbinden";
+"account.refresh_entitlement" = "Aktivierung und Testversion aktualisieren";
+"account.notifications" = "Verbindungs- und Aufgabenbenachrichtigungen aktivieren";
+"account.pending_note" = "Aktivierung/Testversion-Status und Aufgabenbenachrichtigungen sind noch nicht verbunden. Offline-Öffnung verwendet das letzte verifizierte Konto und meldet sich online nicht an.";
+"account.entitlement_pending" = "Abfragen des Aktivierung/Testversion-Status sind auf iOS noch nicht verbunden.";
+"account.notifications_pending" = "Verbindungs- und Aufgabenbenachrichtigungen sind auf iOS noch nicht verbunden. Dieser Eintrag fordert keine Berechtigung an oder veröffentlicht keine Benachrichtigungen.";
+"app.not_connected" = "Noch nicht verbunden";
+"app.login_required" = "Verbinden Sie sich mit einem Server und melden Sie sich zuerst im Reiter Konto an.";
+"app.preview_unavailable" = "Vorschau ist für diesen Dateityp nicht verfügbar.";
+"albums.remote" = "Server-Alben";
+"albums.local" = "Geräte-Alben";
+"transfers.pending" = "Upload- und Download-Aufgaben sind auf iOS noch nicht verbunden. Übertragungen können hier nicht erstellt oder verwaltet werden. Bildvorschauen und Videowiedergabe in Dateien sind keine Übertragungen.";
+"backup.pending" = "Sicherungsaufgaben und Hintergrundplanung sind auf iOS noch nicht verbunden. Durchsuchen Sie Fotos auf dem Gerät in Alben oder erstellen Sie einen Scanbericht in Konto → Erweiterte Diagnose. Keine dieser Aktionen lädt Fotos hoch oder sichert sie.";
+"transfer.foreground" = "Vordergrund-Dateiübertragungen. Hintergrundwiederherstellung, Pausieren/Fortsetzen und Ordner-ZIP-Export sind noch nicht verbunden.";
+"transfer.destination" = "Zielordner";
+"transfer.upload" = "Datei auswählen und hochladen";
+"transfer.download" = "Ausgewählte Datei herunterladen";
+"transfer.force_refresh" = "Erzwungene Aktualisierung vom Server";
+"transfer.export" = "Heruntergeladene Datei exportieren";
+"transfer.uploading" = "Wird hochgeladen…";
+"transfer.downloading" = "Wird heruntergeladen…";
+"transfer.failed" = "Übertragung fehlgeschlagen oder abgebrochen";
+"transfer.rpc_probe" = "Hochpriorige JSON-RPC-Abfrage senden";
+"error.offline_account_missing" = "Kein bestätigtes Konto gespeichert. Melden Sie sich zunächst einmal online an.";
+"error.offline_not_cached" = "Dieser Inhalt wurde nicht gespeichert. Verbinden Sie sich mit dem Server, um ihn zu laden.";
+"error.online_required" = "Diese Aktion erfordert ein online angemeldetes Konto.";
+"error.local_content_missing" = "Der gespeicherte Inhalt fehlt. Verbinden Sie sich, um ihn erneut abzurufen.";
+"error.no_verified_endpoint" = "Server nicht erreichbar. Der gespeicherte Inhalt ist weiterhin verfügbar.";
+"error.storage_or_transport_failed" = "Dieser Inhalt konnte nicht aktualisiert werden. Der vorhandene gespeicherte Inhalt wurde beibehalten.";
+"cache.saved_pages" = "Gespeicherte Seiten werden angezeigt, keine vollständige aktuelle Serverliste. Für nicht gespeicherte Seiten ist eine Verbindung nötig.";
+"cache.refreshing" = "Verzeichnis aktualisieren";
+"cache.saved_page" = "Gespeicherte Seite";
+"cache.online_page" = "Server-Seite abgerufen am";
+"cache.page" = "Seite %d";
+"cache.save_failed" = "Erfolgreich angezeigt, konnte aber nicht für Offline-Nutzung gespeichert werden.";
+"cache.loading_original" = "Gespeicherte Vorschau wird angezeigt, während das Original geladen wird…";
+"cache.original_unavailable" = "Das Original ist nicht verfügbar. Die gespeicherte Vorschau wird angezeigt.";
+"error.content_invalidated" = "Inhalt wurde während des Ladens geändert. Öffnen Sie ihn erneut.";
+"error.metadata_invalidated" = "Verzeichnis geändert während der Aktualisierung. Gespeicherte Seiten wurden beibehalten; aktualisieren Sie erneut.";
+"ios.setup_note" = "Wählen Sie einen Ordner auf Ihrem Computer aus. Downloads und Dokumente werden in Ihrem persönlichen Ordner erstellt.";
+"ios.setup_unavailable" = "Dieser Server akzeptiert keine Einrichtung.";
+"ios.login_title" = "Anmelden";
+"error.personal_space_required" = "Richten Sie Ihren persönlichen Bereich zuerst ein.";
+"error.password_change_required" = "Ändern Sie Ihr Passwort, bevor Sie fortfahren.";
+"error.registration_disabled" = "Die Registrierung ist geschlossen. Melden Sie sich stattdessen an.";
+
+"product.legal_updated_title" = "Nutzungsbedingungen und Datenschutzerklärung aktualisiert";
+
+"product.mini_order_edit" = "Reihenfolge ändern";
+"product.mini_order_done" = "Fertig";
+"product.mini_order_reset" = "Standard wiederherstellen";
+"product.mini_order_up" = "Nach oben";
+"product.mini_order_down" = "Nach unten";
+"product.mini_order_load_failed" = "Reihenfolge konnte nicht geladen werden. Erneut versuchen.";
+"product.mini_order_save_failed" = "Reihenfolge konnte nicht gespeichert werden. Erneut versuchen.";
+"product.sync" = "Synchronisierung";
+"product.sync_note" = "Dateien in beide Richtungen mit dem NAS synchronisieren";
+
+"product.page.sync" = "Synchronisierung";
+
+"product.p2p_authorize" = "Verbindungsinformationen abrufen";
+"product.p2p_clear" = "P2P-Verbindungsdaten löschen";
+
+"product.p2p_clear_hint" = "Alle Konten in dieser App verlieren den P2P-Zugriff auf diesen Server. Dateien und Konten bleiben erhalten. Melde dich im lokalen Netzwerk an, um den Zugriff erneut zu autorisieren.";
+
+"error.p2p_local_login_required" = "Verbinde dich mit demselben lokalen Netzwerk und melde dich am NAS an, um den P2P-Zugriff zu speichern. Aktualisiere das NAS, falls es eine ältere Version verwendet.";
+"cache.viewing_local" = "Offline · Lokaler Cache";
+"cache.video_connect" = "Video nicht zwischengespeichert. Zum Abspielen mit dem NAS verbinden.";
+"cache.play_video" = "Video abspielen";
+
+"product.nas_disconnected" = "Keine Verbindung zum NAS";
+
+"product.play_motion" = "Bewegungsfoto abspielen";
+"product.filter.motion" = "Bewegungsfotos";
+"product.upload_done" = "Datei hochgeladen";
+"product.backup_completed_label" = "Gesichert";
+"product.backup_remaining_label" = "Ausstehend";
+"product.backup_waiting_network" = "Warten auf Netzwerk";
+
+"product.restoring_connection" = "Letzte Verbindung wird wiederhergestellt…";
+"error.invalid_login_credentials" = "Ungültiger Benutzername oder Passwort";
+
+"product.album_not_found" = "Dieses Album wurde nicht gefunden.";
+
+"product.signin_ended" = "Deine letzte Anmeldung ist nicht mehr gültig. Gib zum erneuten Verbinden dein Passwort ein.";
+
+"playback.original" = "Original abspielen";
+"playback.compatible" = "Kompatible Wiedergabe";
+
+"product.saved_computers" = "Bereits verbundene Computer";
+
+"product.share_connection" = "Verbindung teilen";
+"product.share_qr" = "Verbindungs-QR-Code";
+"product.share_copied" = "Link kopiert";
+"product.share_copy_failed" = "Kopieren fehlgeschlagen";
+"product.share_scan" = "Zum Verbinden mit %@ scannen";
+"product.share_copy" = "Link kopieren";
+"product.share_stale" = "Zuletzt aktualisiert am %@. Die Adressen können sich geändert haben.";
+"product.share_use_saved" = "Gespeicherte Kopie verwenden";
+"product.share_missing" = "Verbindungsdaten konnten nicht vollständig geladen werden.";
+"product.share_private" = "Diesen privaten Link nur mit vertrauten Personen teilen.";
+"product.share_qr_long" = "Zu lang für einen QR-Code. Bitte den Link kopieren.";
+"product.connection_addresses" = "Verbindungsadressen";
+"product.save_live_photo" = "Live Photo sichern";
+"product.save_still_photo" = "Nur Standbild sichern";
+
+"product.reanalyze" = "Erneut analysieren";
+"product.reanalyze_folder" = "Medien erneut analysieren";
+"product.reanalyze_album" = "Dieses Album erneut analysieren";
+"product.reanalyze_all" = "Alle Medien";
+"library.grid_all_media" = "Alle Medien";
+"product.reanalyze_album_all" = "Alle Fotos und Videos";
+"product.reanalyze_images" = "Nur Fotos";
+"product.reanalyze_videos" = "Nur Videos";
+"product.reanalyze_audio" = "Nur Audio";
+"product.reanalyze_recursive" = "Unterordner einbeziehen";
+"product.reanalyze_submitted" = "Zu den Hintergrundaufgaben hinzugefügt";
+"library.collection" = "Sammlung";
+"library.new_collection" = "Neue Sammlung";
+"library.edit_collection" = "Sammlung verwalten";
+"library.collection_name" = "Name der Sammlung";
+"library.collection_info" = "Sammlungen";
+"library.collection_remove" = "Sammlung löschen";
+"library.collection_remove_note" = "Alle Alben und Originaldateien bleiben erhalten.";
+"library.collection_add_future" = "Neue Alben automatisch hinzufügen";
+"library.collection_no_target" = "Keine Sammlung";
+"library.collection_auto" = "Automatische Collage";
+"library.collection_icon" = "Nur Symbol";
+"library.collection_pick_cover" = "Titelbild wählen";
+"library.collection_up" = "Nach oben";
+"library.collection_down" = "Nach unten";
+"library.collection_remove_member" = "Aus Sammlung entfernen";
+"library.collection_albums" = "Alben";
+"library.collection_save" = "Speichern";
+"library.collection_failed" = "Speichern fehlgeschlagen. Bitte aktualisieren und erneut versuchen.";
+"library.collection_retry" = "Neu laden";
+"library.collection_create_here" = "Sammlung erstellen und hinzufügen";
+"library.folder_album" = "Album aus Ordner erstellen";
+"library.album_merge" = "In einem Album zusammenfassen";
+"library.album_split" = "Ein Album pro Ordner erstellen";
+"library.album_auto_track" = "Neue Fotos und Videos automatisch hinzufügen";
+"library.album_show_in_all" = "In „Alle“ anzeigen";
+"library.folder_album_accepted" = "Ordner übermittelt. Das NAS stellt das Album zusammen.";
+"library.preview_open" = "Mit anderer App öffnen";
+"library.preview_save_as" = "Speichern unter";
+"library.preview_remove" = "Lokale Vorschau entfernen";
+"library.preview_remove_note" = "Nur der Vorschaucache dieses Kontos wird geleert. Originale auf dem NAS, Offlinedateien und exportierte Kopien bleiben erhalten.";
+"library.preview_replace" = "Erneut laden und ersetzen";
+"library.preview_files" = "Lokale Vorschauen";
+"library.preview_ready" = "Auf diesem Gerät verfügbar";
+"library.preview_missing" = "Vorschau hier nicht verfügbar";
+"library.preview_info" = "Details";
+"library.preview_local" = "Aktuelles Konto";
+"library.external_missing" = "Keine passende App. Datei speichern oder teilen.";
+"library.download_added" = "Download eingereiht";
+"library.download_saved" = "Gespeichert in";
+"library.file_preparing" = "Datei wird vorbereitet…";
+"library.open_file" = "Öffnen";
+"library.nas_test" = "Mit diesem NAS am Test teilnehmen";
+"library.nas_plan_retry" = "NAS-Einstellung nicht abrufbar. Bitte erneut versuchen.";
+"library.notice_progress" = "Übertragungsfortschritt";
+"library.notice_failure" = "Fehlermeldungen";
+"library.notice_settings" = "Mitteilungen";
+"library.download_failed_hint" = "Download fehlgeschlagen. Unter Aufgaben erneut versuchen.";
+"library.saved_in_tasks" = "Unter Aufgaben › Downloads gespeichert";
+"library.jump_to_year" = "Zum Jahr springen…";
+"library.select_year" = "Jahr auswählen";
+"library.year_jump_offline" = "Mit dem NAS verbinden und erneut versuchen.";
+"library.grid_month" = "Monate";
+"library.grid_day" = "Tage";
+"library.grid_photos" = "Fotos";
+"product.feedback_collecting" = "Protokolle werden vorbereitet…";
+"product.feedback_uploading" = "Diagnosedaten werden hochgeladen…";
+"product.feedback_waiting_nas" = "Gerät wird gebeten, Protokolle zu senden…";
+"product.feedback_transmitting" = "Feedback wird gesendet…";
+"product.replay" = "Erneut abspielen";
+"product.replay_opening" = "Startanimation wiedergeben";
+"library.nas_saving" = "NAS-Einstellung wird gespeichert…";
+"library.nas_unchanged" = "Änderung fehlgeschlagen. Die aktuelle NAS-Einstellung wird angezeigt.";
+"product.feedback_status_unavailable" = "Versandstatus der Geräteprotokolle gerade nicht verfügbar.";
+"product.license_import" = "Lizenzzertifikat importieren";
+"product.license_invalid_certificate" = "Wähle eine gültige Zertifikatsdatei mit höchstens 16 KiB.";
+"product.connection_paste" = "Verbindungslink einfügen";
+"product.connection_paste_hint" = "Den vom NAS kopierten Link verwenden";
+"product.connection_invalid" = "Scanne den QR-Code oder füge einen gültigen Verbindungslink ein.";
+"product.connection_nas" = "Mit NAS verbinden";
+"product.license_clock" = "Prüfe Datum und Uhrzeit auf deinem NAS.";
+"product.path_pending" = "Verbunden, Pfad unbestätigt";
+"product.view_saved_addresses" = "Gespeicherte Adressen anzeigen";
+"product.saved_addresses" = "Gespeicherte Adressen";
+"product.lan_addresses" = "Lokale Adressen";
+"product.lan_only_hint" = "Nur im selben lokalen Netzwerk wie der Computer verfügbar.";
+"product.public_addresses" = "Öffentliche Adressen";
+"product.addresses_stale" = "Aktualisierung fehlgeschlagen. Zuletzt gespeicherte Adressen werden angezeigt.";
+"product.addresses_failed" = "Adressen konnten nicht geladen werden. Bitte erneut aktualisieren.";
+"product.addresses_empty" = "Keine gespeicherten Adressen.";
+
+"mobile_remove_local_account" = "Dieses Konto vom Telefon entfernen";
+"mobile_forget_device" = "Dieses Gerät vergessen";
+"mobile_remove_local_account_note" = "Alle App-Daten dieses Kontos auf dem Smartphone entfernen. Verbindungsdaten, andere Konten, Originale auf NAS und Smartphone sowie exportierte Dateien bleiben erhalten.";
+"mobile_forget_device_note" = "Alle App-Daten dieses Geräts auf dem Smartphone entfernen, einschließlich aller Konten und Verbindungen. Originale auf NAS und Smartphone sowie exportierte Dateien bleiben erhalten.";
+"mobile_account_with_number" = "%1$@ (%2$@)";
+"mobile_numbered_account" = "%2$@, Kontonummer %1$@";
+"mobile_current_label" = "Aktuell";
+"mobile_removal_tasks" = "Uploads %1$d · Sicherungen %2$d · Albumscans %3$d";
+"mobile_removal_files" = "Zuerst speichern — Uploads %1$d · Sync %2$d · offline %3$d";
+"mobile_removal_saved" = "Gespeicherte und überprüfte Dateien: %1$d";
+"mobile_removal_save" = "In „Dateien“ sichern";
+"mobile_removal_save_failed" = "Nicht alle Dateien konnten gespeichert werden. Speicherplatz und Berechtigungen prüfen. Nichts wurde entfernt.";
+"mobile_removal_unreadable" = "Nicht alle Dateien konnten geprüft werden. Nichts wurde entfernt. Bitte erneut prüfen.";
+"mobile_removal_source" = "Einige Originale konnten nicht geprüft werden. Dateizugriff prüfen oder Aufgaben wiederholen.";
+"mobile_removal_stop_note" = "Die oben genannten Aufgaben werden gestoppt. Originale außerhalb der App bleiben auf dem Smartphone.";
+"mobile_removal_stop_device" = "Aufgaben stoppen und Gerät vergessen";
+"mobile_removal_stop_account" = "Aufgaben stoppen und Konto entfernen";
+"mobile_removal_check_again" = "Erneut prüfen";
+"mobile_removal_private" = "Einige Dateien sind noch nicht hochgeladen oder nur in der App vorhanden. Laden Sie sie zuerst hoch oder speichern Sie sie woanders.";
+"mobile_removal_shared" = "Andere Geräte nutzen noch einen Synchronisationsordner dieses Kontos. Prüfen Sie die verknüpften Geräte in den Synchronisationsdetails und behalten Sie die Originale.";
+"mobile_removal_changed" = "Konto- oder Gerätedaten haben sich geändert. Bitte erneut prüfen und bestätigen.";
+"mobile_removal_incomplete" = "Nicht alles wurde entfernt. Bitte erneut versuchen.";
+"library.join_testing" = "Am Test teilnehmen";
+"library.leave_testing" = "Test verlassen";
+"error.connection_clipboard" = "Füge einen Verbindungslink ein oder wähle ein QR-Code-Bild aus.";
+"product.p2p_information" = "P2P-Verbindungsinformationen";
+"product.p2p_saved" = "Gespeichert";
+"product.p2p_missing" = "Nicht gespeichert";
+"product.p2p_cleared" = "Gelöscht";
+"product.p2p_unavailable" = "Lesen fehlgeschlagen";
+"product.p2p_reading" = "Wird gelesen…";
+"product.p2p_acquiring" = "Wird abgerufen…";
+"product.p2p_restore" = "Automatischen Abruf fortsetzen";
+"product.remove_download_history" = "Einträge entfernen";
+"product.clear_download_history" = "Aufgabenverlauf leeren";
+"product.task_cancel_action" = "Aufgabe abbrechen";
+"product.tasks_cancel_action" = "Aufgaben abbrechen";
+
+"product.scan_instructions" = "Halte den QR-Code des Computers in den Rahmen oder wähle ein QR-Bild.";
+"product.scan_from_image" = "Aus Bild lesen";
+"product.start_scanning" = "Kamera öffnen";
+"product.share_save" = "Speichern";
+
+"product.move_system_trash" = "In den Systempapierkorb verschieben";
+"product.album_import_library" = "In der Fotomediathek speichern";
+"product.album_import_empty" = "Dieses Album enthält noch keine Fotos";
+"product.album_import_folder" = "Ordner wählen";
+"product.album_import_open_settings" = "Einstellungen öffnen";
+"product.album_import_permission" = "Erlaube in den Einstellungen den Fotozugriff und versuche es erneut.";
+"product.album_import_zip" = "Als ZIP speichern";
+"product.album_import_extract" = "Öffne die ZIP-Datei, um Fotos und Videos zu entpacken.";
+"product.album_import_complete" = "Album gespeichert";
+"product.album_import_partial" = "Album teilweise gespeichert";
+"product.album_import_failed" = "Album konnte nicht gespeichert werden";
+"product.album_import_skipped" = "Leere Alben übersprungen";
+"product.album_import_progress" = "Gespeichert";
+"product.album_import_group" = "Hinzufügen zum Album nicht bestätigt. Fotozugriff prüfen und erneut versuchen.";

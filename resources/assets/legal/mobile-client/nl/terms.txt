@@ -1,0 +1,56 @@
+FlashNAS Gebruikersovereenkomst
+Revisiedatum: 19 december 2026
+Versie: 20261219-1
+Contact-e-mail: {{contactEmail}}
+
+Welkom bij FlashNAS. Hieronder worden de diensten beschreven die door de software worden geboden, evenals uw rechten en verplichtingen en die van ons. Zie Sectie 5 voor eigendom van bestanden en Sectie 8 voor verantwoordelijkheden met betrekking tot de dienst.
+
+1. Waarop is deze Overeenkomst van toepassing
+Deze Overeenkomst bepaalt de regels voor gebruik, bestandsrechten en verantwoordelijkheden met betrekking tot de dienst voor de FlashNAS mobiele client en de bijbehorende functionele pagina's. De desktop NAS heeft een eigen Gebruikersovereenkomst.
+Bij het eerste gebruik van de client of bij het uitbrengen van een nieuwe versie van de Overeenkomst wordt de volledige tekst ter beoordeling aangeboden, zodat u kunt kiezen of u akkoord gaat. Het lezen, wisselen van taal of sluiten van de pagina vormt geen akkoord. Als u niet akkoord gaat, worden relevante netwerkfuncties niet ingeschakeld.
+
+2. Welke diensten biedt FlashNAS aan?
+De mobiele client wordt gebruikt om verbinding te maken met NAS-apparaten, bestanden en albums te bekijken, inhoud te uploaden en te downloaden, mobiele fotoalbums te back-uppen en toegang te krijgen tot functies voor camera's, netwerkdelen en meer. De NAS verwijst hier naar de computer die u kiest om mee te verbinden, waarbij bestanden op de harde schijf worden opgeslagen.
+Online vindt u openbare documentatie en de beschikbare software, onderdelen en updates. Persoonlijke bestanden en back-ups staan op de gekozen NAS. Kopen en online licenties opzoeken zijn nog niet publiek beschikbaar.
+U kunt een probleem in de software melden of de klantenservice e-mailen. U kiest apart of u diagnostische gegevens meestuurt. Door deze voorwaarden te accepteren verstuurt u geen logboeken.
+Een storing kan downloads, aankopen of licentieopzoeking onderbreken. U kunt lokale bestanden nog steeds gebruiken als de NAS bereikbaar is, uw account geldig is en de vereiste functies beschikbaar zijn. De NAS verifieert een bestaand perpetual licentiecertificaat offline.
+
+3. Account en Wachtwoord
+NAS-accounts worden beheerd door de bijbehorende NAS. Gebruikersnamen, wachtwoorden en persoonlijke ruimtes behoren tot het accountsysteem van deze NAS. Beheerders kunnen accounts voor andere gebruikers aanmaken en hun toegangsrechten instellen.
+Als u het NAS-wachtwoord bent vergeten, kunt u FlashNAS openen op de computer waar de NAS is geïnstalleerd, navigeren naar “Meer → Instellingen → Wachtwoord gebruiker resetten”, het account selecteren en een nieuw wachtwoord instellen. Er is geen oud wachtwoord vereist; dit geldt ook voor het beheerdersaccount. Iedereen die de computerinterface kan bedienen, kan deze reset uitvoeren. Na de reset moet het account opnieuw worden ingelogd.
+Op Linux kan iemand met de juiste rechten sudo flashnas uitvoeren en 3 kiezen om het wachtwoord van een NAS-account opnieuw in te stellen. Het Linux-wachtwoord blijft ongewijzigd.
+Een verbindingscode of link biedt alleen verbindingsgegevens. Het kan de accountaanmelding niet vervangen. Deel het alleen met personen die u vertrouwt. Als u het opnieuw exporteert, worden bestaande kopieën niet ongeldig.
+
+4. Gebruiksregels
+U mag FlashNAS gebruiken om toegang te krijgen tot apparaten en gegevens die u bezit of waarvoor u toestemming heeft gekregen. Bij het uploaden, back-uppen of delen van bestanden die aan anderen toebehoren, moet u de vereiste toestemming verkrijgen en hun privacy en intellectuele eigendomsrechten respecteren.
+U mag deze dienst niet gebruiken voor ongeautoriseerde toegang, netwerk-aanvallen, distributie van schadelijke programma's, fraude of andere illegale activiteiten. Bij het afhandelen van klachten over inbreuk of beveiliging nemen wij alleen de nodige maatregelen binnen de grenzen die door autoriteit en wet zijn toegestaan; deze Overeenkomst geeft ons niet het recht om uw NAS-bestanden willekeurig in te zien of te verwijderen.
+
+5. Bestandseigendom en Back-updiensten
+Bestanden blijven uw eigendom of eigendom van de oorspronkelijke rechthebbende. Om uw handelingen uit te voeren, leest de software bestanden, draagt ze over en genereert records en tijdelijke kopieën die nodig zijn voor het weergeven van miniaturen en het lokaliseren van bestanden. Dit geeft ons niet het recht om uw bestanden te gebruiken voor reclame, modeltraining of verkoop.
+Uploaden en Album-back-up slaan inhoud op op de NAS-schijf die u kiest. De schijf en opslagomgeving worden beheerd door de NAS-eigenaar of -beheerder. FlashNAS biedt functies voor bestandsoverdracht en opslag, maar biedt geen schijfonderhoud, herstel van verloren gegevens of disaster recovery-diensten. De aansprakelijkheid van de software zelf wordt nog steeds behandeld in overeenstemming met Sectie 8.
+
+6. Softwarelicentie en Externe Diensten
+FlashNAS-software en de onderdelen van derden zijn eigendom van de respectievelijke rechthebbenden en worden beheerst door de respectievelijke licenties. Het gebruik van de software brengt geen overdracht van deze rechten mee en beperkt niet de rechten die u worden verleend door open-sourcelicenties van derden.
+Wanneer u externe links actief opent, systeemdeling gebruikt of informatie indient via de optie “Contact opnemen”, ontvangt de geselecteerde dienst de betreffende inhoud en verwerkt deze volgens haar eigen regels. Wij doen geen garanties namens externe diensten, noch ontheffen wij FlashNAS hierdoor van haar eigen wettelijke verantwoordelijkheden.
+Externe toegang en synchronisatie kunnen gebruikmaken van services van derden. Controleer eerst hun voorwaarden en kosten. Ondersteunde Android-mappen synchroniseren in beide richtingen met de NAS. Op iPhone kunt u albums back-uppen. Bij tweerichtingssynchronisatie hebben wijzigingen en verwijderingen aan beide zijden ook invloed op de andere.
+
+7. Licenties, aankopen en updates
+De proefperiode begint automatisch zodra de persoonlijke map van de eerste beheerder klaar is. De NAS bewaart de datums lokaal. De duur is nu 30 dagen. Controleer de eindtijd op de NAS. Geen automatische afschrijving.
+Na de proefperiode is schrijven zonder geldige licentie beperkt. U kunt bestaande bestanden binnen uw rechten blijven bekijken en downloaden. Via het lokale beheer kunt u een geldig certificaat importeren. Op de telefoon kan alleen een beheerder die met deze NAS verbonden is dat doen. Andere leden kunnen alleen de licentiestatus bekijken.
+Zodra de verkoop begint, kunt u zonder FlashNAS-cloudaccount kopen. Controleer vooraf prijs, gebruiksrechten, updates, levering en terugbetaling. Creem verstrekt het betalingsbewijs. Het certificaat voor de permanente licentie ontvangt u apart. Bewaar een reservekopie van het origineel voor offline controle na herinstallatie of op een andere computer. Instemming machtigt ons niet tot afschrijving of automatische verlenging.
+Elke permanente licentie geldt voor de aangeschafte compatibele versie op één NAS tegelijk. Als u van NAS wisselt, stopt u met het gebruik van de licentie op de oude NAS. U kunt het betalingsbewijs niet als certificaat importeren. Er is geen garantie dat alle toekomstige versies onder de licentie vallen.
+Ontbreekt het certificaat, werkt het of de software niet of is er dubbel betaald? Mail vanaf het aankoopadres het ordernummer en een toelichting naar het adres in artikel 10. Na controle helpen we met herstel, sturen we het origineel opnieuw of regelen we terugbetaling via Creem. Kunnen we niet leveren, dan betalen we alles terug. Bevestigde dubbele betalingen storten we terug.
+Bij een terugbetalingsverzoek of geschil kunnen we de levering van die bestelling opschorten. Gedeeltelijke terugbetalingen en geschillen beoordelen we afzonderlijk. Na bevestiging van volledige terugbetaling vervalt de betrokken licentie en moet u het gebruik ervan staken. Uitgifte, download en herverzending van dat certificaat stoppen. Een bewaarde kopie kan de offline controle nog doorstaan. We wissen uw bestanden niet op afstand.
+Updates kunnen invloed hebben op functies of compatibiliteit. We zullen materiële wijzigingen toelichten en, waar wettelijk vereist, opnieuw toestemming vragen. Uw wettelijke consumentenrechten blijven onveranderd.
+
+8. Onderhoud van de dienst en aansprakelijkheid
+Wij nemen redelijke maatregelen om de software en de bijbehorende diensten te onderhouden en bekende fouten en beveiligingsproblemen op te lossen. De software kan fouten of onderbrekingen vertonen, en netwerkcondities, diensten van derden en de status van hardware kunnen het gebruik eveneens beïnvloeden; bij problemen bieden wij hulp binnen het kader van onze eigen diensten.
+Elke partij draagt verantwoordelijkheid volgens de toepasselijke wetgeving en haar eigen schuld. Verantwoordelijkheden die de wet vereist, mogen niet door deze Overeenkomst worden ontheven; uw rechten als consument, waaronder het recht om klachten in te dienen en juridische stappen te ondernemen, worden niet beperkt door deze Overeenkomst.
+
+9. Hoe wordt met gegevens omgegaan na gebruik
+Afmelden, een opgeslagen verbinding verwijderen of de app verwijderen, sluit uw NAS-account niet en verwijdert geen bestanden van de NAS-schijf.
+De NAS-beheerder kan helpen met lokale accounts en bestanden. Bestellingen, feedback en e-mails aan de klantenservice worden apart beheerd. Neem voor verzoeken over deze gegevens contact met ons op onder sectie 8 van het privacybeleid. Het beëindigen van online services verandert niet het eigendom van uw bestanden en maakt een eeuwigdurende licentie die u al heeft verkregen niet ongeldig.
+
+10. Contact opnemen en geschillenbeslechting
+Mail vragen, klachten of meldingen van inbreuk naar {{contactEmail}} met platform, versie, tijdstip, stappen, melding en gewenste oplossing. Stuur geen wachtwoorden, verbindingsgegevens of volledige certificaten. Voeg bij inbreuk bewijs van uw rechten en gegevens over de betreffende inhoud toe.
+Geschillen kunnen eerst worden opgelost door onderhandeling tussen de partijen. Als onderhandeling mislukt, kunt u alsnog een klacht indienen volgens de wet of een verzoek doen aan een rechtbank of andere bevoegde instantie. Deze Overeenkomst bepaalt geen exclusieve arbitrage. Als een bepaling ongeldig is volgens de wet, heeft dit geen invloed op de geldigheid van de andere bepalingen.

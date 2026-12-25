@@ -1,0 +1,107 @@
+{
+  "user": {
+    "userId": "a10001",
+    "userName": "lin",
+    "nickname": "林",
+    "role": "admin"
+  },
+  "sessions": [
+    {
+      "sessionId": "s1",
+      "current": true,
+      "createdAt": 1792458000000,
+      "expiresAt": 1795046400000,
+      "deviceInfo": {
+        "deviceName": "Pixel 9 Pro XL",
+        "osType": "Android 16",
+        "appVersion": "0.1.0"
+      }
+    },
+    {
+      "sessionId": "s2",
+      "current": false,
+      "createdAt": 1792371600000,
+      "expiresAt": 1795046400000,
+      "deviceInfo": {
+        "deviceName": "iPhone",
+        "osType": "iOS",
+        "appVersion": "0.1.0"
+      }
+    }
+  ],
+  "loginHistory": [
+    {
+      "id": "l1",
+      "userName": "lin",
+      "at": 1792458000000,
+      "success": true
+    },
+    {
+      "id": "l2",
+      "userName": "lin",
+      "at": 1792371600000,
+      "success": false
+    }
+  ],
+  "operations": [
+    {
+      "id": "o1",
+      "actor": "a10001",
+      "action": "rename",
+      "at": 1792458100000,
+      "original": {
+        "spaceId": "sp_a10001",
+        "path": "旅行/秋日照片.jpg"
+      }
+    },
+    {
+      "id": "o2",
+      "actor": "a10001",
+      "action": "mkdir",
+      "at": 1792458000000,
+      "original": {
+        "spaceId": "sp_a10001",
+        "path": "家庭照片"
+      }
+    }
+  ],
+  "users": [
+    {
+      "userId": "a10001",
+      "userName": "lin",
+      "nickname": "林",
+      "role": "admin"
+    },
+    {
+      "userId": "b10002",
+      "userName": "family",
+      "nickname": "家人",
+      "role": "member"
+    }
+  ],
+  "accessHistory": [
+    {
+      "id": "t1",
+      "direction": "upload",
+      "target": {
+        "spaceId": "sp_a10001",
+        "path": "旅行/合照.jpg"
+      },
+      "startedAt": 1792458000000,
+      "completedAt": 1792458010000,
+      "state": "completed",
+      "bytes": 2457600
+    },
+    {
+      "id": "t2",
+      "direction": "download",
+      "target": {
+        "albumId": "album-1",
+        "name": "家庭照片"
+      },
+      "startedAt": 1792458100000,
+      "state": "interrupted",
+      "bytes": 10485760
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "zh": "当前下载来源暂未提供适用于这台 NAS 的 Tailcat 安装包。",
+  "zh-Hant": "目前的下載來源暫未提供適用於這台 NAS 的 Tailcat 安裝套件。",
+  "en": "The current download source has no Tailcat package for this NAS.",
+  "de": "Die aktuelle Downloadquelle bietet kein Tailcat-Paket für dieses NAS an.",
+  "fr": "La source de téléchargement actuelle ne propose pas de paquet Tailcat pour ce NAS.",
+  "es": "La fuente de descarga actual no ofrece un paquete de Tailcat para este NAS.",
+  "pt-BR": "A fonte de download atual não oferece um pacote do Tailcat para este NAS.",
+  "it": "La sorgente di download corrente non offre un pacchetto Tailcat per questo NAS.",
+  "ru": "В выбранном источнике загрузки нет пакета Tailcat для этого NAS.",
+  "ja": "現在のダウンロード元には、この NAS 用の Tailcat パッケージがありません。",
+  "ko": "현재 다운로드 소스에 이 NAS용 Tailcat 패키지가 없습니다.",
+  "nl": "De huidige downloadbron biedt geen Tailcat-pakket voor deze NAS.",
+  "pl": "Bieżące źródło pobierania nie udostępnia pakietu Tailcat dla tego serwera NAS.",
+  "sv": "Den valda nedladdningskällan har inget Tailcat-paket för denna NAS.",
+  "tr": "Geçerli indirme kaynağında bu NAS için Tailcat paketi yok.",
+  "uk": "У поточному джерелі завантаження немає пакета Tailcat для цього NAS."
+}

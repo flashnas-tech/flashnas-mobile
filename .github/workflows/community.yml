@@ -1,0 +1,50 @@
+name: Community build
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: community-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+jobs:
+  compile:
+    # Private repositories build locally by default: python3.12 community/build.py both
+    # Set FLASHNAS_PRIVATE_CI_NO_OVERAGE to owner/repo only after confirming paid overages are blocked.
+    if: >-
+      github.event.repository.visibility == 'public' ||
+      (github.event.repository.visibility == 'private' &&
+       vars.FLASHNAS_PRIVATE_CI_NO_OVERAGE == github.repository)
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Prepare standard runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          echo "JAVA_HOME=$(/usr/libexec/java_home -v 21)" >> "$GITHUB_ENV"
+          # Use the standard image and the vendor SDK manager only.
+          if ! command -v sdkmanager >/dev/null; then
+            brew install --cask android-commandlinetools
+          fi
+          sdk="${ANDROID_HOME:-$RUNNER_TEMP/android-sdk}"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          sdkmanager --sdk_root="$sdk" "platforms;android-35" "build-tools;35.0.0" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+          command -v yarn >/dev/null || npm install --global yarn@1.22.22 --no-audit --no-fund
+          command -v python3.12 >/dev/null || brew install python@3.12
+      - name: Check both clients without publishing artifacts
+        shell: bash
+        run: |
+          set -eu
+          if ! python3.12 community/build.py both > "$RUNNER_TEMP/community.log" 2>&1; then
+            tail -n 24 "$RUNNER_TEMP/community.log"
+            exit 1
+          fi
+          echo 'Android debug and unsigned iOS OK'

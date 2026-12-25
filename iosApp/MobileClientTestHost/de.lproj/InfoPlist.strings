@@ -1,0 +1,7 @@
+
+"NSPhotoLibraryAddUsageDescription" = "Fügt das ausgewählte Foto zur Fotomediathek hinzu, wenn du „In Fotos sichern“ wählst.";
+
+"NSLocationWhenInUseUsageDescription" = "Erlaube den Standortzugriff, um den aktuellen WLAN-Namen in den Verbindungsdetails anzuzeigen. Dein Standort wird nicht erfasst.";
+"NSPhotoLibraryUsageDescription" = "Lesen Sie autorisierte Alben, Fotos und Videos, wenn Sie auf Scannen oder Durchsuchen klicken.";
+"NSCameraUsageDescription" = "Scannen Sie einen QR-Code zur Geräteanmeldung, wenn Sie Scannen auswählen.";
+"NSLocalNetworkUsageDescription" = "Entdecken und verbinden Sie sich mit Geräten in Ihrem lokalen Netzwerk, wenn Sie die Entdeckung starten oder eine Verbindung herstellen.";

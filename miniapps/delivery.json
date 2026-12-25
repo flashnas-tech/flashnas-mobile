@@ -1,0 +1,13 @@
+{
+  "miniApps": {
+    "ids": [
+      "access",
+      "download",
+      "nvr",
+      "network",
+      "management",
+      "sync"
+    ],
+    "sharedId": "shared-ui"
+  }
+}

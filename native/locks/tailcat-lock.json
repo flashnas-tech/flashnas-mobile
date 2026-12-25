@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "version": "0.8.0",
+  "repository": "https://github.com/tailscale/tailcat",
+  "commit": "b9491c13c63925af4119aca70bd21b1691ff3d5b",
+  "abi": 1,
+  "goVersion": "go1.27.4",
+  "license": "BSD-3-Clause",
+  "androidToolchain": {
+    "ndkVersion": "28.2.13676358",
+    "minimumApi": 26,
+    "abi": "arm64-v8a"
+  },
+  "targets": {
+    "android-arm64": {
+      "library": "libtailcat.so",
+      "sha256": "711bbc03a500f0505ccbe753d068801b6a4d69ab0f26c389d978d1fe5596e752",
+      "sourceFiles": {
+        "include/tailcat.h": "542397345efbf0a5314c2c6a624a3608bbf000e664b401a13fc66e12f17cc8d1"
+      }
+    }
+  }
+}
