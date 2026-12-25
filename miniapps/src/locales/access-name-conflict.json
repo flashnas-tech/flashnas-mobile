@@ -1,0 +1,18 @@
+{
+  "de": "Die Einstellungen für den Servernamen wurden geändert. Bitte vor dem Speichern aktualisieren.",
+  "en": "The server name settings changed. Refresh before saving.",
+  "es": "La configuración del nombre del servidor ha cambiado. Actualiza antes de guardar.",
+  "fr": "Les paramètres du nom du serveur ont changé. Actualisez avant d’enregistrer.",
+  "it": "Le impostazioni del nome del server sono cambiate. Aggiorna prima di salvare.",
+  "ja": "サーバー名の設定が変更されました。更新してから保存してください。",
+  "ko": "서버 이름 설정이 변경되었습니다. 새로 고침 후 저장하세요.",
+  "pt-BR": "As configurações do nome do servidor mudaram. Atualize antes de salvar.",
+  "ru": "Настройки имени сервера изменились. Обновите данные перед сохранением.",
+  "zh-Hant": "伺服器名稱設定已變更，請重新整理後再儲存",
+  "zh": "服务器名称设置已更改，请刷新后再保存",
+  "nl": "De instellingen voor de servernaam zijn gewijzigd. Vernieuw voordat u opslaat.",
+  "pl": "Zmieniono ustawienia nazwy serwera. Odśwież przed zapisaniem.",
+  "sv": "Servernamnets inställningar har ändrats. Uppdatera innan du sparar.",
+  "tr": "Sunucu adı ayarları değişti. Kaydetmeden önce yenileyin.",
+  "uk": "Налаштування назви сервера змінилися. Оновіть перед збереженням."
+}

@@ -1,0 +1,5 @@
+"NSPhotoLibraryUsageDescription" = "スキャンまたは閲覧を選んだとき、アクセスを許可されたアルバム、写真、動画を読み取ります。";
+"NSCameraUsageDescription" = "スキャンを選択した際に、デバイスログイン QR コードを読み取ります。";
+"NSLocalNetworkUsageDescription" = "スキャンまたは接続を開始した際に、ローカルネットワーク上のデバイスを検出および接続します。";
+"NSPhotoLibraryAddUsageDescription" = "写真を選択して「写真に保存」を選択した際に、選択された写真を写真ライブラリに保存します。";
+"NSLocationWhenInUseUsageDescription" = "現在の Wi-Fi 名前を接続詳細に表示するには、位置情報のアクセスを許可してください。位置情報は収集されません。";

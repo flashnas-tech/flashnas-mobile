@@ -1,0 +1,56 @@
+FlashNAS Nutzungsbedingungen
+Revisionsdatum: 19. Dezember 2026
+Version: 20261219-1
+Kontakt-E-Mail: {{contactEmail}}
+
+Willkommen bei FlashNAS. Die folgenden Informationen erläutern, welche Dienstleistungen die Software bereitstellt und Ihre sowie unsere jeweiligen Rechte und Pflichten. Die Eigentumsrechte an den Dateien sind in Abschnitt 5 geregelt, die Haftungsfragen für die Dienstleistungen in Abschnitt 8.
+
+1. Worum geht diese Vereinbarung?
+Diese Vereinbarung regelt die Nutzungsbedingungen der FlashNAS-App für mobile Geräte, der darin enthaltenen Funktionsseiten, die Rechte an Dateien sowie die Dienstleistungen und Haftungsfragen. Der NAS für Computer hat eigene Nutzungsbedingungen.
+Bei der ersten Nutzung des Clients oder bei einer neuen Version der Vereinbarung wird der vollständige Text zur Verfügung gestellt, damit Sie ihn lesen können und entscheiden können, ob Sie zustimmen. Das Lesen, das Umschalten der Sprache oder das Schließen der Seite selbst stellt keine Zustimmung dar. Wenn keine Zustimmung erteilt wurde, werden die entsprechenden vernetzten Funktionen nicht aktiviert.
+
+2. Welche Dienste bietet FlashNAS
+Die mobile App dient zum Verbinden mit einem NAS, zum Anzeigen von Dateien und Alben, zum Hoch- und Herunterladen, zum Sicherstellen der mobilen Fotobibliothek sowie zum Zugriff auf Funktionen wie Kameras und Netzwerkfreigaben. Hierbei ist das NAS der Computer, den Sie ausgewählt haben, und die Dateien werden auf der Festplatte dieses Computers gespeichert.
+Online stellen wir öffentliche Dokumentation sowie die jeweils verfügbaren Programme, Komponenten und Updates bereit. Ihre Dateien und Sicherungen liegen auf dem NAS Ihrer Wahl. Kauf und Online-Abfrage von Lizenzen sind noch nicht öffentlich verfügbar.
+Sie können Probleme in der Software melden oder den Support per E-Mail kontaktieren. Über die Beifügung von Diagnosedaten entscheiden Sie gesondert. Durch die Zustimmung zu diesen Bedingungen werden keine Protokolle versendet.
+Ein Ausfall kann Downloads, Käufe oder die Lizenzsuche unterbrechen. Sie können lokale Dateien weiterhin nutzen, wenn das NAS erreichbar ist, Ihr Konto gültig ist und die erforderlichen Funktionen verfügbar sind. Das NAS überprüft ein vorhandenes unbefristetes Lizenz-Zertifikat offline.
+
+3. Konto und Passwort
+NAS-Konten werden von der entsprechenden NAS verwaltet. Benutzername, Passwort und persönlicher Bereich gehören zum Kontosystem dieser NAS. Der Administrator kann Konten für andere Benutzer erstellen und den Zugriffsbereich festlegen.
+Bei Vergessen des NAS-Passworts können Sie auf dem Computer, auf dem die NAS installiert ist, FlashNAS unter "Mehr → Einstellungen → Benutzerpasswort zurücksetzen" öffnen, ein Konto auswählen und ein neues Passwort festlegen. Ein altes Passwort ist nicht erforderlich; dies gilt auch für Administratorenkonten. Personen, die die Computer-Oberfläche bedienen können, können diese Zurücksetzung durchführen. Nach der Zurücksetzung muss das Konto neu angemeldet werden.
+Unter Linux können Personen mit entsprechenden Rechten mit sudo flashnas und Option 3 das Passwort eines NAS-Kontos zurücksetzen. Das Linux-Passwort bleibt unverändert.
+Ein Verbindungscode oder Link stellt lediglich Verbindungsdetails bereit. Er kann die Kontenanmeldung nicht ersetzen. Teilen Sie ihn nur mit Personen, denen Sie vertrauen. Ein erneuter Export macht vorhandene Kopien nicht ungültig.
+
+4. Nutzungsregeln
+Sie können FlashNAS verwenden, um auf Geräte und Daten zuzugreifen, die Sie besitzen oder die Ihnen zur Nutzung autorisiert wurden. Bei dem Upload, der Sicherung oder dem Teilen von Dateien Dritter ist eine entsprechende Erlaubnis einzuholen, und die Privatsphäre sowie das geistige Eigentum Dritter ist zu respektieren.
+Es ist nicht gestattet, durch den Dienst unautorisierten Zugriff, Netzwerkbefall, die Verbreitung von Schadsoftware, Betrug oder andere rechtswidrige Aktivitäten zu betreiben. Bei der Bearbeitung von Urheberrechtsverletzungen oder Sicherheitsbeschwerden ergreifen wir nur notwendige Maßnahmen im Rahmen der Berechtigungen und des Rechts; diese Vereinbarung gewährt uns kein Recht, Ihre NAS-Dateien willkürlich anzusehen oder zu löschen.
+
+5. Eigentumsrechte an Dateien und Backup-Dienste
+Die Dateien bleiben Ihr Eigentum oder das Eigentum der ursprünglichen Rechteinhaber. Um Ihre Aktionen abzuschließen, liest die Software die Dateien, überträgt sie und erstellt für die Vorschau und die Suche nach Dateien erforderliche Metadaten sowie temporäre Kopien. Dies gewährt uns nicht das Recht, Ihre Dateien für Werbung, das Training von Modellen oder den Verkauf zu verwenden.
+Der Upload und der Albensicherung speichern den Inhalt auf der von Ihnen ausgewählten NAS-Festplatte. Die Festplatte und das Speichersystem werden vom NAS-Besitzer oder -Administrator verwaltet. FlashNAS bietet Funktionen für die Übertragung und Speicherung von Dateien, stellt jedoch keine Wartung der Festplatten, Wiederherstellung von verlorenen Daten oder Katastrophenwiederherstellungsdienste bereit. Die gesetzliche Haftung für die Software selbst richtet sich weiterhin nach Abschnitt 8.
+
+6. Softwarelizenzen und externe Dienste
+Die FlashNAS-Software und ihre jeweiligen Drittanbieterkomponenten unterliegen den jeweiligen Rechteinhabern und den entsprechenden Lizenzen. Die Nutzung der Software überträgt keine dieser Rechte und schränkt nicht die Rechte ein, die Ihnen durch offene Quellenlizenzen Dritter bereits erteilt wurden.
+Wenn Sie externe Links aktiv öffnen, die System-Teilen-Funktion nutzen oder über den Menüpunkt „Kontakt“ Informationen einreichen, erhalten die gewählten Dienste den entsprechenden Inhalt und verarbeiten diesen nach ihren eigenen Regeln. Wir übernehmen keine Garantien für externe Dienste und entbinden uns dadurch nicht von unserer eigenen rechtlichen Verantwortung.
+Fernzugriff und Synchronisierung können Drittanbieterdienste nutzen. Prüfen Sie deren Bedingungen und Gebühren zuerst. Unterstützte Android-Ordner lassen sich in beide Richtungen mit dem NAS synchronisieren. Auf dem iPhone können Sie Alben sichern. Bei Zwei-Wege-Synchronisierung wirken sich Änderungen und Löschungen auf einer Seite auch auf die andere aus.
+
+7. Lizenzen, Käufe und Updates
+Die Testzeit beginnt automatisch, sobald der persönliche Ordner des ersten Administrators bereit ist. Das NAS speichert Beginn und Ende lokal. Derzeit gelten 30 Tage. Prüfen Sie das Ablaufdatum am NAS. Keine automatische Abbuchung.
+Nach Ablauf der Testphase ist der Schreibzugriff ohne gültige Lizenz eingeschränkt. Vorhandene Dateien können Sie mit Ihren bisherigen Rechten weiterhin ansehen und herunterladen. Ein gültiges Zertifikat lässt sich in der lokalen Verwaltung importieren. Auf dem Smartphone können nur mit diesem NAS verbundene Administratoren Zertifikate importieren. Andere Mitglieder können nur den Lizenzstatus einsehen.
+Nach Verkaufsstart benötigen Sie zum Kauf kein FlashNAS-Cloudkonto. Prüfen Sie vor der Zahlung Preis, Lizenzumfang, Updateanspruch, Lieferung und Erstattung. Creem stellt den Zahlungsbeleg aus. Das Zertifikat für die unbefristete Lizenz erhalten Sie separat. Sichern Sie das Original zur Offline-Prüfung nach einer Neuinstallation oder einem Rechnerwechsel. Mit der Zustimmung zu diesen Bedingungen erteilen Sie keine Einzugsermächtigung und stimmen keiner automatischen Verlängerung zu.
+Jede Dauerlizenz gilt für die erworbene kompatible Version auf jeweils einem NAS. Beenden Sie beim Wechsel die Nutzung dieser Lizenz auf dem bisherigen NAS. Ein Kaufbeleg lässt sich nicht als Zertifikat importieren. Es ist nicht garantiert, dass die Lizenz alle künftigen Versionen abdeckt.
+Fehlt das Zertifikat, funktioniert es oder die Software nicht oder wurde ein Betrag doppelt abgebucht, schreiben Sie von der beim Kauf verwendeten Adresse an die in Abschnitt 10 genannte E-Mail-Adresse. Nennen Sie Bestellnummer und Problem. Nach Prüfung helfen wir bei der Behebung, senden das Original erneut oder veranlassen eine Erstattung über Creem. Können wir nicht liefern, erstatten wir den vollen Betrag. Bestätigte Doppelabbuchungen zahlen wir zurück.
+Bei Erstattungsanträgen oder Streitfällen können wir die betroffene Lieferung vorübergehend aussetzen. Teilerstattungen und Streitfälle prüfen wir für jeden Artikel einzeln. Nach bestätigter vollständiger Erstattung endet die betreffende Lizenz. Stellen Sie ihre Nutzung ein. Wir stellen das Zertifikat nicht mehr aus und bieten weder Download noch erneuten Versand an. Eine gespeicherte Kopie kann die Offline-Prüfung weiterhin bestehen. Wir löschen Ihre Dateien nicht aus der Ferne.
+Updates können Funktionen oder die Kompatibilität beeinflussen. Wir erläutern wesentliche Änderungen und holen, wo gesetzlich erforderlich, eine erneute Einwilligung ein. Ihre gesetzlichen Verbraucherrechte bleiben unberührt.
+
+8. Wartung der Dienste und Haftung
+Wir werden angemessene Maßnahmen ergreifen, um die Software und die dazugehörigen Dienste aufrechtzuerhalten und bekannte Fehler sowie Sicherheitsprobleme zu beheben. Die Software kann ausfallen oder unterbrochen werden; der Betrieb kann sich auch durch Netzwerkprobleme, Dienstleistungen Dritter oder den Zustand der Hardware beeinträchtigen. Bei Problemen werden wir innerhalb unseres eigenen Leistungsumfelds bei der Lösung helfen.
+Jede Partei haftet gemäß den anwendbaren Gesetzen und ihrem eigenen Verschulden. Verpflichtungen, die gesetzlich vorgeschrieben sind, werden durch diese Vereinbarung nicht befreit; Ihre Rechte als Verbraucher, einschließlich Beschwerde- und Rechtsmittelrechten, werden durch diese Vereinbarung nicht eingeschränkt.
+
+9. Was passiert mit den Daten nach der Beendigung der Nutzung
+Das Abmelden, Entfernen einer gespeicherten Verbindung oder Deinstallieren der App schließt Ihr NAS-Konto nicht und löscht keine Dateien vom NAS-Laufwerk.
+Der NAS-Administrator kann bei lokalen Konten und Dateien helfen. Bestellungen, Rückmeldungen und Support-E-Mails werden gesondert verwaltet. Für Anfragen zu diesen Aufzeichnungen kontaktieren Sie uns gemäß Abschnitt 8 der Datenschutzrichtlinie. Das Beenden von Online-Diensten ändert nicht das Eigentum an Ihren Dateien und macht eine bereits erworbene unbefristete Lizenz nicht ungültig.
+
+10. Kontakt und Streitbeilegung
+Fragen, Beschwerden oder Hinweise auf Rechtsverletzungen senden Sie an {{contactEmail}}. Nennen Sie Plattform, Version, Zeitpunkt, Schritte, Meldung und Anliegen. Senden Sie keine Passwörter, Zugangsdaten oder vollständigen Lizenzzertifikate. Bei Rechtsverletzungen fügen Sie bitte einen Nachweis Ihrer Rechte und Angaben zum Auffinden der Inhalte bei.
+Streitigkeiten können zunächst verhandelt werden. Wenn die Verhandlungen keinen Erfolg haben, können Sie weiterhin gemäß den gesetzlichen Bestimmungen Beschwerde einreichen oder eine Anfrage an zuständige Gerichte oder andere Behörden richten. Diese Vereinbarung sieht kein ausschließliches Schiedsverfahren vor. Die Unwirksamkeit einer Bestimmung gemäß den gesetzlichen Bestimmungen beeinträchtigt nicht die Wirksamkeit der anderen wirksamen Bestimmungen.

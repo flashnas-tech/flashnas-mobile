@@ -1,0 +1,18 @@
+{
+  "zh": ["选择已同步的手机文件夹", "已有文件、新增、修改和删除都会经手机同步到所有参与设备。切换账号后，此文件夹仍会同步。"],
+  "zh-Hant": ["選擇已同步的手機資料夾", "現有檔案、新增、修改和刪除都會經手機同步到所有參與裝置。切換帳號後，此資料夾仍會同步。"],
+  "en": ["Choose a synced folder on this phone", "Existing files, additions, edits and deletions sync to all devices through this phone. This folder keeps syncing when you switch accounts."],
+  "de": ["Synchronisierten Handyordner wählen", "Bestehende und neue Dateien, Änderungen und Löschungen werden über dieses Handy mit allen Geräten synchronisiert. Der Ordner bleibt beim Kontowechsel aktiv."],
+  "es": ["Elegir una carpeta sincronizada del teléfono", "Los archivos existentes, nuevos, modificados y eliminados se sincronizan con todos los dispositivos a través del teléfono. La carpeta sigue sincronizándose al cambiar de cuenta."],
+  "fr": ["Choisir un dossier synchronisé du téléphone", "Les fichiers existants, les ajouts, les modifications et les suppressions sont synchronisés sur tous les appareils via ce téléphone, même après un changement de compte."],
+  "it": ["Scegli una cartella sincronizzata del telefono", "File esistenti, aggiunte, modifiche ed eliminazioni vengono sincronizzati su tutti i dispositivi tramite questo telefono, anche quando cambi account."],
+  "ja": ["スマホの同期済みフォルダを選択", "既存のファイル、追加、変更、削除がこのスマホを介してすべての参加端末に同期されます。アカウントを切り替えても同期は続きます。"],
+  "ko": ["휴대폰에서 동기화 중인 폴더 선택", "기존 파일과 추가, 수정, 삭제 내역이 이 휴대폰을 통해 모든 참여 기기에 동기화됩니다. 계정을 전환해도 이 폴더는 계속 동기화됩니다."],
+  "pt-BR": ["Escolher uma pasta sincronizada do celular", "Arquivos existentes, inclusões, alterações e exclusões são sincronizados com todos os dispositivos por este celular, mesmo ao trocar de conta."],
+  "ru": ["Выбрать синхронизируемую папку телефона", "Существующие файлы, добавления, изменения и удаления синхронизируются со всеми устройствами через телефон, даже при смене аккаунта."],
+  "nl": ["Kies een gesynchroniseerde telefoonmap", "Bestaande en nieuwe bestanden, wijzigingen en verwijderingen worden via deze telefoon met alle apparaten gesynchroniseerd, ook als je van account wisselt."],
+  "pl": ["Wybierz synchronizowany folder telefonu", "Istniejące i nowe pliki, zmiany oraz usunięcia są synchronizowane przez telefon ze wszystkimi urządzeniami, nawet po zmianie konta."],
+  "sv": ["Välj en synkroniserad mapp på telefonen", "Befintliga filer, tillägg, ändringar och raderingar synkroniseras via telefonen till alla enheter, även när du byter konto."],
+  "tr": ["Telefonda eşitlenen bir klasör seçin", "Mevcut dosyalar, eklemeler, değişiklikler ve silmeler bu telefon üzerinden tüm cihazlara eşitlenir. Hesap değiştirseniz de klasör eşitlenmeye devam eder."],
+  "uk": ["Вибрати синхронізовану папку телефона", "Наявні файли, додавання, зміни й видалення синхронізуються через телефон з усіма пристроями навіть після зміни облікового запису."]
+}

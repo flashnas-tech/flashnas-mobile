@@ -1,0 +1,65 @@
+FlashNAS Gizlilik Politikası
+Revizyon Tarihi: 19 Aralık 2026
+Sürüm: 20261219-1
+İletişim E-postası: {{contactEmail}}
+
+Bu politika, FlashNAS'ın hangi işlemlerde hangi Bilgileri işlediğini, hangi amaçlarla işlediğini ve bu Bilgileri nasıl sorgulayabileceğinizi veya silebileceğinizi açıklar.
+
+1. Bu politikanın kapsamı
+Bu politika, FlashNAS mobil uygulamasını ve özellik sayfalarını kapsar. Bağlanmayı seçtiğiniz bilgisayar veya cihaz sizin NAS'ınızdır. Bu politika, telefonunuzda, NAS'ınızda ve çevrimiçi hizmetler tarafından işlenen bilgileri ayırt eder. Masaüstü yazılımının kendi gizlilik politikası vardır.
+
+2. Mobil Cihaz ve NAS Hakkında Bilgiler
+Giriş: Mobil cihaz, seçtiğiniz NAS'a giriş için gerekli bilgileri gönderir. NAS; kullanıcı kimliğini, kullanıcı adını, takma adı, şifre doğrulaması için kullanılan bilgileri ve izinleri saklar; mobil cihaz ise girişin sürdürülmesi, sonraki girişler, hesap geçişleri ve bağlantıların yeniden kurulması için gerekli olan bağlı cihazları, hesap ilişkilerini, kimlik bilgilerini ve tercihleri saklar.
+Dosyalar ve Fotoğraflar: Göz atma, yükleme, indirme veya yedekleme sırasında dosya içeriği mobil cihaz ile NAS arasında aktarılır; dosya adları, konumları, boyutları, zaman damgaları ve albüm sahipliği gibi bilgiler işlenir. Orijinal fotoğraflar zaten konum bilgisi içerebilir ve orijinal dosyaların yedeklenmesi sırasında bu bilgiler de saklanabilir.
+Göz Atma ve Görevler: İçeriği görüntülemek, dosyaları bulmak ve aktarımları sürdürmek için mobil cihaz ve NAS; dosya dizini kayıtlarını, küçük resim önizlemelerini, geçici kopyaları ve görev kayıtlarını saklar.
+Fotoğraf ve dosya yedekleri, seçtiğiniz NAS'ta kalır. FlashNAS çevrimiçi hizmetleri fotoğraf kütüphanenizi barındırmaz. 5. bölüm, göndermeyi seçtiğiniz ekleri kapsar.
+Uygulama, bir bağlantı kodunu veya bağlantıyı yerel olarak okur. Bu, cihaz adını, kalıcı bir tanımlayıcıyı, adresleri ve özel Tailcat bağlantı ayrıntılarını içerebilir. Bağlantı kurulduktan sonra, uygulama NAS kimliğini doğrular ve adresleri doğrudan o NAS'tan günceller. Telefonunuz, sonraki kullanım için bağlantı ayrıntılarını kaydeder. Yalnızca güvendiğiniz kişilerle paylaşın. Tekrar dışa aktarmak, eski kopyaları iptal etmez.
+
+3. İndirmeler, satın almalar ve lisans sorgulama
+Belge, sürüm bilgisi, yazılım veya bileşen alırken kaynak (örneğin Cloudflare) IP adresinizi, zamanı, istenen kaynağı ve gerekli hata bilgilerini alabilir. Platform ve sürüm uygun dosyayı seçmek için kullanılır. FlashNAS Cloud kendi herkese açık erişim noktasında başlatılan kurulum paketi indirmelerini sayar. Bu sayı kurulum veya kişi sayısını göstermez.
+Yeni sürümler Cloud hizmetine cihaz kaydetmez, düzenli durum sinyali göndermez veya NAS adresini otomatik bildirmez. Bazı eski sürümler güncelleme denetiminden veya geri bildirimden önce isteği doğrulamak için kurulum kimliğini gönderir. Uyumluluk hizmeti bununla cihaz profili oluşturmaz.
+Genel satış henüz başlamadı. Satış açıldığında ödeme ve makbuz işlemlerini Creem yürütecek. Sipariş kontrolü, sertifika teslimi ve yeniden gönderimi, lisans sorgulama, iade ve uyuşmazlıklar için gerektiğinde satın alma e-postasını, sipariş numarasını, işlem durumunu ve ilgili sertifika kaydını işleriz. FlashNAS bulut hesabı gerekmez. NAS cihazı Cloud hizmetine kaydetmeden sertifikayı çevrimdışı doğrular. Satın alma veya kurtarma için e-posta kodu istediğinizde, kodun ya da sertifikanın yeniden gönderilmesini talep ettiğinizde Cloudflare Turnstile otomatik istekleri önlemek için tarayıcı ve ağ sinyallerini inceler. Siteyi gezmek, sipariş sorgulamak, sertifikayı indirmek ve ödeme sonrası ilk otomatik gönderim bu denetimi tetiklemez. Resend alıcı adresini, kodu veya ekli sertifikayı ve teslimat durumunu işler. İlk yöneticinin kişisel klasörü hazır olduğunda deneme otomatik başlar. NAS tarihleri yerel olarak kaydeder. Süre şu anda 30 gündür. Bitiş saatini NAS üzerinden kontrol edin. Otomatik ücret alınmaz.
+
+4. Sistem hangi izinleri gerektirir?
+Fotoğraflar ve Videolar: Seçme, görüntüleme ve yedekleme amacıyla erişim verdiğiniz içeriği okur. Yalnızca kısmi fotoğraflara izin verirseniz, Uygulama yalnızca sistem tarafından izin verilen fotoğraflara erişebilir.
+Fotoğraflardaki Konum: Fotoğraflarda zaten bulunan konum bilgisini korumak için tam orijinal fotoğrafları okurken Android, orijinal medya konum izinlerini isteyebilir; bu, telefonunuzun mevcut konumunu sürekli olarak kaydetmek için değildir.
+Kamera NAS bağlantı kodunu telefonda yerel olarak tarar. Kamera görüntüleri buluta yüklenmez.
+Yerel Ağ ve Ağ Durumu: NAS'ı keşfetmek ve bağlanmak, ayrıca şu anda Wi-Fi veya Hücresel ağda olup olmadığınızı belirlemek için kullanılır. Bazı Android sistemleri, Wi-Fi adlarını okumak için konum izinleri ve etkin konum hizmetleri gerektirir; bu, ağı belirlemek içindir, sürekli konum takibi için değildir.
+Dosyalar: Telefon sistemi aracılığıyla yüklenecek dosyaları seçmek veya indirilen dosyaları kaydetmek için kullanılır.
+Bildirimler: Yükleme, indirme ve yedekleme ilerlemesini görüntüler.
+Yapıştırmayı seçtiğinizde uygulama bağlantı linki veya harici uzaktan erişim hizmetinin yetkilendirme kodu gibi ilgili metni okur. Panoyu arka planda sürekli okumaz.
+İzinleri telefonunuzun ayarlarından yönetebilirsiniz. Bir izni kapatmak ilgili özelliği etkiler. NAS’a önceden yedeklediğiniz dosyalar korunur.
+
+5. Tanılama ve geri bildirim
+Sorun bildirdiğinizde FlashNAS Cloud ve destek ekibimiz açıklamayı, zamanı, platformu, sürümü, gönderim ve kurulum kimliklerini, varsa ilgili NAS kimliğini işler. Bu bilgiler sorunu incelemek, ilgili bildirimleri eşleştirmek ve durumu göstermek için kullanılır. Günlük eklemeseniz bile bu temel bilgiler gönderilir.
+Telefon günlükleri ve çökme kayıtları ile NAS tanılama günlüklerini ayrı ayrı seçebilirsiniz. Bağlı bir yönetici aynı sorun için NAS’ın kendi tanılama verilerini göndermesini isteyebilir. NAS, kuyruğundaki bildirimleri arka planda göndermeye devam edebilir. Sorun bildirimi, otomatik raporlamayı veya bulut üzerinden cihaz keşfini etkinleştirmez.
+Varsayılan olarak günlükler eklenmez. Bir ek gönderirseniz hizmet, dosya bütünlüğünü doğrulamak ve sorunu incelemek için dosyanın adını, boyutunu, sağlama toplamını ve içeriğini de işler.
+Yerel işlem ve hata günlükleri; sürümleri, cihaz tanımlayıcılarını, zamanları, ağ adreslerini, dosya yollarını, aktarım sonuçlarını ve çökme ayrıntılarını içerebilir. Dışa aktarma yalnızca yerel bir dosya oluşturur. İnceleyin ve önce hassas verileri kaldırın. Parolaları, bağlantı kodlarını, tam sertifikaları veya ilgisiz kişisel dosyaları göndermeyin.
+Destek ekibine e-posta gönderirseniz, e-posta hizmetiniz, alıcı hizmetimiz ve destek personelimiz yanıt vermek ve sorun gidermek için gönderici adresinizi, mesajınızı ve seçtiğiniz ekleri işler. Sistem paylaşımını kullanırsanız, seçtiğiniz uygulama paylaşılan içeriği de alır.
+
+6. Bileşenler ve Harici Hizmetler
+QR Kod Tara: Android, yerel QR kod taramasını işlemek için ZXing ve CameraX kullanır.
+Yerel Kayıtlar ve Arka Plan Görevleri: Room, DataStore ve SQLite yerel kayıtları saklar; WorkManager Android arka plan görevlerini planlar.
+Oynatma ve Özellik Sayfaları: İçerik oynatma ve mini program sayfalarını görüntüleme için Media3 ve WebView/WKWebView kullanılır.
+Ağ ve Sıkıştırılmış Dosyalar: Ktor ve platform ağ bileşenleri, seçilen NAS'a, FlashNAS Cloud'a veya kullanılan içerik adresine istek gönderir; ZIPFoundation, iOS'taki sıkıştırılmış dosyaları işler.
+Bu bileşenler, yukarıda açıklanan işlevleri gerçekleştirmek için kullanılır. Şu anda reklam veya kişisel kullanım alışkanlığı analizi ile entegre değildirler. Sistem paylaşımı, harici bağlantılar veya “Bize ulaşın” seçeneğini aktif olarak kullandığınızda, ilgili alıcı, gönderdiğiniz bilgileri kendi kurallarına göre işleyecektir.
+Uzaktan erişimi veya senkronizasyonu etkinleştirirseniz, üçüncü taraf keşif veya yönlendirme hizmetleri ağ adreslerini, cihaz tanımlayıcılarını ve bağlantı verilerini işleyebilir ve trafiği yönlendirebilir. Desteklenen Android klasörleri NAS ile çift yönlü eşitlenir. iPhone’da albümleri yedekleyebilirsiniz. İki yönlü senkronizasyon, değişiklikleri ve silme işlemlerini diğer cihaza iletir.
+
+7. Bilgilerin Saklanması ve Korunması
+NAS dosyaları, seçtiğiniz bilgisayarın sabit diskine kaydedilir. İndirilen dosyalar, telefonunuzda veya bilgisayarınızda seçtiğiniz konuma kaydedilir. Hem telefon hem de NAS, bu işlevler için gerekli olan giriş, görev, gezinme ve işlem kayıtlarını da, ilgili işlevlere ve temizlik ayarlarına göre saklar.
+Destek talebi kapandığında Cloud genellikle telefon ve NAS eklerini siler. Metni, yanıtları, ilişkili kimlikleri ve işlem geçmişini gerektiği sürece saklarız. Yerel kaydı kaldırmak iletilen içeriği geri çekmez ve NAS tarafından kabul edilen işleri iptal etmez. Destek e-postaları ve dışa aktarılan kopyalar ayrı yönetilir.
+Hizmetler, talepleri işlemek, siparişleri yerine getirmek, destek sağlamak veya yasalara uymak için gerekli olan bilgileri gerektiği kadar uzun süre saklar. Bilgiler yalnızca işleme amacı için artık gerekli olmadığında ve saklamaya devam etme yönünde yasal bir yükümlülük bulunmadığında silinir veya anonim hâle getirilir. Ödeme ve e-posta sağlayıcıları, aldıkları bilgileri kendi gizlilik politikalarına göre işler.
+Bilgileri erişim kontrolü, kimlik bilgisi koruması ve günlük filtreleme gibi önlemlerle koruyoruz. Public Cloud erişimi, şifreli iletim için HTTPS kullanır; NAS bağlantılarının şifreli olup olmadığı, kullandığınız bağlantı yöntemine ve yapılandırmaya bağlıdır. Bir güvenlik olayı yaşanması durumunda, yasal gerekliliklere uygun olarak gerekli önlemleri alacak ve etkilenen kullanıcıları bilgilendireceğiz.
+
+8. Bilgileri sorgulama, düzeltme veya silme
+Telefon ayarlarınızda izinleri düzenleyin ve Ben → Ayarlar bölümünden ağ onayını yönetin. Onayı geri çekmek, ilgili yeni talepleri ve arka plan görevlerini durdurur. Zaten gönderilmiş olan talepler yine de tamamlanabilir. Bir bağlantıyı kaldırmak veya uygulamayı kaldırmak, NAS hesaplarını veya dosyaları silmez. Bu veriler için NAS yöneticisiyle iletişime geçin.
+İşlediğimiz bilgilere erişmek, kopyalamak, düzeltmek veya silmek için {{contactEmail}} adresine e-posta gönderin ve kayıtları ile talebinizi belirtin. Mülkiyeti doğrulamak için yalnızca gerekli olanı doğrularız, asla şifre veya token istemeyiz ve geçerli yasal süre içinde yanıt veririz. Herhangi bir reddi veya verileri saklama yasal yükümlülüğünü açıklarız. Bir düzenleyici kuruma şikayette bulunabilir veya diğer yasal yollara başvurabilirsiniz.
+
+9. Küçükler Hakkında Bilgi
+Hizmetlerimizi kullanmadan ve kişisel bilgilerinizi vermeden önce, küçüklerin bu politikayı vasileri rehberliğinde okumaları ve yürürlükteki yasanın gerektirdiği şekilde vasi onayını almaları gerekir.
+Vasiler, küçüklerin bilgilerinin uygun yetkilendirme olmadan işlendiğini tespit ederlerse {{contactEmail}} adresiyle iletişime geçebilirler. Durumu doğrulayacak ve ilgili bilgileri yasaya uygun olarak işleme alacak veya sileceğiz.
+
+10. Politika Güncellemeleri ve İletişim
+Bilgi kategorileri, amaçları, alıcıları veya haklarınız konusunda önemli değişiklikler olduğunda, bu politikayı güncelleyecek ve uygun bildirimler sağlayacağız; yasa gereği yeniden onay gerekiyorsa, bunu ayrıca talep edeceğiz ve okuma, sessiz kalma veya dil değiştirme onay olarak kabul edilmeyecektir.
+Uygulama yeniden başlatıldığında, önce koşulların ve gizlilik politikasının yayınlanmış sürümünü ağ üzerinden kontrol edecektir; yeni bir sürüm varsa, tam metin, tekrar onaylayıp onaylamayacağınızı seçmeniz için görüntülenecektir. Bu sorgu, NAS giriş kimlik bilgilerini veya cihaz kimliklerini taşımaz, ancak ağ hizmeti kaynak IP'sini ve gerekli istek bilgilerini alacaktır. Cloud geçici olarak kullanılamadığında, yerel olarak kaydedilen onay geçerliliğini korur.
+Sorular, şikayetler veya bilgi işleme talepleri için lütfen {{contactEmail}} adresiyle iletişime geçin.

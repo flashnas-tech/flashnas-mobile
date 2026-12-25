@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "defaultLanguage": "en",
+  "labels": {
+    "en": {
+      "title": "Contact us",
+      "copyEmail": "Copy email",
+      "copied": "Copied",
+      "copyFailed": "Copy failed. Select and copy the text."
+    },
+    "zh-Hans": {
+      "title": "联系我们",
+      "copyEmail": "复制邮箱",
+      "copied": "已复制",
+      "copyFailed": "复制失败，请选择文字后复制。"
+    },
+    "zh-Hant": {
+      "title": "聯絡我們",
+      "copyEmail": "複製電郵",
+      "copied": "已複製",
+      "copyFailed": "複製失敗，請選取文字後複製。"
+    },
+    "de": {
+      "title": "Kontakt",
+      "copyEmail": "E-Mail kopieren",
+      "copied": "Kopiert",
+      "copyFailed": "Kopieren fehlgeschlagen. Bitte den Text markieren und kopieren."
+    },
+    "fr": {
+      "title": "Nous contacter",
+      "copyEmail": "Copier l’adresse e-mail",
+      "copied": "Copié",
+      "copyFailed": "Échec de la copie. Sélectionnez et copiez le texte."
+    },
+    "es": {
+      "title": "Contáctanos",
+      "copyEmail": "Copiar correo",
+      "copied": "Copiado",
+      "copyFailed": "No se pudo copiar. Selecciona y copia el texto."
+    },
+    "pt-BR": {
+      "title": "Fale conosco",
+      "copyEmail": "Copiar e-mail",
+      "copied": "Copiado",
+      "copyFailed": "Não foi possível copiar. Selecione e copie o texto."
+    },
+    "it": {
+      "title": "Contattaci",
+      "copyEmail": "Copia e-mail",
+      "copied": "Copiato",
+      "copyFailed": "Copia non riuscita. Seleziona e copia il testo."
+    },
+    "ru": {
+      "title": "Связаться с нами",
+      "copyEmail": "Копировать почту",
+      "copied": "Скопировано",
+      "copyFailed": "Не удалось скопировать. Выделите и скопируйте текст."
+    },
+    "ja": {
+      "title": "お問い合わせ",
+      "copyEmail": "メールアドレスをコピー",
+      "copied": "コピーしました",
+      "copyFailed": "コピーできませんでした。テキストを選択してコピーしてください。"
+    },
+    "ko": {
+      "title": "문의하기",
+      "copyEmail": "이메일 복사",
+      "copied": "복사됨",
+      "copyFailed": "복사하지 못했습니다. 텍스트를 선택하여 복사해 주세요."
+    },
+    "nl": {
+      "title": "Contact opnemen",
+      "copyEmail": "E-mailadres kopiëren",
+      "copied": "Gekopieerd",
+      "copyFailed": "Kopiëren mislukt. Selecteer en kopieer de tekst."
+    },
+    "pl": {
+      "title": "Skontaktuj się z nami",
+      "copyEmail": "Kopiuj adres e-mail",
+      "copied": "Skopiowano",
+      "copyFailed": "Kopiowanie nie powiodło się. Zaznacz tekst i skopiuj go."
+    },
+    "sv": {
+      "title": "Kontakta oss",
+      "copyEmail": "Kopiera e-postadress",
+      "copied": "Kopierad",
+      "copyFailed": "Det gick inte att kopiera. Markera och kopiera texten."
+    },
+    "tr": {
+      "title": "Bize ulaşın",
+      "copyEmail": "E-posta adresini kopyala",
+      "copied": "Kopyalandı",
+      "copyFailed": "Kopyalanamadı. Metni seçip kopyalayın."
+    },
+    "uk": {
+      "title": "Зв’язатися з нами",
+      "copyEmail": "Скопіювати адресу електронної пошти",
+      "copied": "Скопійовано",
+      "copyFailed": "Не вдалося скопіювати. Виділіть і скопіюйте текст."
+    }
+  },
+  "channels": [
+    {
+      "id": "email",
+      "type": "email",
+      "purpose": "support",
+      "address": "support@flashnas.tech",
+      "text": {
+        "en": {
+          "title": "Email support",
+          "instructions": "Contact us by email for help or suggestions."
+        },
+        "zh-Hans": {
+          "title": "邮件联系",
+          "instructions": "如需帮助或提出建议，可通过邮件联系我们。"
+        },
+        "zh-Hant": {
+          "title": "電郵聯絡",
+          "instructions": "如需協助或提出建議，可透過電郵聯絡我們。"
+        },
+        "de": {
+          "title": "Kontakt per E-Mail",
+          "instructions": "Schreiben Sie uns bei Fragen oder Anregungen eine E-Mail."
+        },
+        "fr": {
+          "title": "Contact par e-mail",
+          "instructions": "Contactez-nous par e-mail pour toute question ou suggestion."
+        },
+        "es": {
+          "title": "Contacto por correo",
+          "instructions": "Escríbenos por correo si necesitas ayuda o tienes sugerencias."
+        },
+        "pt-BR": {
+          "title": "Contato por e-mail",
+          "instructions": "Envie um e-mail para obter ajuda ou compartilhar sugestões."
+        },
+        "it": {
+          "title": "Contatto e-mail",
+          "instructions": "Scrivici per ricevere assistenza o inviare suggerimenti."
+        },
+        "ru": {
+          "title": "Связаться по почте",
+          "instructions": "Напишите нам, если нужна помощь или есть предложения."
+        },
+        "ja": {
+          "title": "メールで問い合わせ",
+          "instructions": "ご質問やご提案はメールでお寄せください。"
+        },
+        "ko": {
+          "title": "이메일 문의",
+          "instructions": "도움이 필요하거나 제안이 있으면 이메일로 연락해 주세요."
+        },
+        "nl": {
+          "title": "E-mail sturen",
+          "instructions": "Stuur ons een e-mail als u hulp nodig hebt of een suggestie wilt doen."
+        },
+        "pl": {
+          "title": "Napisz do nas",
+          "instructions": "Jeśli potrzebujesz pomocy lub masz sugestie, napisz do nas e-mail."
+        },
+        "sv": {
+          "title": "Skicka e-post",
+          "instructions": "Mejla oss om du behöver hjälp eller vill lämna förslag."
+        },
+        "tr": {
+          "title": "E-posta gönderin",
+          "instructions": "Yardım almak veya önerilerinizi iletmek için bize e-posta gönderin."
+        },
+        "uk": {
+          "title": "Написати нам",
+          "instructions": "Якщо вам потрібна допомога або ви маєте пропозиції, напишіть нам електронного листа."
+        }
+      }
+    }
+  ]
+}

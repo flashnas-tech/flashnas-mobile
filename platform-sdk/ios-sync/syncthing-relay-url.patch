@@ -1,0 +1,15 @@
+--- a/lib/relay/client/dynamic.go
++++ b/lib/relay/client/dynamic.go
+@@ -119,7 +119,11 @@
+ }
+ 
+ func (c *dynamicClient) String() string {
+-	return fmt.Sprintf("DynamicClient:%p:%s@%s", c, c.URI(), c.pooladdr)
++	uri := "<nil>"
++	if current := c.URI(); current != nil {
++		uri = current.String()
++	}
++	return fmt.Sprintf("DynamicClient:%p:%s@%s", c, uri, c.pooladdr)
+ }
+ 
+ func (c *dynamicClient) URI() *url.URL {

@@ -1,0 +1,29 @@
+{
+  "approvedLocales": [
+    "zh-Hans",
+    "zh-Hant",
+    "en",
+    "de",
+    "fr",
+    "es",
+    "pt-BR",
+    "it",
+    "ru",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "sv",
+    "tr",
+    "uk"
+  ],
+  "mode": "bundled",
+  "version": "20261219-1",
+  "operatorName": "FlashNAS",
+  "contactEmail": "support@flashnas.tech",
+  "privacyUrl": "bundled://flashnas/20261219-1/privacy",
+  "termsUrl": "bundled://flashnas/20261219-1/terms",
+  "separateAudiences": true,
+  "clientManifestUrl": "",
+  "checkTimeoutMs": 3000
+}

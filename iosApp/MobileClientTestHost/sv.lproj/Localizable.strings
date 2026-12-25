@@ -1,0 +1,1170 @@
+"host.title" = "iOS-klienttest";
+"host.scope" = "Native SwiftUI + KMP / SKIE genomförbarhet: album, QR, inloggning, fjärrfiler, bilder, uppspelning och mDNS.";
+"host.status" = "Status";
+"section.shared" = "Delat tillstånd och avbrytning";
+"shared.phase" = "Fas";
+"shared.revision" = "Revision";
+"shared.onboarding" = "Onboarding slutförd (sparad)";
+"shared.probe" = "Starta 10-sekunders avbrytningsprobe";
+"action.cancel" = "Avbryt";
+"section.photos" = "Fotobibliotek";
+"photos.access" = "Åtkomst";
+"photos.authorize" = "Begär fotoåtkomst";
+"photos.manage_limited" = "Ändra valda foton";
+"photos.settings" = "Öppna appinställningar";
+"photos.scan" = "Skanna synlig biblioteksmetadata";
+"photos.images" = "Bilder";
+"photos.videos" = "Videor";
+"photos.albums" = "Album";
+"photos.export_report" = "Exportera inventeringsrapport";
+"photos.report_note" = "Rapporter inkluderar tillgångsidentifierare och datum, inte fotobytes. Begränsad åtkomst räknar endast synliga tillgångar; album överlappar. Ett ändrat bibliotek kräver en ny skanning.";
+"section.media" = "Lokala medier och filer";
+"media.pick_photo" = "Välj foto eller video";
+"media.pick_file" = "Välj fil";
+"media.export" = "Dela eller spara vald fil";
+"media.note" = "Valda filer kopieras med en gräns på 2 GiB. Bilder får en begränsad förhandsvisning; ljud/video som stöds använder den inbyggda spelaren. Tillfälliga val kan tas bort av iOS.";
+"section.storage" = "Lagring och diagnostik";
+"storage.export_logs" = "Exportera körningsloggar";
+"storage.clear_cache" = "Rensa testvärdcache";
+"storage.confirm_clear" = "Rensa endast ombyggbar testvärdcache?";
+"storage.note" = "Cache-rengöring bevarar inställningar, rapporter och tillfälliga valda filer. Inloggningsuppgifter lagras i minnet; ingen Keychain-lagring.";
+"section.pending" = "Senare validering";
+"pending.description" = "Fortfarande väntande: flerkontohantering, överföringsuppgifter och säkerhetskopiering, aviseringar, fångst/inspelning, parade Live Photos och bakgrundsschemaläggning. Kameraskanning, nätverksövergångar och låsskärmsbeteende kräver en iPhone.";
+"phase.idle" = "Inaktiv";
+"phase.ready" = "Redo";
+"phase.waiting" = "Väntar (10 sekunder)";
+"phase.completed" = "Klart";
+"phase.cancelled" = "Avbruten";
+"phase.failed" = "Misslyckades";
+"access.not_determined" = "Inte begärd";
+"access.full" = "Fullständig åtkomst";
+"access.limited" = "Endast valda foton";
+"access.denied" = "Nekad";
+"access.restricted" = "Begränsad av systemet";
+"status.idle" = "Redo att initiera";
+"status.scanning" = "Skannar…";
+"status.completed" = "Skanning slutförd";
+"status.imported" = "Fil importerad";
+"status.cache_cleared" = "Cache rensad";
+"error.storage_unavailable" = "Lagring otillgänglig";
+"error.storage_write_failed" = "Kunde inte skriva till lagring";
+"error.permission_denied" = "Behörighet krävs";
+"error.library_changed" = "Bibliotek eller åtkomst ändrad; skanna igen";
+"error.operation_cancelled" = "Åtgärd avbruten";
+"error.media_unavailable" = "Fil eller media otillgänglig";
+"error.file_too_large" = "Fil överskrider testvärdgränsen på 2 GiB";
+"error.operation_failed" = "Åtgärd misslyckades; försök igen eller inspektera loggar";
+"section.network" = "Nätverk och mDNS-upptäckt";
+"section.remote" = "Molnåtkomst, inloggning och fjärrfiler";
+"section.remote_files" = "Fjärrfiler";
+"section.remote_albums" = "Fjärralbum";
+"section.remote_preview" = "Fjärrförhandsvisning och uppspelning";
+"section.local_albums" = "Enhetens album";
+"remote.instructions" = "Skanna eller lös ett åtkomstnamn/kod, eller välj mDNS / en direktadress. Välj en slutpunkt, logga sedan in. Sessioner lagras i minnet.";
+"remote.access_name" = "Åtkomstnamn";
+"remote.access_code" = "Åtkomstkod";
+"remote.resolve" = "Lös åtkomstnamn via tillverkarens molntjänst";
+"remote.direct_url" = "Direktadress (http://LAN-IP:port)";
+"remote.use_direct" = "Använd direktadress";
+"remote.endpoint" = "Tjänstens slutpunkt";
+"remote.choose" = "Välj en slutpunkt";
+"remote.user" = "Användarnamn";
+"remote.password" = "Lösenord";
+"remote.login" = "Verifiera tjänstens identitet och logga in";
+"remote.logout" = "Logga ut";
+"remote.path" = "Fjärrkatalog / exakt filsökväg";
+"remote.list" = "Lista fjärrfiler och metadata";
+"remote.parent" = "Överordnad katalog";
+"remote.more" = "Ladda nästa sida";
+"remote.empty" = "Listan är tom";
+"remote.albums" = "Lista fjärralbum";
+"remote.all_media" = "Alla foton och videor";
+"remote.stat" = "Fråga efter den angivna fjärrsökvägen";
+"remote.thumbnail" = "Läs fjärrminiatyr";
+"remote.original" = "Läs fjärroriginalbild";
+"remote.play" = "Spela upp fjärrmedia";
+"remote.stop" = "Stoppa uppspelning";
+"remote.select_file" = "Välj en fil från fil- eller albumlistan ovan.";
+"remote.media_note" = "Använd inbyggda uppspelningskontroller för att spola. Kräver att servern stöder Range och ett systemstött codec; ingen omkodning av spellistor. Originalbilder förhandsvisas med upp till 4096 pixlar.";
+"remote.idle" = "Välj en tjänst och logga in";
+"remote.working" = "Arbetar…";
+"remote.completed" = "Begäran slutförd";
+"remote.candidate_selected" = "Slutpunkt vald; logga in för att fortsätta";
+"remote.signed_out" = "Utloggad";
+"qr.scan" = "Skanna med kamera";
+"qr.image" = "Välj QR-bild";
+"qr.content" = "Klistra in QR-länk";
+"qr.parse" = "Analysera länk till formulär";
+"qr.ready" = "QR-uppgifter ifyllda; lös eller välj en adress och logga in";
+"library.albums" = "Lista enhetens album";
+"library.all" = "Alla synliga foton och videor";
+"library.note" = "100 objekt per sida, inom beviljad åtkomst. Om du väljer ett foto eller en video kan iCloud-innehåll laddas ner. Ladda om efter ändringar i biblioteket.";
+"discovery.start" = "Starta mDNS-upptäckt";
+"discovery.stop" = "Stoppa upptäckt";
+"discovery.idle" = "Upptäckt har inte startats";
+"discovery.searching" = "Upptäcker LAN-enheter…";
+"discovery.empty" = "Inga enheter hittades; försök igen eller ange en direktadress";
+"discovery.stopped" = "Upptäckt stoppad; välj en enhet ovan";
+"discovery.note" = "Sökningen pågår i upp till 30 sekunder. Tillåt åtkomst till lokalt nätverk och använd samma LAN som servern. Att välja ett resultat loggar inte in automatiskt.";
+"network.unknown" = "Nätverksstatus okänd";
+"network.offline" = "Systemet rapporterar att nätverket inte är tillgängligt";
+"network.wifi" = "Aktuellt nätverk: Wi-Fi";
+"network.cellular" = "Aktuellt nätverk: mobilnät";
+"network.available" = "Nätverk tillgängligt (tjänstens nåbarhet har ännu inte verifierats)";
+"error.brand_missing" = "Tillverkarens konfiguration saknas eller stämmer inte; kontrollera byggutdata";
+"error.missing_access" = "Ange ett åtkomstnamn";
+"error.invalid_response" = "Tjänstens svar matchar inte det förväntade protokollet";
+"error.access_lookup_failed" = "Kunde inte hitta en anslutning för det här tjänstenamnet. Kontrollera namnet eller skanna NAS:ens QR-kod.";
+"error.no_candidates" = "Ingen slutpunkt vald; lös åtkomstnamn eller använd en direktadress";
+"error.missing_credentials" = "Ange ett användarnamn och lösenord";
+"error.identity_mismatch" = "Enhetens identitet stämmer inte; inloggning stoppad";
+"error.unauthenticated" = "Autentisering misslyckades. Logga in igen; sparade innehåll har behållits.";
+"error.http_failed" = "HTTP-begäran misslyckades; statuskod visas nedan";
+"error.response_too_large" = "Svaret överskrider testvärddens läsgräns";
+"error.invalid_path" = "Ogiltig sökväg; använd en logisk sökväg under /spaces/{spaceId}/files/";
+"error.rpc_failed" = "Tjänsten returnerade ett fel; koden visas nedan";
+"error.invalid_address" = "Ogiltig adress: använd ett HTTPS- eller LAN HTTP-ursprung utan sökväg eller fråga";
+"error.invalid_qr" = "Ingen giltig inloggnings-QR-kod eller länk hittades";
+"error.unsupported_qr" = "Denna QR-kod är inte en inloggnings-/inbjudningslänk; aktivering är inte ansluten";
+"error.camera_unavailable" = "Kameran är inte tillgänglig. Välj en bild med en QR-kod eller klistra in en anslutningslänk.";
+"error.camera_stopped" = "Kameran är pausad. Skanna igen.";
+"error.discovery_failed" = "mDNS-upptäckt misslyckades; kontrollera behörighet för lokalt nätverk och anslutning";
+"error.playback_failed" = "Uppspelning misslyckades; kontrollera autentisering, stöd för Range och mediacodec";
+"error.range_unsupported" = "Servern stöder inte de nödvändiga Range-läsningarna";
+"error.network_failed" = "Kan inte ansluta. Kontrollera nätverket och adressen. För lokal anslutning, tillåt behörighet för lokalt nätverk i Inställningar.";
+"remote.media_path" = "Sökväg för fjärrmediaåtkomst";
+"remote.media_path_note" = "Klistra in samma /spaces/{spaceId}/files/ mediasökväg som används på Android för att läsa en bild eller spela upp media. Att välja en fil nedan fyller också i detta fält.";
+"remote.connection_options" = "Kameraskanning, QR-bild, inklistrad länk och direktadress";
+"media.thumbnail" = "Visa vald bild";
+"media.play" = "Spela upp vald lokal media";
+"media.pause" = "Pausa uppspelning";
+"media.resume" = "Återuppta uppspelning";
+"media.seek" = "Spola framåt 10 sekunder";
+"action.close" = "Stäng";
+"remote.layout" = "Filvisningsläge";
+"remote.layout_list" = "Lista";
+"remote.layout_grid" = "Ikoner";
+"remote.folder" = "Mapp";
+"remote.video" = "Video";
+"remote.open_folder" = "Öppna mapp";
+"remote.select_media" = "Öppna bild eller spela upp media; visa detaljer för andra filer";
+"remote.thumbnail_unavailable" = "Miniatyrbild ej tillgänglig; filen kan fortfarande väljas";
+
+"tab.files" = "Filer";
+"tab.albums" = "Album";
+"tab.transfers" = "Överföringar";
+"tab.backup" = "Säkerhetskopiering";
+"tab.account" = "Konto";
+"account.signed_out" = "Inte inloggad";
+"account.connect" = "Skanna / Anslut till server";
+"account.refresh_entitlement" = "Uppdatera aktivering och provperiod";
+"account.open_offline" = "Öppna det här kontot offline";
+"account.notifications" = "Aktivera anslutnings- och aktivitetsaviseringar";
+"account.advanced" = "Avancerad diagnostik";
+"account.pending_note" = "Aktiverings-/provstatus och aktivitetsaviseringar är inte anslutna ännu. Offline-öppning använder det senaste verifierade kontot och loggar inte in online.";
+"account.entitlement_pending" = "Frågor om aktiverings- och provstatus är inte anslutna på iOS ännu.";
+"account.notifications_pending" = "Anslutnings- och aktivitetsaviseringar är inte anslutna på iOS ännu. Denna post begär inte behörighet eller publicerar aviseringar.";
+"app.not_connected" = "Inte ansluten ännu";
+"app.login_required" = "Anslut till en server och logga in på fliken Konto först.";
+"app.refresh" = "Uppdatera";
+"app.preview_unavailable" = "Förhandsvisning är inte tillgänglig för denna filtyp.";
+"albums.remote" = "Serveralbum";
+"albums.local" = "Enhetens album";
+"action.done" = "Klar";
+"transfers.pending" = "Uppladdnings- och nedladdningsuppgifter är inte anslutna på iOS ännu. Överföringar kan inte skapas eller hanteras här. Bildförhandsvisningar och videouppspelning i Filer är inte överföringsuppgifter.";
+"backup.pending" = "Säkerhetskopieringsuppgifter och schemaläggning i bakgrunden är inte anslutna på iOS ännu. Bläddra bland enhetsfoton i Album eller generera en skanningsrapport i Konto → Avancerad diagnostik. Ingen av åtgärderna laddar upp eller säkerhetskopierar foton.";
+
+"transfer.foreground" = "Filöverföringar i förgrunden. Återställning i bakgrunden, paus/återupptagning och ZIP-export av mappar är inte anslutna ännu.";
+"transfer.destination" = "Målmapp";
+"transfer.upload" = "Välj fil och ladda upp";
+"transfer.download" = "Ladda ner vald fil";
+"transfer.force_refresh" = "Tvinga uppdatering från server";
+"transfer.export" = "Exportera nedladdad fil";
+"transfer.uploading" = "Laddar upp…";
+"transfer.downloading" = "Laddar ner…";
+"transfer.failed" = "Överföring misslyckades eller avbröts";
+"transfer.rpc_probe" = "Skicka JSON-RPC-probe med hög prioritet";
+
+"account.offline_mode" = "Offline-konto · logga in igen för onlineoperationer";
+
+"error.offline_account_missing" = "Inget sparat verifierat konto. Logga in online en gång först.";
+
+"error.offline_not_cached" = "Innehållet har inte sparats. Anslut till servern för att ladda det.";
+
+"error.online_required" = "Den här åtgärden kräver ett inloggat konto online.";
+
+"error.local_content_missing" = "Det sparade innehållet saknas. Anslut för att hämta det igen.";
+
+"error.no_verified_endpoint" = "Servern kan inte nås. Sparat innehåll finns fortfarande tillgängligt.";
+
+"error.storage_or_transport_failed" = "Kunde inte uppdatera detta innehåll. Befintligt sparat innehåll har behållits.";
+
+"cache.saved_pages" = "Visar sparade sidor, inte en komplett aktuell serverlista. Osparade sidor kräver anslutning.";
+
+"cache.refreshing" = "Uppdaterar katalog";
+
+"cache.saved_page" = "Sparad sida";
+
+"cache.online_page" = "Serversida hämtad kl.";
+
+"cache.page" = "Sida %d";
+
+"cache.save_failed" = "Visades framgångsrikt, men kunde inte sparas för offlineanvändning.";
+
+"cache.loading_original" = "Visar sparad miniatyrbild medan originalet laddas…";
+
+"cache.original_unavailable" = "Originalet är inte tillgängligt. Visar den sparade miniatyrbilden.";
+
+"error.content_invalidated" = "Innehållet ändrades under laddningen. Öppna det igen.";
+
+"error.metadata_invalidated" = "Katalogen ändrades under uppdateringen. Sparade sidor har behållits; uppdatera igen.";
+
+// New-server onboarding
+"ios.change_password" = "Byt lösenord";
+"ios.new_password" = "Nytt lösenord";
+"product.space_waiting" = "Be din administratör att tilldela dig ett personligt utrymme.";
+"ios.setup_title" = "Ställ in ditt personliga utrymme";
+"ios.setup_note" = "Välj en mapp på din dator. Nedladdningar och Dokument skapas i din personliga mapp.";
+"ios.nickname" = "Smeknamn (valfritt)";
+"ios.choose_parent" = "Välj en mapp på datorn";
+"ios.directory_name" = "Namn på personlig mapp";
+"ios.finish_setup" = "Slutför installation";
+"ios.setup_unavailable" = "Den här servern accepterar inte konfiguration.";
+"ios.register_title" = "Skapa administratörskonto";
+"ios.login_title" = "Logga in";
+"ios.confirm_password" = "Bekräfta lösenord";
+"ios.select_current" = "Använd den här mappen";
+"error.password_confirmation_mismatch" = "Lösenorden matchar inte.";
+"error.personal_space_required" = "Konfigurera ditt personliga utrymme först.";
+"error.password_change_required" = "Ändra ditt lösenord innan du fortsätter.";
+"error.registration_disabled" = "Registrering är stängd. Logga in istället.";
+
+// Product UI aligned with prototype R33 and current onboarding
+"product.tab.files" = "Filer";
+"product.tab.photos" = "Bilder";
+"product.tab.apps" = "Mer";
+"product.tab.mine" = "Jag";
+"product.computers" = "Mina datorer";
+"product.connection_details" = "Anslutningsdetaljer";
+"product.personal_space" = "Personligt utrymme";
+"product.search" = "Sök";
+"product.upload" = "Ladda upp filer";
+"product.new_folder" = "Ny mapp";
+"product.add" = "Lägg till";
+"product.select" = "Välj";
+"product.more_actions" = "Fler åtgärder";
+"product.tasks" = "Aktivitetslogg";
+"product.connect" = "Anslut till en dator";
+"product.connect_intro" = "Anslut till din hem- eller studiodator för att bläddra bland filer och foton när som helst.";
+"product.connected" = "Ansluten";
+"product.frequent" = "Allmänt";
+"product.local_storage" = "Offline & lagring";
+"product.backup_group" = "Säkerhetskopiering";
+"product.backup" = "Albumbackup";
+"product.help_settings" = "Hjälp och inställningar";
+"product.help" = "Användarhandbok";
+"product.feedback" = "Feedback och support";
+"product.settings" = "Inställningar";
+"product.logout" = "Logga ut från detta konto";
+"product.management" = "Hantering";
+"product.management_note" = "Sessioner, aktivitet och användare";
+"product.remote_access" = "Anslutning & åtkomst";
+"product.remote_access_note" = "Anslut till den här datorn på distans";
+"product.remote_download" = "Fjärrnedladdningar";
+"product.remote_download_note" = "Ladda ner till din dator, även när telefonen är avstängd";
+"product.nvr" = "Kameror";
+"product.nvr_note" = "Livevy och inspelningar";
+"product.unavailable" = "För närvarande inte tillgänglig";
+"product.capability_pending" = "Den här funktionen är ännu inte tillgänglig på iOS.";
+"product.connect_title" = "Anslut din dator";
+"product.connect_note" = "Öppna datorappen och anslut med dess QR-kod eller åtkomstnamn. Datorer i närheten kan också upptäckas.";
+"product.scan" = "Skanna QR-kod";
+"product.scan_note" = "Använd kameran eller välj en bild";
+"product.code" = "Snabbåtkomst";
+"product.code_note" = "Ange informationen som visas på din dator";
+"product.nearby" = "Hitta närliggande datorer";
+"product.nearby_note" = "Kräver åtkomst till lokalt nätverk";
+"product.direct" = "Ange en adress";
+"product.direct_note" = "IP- eller domännamn, port";
+"product.connection_help" = "Anslutningshjälp";
+"product.help_computer" = "Kontrollera datorn";
+"product.help_computer_note" = "Håll datorn väckt och dess app igång.";
+"product.help_connection" = "Kontrollera anslutningen";
+"product.help_connection_note" = "Kontrollera att din telefon har nätverksanslutning och att den valda anslutningsmetoden är tillgänglig. Upptäckt i närheten kräver samma lokala nätverk och behörighet för lokalt nätverk.";
+"product.help_login" = "Kontrollera inloggning";
+"product.help_login_note" = "Om din session har löpt ut, logga in igen. Sparat lokalt innehåll finns fortfarande tillgängligt.";
+"product.appearance_language" = "Utseende och språk";
+"product.page.language" = "Språk";
+"product.appearance" = "Utseende";
+"product.system" = "Systemstandard";
+"product.light" = "Ljust";
+"product.dark" = "Mörkt";
+"product.about" = "Om";
+"product.network_access" = "Nätverkssamtycke";
+"product.revoke_consent_title" = "Återkalla nätverksåtkomst?";
+"product.revoke_consent" = "Återkalla";
+"product.revoke_consent_note" = "Nätverksförfrågningar och bakgrundsöverföringar stoppas. Lokalt innehåll behålls.";
+"product.version" = "Version";
+"product.terms" = "Användarvillkor";
+"product.privacy" = "Integritetspolicy";
+"product.help_same_network" = "Kontrollera det lokala nätverket";
+"product.help_same_network_note" = "Håll din telefon och dator på samma nätverk. Tillåt lokalt nätverk när du tillfrågas.";
+"product.help_address" = "Kontrollera adressen";
+"product.help_address_note" = "Använd adressen och porten som visas av datorappen. En HTTPS-adress kräver ett giltigt certifikat.";
+"product.feedback_note" = "Exportera befintliga diagnostikloggar för att spara eller dela med support.";
+"product.export_logs" = "Exportera diagnostik";
+"product.feedback_pending" = "Online-inskick av feedback är ännu inte tillgänglig.";
+"product.add_computer" = "Lägg till dator";
+"product.computer" = "Dator";
+"product.address" = "Adress";
+"product.consent_title" = "Integritet och villkor";
+"product.consent_note" = "Läs villkoren och integritetspolicyn. Du kan fortsätta använda lokala funktioner utan att acceptera; vi frågar igen innan anslutning.";
+"product.agree" = "Godkänn och fortsätt";
+"product.decline" = "Inte nu, fortsätt lokalt";
+"product.storage_devices" = "Lagringsenheter";
+"product.empty_folder" = "Inget här ännu";
+"product.empty_folder_note" = "Ladda upp en fil för att komma igång.";
+"product.file_category" = "Filkategori";
+"product.all" = "Alla";
+"product.documents" = "Dokument";
+"product.sort" = "Sortera";
+"product.modified" = "Ändringsdatum";
+"product.name" = "Namn";
+"product.ascending" = "Stigande";
+"product.favorites" = "Favoriter";
+"product.trash" = "Papperskorg";
+"product.view_mode" = "Växla lista eller rutnät";
+"product.details" = "Information";
+"product.download" = "Ladda ned";
+"product.backup_start" = "Säkerhetskopiera";
+"product.my_albums" = "Mina album";
+"product.filter.all" = "Alla";
+"product.filter.photo" = "Bilder";
+"product.filter.video" = "Video";
+"product.no_photos" = "Inga foton här ännu";
+"product.login_to" = "Logga in på";
+"product.connect_by_code" = "Anslut via enhetsnamn";
+"product.connect_by_address" = "Anslut via adress";
+"product.device_name" = "Enhetsnamn";
+"product.device_name_hint" = "Namn som visas på datorn";
+"product.access_code" = "Åtkomstkod";
+"product.access_code_hint" = "Kod som visas på datorn";
+"product.show" = "Visa";
+"product.hide" = "Dölj";
+"product.address_auto" = "Appen hittar anslutningsadressen";
+"product.host" = "IP-adress eller domän";
+"product.protocol" = "Protokoll";
+"product.port" = "Port";
+"product.user_hint" = "Användarnamn på datorn";
+"product.password_hint" = "Ange lösenord";
+"product.login" = "Logga in och anslut";
+"product.search_nearby" = "Sök lokalt nätverk";
+"product.search_hint" = "Sök filer, dokument, album eller foton";
+"product.search_scope" = "Sök endast bland inlästa filer";
+"product.active" = "Pågår";
+"product.finished" = "Klart";
+"product.no_tasks" = "Inga aktivitetsposter";
+"product.tasks_note" = "Slutförda nedladdningar visas här.";
+"product.backup_range" = "Fotoåtkomst";
+"product.backup_location" = "Plats för säkerhetskopior";
+"product.connect_for_location" = "Säkerhetskopieringsplats är inte konfigurerad";
+"product.auto_backup" = "Automatisk säkerhetskopiering";
+"product.wifi_only" = "Säkerhetskopiera endast via wifi";
+"product.backup_pending" = "Fotosäkerhetskopiering är ännu inte tillgänglig på iOS. Bläddring på datorn är fortfarande tillgänglig.";
+"product.backup_now" = "Säkerhetskopiera nu";
+"product.page.connect" = "Lägg till dator";
+"product.page.direct" = "Logga in på dator";
+"product.page.code" = "Logga in på dator";
+"product.page.nearby" = "Hitta närliggande datorer";
+"product.page.scan" = "Skanna QR-kod";
+"product.page.computers" = "Mina datorer";
+"product.page.tasks" = "Aktivitetslogg";
+"product.page.backup" = "Säkerhetskopiering";
+"product.page.storage" = "Offline & lagring";
+"product.page.search" = "Sök";
+"product.page.settings" = "Inställningar";
+"product.page.about" = "Om";
+"product.page.help" = "Anslutningshjälp";
+"product.page.feedback" = "Feedback och support";
+"product.page.unavailable" = "För närvarande inte tillgänglig";
+
+/* Personal space setup */
+"product.first_admin_note" = "Den här datorn har inga konton ännu. Skapa den första administratören för att fortsätta.";
+"product.register_continue" = "Skapa konto och fortsätt";
+"product.setup_intro" = "Välj var du vill spara dina personliga filer på den här datorn.";
+"product.nickname_hint" = "Standard är ditt användarnamn";
+"product.location" = "Lagringsplats";
+"product.use_existing_folder" = "Använd befintlig mapp";
+"product.existing_folder_index" = "Befintliga filer behålls och indexeras.";
+"product.location_note" = "En ny personlig mapp skapas på den här platsen.";
+"product.default_folders" = "Inkluderar mapparna Hämtade filer och Dokument.";
+
+"product.page.devices" = "Lagringsenheter";
+"product.mini_failed" = "Kunde inte öppna. Försök igen.";
+"product.retry" = "Försök igen";
+"product.loading" = "Laddar…";
+"product.load_failed" = "Kunde inte ladda";
+"product.download_complete" = "Nedladdning klar";
+"product.download_failed" = "Nedladdning misslyckades";
+"product.cancel" = "Avbryt";
+"product.view_result" = "Visa resultat";
+"product.preview" = "Förhandsvisning";
+"product.task.active" = "Pågår";
+"product.task.finished" = "Klart";
+"product.task.failed" = "Misslyckades";
+"product.task.cancelled" = "Avbruten";
+"product.page.management" = "Hantering";
+"product.page.access" = "Anslutning & åtkomst";
+"product.page.download" = "Fjärrnedladdningar";
+"product.page.nvr" = "Kameror";
+
+"product.mini_locale" = "sv";
+"product.close" = "Stäng";
+
+"product.direct_connection" = "Direktanslutning";
+
+"product.filter.favorites" = "Favoriter";
+
+"product.unknown_date" = "Okänt datum";
+
+
+"product.network.wifi" = "Wi-Fi";
+"product.network.cellular" = "Mobilnät";
+"product.network.wired" = "Ethernet";
+"product.network.offline" = "Nätverk ej tillgängligt";
+"product.network.available" = "Nätverk";
+"product.network.unknown" = "Kontrollerar nätverk";
+"product.server_channel" = "Servertagg";
+"network.wired" = "Aktuellt nätverk: Ethernet";
+
+"product.computer_info" = "Datorinformation";
+"product.server_version" = "Serverversion";
+"product.unfinished_transfers" = "Oavslutade överföringar";
+"product.network_interface" = "Telefonens nätverk";
+"product.network_name" = "Nätverksnamn";
+"product.system_not_provided" = "Erbjuds inte av systemet";
+"product.connection_route" = "Aktuell anslutning";
+"product.connection_status" = "Anslutningsstatus";
+"product.back" = "Tillbaka";
+"product.preview_failed" = "Kunde inte öppna förhandsvisningen.";
+
+"product.search.all" = "Alla";
+
+"product.search.files" = "Filer";
+
+"product.search.documents" = "Dokument";
+
+"product.search.albums" = "Album";
+
+"product.search.media" = "Bilder";
+
+"product.search_history" = "Sökhistorik";
+
+"product.search_clear_history" = "Rensa";
+
+"product.search_remove_history" = "Ta bort från historik";
+
+"product.search_clear_confirm" = "Rensa sökhistoriken för det här kontot?";
+
+"product.search_clear_input" = "Rensa söktext";
+
+"product.search_empty" = "Inga träffar";
+
+"product.search_view_all" = "Visa alla träffar";
+
+"product.load_more" = "Läs in fler";
+
+"product.search_too_long" = "Söktexten är för lång. Använd upp till 200 tecken.";
+
+"product.album_back" = "Tillbaka till album";
+"product.album_info" = "Albuminformation";
+"product.album_name" = "Namn";
+"product.album_content" = "Innehåll";
+
+"product.albums_empty" = "Inga album ännu";
+"product.favorites_empty" = "Inga favoriter ännu";
+"product.media_filter_empty" = "Inga matchande foton eller videor";
+"product.show_all" = "Visa alla";
+"product.album_more_to_search" = "Fler objekt finns. Fortsätt ladda för att kontrollera det här filtret.";
+
+"product.refreshing" = "Uppdaterar…";
+"product.refreshed" = "Uppdaterad";
+"product.refresh_failed_kept" = "Kunde inte uppdatera. Tidigare innehåll behålls.";
+
+"product.preview_previous" = "Föregående objekt";
+"product.preview_next" = "Nästa objekt";
+"product.preview_position" = "%d av %d";
+
+"product.orientation_landscape" = "Liggande";
+
+"product.orientation_auto" = "Automatisk rotation";
+
+"product.orientation_unavailable" = "Kunde inte ändra orientering i det här fönstret.";
+
+"product.preview_page_failed" = "Kunde inte ladda nästa objekt.";
+
+"product.parent_directory" = "Överordnad katalog";
+"product.directory_path" = "Katalogsökväg";
+
+"product.page.favorites" = "Favoriter";
+"product.favorite" = "Lägg till i favoriter";
+"product.unfavorite" = "Ta bort från favoriter";
+"product.favorite_added" = "Tillagd i favoriter.";
+"product.favorite_removed" = "Borttagen från favoriter. Originalfilen är oförändrad.";
+"product.favorite_failed" = "Kunde inte uppdatera favoriter. Uppdatera favoriterlistan och försök igen.";
+"product.file_favorites_note" = "Lägg till filer eller mappar från objektmenyn. Favoriter laddar inte ner filer för offlineanvändning.";
+"product.favorites_load_failed" = "Kunde inte ladda favoriter. Dina visade objekt har behållits.";
+"product.public_space" = "Publikt utrymme";
+
+"product.size" = "Storlek";
+"product.sort_direction" = "Sorteringsordning";
+"product.descending" = "Fallande ordning";
+"product.newest_first" = "Nyast först";
+"product.oldest_first" = "Äldst först";
+"product.largest_first" = "Störst först";
+"product.smallest_first" = "Minst först";
+"product.show_hidden" = "Visa dolda filer";
+
+"product.original_image" = "Original";
+"product.view_original" = "Visa original · %@";
+"product.zoom_image" = "Zooma in";
+"product.fit_image" = "Anpassa bild";
+"product.media_location" = "Plats";
+"product.media_information" = "Information";
+"product.dimensions" = "Mått";
+"product.offline_status" = "Tillgänglighet offline";
+"product.original_cached" = "Tillgänglig offline";
+"product.original_not_cached" = "Innehåll inte cachat";
+"product.cache_unknown" = "Inte markerad";
+"product.share" = "Dela";
+"product.save_photo" = "Spara till Bilder";
+"product.photo_saved" = "Sparat till Bilder";
+"product.photo_album_access_denied" = "För att spara till ett album med samma namn, öppna Inställningar, tryck på Bilder och välj Begränsad åtkomst eller Fullständig åtkomst.";
+"product.photo_add_denied" = "Tillåt att bilder läggs till i Inställningar och försök igen.";
+"product.export_failed" = "Kunde inte exportera den här filen. Försök igen.";
+
+"product.no_more_data" = "Ingen fler data";
+
+"product.device_count" = "%d enheter";
+"product.no_storage_devices" = "Inga lagringsenheter";
+"product.device_count_one" = "%d enhet";
+"product.storage_usage" = "%@ använd / %@ totalt";
+"product.storage_no_access" = "Inga åtkomliga mappar";
+"product.storage_capacity_unknown" = "Kapacitet ej tillgänglig";
+
+"product.storage_data_only" = "Lokal dataanvändning";
+"product.storage_scope_note" = "Inkluderar alla sparade konton och delad appdata, mätt efter filstorlek. Systemlagringsvärden kan skilja sig.";
+"product.storage_observed" = "Uppdaterad";
+"product.storage_breakdown" = "Lagringsdetaljer";
+"product.storage_breakdown_pending" = "Kategorisummor är inte tillgängliga ännu. Summan ovan inkluderar all lokal appdata.";
+"product.storage_clear" = "Rensa cache";
+"product.storage_clear_pending" = "Rensning av cache är inte tillgänglig ännu. Nedladdat innehåll bevaras.";
+"product.storage_refresh" = "Uppdatera lagring";
+
+"product.consent_save_failed" = "Kunde inte spara ditt val. Försök igen.";
+"product.legal_english" = "Integritetspolicyn och villkoren för den här versionen visas på engelska.";
+"product.guide_open_failed" = "Det gick inte att öppna användarhandboken. Kontrollera webbläsarens inställningar och försök igen.";
+"product.legal_unavailable" = "Avtalsinformation är ej tillgänglig. Lokala funktioner förblir tillgängliga.";
+"error.credential_storage_failed" = "Kunde inte säkert spara den här inloggningen. Försök igen eller kontrollera appinstallationen.";
+"error.credential_unavailable" = "Inloggningsuppgifter är tillfälligt ej tillgängliga. Lås upp enheten och försök igen.";
+"error.session_index_corrupt" = "Sparad kontoinformation kunde inte läsas. Den har bevarats; exportera diagnostikloggar.";
+"error.authentication_required" = "Logga in på det här kontot igen.";
+
+"error.invalid_password" = "Det nuvarande lösenordet är felaktigt.";
+
+"product.notification_review_tasks" = "Öppna appen för att granska uppgiften.";
+
+"product.pause" = "Pausa";
+
+"product.resume" = "Återuppta";
+
+"product.task.paused" = "Pausad";
+
+"product.task.queued" = "I kö";
+
+"product.task.waiting" = "Väntar på att försöka igen";
+
+"product.task.authentication" = "Logga in för att fortsätta";
+
+"product.result_unavailable" = "Det lokala resultatet är ej tillgängligt.";
+
+"product.notification_account_required" = "Logga in på datorn och kontot som är kopplat till den här aviseringen för att visa dess uppgifter.";
+
+"product.page.trash" = "Papperskorg";
+
+"product.create" = "Skapa";
+
+"product.delete" = "Ta bort";
+
+"product.rename" = "Byt namn";
+
+"product.move_to_trash" = "Flytta till papperskorgen?";
+
+"product.file_operation_done" = "Åtgärden slutförd";
+
+"product.file_operation_failed" = "Åtgärden kunde inte bekräftas. Uppdatera för att kontrollera innan du försöker igen.";
+
+"product.personal_trash" = "Personlig papperskorg";
+
+"product.system_trash" = "Systempapperskorg";
+
+"product.system_trash_help" = "Det här är datorns systempapperskorg. Du kan återställa eller permanent radera objekt här.\n\nÅterställda objekt återvänder till sin ursprungliga plats.";
+
+"product.trash_empty" = "Papperskorgen är tom";
+
+"product.restore" = "Återställ";
+
+"product.permanent_delete" = "Ta bort permanent";
+
+"product.permanent_delete_warning" = "Det här kan inte ångras.";
+
+"product.original_location" = "Ursprunglig plats";
+
+"product.deleted_at" = "Raderad";
+
+"product.original_location_unknown" = "Ursprunglig plats okänd";
+"product.trash_permission_required" = "Administratörsbehörighet till den här datorn krävs för att hantera systempapperskorgen.";
+"product.trash_operation_unsupported" = "Den här papperskorgsåtgärden är inte tillgänglig på den aktuella servern ännu.";
+"product.trash_item_missing" = "Objektet finns inte längre i papperskorgen. Uppdatera listan.";
+
+"product.recycle_action" = "Flytta till papperskorgen";
+
+"product.public_trash" = "Offentlig papperskorg";
+
+
+
+"product.restored_as" = "Återställd som: %@";
+
+"product.copy_to" = "Kopiera till…";
+
+"product.move_to" = "Flytta till…";
+
+"product.copy_here" = "Kopiera hit";
+
+"product.move_here" = "Flytta hit";
+
+"product.file_conflict" = "Ett objekt med det här namnet finns";
+
+"product.file_conflict_message" = "Att behålla båda använder ett nytt namn och bevarar det befintliga objektet.";
+
+"product.keep_both" = "Behåll båda";
+
+"product.skip_item" = "Hoppa över";
+
+"product.choose_another_location" = "Välj en annan plats";
+
+"product.file_transferred_to" = "Slutfört: %@";
+
+"product.recent_destination_unavailable" = "Den sista mappen är ej tillgänglig. Välj en mapp.";
+"product.transfer_path_missing" = "Källobjektet eller destinationsmappen finns inte längre. Välj igen.";
+"product.file_operation_uncertain" = "Åtgärden misslyckades eller dess resultat kunde inte bekräftas. Kontrollera källa och destination.";
+"product.restore_original_unavailable" = "Den aktuella servern kan inte återställa det här objektet till dess ursprungliga plats. Det ligger kvar i papperskorgen.";
+"product.restore_original_failed" = "Återställning till den ursprungliga platsen kunde inte bekräftas. Uppdatera papperskorgen och kontrollera den ursprungliga mappen innan du försöker igen.";
+"product.refresh_trash" = "Uppdatera papperskorgen";
+"product.select_destination" = "Välj en destinationsmapp";
+"product.folder_name_exists" = "Ett objekt med det här namnet finns redan här. Använd ett annat namn.";
+"product.folder_name_invalid" = "Mappnamnet är ogiltigt. Ändra det och försök igen.";
+"product.destination_permission_required" = "Du har inte behörighet att skriva här. Välj en skrivbar mapp.";
+"product.preparing_share" = "Förbereder fil för delning…";
+
+"product.file_type" = "Typ";
+
+"error.invalid_file_name" = "Ange ett giltigt namn utan snedstreck eller styrtecken.";
+
+"product.open_location" = "Öppna innehållande mapp";
+
+// Native file multiselection results; no success notifications.
+"product.selection_done" = "Avsluta markering";
+"product.select_all_displayed" = "Visade markerade";
+"product.selected" = "Markerad";
+"product.not_selected" = "Inte markerad";
+"product.batch_results" = "Åtgärdens resultat";
+"product.batch_status.success" = "Klart";
+"product.batch_status.failed" = "Misslyckades";
+"product.batch_status.pending" = "Ej behandlat";
+"product.batch_status.uncertain" = "Resultatet behöver kontrolleras";
+"product.batch_status.skipped" = "Namnkonflikt hoppades över";
+
+"product.name_exists" = "Ett objekt med det här namnet finns redan. Välj ett annat namn.";
+
+/* Local user guide, separate from connection troubleshooting. */
+"product.page.guide" = "Användarhandbok";
+
+/* Photo access status and explicit system actions. */
+"product.photo_access" = "Fotoåtkomst";
+"access.unknown" = "Kan inte fastställa";
+
+"product.task_control_unconfirmed" = "Åtgärden kunde inte bekräftas. Kontrollera uppgiftsstatusen.";
+
+"product.file_folder" = "Mapp";
+"product.format_unknown" = "Okänd";
+
+"product.accounts_load_failed" = "Kunde inte ladda sparade konton";
+"product.accounts_empty" = "Inga datorer tillagda";
+
+"product.file_operation_rejected" = "Åtgärden avvisades. Kontrollera namn eller plats.";
+
+"product.directory_created" = "Skapad: %@";
+"product.batch_status.queued" = "I kö";
+"product.batch_count.success" = "%d lyckades";
+"product.batch_count.failed" = "%d misslyckades";
+"product.batch_count.pending" = "%d väntande";
+"product.batch_count.uncertain" = "%d behöver kontrolleras";
+"product.batch_count.skipped" = "%d hoppades över";
+"product.batch_count.queued" = "%d i kö";
+
+"product.search_location_failed" = "Platsen är inte tillgänglig";
+
+"product.folders_first" = "Mappar först";
+
+"product.deleted_by" = "Borttagen av";
+
+"product.new_album" = "Nytt album";
+"product.album_name_invalid" = "Ange ett albumnamn på 1–100 tecken.";
+"product.album_create_failed" = "Kunde inte skapa albumet. Försök igen.";
+"product.album_create_uncertain" = "Skapandet kunde inte bekräftas. Kontrollera albumlistan innan du försöker igen.";
+
+"product.trash_help" = "Visnings- och återställningsinformation";
+"product.understood" = "Jag förstår";
+
+
+"product.refresh_size" = "Uppdatera storlek";
+
+"product.preview_location" = "Plats";
+
+"product.preview_details" = "Information";
+
+"product.album_empty" = "Det finns inga foton i det här albumet ännu";
+
+"product.album_upload_location" = "Uppladdningsplats";
+
+"product.permissions_privacy" = "Behörigheter och integritet";
+
+"product.task_notifications" = "Aviseringar";
+"product.permission_allowed" = "Tillåtet";
+
+"product.permission_denied" = "Inte tillåtet";
+
+"product.consent_accepted" = "Godkänt · kan återkallas";
+
+"product.consent_local" = "Ej godkänt · endast lokal användning";
+
+"product.display_mode" = "Visningsläge";
+
+"product.about_app" = "Om %@";
+
+
+"product.backup_tag" = "Säkerhetskopieringsetikett";
+
+"product.source_albums" = "Källalbum";
+
+"product.charging_backup" = "Automatisk säkerhetskopiering endast vid laddning";
+
+"product.backup_records" = "Historik för säkerhetskopiering";
+
+"product.not_available" = "Inte tillgänglig ännu";
+
+"product.backup_unavailable" = "Säkerhetskopiering av foton är inte tillgänglig på iOS ännu.";
+
+"product.storage_saved" = "Behållet innehåll";
+
+"product.storage_cache" = "Tillfällig cache";
+
+"product.storage_transfers" = "Överföringsförberedelse";
+
+"product.storage_other" = "Annat appdata";
+
+"product.task_kind.all" = "Alla typer";
+
+"product.task_kind.upload" = "Ladda upp";
+
+"product.task_kind.download" = "Ladda ned";
+
+"product.task_kind.backup" = "Albumbackup";
+
+"product.logout_confirm" = "Logga ut från det här kontot?";
+
+"product.logout_note" = "Aktiviteter stoppas. Lokala visningshistorik och cache behålls.";
+
+"product.task_state" = "Status";
+
+"product.task_details" = "Aktivitetsdetaljer";
+
+"product.search_computers" = "Sök datorer eller konton";
+
+"product.accounts_no_match" = "Inga matchande datorer eller konton";
+
+"product.clear_search" = "Rensa sökning";
+
+"product.storage_released" = "%@ frigjort";
+"product.storage_partial" = "Vissa cachefiler var i bruk eller ändrades och hoppades över.";
+"product.storage_confirm" = "Rensa den granskade tillfälliga cachen för alla konton, cirka %@. Sparat innehåll, pågående överföringar, konton och loggar behålls.";
+
+"product.backup_default_tag" = "Standard";
+"product.choose_source_albums" = "Välj källalbum";
+"product.selected_source_albums" = "%d album markerade";
+"product.no_source_albums" = "Inga åtkomliga källalbum";
+"product.backup_new_tag" = "Ny tagg";
+"product.backup_config_failed" = "Kunde inte läsa eller spara säkerhetskopiainställningar. Försök igen.";
+"product.backup_execution_pending" = "Inställningarna kan sparas. Säkerhetskopiering är inte tillgänglig ännu.";
+"product.backup_location_note" = "Platsen är låst efter sparande. Använd en ny tagg för en annan plats.";
+
+"product.backup_permission_needed" = "Tillåt fotobehörighet för att välja källalbum.";
+
+"product.storage_unclassified" = "Oklassificerad data";
+
+"product.backup_scanning" = "Kontrollerar bilder för säkerhetskopiering";
+"product.backup_on" = "På";
+"product.backup_off" = "Av";
+"product.backup_waiting_access" = "Kräver åtgärd";
+"product.backup_running" = "Säkerhetskopierar";
+"product.backup_finished" = "Säkerhetskopiering klar";
+"product.backup_summary" = "Slutförda %d / %d · Redan säkerhetskopierade %d";
+"product.backup_run_failed" = "Säkerhetskopiering ofullständig. Kontrollera uppgifter eller försök igen.";
+"product.backup_pause" = "Pausa säkerhetskopiering";
+"product.backup_resume" = "Återuppta säkerhetskopiering";
+
+"product.backup_history" = "Historik för säkerhetskopiering";
+
+"product.backup_access_full" = "Alla foton";
+"product.backup_count" = "Säkerhetskopierade %d av %d foton/videor";
+
+"product.storage_excludes_app" = "Exkluderar appinstallation";
+
+"product.storage_explanation" = "Cachen inkluderar miniatyrer, förhandsvisningar och oanvända temporära filer. Den kan hämtas igen. Filer som behövs för överföringar och sparat innehåll behålls. Övrig appdata inkluderar inställningar, historik och systemhanterad data. Totalen exkluderar appinstallation.";
+
+"product.storage_reclaimable" = "Utrymme du kan frigöra";
+
+"product.storage_scope" = "Rensa cache för alla datorer och konton. Överföringar och sparade filer behålls.";
+
+"product.device_id" = "Enhets-ID";
+
+"product.wifi_permission" = "Platsbehörighet krävs";
+
+"product.wifi_location_off" = "Platstjänster är avstängda";
+
+"product.wifi_read" = "Läs nätverksnamn";
+
+"product.wifi_settings" = "Öppna inställningar";
+
+"product.current_address" = "Aktuell adress";
+
+"product.relay_connection" = "Relä";
+"product.connection_unavailable" = "Inte ansluten";
+
+"product.download_album" = "Ladda ner album";
+"product.download_album_message" = "%@.zip";
+
+"product.saved_to_album" = "Sparat till systemalbumet “%@”";
+"product.download_queued" = "Tillagd i nedladdningar";
+"error.album_empty" = "Albumet är tomt";
+
+"product.task_cancel_title" = "Avbryt den här aktiviteten?";
+"product.task.permission" = "Väntar på behörighet";
+
+"product.pause_all" = "Pausa alla";
+"product.resume_all" = "Återuppta alla";
+"product.retry_all" = "Försök igen för alla";
+"product.cancel_all" = "Avbryt alla";
+"product.backup_bulk_scope" = "Alla säkerhetskopieringsaktiviteter för aktuellt konto";
+
+"product.backup_config_load_failed" = "Kunde inte ladda säkerhetskopiainställningar. Försök igen.";
+
+"product.feedback_message" = "Beskriv problemet";
+"product.feedback_app_logs" = "Inkludera telefonloggar och kraschrapporter";
+"product.feedback_server_logs" = "Skicka även enhetsloggar";
+"product.feedback_checking" = "Kontrollerar serveranslutning…";
+"product.feedback_desktop" = "Anslut till din enhet för att inkludera dess loggar.";
+"product.feedback_consent" = "Skickandet skickar din beskrivning och enhetssammanhang. Vald diagnostik inkluderas.";
+"product.feedback_sending" = "Skickar…";
+"product.feedback_failed" = "Telefonens överföring är inte klar. Försök igen eller exportera loggarna.";
+"product.feedback_unavailable" = "Det går inte att skicka feedback från telefonen. Du kan exportera loggarna.";
+"product.feedback_nas_ready" = "Enhetsloggar skickade.";
+"product.feedback_nas_queued" = "NAS har tagit emot begäran och laddar upp loggarna i bakgrunden.";
+"product.feedback_nas_failed" = "Kunde inte bekräfta leverans av enhetsloggar. Kontrollera anslutningen och försök igen.";
+"product.feedback_submit" = "Skicka feedback";
+"product.feedback_sent" = "Appåterkoppling skickad";
+
+"product.feedback_resume" = "Fortsätt skicka";
+"product.feedback_status" = "Visa status";
+"product.feedback_remove" = "Ta bort";
+"product.feedback_remove_title" = "Ta bort den här synpunkten?";
+"product.feedback_remove_note" = "Bara posten på den här enheten tas bort. Det som redan skickats återkallas inte. Uppgifter som NAS-enheten har tagit emot fortsätter.";
+"product.feedback_remove_failed" = "Det gick inte att ta bort posten. Försök igen.";
+"product.feedback_retired" = "Den ursprungliga rapporten har tagits bort. Skapa en ny för att fortsätta.";
+"product.feedback_attachment_removed" = "Bilagan med NAS-diagnostik har tagits bort.";
+"product.feedback_new" = "Ny feedback";
+
+
+"product.updates_group" = "Uppdateringar";
+"product.server_updates" = "Serveruppdateringar";
+"product.update_waiting" = "Väntar på tjänsten";
+"product.update_current" = "Uppdaterad";
+"product.update_unavailable" = "Ingen matchande uppdatering";
+"product.update_on_nas" = "Sök efter uppdateringar på din NAS, öppna sedan denna miniapp.";
+"product.update_failed" = "Kunde inte bekräfta uppdateringen. Försök igen.";
+"product.update_apply" = "Uppdatera och starta om";
+"product.update_check" = "Sök efter uppdateringar";
+
+"product.mini_search" = "Sök funktioner";
+"product.mini_details" = "Funktionsdetaljer";
+"product.mini_bundled" = "Inbäddad";
+"product.mini_version_failed" = "Kunde inte ladda versionsinformation";
+"product.mini_open" = "Öppna";
+
+"product.network" = "Nätdelning";
+"product.page.network" = "Nätdelning";
+"product.network_note" = "SMB och WebDAV på denna NAS";
+
+"product.upload_queued" = "Tillagd i uppladdningar";
+
+// Shared licensing page
+"product.license_title" = "Provperiod och aktivering";
+"product.license_until" = "Giltig till";
+"product.license_pending" = "Bekräftar resultatet. Uppdatera strax.";
+"product.license_rejected" = "Begäran avvisades. Kontrollera och försök igen.";
+"product.license_input" = "Ange aktiveringskoden igen.";
+"product.license_failed" = "Kunde inte hämta licensstatus. Försök igen.";
+"product.license_refresh" = "Uppdatera status";
+"product.license_start" = "Starta provperiod";
+"product.license_code" = "Aktiveringskod";
+"product.license_activate" = "Aktivera";
+"product.license_unknown" = "Licensstatus okänd";
+"product.license_active" = "Aktiverad";
+"product.trial_info" = "Om provperioden";
+"product.trial_expired_access" = "Filer på denna NAS är skrivskyddade. Du kan fortfarande visa och hämta befintliga filer enligt dina behörigheter. Uppladdning, säkerhetskopiering, synkronisering, fjärrhämtning och NVR är inte tillgängliga.";
+"product.trial_contact_admin" = "Be administratören aktivera denna NAS.";
+"product.trial_personal_folder" = "Den kostnadsfria provperioden på %d dagar börjar när administratörens personliga mapp är klar.";
+"product.trial_personal_folder_unspecified" = "Den kostnadsfria provperioden börjar automatiskt när administratörens personliga mapp är klar.";
+"product.license_unstarted" = "Provperiod inte startad";
+"product.license_expired" = "Provperioden har gått ut";
+"product.license_remaining" = "Återstående provtid: %lld minuter";
+
+"product.upload_media" = "Ladda upp foton eller videor";
+"product.album_upload_media" = "Ladda upp bild eller video";
+
+"product.upload_phone_media" = "Ladda upp från Foton";
+
+"product.upload_local_media" = "Ladda upp lokal media";
+
+"product.choose_album" = "Välj album";
+
+"product.operation_failed" = "Åtgärden kunde inte slutföras. Försök igen.";
+
+
+
+
+
+
+"product.license_days" = "Återstående provtid: %lld d %lld h";
+
+"product.license_hours" = "Återstående provtid: %lld h %lld min";
+
+"product.legal_updated_title" = "Villkor och integritetspolicy uppdaterade";
+
+"product.mini_order_edit" = "Ordna om";
+"product.mini_order_done" = "Klar";
+"product.mini_order_reset" = "Återställ standardvärden";
+"product.mini_order_up" = "Flytta upp";
+"product.mini_order_down" = "Flytta ner";
+"product.mini_order_load_failed" = "Kunde inte ladda ordning. Försök igen.";
+"product.mini_order_save_failed" = "Kunde inte spara ordning. Försök igen.";
+"product.sync" = "Synkroniseringsutrymme";
+"product.sync_note" = "Tvåvägssynkronisering av filer med din NAS";
+
+"product.p2p_authorize" = "Hämta anslutningsinformation";
+"product.p2p_clear" = "Rensa information om P2P-anslutningen";
+"product.p2p_clear_hint" = "Alla konton i den här appen förlorar P2P-åtkomst till den här servern. Filer och konton behålls. Logga in via LAN för att godkänna igen.";
+
+"error.p2p_local_login_required" = "Anslut till samma lokala nätverk och logga in på NAS för att spara P2P-åtkomst. Uppdatera NAS om den kör en äldre version.";
+
+"product.page.sync" = "Synkroniseringsutrymme";
+"cache.viewing_local" = "Offline · Visar lokal cache";
+"cache.video_connect" = "Videon är inte cachad. Anslut till din NAS för att spela upp den.";
+"cache.play_video" = "Spela upp video";
+
+"product.nas_disconnected" = "NAS frånkopplat";
+
+"product.play_motion" = "Spela rörelsefoto";
+"product.filter.motion" = "Rörelsefoton";
+"product.upload_done" = "Fil uppladdad";
+"product.backup_completed_label" = "Säkerhetskopierat";
+"product.backup_remaining_label" = "Kvar";
+"product.backup_waiting_network" = "Väntar på nätverk";
+
+"product.restoring_connection" = "Återställer din senaste anslutning…";
+"error.invalid_login_credentials" = "Ogiltigt användarnamn eller lösenord";
+
+"product.album_not_found" = "Det här albumet kunde inte hittas.";
+
+"product.signin_ended" = "Din tidigare inloggning är inte längre giltig. Ange ditt lösenord för att återansluta.";
+
+"playback.original" = "Originaluppspelning";
+"playback.compatible" = "Kompatibel uppspelning";
+
+"product.saved_computers" = "Tidigare anslutna datorer";
+
+"product.share_connection" = "Dela anslutning";
+"product.share_qr" = "Anslutnings-QR-kod";
+"product.share_copied" = "Länk kopierad";
+"product.share_copy_failed" = "Kopiering misslyckades";
+"product.share_scan" = "Skanna med %@ för att ansluta";
+"product.share_copy" = "Kopiera länk";
+"product.share_stale" = "Senast uppdaterad %@. Adresserna kan ha ändrats.";
+"product.share_use_saved" = "Använd sparad kopia";
+"product.share_missing" = "Kunde inte hämta fullständig anslutningsinformation.";
+"product.share_private" = "Dela bara den här privata länken med personer du litar på.";
+"product.share_qr_long" = "För lång för en QR-kod. Kopiera länken.";
+"product.connection_addresses" = "Anslutningsadresser";
+
+"product.save_live_photo" = "Spara Live Photo";
+"product.save_still_photo" = "Spara endast stillbild";
+
+"product.reanalyze" = "Analysera om";
+"product.reanalyze_folder" = "Analysera media om";
+"product.reanalyze_album" = "Analysera det här albumet om";
+"product.reanalyze_all" = "Allt media";
+"library.grid_all_media" = "Allt media";
+"product.reanalyze_album_all" = "Alla foton och videor";
+"product.reanalyze_images" = "Endast foton";
+"product.reanalyze_videos" = "Endast videor";
+"product.reanalyze_audio" = "Endast ljud";
+"product.reanalyze_recursive" = "Inkludera undermappar";
+"product.reanalyze_submitted" = "Tillagd till bakgrundsaktiviteter";
+"library.collection" = "Samling";
+"library.new_collection" = "Ny samling";
+"library.edit_collection" = "Hantera samling";
+"library.collection_name" = "Samlingsnamn";
+"library.collection_info" = "Samlingar";
+"library.collection_remove" = "Ta bort samling";
+"library.collection_remove_note" = "Alla album och originalfiler behålls.";
+"library.collection_add_future" = "Inkludera nya album automatiskt";
+"library.collection_no_target" = "Ingen samling";
+"library.collection_auto" = "Automatisk kollage";
+"library.collection_icon" = "Endast ikon";
+"library.collection_pick_cover" = "Välj omslag";
+"library.collection_up" = "Flytta upp";
+"library.collection_down" = "Flytta ner";
+"library.collection_remove_member" = "Ta bort från samling";
+"library.collection_albums" = "Album";
+"library.collection_save" = "Spara";
+"library.collection_failed" = "Kunde inte spara. Uppdatera och försök igen.";
+"library.collection_retry" = "Ladda om";
+"library.collection_create_here" = "Skapa och lägg till i samling";
+"library.folder_album" = "Skapa album från mapp";
+"library.album_merge" = "Slå ihop till ett album";
+"library.album_split" = "Skapa separata album per mapp";
+"library.album_auto_track" = "Inkludera automatiskt nya foton och videor";
+"library.album_show_in_all" = "Visa i Alla";
+"library.folder_album_accepted" = "Mappen har skickats. Din NAS organiserar albumet.";
+"library.preview_open" = "Öppna i annan app";
+"library.preview_save_as" = "Spara som";
+"library.preview_remove" = "Ta bort lokal förhandsvisning";
+"library.preview_remove_note" = "Endast förhandsvisningscachen för detta konto rensas. Originalen på NAS-enheten, offlinefiler och exporterade kopior behålls.";
+"library.preview_replace" = "Ladda ner igen och ersätt";
+"library.preview_files" = "Lokala förhandsvisningar";
+"library.preview_ready" = "Klar på denna enhet";
+"library.preview_missing" = "Förhandsvisning ej tillgänglig här";
+"library.preview_info" = "Information";
+"library.preview_local" = "Aktuellt konto";
+"library.external_missing" = "Ingen app kan öppna denna fil. Försök spara eller dela den.";
+"library.download_added" = "Nedladdning köad";
+"library.download_saved" = "Sparad i";
+"library.file_preparing" = "Förbereder fil…";
+"library.open_file" = "Öppna";
+"library.nas_test" = "Delta i testning på denna NAS";
+"library.nas_plan_retry" = "Kunde inte läsa NAS-inställningen. Försök igen.";
+"library.notice_progress" = "Överföringsförlopp";
+"library.notice_failure" = "Felmeddelanden";
+"library.notice_settings" = "Aviseringsinställningar";
+"library.download_failed_hint" = "Nedladdning misslyckades. Försök igen i Uppgifter.";
+"library.saved_in_tasks" = "Sparad i Uppgifter › Nedladdningar";
+"library.jump_to_year" = "Gå till år…";
+"library.select_year" = "Välj år";
+"library.year_jump_offline" = "Anslut till din NAS och försök igen.";
+"library.grid_month" = "Månader";
+"library.grid_day" = "Dagar";
+"library.grid_photos" = "Bilder";
+"product.feedback_collecting" = "Förbereder loggar…";
+"product.feedback_uploading" = "Laddar upp diagnostik…";
+"product.feedback_waiting_nas" = "Begär att enheten skickar loggar…";
+"product.feedback_transmitting" = "Skickar feedback…";
+"product.replay" = "Spela igen";
+"product.replay_opening" = "Spela upp öppningsanimation";
+"library.nas_saving" = "Sparar NAS-inställningar…";
+"library.nas_unchanged" = "Kunde inte ändra NAS-inställningen. Den förblir som visad.";
+"product.feedback_status_unavailable" = "Kan inte kontrollera loggleverans för enheten just nu.";
+"product.license_import" = "Importera licenscertifikat";
+"product.license_invalid_certificate" = "Välj en giltig certifikatfil på högst 16 KiB.";
+"product.connection_paste" = "Klistra in anslutningslänk";
+"product.connection_paste_hint" = "Använd länken som kopierats från NAS-enheten";
+"product.connection_invalid" = "Skanna QR-koden eller klistra in en giltig anslutningslänk.";
+"product.connection_nas" = "Anslut till NAS";
+"product.license_clock" = "Kontrollera datum och tid på NAS-enheten.";
+"product.path_pending" = "Ansluten, sökväg ej bekräftad";
+"product.view_saved_addresses" = "Visa sparade adresser";
+"product.saved_addresses" = "Sparade adresser";
+"product.lan_addresses" = "Lokala nätverksadresser";
+"product.lan_only_hint" = "Endast tillgängliga på samma lokala nätverk som datorn.";
+"product.public_addresses" = "Publika adresser";
+"product.addresses_stale" = "Uppdateringen misslyckades. De senast sparade adresserna visas.";
+"product.addresses_failed" = "Det gick inte att läsa in adresserna. Uppdatera och försök igen.";
+"product.addresses_empty" = "Inga sparade adresser.";
+
+"mobile_remove_local_account" = "Ta bort kontot från telefonen";
+"mobile_forget_device" = "Glöm den här enheten";
+"mobile_remove_local_account_note" = "Ta bort alla appdata för det här kontot på telefonen. Anslutningsuppgifter, andra konton, original på NAS och telefon samt exporterade filer behålls.";
+"mobile_forget_device_note" = "Ta bort alla appdata för den här enheten på telefonen, inklusive alla konton och anslutningar. Original på NAS och telefon samt exporterade filer behålls.";
+"mobile_account_with_number" = "%1$@ (%2$@)";
+"mobile_numbered_account" = "%2$@, Kontonummer %1$@";
+"mobile_current_label" = "Aktuellt";
+"mobile_removal_tasks" = "Uppladdningar %1$d · Säkerhetskopieringar %2$d · Albumsökningar %3$d";
+"mobile_removal_files" = "Spara först — uppladdning %1$d · synkronisering %2$d · offline %3$d";
+"mobile_removal_saved" = "Sparade och verifierade filer: %1$d";
+"mobile_removal_save" = "Spara i Filer";
+"mobile_removal_save_failed" = "Alla filer kunde inte sparas. Kontrollera lagringsutrymme och behörigheter. Inget har tagits bort.";
+"mobile_removal_unreadable" = "Alla filer kunde inte kontrolleras. Inget har tagits bort. Försök igen.";
+"mobile_removal_source" = "Vissa original kunde inte verifieras. Kontrollera filåtkomsten eller försök med uppgifterna igen.";
+"mobile_removal_stop_note" = "Uppgifterna ovan stoppas. Original utanför appen finns kvar på telefonen.";
+"mobile_removal_stop_device" = "Stoppa uppgifter och glöm enheten";
+"mobile_removal_stop_account" = "Stoppa uppgifter och ta bort kontot";
+"mobile_removal_check_again" = "Kontrollera igen";
+"mobile_removal_private" = "Vissa filer har inte laddats upp eller finns bara i appen. Ladda upp dem eller spara dem någon annanstans först.";
+"mobile_removal_shared" = "Andra enheter använder en synkmapp för kontot. Granska länkade enheter i synkdetaljerna och behåll originalen.";
+"mobile_removal_changed" = "Konto- eller enhetsuppgifterna har ändrats. Granska dem innan du bekräftar igen.";
+"mobile_removal_incomplete" = "Allt kunde inte tas bort. Försök igen.";
+"library.join_testing" = "Delta i testet";
+"library.leave_testing" = "Lämna testet";
+"error.connection_clipboard" = "Klistra in en anslutningslänk eller välj en bild med en QR-kod.";
+"product.p2p_information" = "P2P-anslutningsinformation";
+"product.p2p_saved" = "Sparad";
+"product.p2p_missing" = "Ej sparad";
+"product.p2p_cleared" = "Rensad";
+"product.p2p_unavailable" = "Kan inte läsa";
+"product.p2p_reading" = "Läser…";
+"product.p2p_acquiring" = "Hämtar information…";
+"product.p2p_restore" = "Återuppta automatisk hämtning";
+"product.remove_download_history" = "Ta bort poster";
+"product.clear_download_history" = "Rensa aktivitetslogg";
+"product.task_cancel_action" = "Avbryt aktivitet";
+"product.tasks_cancel_action" = "Avbryt aktiviteter";
+
+"product.scan_instructions" = "Placera datorns QR-kod i ramen eller välj en QR-bild.";
+"product.scan_from_image" = "Skanna en bild";
+"product.start_scanning" = "Öppna kamera";
+"product.share_save" = "Spara";
+
+"product.move_system_trash" = "Flytta till systempapperskorgen";
+"product.album_import_library" = "Spara till fotobibliotek";
+"product.album_import_empty" = "Det finns inga foton i det här albumet ännu";
+"product.album_import_folder" = "Välj mapp";
+"product.album_import_open_settings" = "Öppna inställningar";
+"product.album_import_permission" = "Tillåt åtkomst till bilder i Inställningar och försök igen.";
+"product.album_import_zip" = "Spara som ZIP";
+"product.album_import_extract" = "Öppna ZIP-filen för att extrahera foton och videor.";
+"product.album_import_complete" = "Albumet har sparats";
+"product.album_import_partial" = "Albumet har delvis sparats";
+"product.album_import_failed" = "Kunde inte spara albumet";
+"product.album_import_skipped" = "Tomma album hoppades över";
+"product.album_import_progress" = "Sparade";
+"product.album_import_group" = "Kunde inte bekräfta tillägg i albumet. Kontrollera bildåtkomst och försök igen.";

@@ -1,0 +1,18 @@
+{
+  "zh": ["设备正在处理另一项安装或更新", "完成后，你可以在这里开始下载。"],
+  "zh-Hant": ["裝置正在處理另一項安裝或更新", "完成後，你可以在這裡開始下載。"],
+  "en": ["Another installation or update is in progress", "You can start this download here when it finishes."],
+  "de": ["Eine andere Installation oder ein Update läuft", "Danach können Sie diesen Download hier starten."],
+  "fr": ["Une autre installation ou mise à jour est en cours", "Vous pourrez lancer ce téléchargement ici une fois l’opération terminée."],
+  "es": ["Hay otra instalación o actualización en curso", "Cuando termine, podrás iniciar esta descarga aquí."],
+  "pt-BR": ["Outra instalação ou atualização está em andamento", "Quando terminar, você poderá iniciar este download aqui."],
+  "it": ["È in corso un’altra installazione o un aggiornamento", "Al termine potrai avviare questo download qui."],
+  "ru": ["Выполняется другая установка или обновление", "После завершения здесь можно будет начать загрузку."],
+  "ja": ["別のインストールまたは更新が進行中です", "完了すると、ここでダウンロードを開始できます。"],
+  "ko": ["다른 설치 또는 업데이트가 진행 중입니다", "완료되면 여기에서 다운로드를 시작할 수 있습니다."],
+  "nl": ["Er is een andere installatie of update bezig", "Daarna kun je deze download hier starten."],
+  "pl": ["Trwa inna instalacja lub aktualizacja", "Po jej zakończeniu możesz tutaj rozpocząć pobieranie."],
+  "sv": ["En annan installation eller uppdatering pågår", "När den är klar kan du starta nedladdningen här."],
+  "tr": ["Başka bir kurulum veya güncelleme sürüyor", "Tamamlandığında bu indirmeyi buradan başlatabilirsiniz."],
+  "uk": ["Триває інше встановлення або оновлення", "Після завершення тут можна буде почати завантаження."]
+}

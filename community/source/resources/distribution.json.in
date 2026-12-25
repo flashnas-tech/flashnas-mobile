@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "productId": "flashnas",
+  "manifestTimeoutMs": 8000,
+  "main": {
+    "keyId": null,
+    "publicKey": null,
+    "sources": []
+  },
+  "test": {
+    "keyId": null,
+    "publicKey": null,
+    "sources": []
+  }
+}

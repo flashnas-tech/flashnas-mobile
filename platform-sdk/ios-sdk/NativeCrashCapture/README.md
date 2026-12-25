@@ -1,0 +1,9 @@
+# iOS local native capture
+
+KSCrash **2.6.1** (MIT, https://github.com/kstenerud/KSCrash) is pinned as a recording-source subset in `third-party/KSCrash` (per-file SHA256 in UPSTREAM.json); only Recording / RecordingCore are linked, no reporting sinks or uploader. One recorded patch disables forced system/lifecycle/user sidecars and previous-run inference when RECALQUERA_MINIMAL_CAPTURE is defined; core interception and unwinding are unchanged. Internal free-text logging is compiled out. The local Swift package includes only the three upstream recording targets; the reduced package manifest excludes unrelated products/tests. No absolute local checkout or network fetch is required.
+
+The willWriteReport callback suppresses the upstream report before it is written. It uses the upstream exception monitor/context and stack cursor, writes only a versioned numeric record to a descriptor opened during normal startup, and leaves termination to KSCrash. No Foundation, Kotlin, JSON encoding, log calls or allocation in that callback. At most 128 frames matches the common capture guard, not a quota on reports.
+
+The slot contains UTC event time, signal/Mach type, image UUIDs and offsets. No exception reason/name/userInfo, thread name, path, memory dump or arbitrary registers are serialized. Safe model/OS/build metadata is captured before installation. KMP validates the final archive. Failed publication keeps the slot; success acknowledges it. Empty/invalid old slots are removed at startup; valid records expire only after seven days. Directories exclude backup. No system .ips import.
+
+MonitorContext is an upstream internal ABI: upgrades require source audit and real-fault regression. KSCrash handles interception and stack walking; no custom signal handler. SIGKILL, low-memory termination and pre-install faults are not promised. MetricKit remains independent; cross-source duplicates remain when identity cannot reliably be established.

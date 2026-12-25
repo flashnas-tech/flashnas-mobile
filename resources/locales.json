@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "default": "en",
+  "languages": [
+    {
+      "id": "zh-Hans",
+      "name": "简体中文",
+      "android": "values-zh",
+      "apple": "zh-Hans",
+      "desktop": "zh",
+      "miniApp": "zh"
+    },
+    {
+      "id": "zh-Hant",
+      "name": "繁體中文",
+      "android": "values-b+zh+Hant",
+      "apple": "zh-Hant",
+      "desktop": "zh-TW",
+      "miniApp": "zh-Hant"
+    },
+    {
+      "id": "en",
+      "name": "English",
+      "android": "values",
+      "apple": "en",
+      "desktop": "en",
+      "miniApp": "en"
+    },
+    {
+      "id": "de",
+      "name": "Deutsch",
+      "android": "values-de",
+      "apple": "de",
+      "desktop": "de-DE",
+      "miniApp": "de"
+    },
+    {
+      "id": "fr",
+      "name": "Français",
+      "android": "values-fr",
+      "apple": "fr",
+      "desktop": "fr-FR",
+      "miniApp": "fr"
+    },
+    {
+      "id": "es",
+      "name": "Español",
+      "android": "values-es",
+      "apple": "es",
+      "desktop": "es-ES",
+      "miniApp": "es"
+    },
+    {
+      "id": "pt-BR",
+      "name": "Português (Brasil)",
+      "android": "values-pt-rBR",
+      "apple": "pt-BR",
+      "desktop": "pt-BR",
+      "miniApp": "pt-BR"
+    },
+    {
+      "id": "it",
+      "name": "Italiano",
+      "android": "values-it",
+      "apple": "it",
+      "desktop": "it-IT",
+      "miniApp": "it"
+    },
+    {
+      "id": "ru",
+      "name": "Русский",
+      "android": "values-ru",
+      "apple": "ru",
+      "desktop": "ru-RU",
+      "miniApp": "ru"
+    },
+    {
+      "id": "ja",
+      "name": "日本語",
+      "android": "values-ja",
+      "apple": "ja",
+      "desktop": "ja-JP",
+      "miniApp": "ja"
+    },
+    {
+      "id": "ko",
+      "name": "한국어",
+      "android": "values-ko",
+      "apple": "ko",
+      "desktop": "ko-KR",
+      "miniApp": "ko"
+    },
+    {
+      "id": "nl",
+      "name": "Nederlands",
+      "android": "values-nl",
+      "apple": "nl",
+      "desktop": "nl-NL",
+      "miniApp": "nl"
+    },
+    {
+      "id": "pl",
+      "name": "Polski",
+      "android": "values-pl",
+      "apple": "pl",
+      "desktop": "pl-PL",
+      "miniApp": "pl"
+    },
+    {
+      "id": "sv",
+      "name": "Svenska",
+      "android": "values-sv",
+      "apple": "sv",
+      "desktop": "sv-SE",
+      "miniApp": "sv"
+    },
+    {
+      "id": "tr",
+      "name": "Türkçe",
+      "android": "values-tr",
+      "apple": "tr",
+      "desktop": "tr-TR",
+      "miniApp": "tr"
+    },
+    {
+      "id": "uk",
+      "name": "Українська",
+      "android": "values-uk",
+      "apple": "uk",
+      "desktop": "uk-UA",
+      "miniApp": "uk"
+    }
+  ]
+}

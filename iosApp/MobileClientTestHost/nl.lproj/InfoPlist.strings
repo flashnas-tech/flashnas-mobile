@@ -1,0 +1,7 @@
+"NSPhotoLibraryUsageDescription" = "Als u foto’s bekijkt of laat scannen, leest de app alleen de albums, foto’s en video’s waarvoor u toegang hebt gegeven.";
+"NSCameraUsageDescription" = "Als u ‘Scannen’ kiest, gebruikt de app de camera om de QR-code voor aanmelding te scannen.";
+"NSLocalNetworkUsageDescription" = "Als u apparaten zoekt of er verbinding mee maakt, gebruikt de app uw lokale netwerk om ze te vinden en te verbinden.";
+
+"NSPhotoLibraryAddUsageDescription" = "Als u ‘Bewaar in Foto’s’ kiest, bewaart de app de geselecteerde foto in uw fotobibliotheek.";
+
+"NSLocationWhenInUseUsageDescription" = "Met toegang tot uw locatie kan de app de naam van het huidige wifinetwerk tonen in de verbindingsdetails. Uw locatie wordt niet verzameld.";

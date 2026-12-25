@@ -1,0 +1,1 @@
+{"enabled":true,"name":"lin-home","code":"826391","addresses":[{"label":"局域网 IPv4","url":"http://192.168.1.8:38080"},{"label":"直连 IPv6","url":"https://[2001:db8::8]:38443"}],"relay":{"configured":true,"connected":true,"auto":true,"address":"https://lin-home.example.net"}}

@@ -1,0 +1,4 @@
+<data-extraction-rules>
+    <cloud-backup><exclude domain="file" path="mini-apps/" /></cloud-backup>
+    <device-transfer><exclude domain="file" path="mini-apps/" /></device-transfer>
+</data-extraction-rules>

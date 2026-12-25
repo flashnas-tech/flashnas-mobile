@@ -1,0 +1,7 @@
+"NSPhotoLibraryUsageDescription" = "Gdy wybierzesz skanowanie lub przeglądanie, aplikacja odczyta tylko te albumy, zdjęcia i filmy, do których ma dostęp.";
+"NSCameraUsageDescription" = "Gdy wybierzesz opcję Skanuj, aplikacja użyje aparatu do odczytania kodu QR logowania na urządzeniu.";
+"NSLocalNetworkUsageDescription" = "Gdy rozpoczniesz wyszukiwanie lub łączenie, aplikacja użyje sieci lokalnej, aby znaleźć urządzenia i nawiązać z nimi połączenie.";
+
+"NSPhotoLibraryAddUsageDescription" = "Gdy wybierzesz opcję Zachowaj w Zdjęciach, aplikacja zapisze wybrane zdjęcie w bibliotece.";
+
+"NSLocationWhenInUseUsageDescription" = "Dostęp do położenia pozwala wyświetlić nazwę bieżącej sieci Wi-Fi w szczegółach połączenia. Aplikacja nie gromadzi danych o położeniu.";

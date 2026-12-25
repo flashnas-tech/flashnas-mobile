@@ -1,0 +1,7 @@
+"NSPhotoLibraryUsageDescription" = "在你选择扫描或浏览时读取已授权的相册、照片与视频。";
+"NSCameraUsageDescription" = "在你选择扫码时使用相机识别设备登录二维码。";
+"NSLocalNetworkUsageDescription" = "在你发起发现或连接时查找并访问局域网中的设备。";
+
+"NSPhotoLibraryAddUsageDescription" = "当你选择保存到系统相册时，将所选照片添加到照片图库。";
+
+"NSLocationWhenInUseUsageDescription" = "允许定位权限以在连接详情中显示当前 Wi-Fi 名称。不会采集您的位置。";

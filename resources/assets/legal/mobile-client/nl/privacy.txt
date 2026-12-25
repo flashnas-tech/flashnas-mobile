@@ -1,0 +1,65 @@
+Privacybeleid van FlashNAS
+Revisiedatum: 19 december 2026
+Versie: 20261219-1
+Contact-e-mail: {{contactEmail}}
+
+Dit beleid legt uit welke gegevens FlashNAS verwerkt bij welke handelingen, voor welke doeleinden en hoe u dergelijke gegevens kunt opvragen of verwijderen.
+
+1. Wat dit beleid omvat
+Dit beleid is van toepassing op de FlashNAS mobiele app en de bijbehorende functieschermen. De computer of het apparaat dat u kiest om mee te verbinden, is uw NAS. Dit beleid maakt onderscheid tussen informatie die wordt verwerkt op uw telefoon, op uw NAS en door online services. De desktopsoftware heeft een eigen privacybeleid.
+
+2. Gegevens op het mobiele apparaat en de NAS
+Aanmelden: Het mobiele apparaat stuurt de voor de aanmelding vereiste gegevens naar de NAS die u hebt geselecteerd. De NAS slaat de gebruikers-ID, gebruikersnaam, bijnaam, gegevens voor wachtwoordverificatie en machtigingen op; het mobiele apparaat slaat de verbonden apparaten, accountkoppelingen, aanmeldgegevens en voorkeuren op die nodig zijn om de aanmelding te behouden, waardoor latere aanmeldingen, wisselingen en herstel van verbindingen mogelijk zijn.
+Bestanden en foto’s: Bij het bladeren, uploaden, downloaden of back-uppen wordt de inhoud van bestanden overgedragen tussen het mobiele apparaat en de NAS, en worden gegevens zoals bestandsnamen, locaties, groottes, tijdstempels en album-eigendom verwerkt. Originele foto’s kunnen al locatiegegevens bevatten, die ook kunnen worden behouden bij het back-uppen van de originele bestanden.
+Bladeren en taken: Het mobiele apparaat en de NAS slaan records van mappenstructuren, miniaturen, tijdelijke kopieën en taakrecords op om inhoud weer te geven, bestanden te lokaliseren en overdrachten voort te zetten.
+Back-ups van foto's en bestanden blijven op de NAS die u kiest. FlashNAS-online services hosten uw fotobibliotheek niet. Sectie 5 behandelt bijlagen die u kiest te verzenden.
+De app leest een verbindingscode of link lokaal. Deze kan de apparaatnaam, een persistente identifier, adressen en privé Tailcat-verbindingsgegevens bevatten. Na verbinding verifieert de app de NAS-identiteit en werkt adressen rechtstreeks bij vanaf die NAS. Uw telefoon slaat verbindingsgegevens op voor later gebruik. Deel alleen met vertrouwde personen. Opnieuw exporteren herroept oudere kopieën niet.
+
+3. Downloads, aankopen en licentieopzoeking
+Bij het ophalen van documenten, versiegegevens, software of onderdelen kan de bron, zoals Cloudflare, uw IP-adres, tijdstip, gevraagde bron en nodige foutgegevens ontvangen. Platform en versie bepalen welk bestand past. FlashNAS Cloud telt gestarte downloads van installatiebestanden via zijn openbare toegangspunt. Daaruit blijkt niet hoeveel installaties of gebruikers er zijn.
+Nieuwe versies registreren geen apparaten bij Cloud en sturen geen periodieke statusberichten of automatische adresmeldingen van de NAS. Sommige oudere versies sturen vóór updates of feedback een installatie-ID ter verificatie. De compatibiliteitsdienst maakt hiermee geen apparaatprofiel.
+De verkoop is nog niet openbaar. Straks verzorgt Creem de betaling en het betalingsbewijs. Voor ordercontrole, levering, herverzending, licentievragen, terugbetalingen en geschillen verwerken we waar nodig aankoopmailadres, ordernummer, transactiestatus en gekoppelde certificaatgegevens. Een FlashNAS-cloudaccount is niet nodig. De NAS controleert het certificaat offline zonder apparaatregistratie bij Cloud. Als u voor aankoop of herstel een e-mailcode aanvraagt of opnieuw laat sturen, of vraagt om een certificaat opnieuw te sturen, controleert Cloudflare Turnstile browser- en netwerksignalen om geautomatiseerde verzoeken tegen te gaan. Deze controle geldt niet bij het bezoeken van de site, het opvragen van een bestelling, het downloaden van het certificaat of de eerste automatische verzending na betaling. Resend verwerkt het adres van de ontvanger, de code of het bijgevoegde certificaat en de bezorgstatus. De proefperiode begint automatisch zodra de persoonlijke map van de eerste beheerder klaar is. De NAS bewaart de datums lokaal. De duur is nu 30 dagen. Controleer de eindtijd op de NAS. Geen automatische afschrijving.
+
+4. Welke machtigingen vereist het systeem?
+Foto's en video's: Lees de inhoud waartoe u toegang verleent, voor selectie, weergave en back-up. Als u slechts gedeeltelijke toegang tot foto's toestaat, kan de app alleen de foto's benaderen die door het systeem zijn toegestaan.
+Locatie in foto's: Android kan om machtigingen voor de locatie van originele media vragen bij het lezen van volledige originele foto's om de locatiegegevens die al in de foto's staan te behouden; dit is niet bedoeld om de huidige locatie van uw telefoon continu vast te leggen.
+De camera scant de verbindingscode van de NAS lokaal op uw telefoon. De camerabeelden worden niet naar de cloud geüpload.
+Lokaal netwerk en netwerkstatus: NAS-apparaten detecteren en verbinden, en bepalen of u momenteel via wifi of mobiel internet bent verbonden. Sommige Android-systemen vereisen locatiemachtigingen en ingeschakelde locatieservices om Wi-Fi-namen te lezen; dit wordt gebruikt om het netwerk te bepalen, niet voor continue locatiebepaling.
+Bestanden: Selecteer bestanden om te uploaden via het telefoonsysteem, of sla gedownloade bestanden op.
+Meldingen: Toon voortgang van uploaden, downloaden en back-uppen.
+Bij plakken leest de app de betreffende tekst, zoals een verbindingslink of een code van een externe dienst voor toegang op afstand. De app leest het klembord niet voortdurend op de achtergrond.
+Beheer de machtigingen via de instellingen van uw telefoon. Het intrekken van een machtiging beïnvloedt de bijbehorende functie. Bestanden die al op de NAS zijn opgeslagen, blijven bewaard.
+
+5. Diagnostiek en feedback
+Als u een probleem meldt, verwerken FlashNAS Cloud en onze klantenservice de beschrijving, het tijdstip, het platform, de versie, de meldings-ID, de installatie-ID en eventueel de NAS-ID. Hiermee onderzoeken we het probleem, koppelen we de meldingen en tonen we de status. Deze basisgegevens worden ook zonder logboeken verzonden.
+U kiest apart of u telefoonlogboeken met crashrapporten en diagnostische logboeken van de NAS wilt meesturen. Een verbonden beheerder kan de NAS vragen zelf diagnostische gegevens over hetzelfde probleem te verzenden. De NAS kan meldingen uit de wachtrij op de achtergrond blijven verzenden. Hierdoor worden automatische rapportage en apparaatdetectie via de cloud niet ingeschakeld.
+Standaard worden geen logboeken bijgevoegd. Als u een bijlage meestuurt, verwerkt de dienst ook de bestandsnaam, grootte, controlesom en inhoud om de integriteit van het bestand te controleren en het probleem te onderzoeken.
+Lokale werkings- en foutlogboeken kunnen versies, apparaatidentifiers, tijden, netwerkadressen, bestandspaden, overdrachtresultaten en crashdetails bevatten. Exporteren maakt alleen een lokaal bestand. Controleer het en verwijder gevoelige gegevens eerst. Stuur geen wachtwoorden, verbindingscodes, volledige certificaten of ongerelateerde persoonlijke bestanden.
+Als u support een e-mail stuurt, verwerken uw e-mailprovider, onze ontvangstdienst en onze supportmedewerkers uw afzenderadres, bericht en gekozen bijlagen om te reageren en problemen op te lossen. Als u systeemdeling gebruikt, ontvangt de app die u kiest ook de gedeelde inhoud.
+
+6. Componenten en externe services
+QR-code scannen: Android gebruikt ZXing en CameraX voor lokale verwerking van QR-code-scans.
+Lokale records en achtergrondtaken: Room, DataStore en SQLite slaan lokale records op; WorkManager plant achtergrondtaken op Android.
+Afspelen en functieschermen: Media3 en WebView/WKWebView worden gebruikt voor het afspelen van inhoud en het weergeven van mini-programma-pagina's.
+Netwerk en gecomprimeerde bestanden: Ktor en platformnetwerkcomponenten verzenden verzoeken naar de geselecteerde NAS, FlashNAS Cloud of het gebruikte inhoudsadres; ZIPFoundation verwerkt gecomprimeerde bestanden op iOS.
+Deze componenten worden gebruikt om de hierboven beschreven functies te implementeren. Momenteel zijn ze niet geïntegreerd met reclame of analyse van persoonlijke gebruiksgewoonten. Wanneer u actief systeemdeling, externe links of de optie “Contact opnemen” gebruikt, verwerkt de betreffende ontvanger de door u ingediende informatie volgens hun eigen regels.
+Als u externe toegang of synchronisatie inschakelt, kunnen services van derden voor detectie of doorverwijzing netwerkadressen, apparaat-ID's en verbindingsgegevens verwerken en mogelijk verkeer doorsturen. Ondersteunde Android-mappen synchroniseren in beide richtingen met de NAS. Op iPhone kunt u albums back-uppen. Tweerichtings synchronisatie verspreidt wijzigingen en verwijderingen naar het andere apparaat.
+
+7. Bewaring en bescherming van informatie
+NAS-bestanden worden opgeslagen op de harde schijf van de computer die u kiest. Gedownloade bestanden worden opgeslagen op de locatie op uw telefoon of computer die u kiest. Zowel de telefoon als de NAS slaan ook records op van inlogpogingen, taken, browsen en handelingen die voor deze functies nodig zijn, bewaard volgens de relevante functies en opschoningsinstellingen.
+Bij sluiting van een melding verwijdert Cloud doorgaans de bijlagen van telefoon en NAS. We bewaren tekst, antwoorden, gekoppelde identificatiegegevens en behandelgeschiedenis zolang nodig. Lokaal verwijderen trekt bezorgde inhoud niet in en annuleert geen door de NAS aanvaarde taak. E-mail en geëxporteerde kopieën worden apart beheerd.
+Services bewaren noodzakelijke informatie zo lang als nodig is om verzoeken te verwerken, bestellingen uit te voeren, ondersteuning te bieden of aan de wet te voldoen. Gegevens worden alleen verwijderd of geanonimiseerd als ze niet meer nodig zijn voor het doel van de verwerking en er geen wettelijke plicht bestaat om ze langer te bewaren. Betaal- en e-mailproviders verwerken de informatie die ze ontvangen onder hun eigen privacybeleid.
+Wij beschermen informatie met maatregelen zoals toegangscontrole, bescherming van inloggegevens en logfiltering. Publieke cloudtoegang gebruikt HTTPS voor versleutelde overdracht; of NAS-verbindingen versleuteld zijn, hangt af van de verbindingsmethode en configuratie die u gebruikt. In geval van een beveiligingsincident nemen we de nodige maatregelen en stellen we getroffen gebruikers in kennis in overeenstemming met wettelijke vereisten.
+
+8. Hoe informatie opvragen, corrigeren of verwijderen
+Pas machtigingen aan in uw telefooninstellingen en beheer netwerktoestemming in Ik → Instellingen. Intrekken van toestemming stopt gerelateerde nieuwe verzoeken en achtergrondtaken. Verzoeken die al zijn verzonden, kunnen nog steeds worden voltooid. Verwijderen van een verbinding of verwijderen van de app verwijdert geen NAS-accounts of bestanden. Neem contact op met de NAS-beheerder over die gegevens.
+Om informatie die we verwerken op te vragen, te kopiëren, te corrigeren of te verwijderen, e-mail {{contactEmail}} en identificeer de records en uw verzoek. We verifiëren alleen wat nodig is om eigendom te bevestigen, vragen nooit om wachtwoorden of tokens en reageren binnen de toepasselijke wettelijke termijn. We leggen elke weigering of wettelijke plicht om gegevens te bewaren uit. U kunt een klacht indienen bij een toezichthouder of andere juridische remedies zoeken.
+
+9. Informatie over minderjarigen
+Voordat minderjarigen onze diensten gebruiken en persoonsgegevens verstrekken, moeten zij dit beleid lezen onder begeleiding van hun voogden en, waar vereist door de toepasselijke wetgeving, de toestemming van de voogd verkrijgen.
+Als voogden ontdekken dat informatie van minderjarigen zonder de juiste toestemming wordt verwerkt, kunnen zij contact opnemen met {{contactEmail}}. We controleren de situatie en behandelen of verwijderen de relevante informatie in overeenstemming met de wet.
+
+10. Beleidswijzigingen en contact
+Wanneer er belangrijke wijzigingen optreden in de categorieën van informatie, de doeleinden, de ontvangers of uw rechten, werken we dit beleid bij en geven we passende meldingen; als de wet opnieuw toestemming vereist, vragen we deze apart, en lezen, stilzwijgen of het wisselen van taal wordt niet beschouwd als toestemming.
+Wanneer de app opnieuw wordt gestart, controleert deze eerst de gepubliceerde versie van de voorwaarden en het privacybeleid via het netwerk; als er een nieuwe versie bestaat, wordt de volledige tekst weergegeven zodat u kunt kiezen of u opnieuw akkoord gaat. Deze query bevat geen NAS-inloggegevens of apparaat-ID's, maar de netwerkdienst ontvangt wel het bron-IP-adres en de benodigde aanvraaggegevens. Wanneer Cloud tijdelijk niet beschikbaar is, blijft de lokaal opgeslagen toestemming geldig.
+Voor vragen, klachten of verzoeken met betrekking tot de verwerking van informatie kunt u contact opnemen met {{contactEmail}}.

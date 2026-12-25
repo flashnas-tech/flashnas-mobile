@@ -1,0 +1,5 @@
+"NSPhotoLibraryUsageDescription" = "當您選擇掃描或瀏覽時，將讀取授權相簿、照片和影片。";
+"NSCameraUsageDescription" = "當您選擇「掃描」時，掃描裝置登入 QR 碼。";
+"NSLocalNetworkUsageDescription" = "當您開始發現或連線時，發現並連線至您的本地網路中的裝置。";
+"NSPhotoLibraryAddUsageDescription" = "當您選擇「儲存至照片」時，將選取的照片儲存至您的照片庫。";
+"NSLocationWhenInUseUsageDescription" = "允許位置存取，以便在連線詳細資料中顯示當前的 Wi-Fi 名稱。您的位置不會被收集。";

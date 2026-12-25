@@ -1,0 +1,56 @@
+FlashNAS Terms of Service
+Revision Date: December 19, 2026
+Version: 20261219-1
+Contact Email: {{contactEmail}}
+
+Welcome to FlashNAS. These terms explain what the software does and what you and we are responsible for. Section 5 covers file ownership. Section 8 explains our responsibilities.
+
+1. What these terms cover
+These terms cover the FlashNAS mobile app and the functions you open in it. The desktop software has separate terms.
+When you first use the app or we publish new terms, you can read them and decide whether to accept them. Reading the text, changing languages or closing the page does not count as acceptance. If you decline, the network features covered by these terms remain off.
+
+2. What FlashNAS does
+Connect to your NAS to browse files and albums, transfer files and back up photos from your phone. You can also use features such as cameras and network sharing. Your NAS is the computer or device you choose, and your files are stored on its drives.
+Our online services provide public documentation and the software, components and updates currently available for download. Personal files and backups stay on the NAS you choose. Purchases and online license lookup are not yet open to the public.
+You can report a problem in the software or email support. You choose separately whether to include diagnostics. Accepting these terms does not send logs.
+An outage may interrupt downloads, purchases or license lookup. You can still use local files if the NAS is reachable, your account is valid and the required features are available. The NAS verifies an existing perpetual license certificate offline.
+
+3. Accounts and passwords
+Each NAS manages its own accounts and personal spaces. Administrators can create accounts for other users and set their access permissions.
+If you forget your password, open FlashNAS on the computer running your NAS. Go to More → Settings → Reset user password, select the account and set a new password. Anyone with access to this desktop control can reset a password, including the administrator’s, without entering the old password. The affected user must sign in again.
+On Linux, an authorized operator can run sudo flashnas and choose 3 to reset a NAS account password. This leaves the Linux password unchanged.
+A connection code or link provides connection details only. It cannot replace account sign-in. Share it only with people you trust. Exporting it again does not invalidate existing copies.
+
+4. Acceptable use
+You may use FlashNAS to access devices and data that you own or have been authorized to use. When uploading, backing up, or sharing files belonging to others, you must obtain the necessary authorization and respect their privacy and intellectual property rights.
+Do not use FlashNAS to access systems without permission, attack networks, spread malicious software, commit fraud or break the law. We handle complaints only within our authority and as permitted by law. These terms do not give us unrestricted access to view or delete files on your NAS.
+
+5. File ownership and backups
+You or the original rights holder retain ownership of your files. To carry out your requests, the software reads and transfers files and creates thumbnails, search records and temporary copies. This does not give us permission to sell your files or use them for advertising or model training.
+Uploads and photo backups go to the NAS drive you choose. Its owner or administrator is responsible for the drive and its storage environment. FlashNAS provides file transfer and storage software. It does not maintain your drives or provide file recovery or disaster recovery services. Our legal responsibilities are set out in section 8.
+
+6. Software licenses and external services
+FlashNAS software and its third-party components are owned by their respective rights holders and governed by their respective licenses. Using the software does not transfer these rights and does not limit the rights granted to you by third-party open-source licenses.
+When you open external links, use system sharing or send an email via “Contact us”, the service you choose receives the information you send and handles it under its own terms. We do not make guarantees on its behalf. Our own legal responsibilities still apply.
+Remote access and sync may use third-party services. Check their terms and fees first. Supported Android folders can sync both ways with the NAS. On iPhone, use album backup. With two-way sync, changes and deletions on either side also affect the other.
+
+7. Licenses, purchases and updates
+The trial starts automatically when the first administrator’s personal folder is ready. The NAS stores the dates locally. The current term is 30 days. Check the expiry time on the NAS. There is no automatic charge.
+If the trial ends without a valid license, writes are restricted. You can still view and download existing files with your current permissions. A valid certificate can be imported from the local management interface. On a phone, only an administrator connected to this NAS can import it. Other members can only check the license status.
+Once sales open, you can buy without a FlashNAS cloud account. Review the price, license scope, update rights, delivery and refund terms before paying. Creem issues the receipt. We deliver the perpetual license certificate separately. Back up the original file for offline verification after reinstalling or changing computers. Accepting these terms does not authorize a charge or automatic renewal.
+Each perpetual license covers the compatible version you purchased on one NAS at a time. When moving to a new NAS, stop using that license on the old one. A receipt cannot be imported as a certificate. Coverage of all future versions is not guaranteed.
+If your certificate is missing, the certificate or software does not work, or you see a duplicate charge, email the address in section 10 from your purchase email address. Include your order reference and describe the problem. After checking, we can help fix it, resend the original or arrange a refund through Creem. We will refund in full if we cannot fulfill the order and return any confirmed duplicate charges.
+We may pause delivery for the order under review while a refund request or dispute is pending. Partial refunds and disputes are reviewed item by item. Once a full refund is confirmed, the corresponding license ends and you must stop using it. We stop issuing, offering downloads of or resending that certificate. A saved copy may still pass offline verification. We do not delete your files remotely.
+Updates may affect features or compatibility. We will explain material changes and seek renewed consent where required by law. Your statutory consumer rights remain unaffected.
+
+8. Maintenance and responsibility
+We take reasonable steps to maintain the software and related services and address known faults and security issues. Software, hardware, networks and third-party services may fail. We will help you investigate problems within the scope of our services.
+Each party is responsible under applicable law for its own actions. These terms cannot exclude liability imposed by law or restrict your rights as a consumer, including your right to complain or go to court.
+
+9. What happens when you stop using FlashNAS
+Signing out, removing a saved connection or uninstalling the app does not close your NAS account or delete files from the NAS drive.
+The NAS administrator can help with local accounts and files. Orders, feedback and support emails are managed separately. For requests about these records, contact us under section 8 of the privacy policy. Ending online services does not change ownership of your files or invalidate a perpetual license you have already obtained.
+
+10. Contact and disputes
+Send questions, complaints or infringement notices to {{contactEmail}}. Include your platform, version, time, steps, the message you saw and the outcome you need. Do not send passwords, connection credentials or a complete license certificate. For infringement notices, include proof of rights and enough information to identify the content.
+We can try to resolve disputes together. You retain the right to make a complaint or bring a claim before a court or another competent authority. These terms do not require exclusive arbitration. If one provision is invalid, the others remain in effect.

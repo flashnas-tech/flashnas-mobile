@@ -1,0 +1,1170 @@
+"host.title" = "iOS-clienttest";
+"host.scope" = "Haalbaarheid van native SwiftUI + KMP / SKIE: albums, QR, login, externe bestanden, afbeeldingen, afspelen en mDNS.";
+"host.status" = "Status";
+"section.shared" = "Gedeelde status en annulering";
+"shared.phase" = "Fase";
+"shared.revision" = "Revisie";
+"shared.onboarding" = "Onboarding voltooid (opgeslagen)";
+"shared.probe" = "Start 10-seconden annuleringsproef";
+"action.cancel" = "Annuleren";
+"section.photos" = "Fotobibliotheek";
+"photos.access" = "Toegang";
+"photos.authorize" = "Vraag fototoegang aan";
+"photos.manage_limited" = "Geselecteerde foto's wijzigen";
+"photos.settings" = "App-instellingen openen";
+"photos.scan" = "Zichtbare bibliotheekmetadata scannen";
+"photos.images" = "Afbeeldingen";
+"photos.videos" = "Video's";
+"photos.albums" = "Albums";
+"photos.export_report" = "Inventarisrapport exporteren";
+"photos.report_note" = "Rapporten bevatten asset-ID's en datums, geen foto-bytes. Beperkte toegang telt alleen zichtbare assets; albums overlappen. Een veranderende bibliotheek vereist een nieuwe scan.";
+"section.media" = "Lokale media en bestanden";
+"media.pick_photo" = "Kies foto of video";
+"media.pick_file" = "Kies bestand";
+"media.export" = "Geselecteerd bestand delen of opslaan";
+"media.note" = "Geselecteerde bestanden worden gekopieerd met een limiet van 2 GiB. Afbeeldingen krijgen een beperkte voorvertoning; ondersteunde audio/video gebruikt de native speler. Tijdelijke selecties kunnen door iOS worden verwijderd.";
+"section.storage" = "Opslag en diagnostiek";
+"storage.export_logs" = "Runtime-logs exporteren";
+"storage.clear_cache" = "Testhost-cache wissen";
+"storage.confirm_clear" = "Alleen opnieuw op te bouwen testhost-cache wissen?";
+"storage.note" = "Cacheopruiming behoudt voorkeuren, rapporten en tijdelijke geselecteerde bestanden. Loginreferenties blijven in het geheugen; geen Keychain-opslag.";
+"section.pending" = "Latere validatie";
+"pending.description" = "Nog uitstaand: multi-accountbeheer, overdrachtstaken en back-up, meldingen, vastleggen/opnemen, gekoppelde Live Photos en achtergrondplanning. Camerascanning, netwerkwisselingen en vergrendelschermgedrag vereisen een iPhone.";
+"phase.idle" = "Inactief";
+"phase.ready" = "Gereed";
+"phase.waiting" = "Wachten (10 seconden)";
+"phase.completed" = "Voltooid";
+"phase.cancelled" = "Geannuleerd";
+"phase.failed" = "Mislukt";
+"access.not_determined" = "Niet aangevraagd";
+"access.full" = "Volledige toegang";
+"access.limited" = "Alleen geselecteerde foto's";
+"access.denied" = "Geweigerd";
+"access.restricted" = "Beperkt door systeem";
+"status.idle" = "Klaar voor initialisatie";
+"status.scanning" = "Scannen…";
+"status.completed" = "Scan voltooid";
+"status.imported" = "Bestand geïmporteerd";
+"status.cache_cleared" = "Cache gewist";
+"error.storage_unavailable" = "Opslag niet beschikbaar";
+"error.storage_write_failed" = "Kan niet naar opslag schrijven";
+"error.permission_denied" = "Machtiging vereist";
+"error.library_changed" = "Bibliotheek of toegang gewijzigd; scan opnieuw";
+"error.operation_cancelled" = "Bewerking geannuleerd";
+"error.media_unavailable" = "Bestand of media niet beschikbaar";
+"error.file_too_large" = "Bestand overschrijdt de 2 GiB-limiet van de testhost";
+"error.operation_failed" = "Bewerking mislukt; probeer opnieuw of controleer logs";
+"section.network" = "Netwerk- en mDNS-detectie";
+"section.remote" = "Cloudtoegang, login en externe bestanden";
+"section.remote_files" = "Externe bestanden";
+"section.remote_albums" = "Externe albums";
+"section.remote_preview" = "Voorbeeld en afspelen op afstand";
+"section.local_albums" = "Apparaatalbums";
+"remote.instructions" = "Scan of los een toegangsnaam/code op, of selecteer mDNS / een direct adres. Kies een eindpunt, meld u aan. Sessies blijven in het geheugen.";
+"remote.access_name" = "Toegangsnaam";
+"remote.access_code" = "Toegangscode";
+"remote.resolve" = "Los toegangsnaam op via merkcloud";
+"remote.direct_url" = "Direct adres (http://LAN-IP:poort)";
+"remote.use_direct" = "Gebruik direct adres";
+"remote.endpoint" = "Service-eindpunt";
+"remote.choose" = "Kies een eindpunt";
+"remote.user" = "Gebruikersnaam";
+"remote.password" = "Wachtwoord";
+"remote.login" = "Verifieer service-identiteit en meld u aan";
+"remote.logout" = "Afmelden";
+"remote.path" = "Remote map / exact bestandspad";
+"remote.list" = "Lijst met remote bestanden en metadata";
+"remote.parent" = "Bovenliggende map";
+"remote.more" = "Laad volgende pagina";
+"remote.empty" = "Deze lijst is leeg";
+"remote.albums" = "Lijst met remote albums";
+"remote.all_media" = "Alle foto’s en video’s";
+"remote.stat" = "Query het opgegeven remote pad";
+"remote.thumbnail" = "Miniatuur van de NAS ophalen";
+"remote.original" = "Lees remote originele afbeelding";
+"remote.play" = "Speel remote media af";
+"remote.stop" = "Stop afspelen";
+"remote.select_file" = "Selecteer een bestand uit de bovenstaande bestands- of albumlijst.";
+"remote.media_note" = "Gebruik native afspeelknoppen om te spoelen. Vereist server Range-ondersteuning en een systeemondersteunde codec; geen playlist-transcodering. Originele afbeeldingen worden voorbeeldd weergegeven tot maximaal 4096 pixels.";
+"remote.idle" = "Kies een service en meld u aan";
+"remote.working" = "Bezig…";
+"remote.completed" = "Aanvraag voltooid";
+"remote.candidate_selected" = "Eindpunt geselecteerd; meld u aan om door te gaan";
+"remote.signed_out" = "Afgemeld";
+"qr.scan" = "Scan met camera";
+"qr.image" = "Kies QR-afbeelding";
+"qr.content" = "Plak QR-link";
+"qr.parse" = "Verwerk link in formulier";
+"qr.ready" = "QR-details ingevuld; los op of kies een adres en meld u aan";
+"library.albums" = "Lijst met apparaatalbums";
+"library.all" = "Alle zichtbare foto’s en video’s";
+"library.note" = "100 items per pagina, binnen verleende toegang. Het selecteren van een foto of video kan iCloud-inhoud downloaden. Herlaad na bibliotheekwijzigingen.";
+"discovery.start" = "Start mDNS-discovery";
+"discovery.stop" = "Zoeken stoppen";
+"discovery.idle" = "Discovery niet gestart";
+"discovery.searching" = "LAN-apparaten worden ontdekt…";
+"discovery.empty" = "Geen apparaten gevonden; probeer opnieuw of voer een direct adres in";
+"discovery.stopped" = "Discovery gestopt; selecteer hierboven een apparaat";
+"discovery.note" = "Zoekduur maximaal 30 seconden. Sta lokale netwerktoegang toe en gebruik hetzelfde LAN als de server. Het selecteren van een resultaat meldt u niet automatisch aan.";
+"network.unknown" = "Netwerkstatus onbekend";
+"network.offline" = "Systeem meldt netwerk niet beschikbaar";
+"network.wifi" = "Huidig netwerk: Wi-Fi";
+"network.cellular" = "Huidig netwerk: mobiel";
+"network.available" = "Netwerk beschikbaar (servicebereikbaarheid nog niet geverifieerd)";
+"error.brand_missing" = "Merkconfiguratie ontbreekt of komt niet overeen; controleer build-output";
+"error.missing_access" = "Voer een toegangsnaam in";
+"error.invalid_response" = "Serviceantwoord komt niet overeen met het verwachte protocol";
+"error.access_lookup_failed" = "Kon geen verbinding vinden voor deze servicenaam. Controleer de naam of scan de NAS-QR-code.";
+"error.no_candidates" = "Geen eindpunt geselecteerd; los toegang op of gebruik een direct adres";
+"error.missing_credentials" = "Voer een gebruikersnaam en wachtwoord in";
+"error.identity_mismatch" = "Apparaatidentiteit komt niet overeen; aanmelden gestopt";
+"error.unauthenticated" = "Verificatie mislukt. Meld u opnieuw aan; opgeslagen inhoud is behouden.";
+"error.http_failed" = "HTTP-aanvraag mislukt; statuscode hieronder weergegeven";
+"error.response_too_large" = "Antwoord overschrijdt leeslimiet van testhost";
+"error.invalid_path" = "Ongeldig pad; gebruik een logisch pad onder /spaces/{spaceId}/files/";
+"error.rpc_failed" = "Service gaf een fout terug; code hieronder weergegeven";
+"error.invalid_address" = "Ongeldig adres: gebruik een HTTPS- of LAN-HTTP-origin zonder pad of query";
+"error.invalid_qr" = "Geen geldige inlog-QR-code of koppeling gevonden";
+"error.unsupported_qr" = "Deze QR-code is geen inlog-/uitnodigingskoppeling; activering is niet verbonden";
+"error.camera_unavailable" = "Camera niet beschikbaar. Kies een afbeelding met een QR-code of plak een verbindingslink.";
+"error.camera_stopped" = "Camera gepauzeerd. Scan opnieuw.";
+"error.discovery_failed" = "mDNS-detectie mislukt; controleer lokale netwerktoestemming en verbinding";
+"error.playback_failed" = "Afspelen mislukt; controleer verificatie, Range-ondersteuning en media-codec";
+"error.range_unsupported" = "Server ondersteunt de vereiste Range-leesbewerkingen niet";
+"error.network_failed" = "Kan geen verbinding maken. Controleer netwerk en adres. Voor lokale verbinding: sta lokale netwerktoegang toe in Instellingen.";
+"remote.media_path" = "Pad voor externe media-toegang";
+"remote.media_path_note" = "Plak hetzelfde /spaces/{spaceId}/files/-mediapad als op Android om een afbeelding te lezen of media af te spelen. Selecteer hieronder een bestand om dit veld te vullen.";
+"remote.connection_options" = "Camera-scan, QR-afbeelding, geplakte koppeling en direct adres";
+"media.thumbnail" = "Geselecteerde afbeelding weergeven";
+"media.play" = "Geselecteerde lokale media afspelen";
+"media.pause" = "Afspelen pauzeren";
+"media.resume" = "Afspelen hervatten";
+"media.seek" = "10 seconden vooruitspoelen";
+"action.close" = "Sluiten";
+"remote.layout" = "Bestandsweergavemodus";
+"remote.layout_list" = "Lijst";
+"remote.layout_grid" = "Pictogrammen";
+"remote.folder" = "Map";
+"remote.video" = "Video";
+"remote.open_folder" = "Map openen";
+"remote.select_media" = "Afbeelding openen of media afspelen; details weergeven voor andere bestanden";
+"remote.thumbnail_unavailable" = "Miniatuur niet beschikbaar; bestand kan nog steeds worden geselecteerd";
+
+"tab.files" = "Bestanden";
+"tab.albums" = "Albums";
+"tab.transfers" = "Overdrachten";
+"tab.backup" = "Back-up";
+"tab.account" = "Account";
+"account.signed_out" = "Niet aangemeld";
+"account.connect" = "Scannen / Verbinding maken met server";
+"account.refresh_entitlement" = "Activering en proefperiode vernieuwen";
+"account.open_offline" = "Dit account offline openen";
+"account.notifications" = "Verbindings- en taakmeldingen inschakelen";
+"account.advanced" = "Geavanceerde diagnostiek";
+"account.pending_note" = "Activerings-/proefstatus en taakmeldingen zijn nog niet verbonden. Offline openen gebruikt de laatst geverifieerde account en meldt niet online aan.";
+"account.entitlement_pending" = "Activerings- en proefstatusopvragen zijn op iOS nog niet verbonden.";
+"account.notifications_pending" = "Verbindings- en taakmeldingen zijn op iOS nog niet verbonden. Deze optie vraagt geen toestemming aan en publiceert geen meldingen.";
+"app.not_connected" = "Nog niet verbonden";
+"app.login_required" = "Maak eerst verbinding met een server en meld aan op het tabblad Account.";
+"app.refresh" = "Vernieuwen";
+"app.preview_unavailable" = "Voorbeeld niet beschikbaar voor dit bestandstype.";
+"albums.remote" = "Serveralbums";
+"albums.local" = "Apparaatalbums";
+"action.done" = "Gereed";
+"transfers.pending" = "Upload- en downloadtaken zijn op iOS nog niet verbonden. Overdrachten kunnen hier niet worden gemaakt of beheerd. Afbeeldingsvoorbeelden en video-afspelen in Bestanden zijn geen overdrachtstaken.";
+"backup.pending" = "Backuptaken en achtergrondplanning zijn op iOS nog niet verbonden. Blader door apparaatfoto's in Albums of genereer een scanrapport in Account → Geavanceerde diagnostiek. Geen van deze acties uploadt of maakt back-up van foto's.";
+
+"transfer.foreground" = "Bestandsoverdrachten op voorgrond. Achtergrondherstel, pauzeren/hervatten en map-ZIP-export zijn nog niet verbonden.";
+"transfer.destination" = "Doelmap";
+"transfer.upload" = "Bestand selecteren en uploaden";
+"transfer.download" = "Geselecteerd bestand downloaden";
+"transfer.force_refresh" = "Geforceerd vernieuwen vanaf server";
+"transfer.export" = "Gedownload bestand exporteren";
+"transfer.uploading" = "Uploaden…";
+"transfer.downloading" = "Downloaden…";
+"transfer.failed" = "Overdracht mislukt of geannuleerd";
+"transfer.rpc_probe" = "JSON-RPC-probe met hoge prioriteit verzenden";
+
+"account.offline_mode" = "Offline account · meld opnieuw aan voor online bewerkingen";
+
+"error.offline_account_missing" = "Geen opgeslagen geverifieerde account. Meld eerst een keer online aan.";
+
+"error.offline_not_cached" = "Deze inhoud is niet opgeslagen. Maak verbinding met de server om deze te laden.";
+
+"error.online_required" = "Deze actie vereist een online aangemeld account.";
+
+"error.local_content_missing" = "De opgeslagen inhoud ontbreekt. Maak verbinding om deze opnieuw op te halen.";
+
+"error.no_verified_endpoint" = "Server niet bereikbaar. Opgeslagen inhoud is nog beschikbaar.";
+
+"error.storage_or_transport_failed" = "Kan deze inhoud niet bijwerken. Bestaande opgeslagen inhoud is behouden.";
+
+"cache.saved_pages" = "Opgeslagen pagina's worden weergegeven, geen volledige actuele serverlijst. Niet-opgeslagen pagina's vereisen een verbinding.";
+
+"cache.refreshing" = "Map wordt bijgewerkt";
+
+"cache.saved_page" = "Opgeslagen pagina";
+
+"cache.online_page" = "Serverpagina opgehaald op";
+
+"cache.page" = "Pagina %d";
+
+"cache.save_failed" = "Succesvol weergegeven, maar kon niet worden opgeslagen voor offline gebruik.";
+
+"cache.loading_original" = "Opgeslagen miniatuur wordt weergegeven tijdens het laden van het origineel…";
+
+"cache.original_unavailable" = "Het origineel is niet beschikbaar. De opgeslagen miniatuur wordt weergegeven.";
+
+"error.content_invalidated" = "Inhoud gewijzigd tijdens het laden. Open het opnieuw.";
+
+"error.metadata_invalidated" = "Map gewijzigd tijdens bijwerken. Opgeslagen pagina's zijn behouden; vernieuw opnieuw.";
+
+// New-server onboarding
+"ios.change_password" = "Wachtwoord wijzigen";
+"ios.new_password" = "Nieuw wachtwoord";
+"product.space_waiting" = "Vraag uw beheerder om u een persoonlijke ruimte toe te wijzen.";
+"ios.setup_title" = "Stel uw persoonlijke ruimte in";
+"ios.setup_note" = "Kies een map op uw computer. Downloads en Documenten worden aangemaakt in uw persoonlijke map.";
+"ios.nickname" = "Bijnaam (optioneel)";
+"ios.choose_parent" = "Kies een map op de computer";
+"ios.directory_name" = "Naam persoonlijke map";
+"ios.finish_setup" = "Instellen voltooien";
+"ios.setup_unavailable" = "Deze server accepteert geen installatie.";
+"ios.register_title" = "Beheerdersaccount aanmaken";
+"ios.login_title" = "Aanmelden";
+"ios.confirm_password" = "Wachtwoord bevestigen";
+"ios.select_current" = "Deze map gebruiken";
+"error.password_confirmation_mismatch" = "De wachtwoorden komen niet overeen.";
+"error.personal_space_required" = "Stel eerst uw persoonlijke ruimte in.";
+"error.password_change_required" = "Wijzig uw wachtwoord voordat u doorgaat.";
+"error.registration_disabled" = "Registratie is gesloten. Meld u aan in plaats daarvan.";
+
+// Product UI aligned with prototype R33 and current onboarding
+"product.tab.files" = "Bestanden";
+"product.tab.photos" = "Foto's";
+"product.tab.apps" = "Meer";
+"product.tab.mine" = "Ik";
+"product.computers" = "Mijn computers";
+"product.connection_details" = "Verbindingsgegevens";
+"product.personal_space" = "Persoonlijke ruimte";
+"product.search" = "Zoeken";
+"product.upload" = "Bestanden uploaden";
+"product.new_folder" = "Nieuwe map";
+"product.add" = "Toevoegen";
+"product.select" = "Selecteren";
+"product.more_actions" = "Meer acties";
+"product.tasks" = "Taakgeschiedenis";
+"product.connect" = "Verbinden met een computer";
+"product.connect_intro" = "Verbind met uw thuis- of studio-computer om altijd bestanden en foto's te bekijken.";
+"product.connected" = "Verbonden";
+"product.frequent" = "Algemeen";
+"product.local_storage" = "Offline & opslag";
+"product.backup_group" = "Back-up";
+"product.backup" = "Albumback-up";
+"product.help_settings" = "Help en instellingen";
+"product.help" = "Gebruikershandleiding";
+"product.feedback" = "Feedback & ondersteuning";
+"product.settings" = "Instellingen";
+"product.logout" = "Afmelden bij dit account";
+"product.management" = "Beheer";
+"product.management_note" = "Sessies, activiteit en gebruikers";
+"product.remote_access" = "Verbinding & toegang";
+"product.remote_access_note" = "Verbinden met deze computer op afstand";
+"product.remote_download" = "Externe downloads";
+"product.remote_download_note" = "Downloaden naar uw computer, zelfs als uw telefoon is uitgeschakeld";
+"product.nvr" = "Camera's";
+"product.nvr_note" = "Live-weergave en opnames";
+"product.unavailable" = "Momenteel niet beschikbaar";
+"product.capability_pending" = "Deze functie is nog niet beschikbaar op iOS.";
+"product.connect_title" = "Verbind uw computer";
+"product.connect_note" = "Open de computerapp en maak verbinding via de QR-code of toegangsnaam. Computers in de buurt kunnen ook worden gevonden.";
+"product.scan" = "QR-code scannen";
+"product.scan_note" = "Gebruik de camera of kies een afbeelding";
+"product.code" = "Snelle toegang";
+"product.code_note" = "Voer de informatie in die op uw computer wordt weergegeven";
+"product.nearby" = "Computers in de buurt vinden";
+"product.nearby_note" = "Vereist toegang tot lokaal netwerk";
+"product.direct" = "Voer een adres in";
+"product.direct_note" = "IP of domeinnaam, poort";
+"product.connection_help" = "Verbindingshulp";
+"product.help_computer" = "Controleer de computer";
+"product.help_computer_note" = "Houd de computer wakker en de app actief.";
+"product.help_connection" = "Controleer de verbinding";
+"product.help_connection_note" = "Controleer of uw telefoon een netwerkverbinding heeft en of de geselecteerde verbindingsmethode beschikbaar is. Vinden in de buurt vereist hetzelfde lokale netwerk en toestemming voor lokaal netwerktoegang.";
+"product.help_login" = "Controleer aanmelding";
+"product.help_login_note" = "Als uw sessie is verlopen, meld u dan opnieuw aan. Opgeslagen lokale inhoud blijft beschikbaar.";
+"product.appearance_language" = "Weergave en taal";
+"product.page.language" = "Taal";
+"product.appearance" = "Weergave";
+"product.system" = "Systeemstandaard";
+"product.light" = "Licht";
+"product.dark" = "Donker";
+"product.about" = "Over";
+"product.network_access" = "Netwerktoestemming";
+"product.revoke_consent_title" = "Netwerktoegang intrekken?";
+"product.revoke_consent" = "Intrekken";
+"product.revoke_consent_note" = "Netwerkverzoeken en achtergrondoverdrachten worden gestopt. Lokale inhoud wordt behouden.";
+"product.version" = "Versie";
+"product.terms" = "Servicevoorwaarden";
+"product.privacy" = "Privacybeleid";
+"product.help_same_network" = "Controleer het lokale netwerk";
+"product.help_same_network_note" = "Houd uw telefoon en computer op hetzelfde netwerk. Sta lokale netwerktoegang toe wanneer daarom wordt gevraagd.";
+"product.help_address" = "Controleer het adres";
+"product.help_address_note" = "Gebruik het adres en de poort die door de computerapp worden weergegeven. Een HTTPS-adres vereist een geldig certificaat.";
+"product.feedback_note" = "Exporteer bestaande diagnostische logboeken om ze op te slaan of te delen met ondersteuning.";
+"product.export_logs" = "Diagnostische gegevens exporteren";
+"product.feedback_pending" = "Online feedbackverzending is nog niet beschikbaar.";
+"product.add_computer" = "Computer toevoegen";
+"product.computer" = "Computer";
+"product.address" = "Adres";
+"product.consent_title" = "Privacy en voorwaarden";
+"product.consent_note" = "Lees de voorwaarden en het privacybeleid. U kunt de lokale functies blijven gebruiken zonder akkoord te gaan; we vragen opnieuw voordat we verbinding maken.";
+"product.agree" = "Akkoord en doorgaan";
+"product.decline" = "Niet nu, lokaal doorgaan";
+"product.storage_devices" = "Opslagapparaten";
+"product.empty_folder" = "Nog niets hier";
+"product.empty_folder_note" = "Upload een bestand om te beginnen.";
+"product.file_category" = "Bestandscategorie";
+"product.all" = "Alles";
+"product.documents" = "Documenten";
+"product.sort" = "Sorteren";
+"product.modified" = "Wijzigingsdatum";
+"product.name" = "Naam";
+"product.ascending" = "Oplopend";
+"product.favorites" = "Favorieten";
+"product.trash" = "Prullenbak";
+"product.view_mode" = "Wissel tussen lijst of raster";
+"product.details" = "Details";
+"product.download" = "Downloaden";
+"product.backup_start" = "Back-up maken";
+"product.my_albums" = "Mijn albums";
+"product.filter.all" = "Alles";
+"product.filter.photo" = "Foto's";
+"product.filter.video" = "Video";
+"product.no_photos" = "Nog geen foto's hier";
+"product.login_to" = "Aanmelden bij";
+"product.connect_by_code" = "Verbinden via apparaatnaam";
+"product.connect_by_address" = "Verbinden via adres";
+"product.device_name" = "Apparaatnaam";
+"product.device_name_hint" = "Naam weergegeven op de computer";
+"product.access_code" = "Toegangscode";
+"product.access_code_hint" = "Code weergegeven op de computer";
+"product.show" = "Tonen";
+"product.hide" = "Verbergen";
+"product.address_auto" = "De app vindt het verbindingsadres";
+"product.host" = "IP-adres of domein";
+"product.protocol" = "Protocol";
+"product.port" = "Poort";
+"product.user_hint" = "Gebruikersnaam op de computer";
+"product.password_hint" = "Voer wachtwoord in";
+"product.login" = "Inloggen en verbinden";
+"product.search_nearby" = "Lokaal netwerk doorzoeken";
+"product.search_hint" = "Zoek bestanden, documenten, albums of foto's";
+"product.search_scope" = "Zoek alleen binnen geladen bestanden";
+"product.active" = "Bezig";
+"product.finished" = "Voltooid";
+"product.no_tasks" = "Geen taakrecords";
+"product.tasks_note" = "Voltooide downloads verschijnen hier.";
+"product.backup_range" = "Fototoegang";
+"product.backup_location" = "Back-uplocatie";
+"product.connect_for_location" = "Back-uplocatie niet geconfigureerd";
+"product.auto_backup" = "Automatische back-up";
+"product.wifi_only" = "Alleen back-uppen via Wi-Fi";
+"product.backup_pending" = "Foto-back-up is nog niet beschikbaar op iOS. Bladeren op uw computer blijft beschikbaar.";
+"product.backup_now" = "Nu back-uppen";
+"product.page.connect" = "Computer toevoegen";
+"product.page.direct" = "Inloggen op computer";
+"product.page.code" = "Inloggen op computer";
+"product.page.nearby" = "Computers in de buurt vinden";
+"product.page.scan" = "QR-code scannen";
+"product.page.computers" = "Mijn computers";
+"product.page.tasks" = "Taakgeschiedenis";
+"product.page.backup" = "Back-up";
+"product.page.storage" = "Offline & opslag";
+"product.page.search" = "Zoeken";
+"product.page.settings" = "Instellingen";
+"product.page.about" = "Over";
+"product.page.help" = "Verbindingshulp";
+"product.page.feedback" = "Feedback & ondersteuning";
+"product.page.unavailable" = "Momenteel niet beschikbaar";
+
+/* Personal space setup */
+"product.first_admin_note" = "Deze computer heeft nog geen accounts. Maak de eerste beheerder om door te gaan.";
+"product.register_continue" = "Account aanmaken en doorgaan";
+"product.setup_intro" = "Kies waar u uw persoonlijke bestanden op deze computer wilt bewaren.";
+"product.nickname_hint" = "Standaard ingesteld op uw gebruikersnaam";
+"product.location" = "Opslaglocatie";
+"product.use_existing_folder" = "Bestaande map gebruiken";
+"product.existing_folder_index" = "Bestaande bestanden blijven behouden en worden geïndexeerd.";
+"product.location_note" = "Er wordt een nieuwe persoonlijke map op deze locatie aangemaakt.";
+"product.default_folders" = "Inclusief mappen Downloads en Documenten.";
+
+"product.page.devices" = "Opslagapparaten";
+"product.mini_failed" = "Kan niet openen. Probeer opnieuw.";
+"product.retry" = "Opnieuw proberen";
+"product.loading" = "Laden…";
+"product.load_failed" = "Kan niet laden";
+"product.download_complete" = "Download voltooid";
+"product.download_failed" = "Download mislukt";
+"product.cancel" = "Annuleren";
+"product.view_result" = "Resultaat weergeven";
+"product.preview" = "Voorbeeld";
+"product.task.active" = "Bezig";
+"product.task.finished" = "Voltooid";
+"product.task.failed" = "Mislukt";
+"product.task.cancelled" = "Geannuleerd";
+"product.page.management" = "Beheer";
+"product.page.access" = "Verbinding & toegang";
+"product.page.download" = "Externe downloads";
+"product.page.nvr" = "Camera's";
+
+"product.mini_locale" = "nl";
+"product.close" = "Sluiten";
+
+"product.direct_connection" = "Directe verbinding";
+
+"product.filter.favorites" = "Favorieten";
+
+"product.unknown_date" = "Onbekende datum";
+
+
+"product.network.wifi" = "Wi-Fi";
+"product.network.cellular" = "Mobiel netwerk";
+"product.network.wired" = "Ethernet";
+"product.network.offline" = "Netwerk niet beschikbaar";
+"product.network.available" = "Netwerk";
+"product.network.unknown" = "Netwerk controleren";
+"product.server_channel" = "Serverlabel";
+"network.wired" = "Huidig netwerk: Ethernet";
+
+"product.computer_info" = "Computerinformatie";
+"product.server_version" = "Serverversie";
+"product.unfinished_transfers" = "Onvoltooide overdrachten";
+"product.network_interface" = "Telefoonnetwerk";
+"product.network_name" = "Netwerknaam";
+"product.system_not_provided" = "Niet verstrekt door het systeem";
+"product.connection_route" = "Huidige verbinding";
+"product.connection_status" = "Verbindingsstatus";
+"product.back" = "Terug";
+"product.preview_failed" = "Kan het voorbeeld niet openen.";
+
+"product.search.all" = "Alles";
+
+"product.search.files" = "Bestanden";
+
+"product.search.documents" = "Documenten";
+
+"product.search.albums" = "Albums";
+
+"product.search.media" = "Foto's";
+
+"product.search_history" = "Zoekgeschiedenis";
+
+"product.search_clear_history" = "Wissen";
+
+"product.search_remove_history" = "Uit geschiedenis verwijderen";
+
+"product.search_clear_confirm" = "Zoekgeschiedenis van dit account wissen?";
+
+"product.search_clear_input" = "Zoektekst wissen";
+
+"product.search_empty" = "Geen resultaten";
+
+"product.search_view_all" = "Alle resultaten weergeven";
+
+"product.load_more" = "Meer laden";
+
+"product.search_too_long" = "Zoektekst is te lang. Gebruik maximaal 200 tekens.";
+
+"product.album_back" = "Terug naar albums";
+"product.album_info" = "Albuminformatie";
+"product.album_name" = "Naam";
+"product.album_content" = "Inhoud";
+
+"product.albums_empty" = "Nog geen albums";
+"product.favorites_empty" = "Nog geen favorieten";
+"product.media_filter_empty" = "Geen overeenkomende foto's of video's";
+"product.show_all" = "Alles weergeven";
+"product.album_more_to_search" = "Er zijn meer items beschikbaar. Ga door met laden om dit filter te controleren.";
+
+"product.refreshing" = "Vernieuwen…";
+"product.refreshed" = "Bijgewerkt";
+"product.refresh_failed_kept" = "Kon niet vernieuwen. Vorige inhoud behouden.";
+
+"product.preview_previous" = "Vorig item";
+"product.preview_next" = "Volgend item";
+"product.preview_position" = "%d van %d";
+
+"product.orientation_landscape" = "Liggend";
+
+"product.orientation_auto" = "Automatische rotatie";
+
+"product.orientation_unavailable" = "Kan de oriëntatie in dit venster niet wijzigen.";
+
+"product.preview_page_failed" = "Kan het volgende item niet laden.";
+
+"product.parent_directory" = "Bovenliggende map";
+"product.directory_path" = "Pad naar map";
+
+"product.page.favorites" = "Favorieten";
+"product.favorite" = "Toevoegen aan favorieten";
+"product.unfavorite" = "Verwijderen uit favorieten";
+"product.favorite_added" = "Toegevoegd aan favorieten.";
+"product.favorite_removed" = "Verwijderd uit favorieten. Het originele bestand is niet gewijzigd.";
+"product.favorite_failed" = "Kon favorieten niet bijwerken. Vernieuw de favorietenlijst en probeer het opnieuw.";
+"product.file_favorites_note" = "Voeg bestanden of mappen toe via het itemmenu. Favorieten downloaden geen bestanden voor offline gebruik.";
+"product.favorites_load_failed" = "Kan favorieten niet laden. Uw weergegeven items zijn behouden.";
+"product.public_space" = "Openbare ruimte";
+
+"product.size" = "Grootte";
+"product.sort_direction" = "Sorteerrichting";
+"product.descending" = "Aflopende volgorde";
+"product.newest_first" = "Nieuwste eerst";
+"product.oldest_first" = "Oudste eerst";
+"product.largest_first" = "Grootste eerst";
+"product.smallest_first" = "Kleinste eerst";
+"product.show_hidden" = "Verborgen bestanden weergeven";
+
+"product.original_image" = "Origineel";
+"product.view_original" = "Bekijk origineel · %@";
+"product.zoom_image" = "Inzoomen";
+"product.fit_image" = "Afbeelding passend maken";
+"product.media_location" = "Locatie";
+"product.media_information" = "Informatie";
+"product.dimensions" = "Afmetingen";
+"product.offline_status" = "Offline beschikbaarheid";
+"product.original_cached" = "Offline beschikbaar";
+"product.original_not_cached" = "Inhoud niet gecachet";
+"product.cache_unknown" = "Niet aangevinkt";
+"product.share" = "Delen";
+"product.save_photo" = "Opslaan in Foto’s";
+"product.photo_saved" = "Opgeslagen in Foto’s";
+"product.photo_album_access_denied" = "Om op te slaan in een album met dezelfde naam, open Instellingen, tik op Foto’s en kies Beperkte toegang of Volledige toegang.";
+"product.photo_add_denied" = "Sta het toevoegen van foto’s toe in Instellingen en probeer het opnieuw.";
+"product.export_failed" = "Kan dit bestand niet exporteren. Probeer het opnieuw.";
+
+"product.no_more_data" = "Geen gegevens meer";
+
+"product.device_count" = "%d apparaten";
+"product.no_storage_devices" = "Geen opslagapparaten";
+"product.device_count_one" = "%d apparaat";
+"product.storage_usage" = "%@ gebruikt / %@ totaal";
+"product.storage_no_access" = "Geen toegankelijke mappen";
+"product.storage_capacity_unknown" = "Capaciteit niet beschikbaar";
+
+"product.storage_data_only" = "Lokaal gegevensgebruik";
+"product.storage_scope_note" = "Inclusief alle behouden accounts en gedeelde app-gegevens, gemeten op basis van bestandsgrootte. Systeembestandsfiguren kunnen afwijken.";
+"product.storage_observed" = "Bijgewerkt om";
+"product.storage_breakdown" = "Opslagdetails";
+"product.storage_breakdown_pending" = "Categorietotalen zijn nog niet beschikbaar. Het bovenstaande totaal omvat alle lokale app-gegevens.";
+"product.storage_clear" = "Cache wissen";
+"product.storage_clear_pending" = "Cacheopruiming is nog niet beschikbaar. Gedownloade inhoud blijft behouden.";
+"product.storage_refresh" = "Opslag vernieuwen";
+
+"product.consent_save_failed" = "Kan uw keuze niet opslaan. Probeer het opnieuw.";
+"product.legal_english" = "Het privacybeleid en de voorwaarden van deze versie worden in het Engels weergegeven.";
+"product.guide_open_failed" = "De handleiding kan niet worden geopend. Controleer de browserinstellingen en probeer het opnieuw.";
+"product.legal_unavailable" = "Overeenkomstgegevens zijn niet beschikbaar. Lokale functies blijven beschikbaar.";
+"error.credential_storage_failed" = "Kan deze login niet veilig opslaan. Probeer opnieuw of controleer de app-installatie.";
+"error.credential_unavailable" = "Inloggegevens zijn tijdelijk niet beschikbaar. Ontgrendel het apparaat en probeer opnieuw.";
+"error.session_index_corrupt" = "Opgeslagen accountgegevens konden niet worden gelezen. Ze zijn behouden; exporteer diagnostische logbestanden.";
+"error.authentication_required" = "Log opnieuw in op dit account.";
+
+"error.invalid_password" = "Het huidige wachtwoord is onjuist.";
+
+"product.notification_review_tasks" = "Open de app om de taak te bekijken.";
+
+"product.pause" = "Pauzeren";
+
+"product.resume" = "Hervatten";
+
+"product.task.paused" = "Gepauzeerd";
+
+"product.task.queued" = "In wachtrij";
+
+"product.task.waiting" = "Wacht op opnieuw proberen";
+
+"product.task.authentication" = "Log in om door te gaan";
+
+"product.result_unavailable" = "Het lokale resultaat is niet beschikbaar.";
+
+"product.notification_account_required" = "Log in op de computer en het account dat aan deze melding is gekoppeld om de taken te bekijken.";
+
+"product.page.trash" = "Prullenbak";
+
+"product.create" = "Maken";
+
+"product.delete" = "Verwijderen";
+
+"product.rename" = "Naam wijzigen";
+
+"product.move_to_trash" = "Naar prullenbak verplaatsen?";
+
+"product.file_operation_done" = "Bewerking voltooid";
+
+"product.file_operation_failed" = "Bewerking kon niet worden bevestigd. Vernieuw om te controleren voordat u opnieuw probeert.";
+
+"product.personal_trash" = "Persoonlijke prullenbak";
+
+"product.system_trash" = "Systeemprullenbak";
+
+"product.system_trash_help" = "Dit is de systeemprullenbak van deze computer. U kunt hier items herstellen of definitief verwijderen.\n\nHerstelde items keren terug naar hun oorspronkelijke locatie.";
+
+"product.trash_empty" = "Prullenbak is leeg";
+
+"product.restore" = "Herstellen";
+
+"product.permanent_delete" = "Definitief verwijderen";
+
+"product.permanent_delete_warning" = "Dit kan niet ongedaan worden gemaakt.";
+
+"product.original_location" = "Oorspronkelijke locatie";
+
+"product.deleted_at" = "Verwijderd";
+
+"product.original_location_unknown" = "Oorspronkelijke locatie onbekend";
+"product.trash_permission_required" = "Beheerdersrechten voor deze computer zijn vereist om de systeemprullenbak te beheren.";
+"product.trash_operation_unsupported" = "Deze prullenbakbewerking is nog niet beschikbaar op de huidige server.";
+"product.trash_item_missing" = "Dit item staat niet meer in de prullenbak. Vernieuw de lijst.";
+
+"product.recycle_action" = "Naar prullenbak verplaatsen";
+
+"product.public_trash" = "Openbare prullenbak";
+
+
+
+"product.restored_as" = "Hersteld als: %@";
+
+"product.copy_to" = "Kopiëren naar…";
+
+"product.move_to" = "Verplaatsen naar…";
+
+"product.copy_here" = "Hierheen kopiëren";
+
+"product.move_here" = "Hierheen verplaatsen";
+
+"product.file_conflict" = "Er bestaat al een item met deze naam";
+
+"product.file_conflict_message" = "Beide behouden gebruikt een nieuwe naam en behoudt het bestaande item.";
+
+"product.keep_both" = "Beide behouden";
+
+"product.skip_item" = "Overslaan";
+
+"product.choose_another_location" = "Kies een andere locatie";
+
+"product.file_transferred_to" = "Voltooid: %@";
+
+"product.recent_destination_unavailable" = "De laatste map is niet beschikbaar. Kies een map.";
+"product.transfer_path_missing" = "Het bronitem of de doelmap bestaat niet meer. Kies opnieuw.";
+"product.file_operation_uncertain" = "De bewerking is mislukt of het resultaat kon niet worden bevestigd. Controleer de bron en het doel.";
+"product.restore_original_unavailable" = "De huidige server kan dit item niet naar de oorspronkelijke locatie herstellen. Het blijft in de prullenbak.";
+"product.restore_original_failed" = "Herstel naar de oorspronkelijke locatie kon niet worden bevestigd. Vernieuw de prullenbak en controleer de oorspronkelijke map voordat u opnieuw probeert.";
+"product.refresh_trash" = "Prullenbak vernieuwen";
+"product.select_destination" = "Kies een bestemming";
+"product.folder_name_exists" = "Er bestaat hier al een item met deze naam. Gebruik een andere naam.";
+"product.folder_name_invalid" = "De mapnaam is ongeldig. Bewerk deze en probeer het opnieuw.";
+"product.destination_permission_required" = "U heeft geen schrijfrechten hier. Kies een beschrijfbare map.";
+"product.preparing_share" = "Bestand voorbereiden voor delen…";
+
+"product.file_type" = "Type";
+
+"error.invalid_file_name" = "Voer een geldige naam in zonder schuine strepen of stuurtekens.";
+
+"product.open_location" = "Bijbehorende map openen";
+
+// Native file multiselection results; no success notifications.
+"product.selection_done" = "Selectie verlaten";
+"product.select_all_displayed" = "Weergegeven selectie";
+"product.selected" = "Geselecteerd";
+"product.not_selected" = "Niet geselecteerd";
+"product.batch_results" = "Bewerkingsresultaten";
+"product.batch_status.success" = "Voltooid";
+"product.batch_status.failed" = "Mislukt";
+"product.batch_status.pending" = "Niet verwerkt";
+"product.batch_status.uncertain" = "Resultaat vereist controle";
+"product.batch_status.skipped" = "Naamconflict overgeslagen";
+
+"product.name_exists" = "Er bestaat al een item met deze naam. Kies een andere naam.";
+
+/* Local user guide, separate from connection troubleshooting. */
+"product.page.guide" = "Gebruikershandleiding";
+
+/* Photo access status and explicit system actions. */
+"product.photo_access" = "Fototoegang";
+"access.unknown" = "Kan niet bepalen";
+
+"product.task_control_unconfirmed" = "De actie kon niet worden bevestigd. Controleer de taakstatus.";
+
+"product.file_folder" = "Map";
+"product.format_unknown" = "Onbekend";
+
+"product.accounts_load_failed" = "Kan opgeslagen accounts niet laden";
+"product.accounts_empty" = "Geen computers toegevoegd";
+
+"product.file_operation_rejected" = "Bewerking geweigerd. Controleer de naam of locatie.";
+
+"product.directory_created" = "Aangemaakt: %@";
+"product.batch_status.queued" = "In wachtrij";
+"product.batch_count.success" = "Geslaagd %d";
+"product.batch_count.failed" = "Mislukt %d";
+"product.batch_count.pending" = "In behandeling %d";
+"product.batch_count.uncertain" = "Controle %d";
+"product.batch_count.skipped" = "Overgeslagen %d";
+"product.batch_count.queued" = "In wachtrij %d";
+
+"product.search_location_failed" = "Locatie niet beschikbaar";
+
+"product.folders_first" = "Mappen eerst";
+
+"product.deleted_by" = "Verwijderd door";
+
+"product.new_album" = "Nieuw album";
+"product.album_name_invalid" = "Voer een albumnaam in van 1–100 tekens.";
+"product.album_create_failed" = "Kon het album niet aanmaken. Probeer het opnieuw.";
+"product.album_create_uncertain" = "Aanmaken kon niet worden bevestigd. Controleer de albumlijst voordat u opnieuw probeert.";
+
+"product.trash_help" = "Weergave- en herstelinfo";
+"product.understood" = "Begrepen";
+
+
+"product.refresh_size" = "Grootte vernieuwen";
+
+"product.preview_location" = "Locatie";
+
+"product.preview_details" = "Details";
+
+"product.album_empty" = "Er zijn nog geen foto's in dit album";
+
+"product.album_upload_location" = "Uploadlocatie";
+
+"product.permissions_privacy" = "Machtigingen en privacy";
+
+"product.task_notifications" = "Meldingen";
+"product.permission_allowed" = "Toegestaan";
+
+"product.permission_denied" = "Niet toegestaan";
+
+"product.consent_accepted" = "Geaccepteerd · kan worden ingetrokken";
+
+"product.consent_local" = "Niet geaccepteerd · alleen lokaal gebruik";
+
+"product.display_mode" = "Weergavemodus";
+
+"product.about_app" = "Over %@";
+
+
+"product.backup_tag" = "Back-uplabel";
+
+"product.source_albums" = "Bronalbums";
+
+"product.charging_backup" = "Automatische back-up alleen tijdens opladen";
+
+"product.backup_records" = "Back-uprecords";
+
+"product.not_available" = "Nog niet beschikbaar";
+
+"product.backup_unavailable" = "Foto-back-up is nog niet beschikbaar op iOS.";
+
+"product.storage_saved" = "Behouden inhoud";
+
+"product.storage_cache" = "Tijdelijke cache";
+
+"product.storage_transfers" = "Overdracht tijdelijke opslag";
+
+"product.storage_other" = "Andere app-gegevens";
+
+"product.task_kind.all" = "Alle typen";
+
+"product.task_kind.upload" = "Uploaden";
+
+"product.task_kind.download" = "Downloaden";
+
+"product.task_kind.backup" = "Albumback-up";
+
+"product.logout_confirm" = "Afmelden bij dit account?";
+
+"product.logout_note" = "Taken worden gestopt. Lokale browsegeschiedenis en cache blijven behouden.";
+
+"product.task_state" = "Status";
+
+"product.task_details" = "Taakdetails";
+
+"product.search_computers" = "Zoeken naar computers of accounts";
+
+"product.accounts_no_match" = "Geen overeenkomende computers of accounts";
+
+"product.clear_search" = "Zoekopdracht wissen";
+
+"product.storage_released" = "Vrijgegeven %@";
+"product.storage_partial" = "Sommige cachebestanden waren in gebruik of gewijzigd en zijn overgeslagen.";
+"product.storage_confirm" = "Wis de bekeken tijdelijke cache voor alle accounts, ongeveer %@. Opgeslagen inhoud, onvoltooide overdrachten, accounts en logboeken blijven behouden.";
+
+"product.backup_default_tag" = "Standaard";
+"product.choose_source_albums" = "Bronalbums kiezen";
+"product.selected_source_albums" = "%d albums geselecteerd";
+"product.no_source_albums" = "Geen toegankelijke bronalbums";
+"product.backup_new_tag" = "Nieuw label";
+"product.backup_config_failed" = "Kon back-upinstellingen niet lezen of opslaan. Probeer het opnieuw.";
+"product.backup_execution_pending" = "Instellingen kunnen worden opgeslagen. Back-upuitvoering is nog niet beschikbaar.";
+"product.backup_location_note" = "De locatie is vast na het opslaan. Gebruik een nieuwe tag voor een andere locatie.";
+
+"product.backup_permission_needed" = "Sta foto-toegang toe om bronalbums te kiezen.";
+
+"product.storage_unclassified" = "Niet-geclassificeerde gegevens";
+
+"product.backup_scanning" = "Foto’s voor de back-up controleren";
+"product.backup_on" = "Aan";
+"product.backup_off" = "Uit";
+"product.backup_waiting_access" = "Aandacht nodig";
+"product.backup_running" = "Back-up maken";
+"product.backup_finished" = "Back-up voltooid";
+"product.backup_summary" = "Voltooid %d / %d · Al geback-upt %d";
+"product.backup_run_failed" = "Back-up onvolledig. Controleer taken of probeer opnieuw.";
+"product.backup_pause" = "Back-up pauzeren";
+"product.backup_resume" = "Back-up hervatten";
+
+"product.backup_history" = "Back-uprecords";
+
+"product.backup_access_full" = "Alle foto's";
+"product.backup_count" = "%d van %d foto's/video's geback-upt";
+
+"product.storage_excludes_app" = "Exclusief app-installatie";
+
+"product.storage_explanation" = "Cache bevat miniaturen, voorbeelden en ongebruikte tijdelijke bestanden. Deze kunnen opnieuw worden opgehaald. Bestanden die nodig zijn voor overdrachten en opgeslagen inhoud blijven behouden. Overige app-gegevens bevatten instellingen, records en systeembeheerde gegevens. Het totaal is exclusief app-installatie.";
+
+"product.storage_reclaimable" = "Ruimte die je kunt vrijmaken";
+
+"product.storage_scope" = "Wis cache voor alle computers en accounts. Overdrachten en opgeslagen bestanden blijven behouden.";
+
+"product.device_id" = "Apparaat-ID";
+
+"product.wifi_permission" = "Locatiemachtiging vereist";
+
+"product.wifi_location_off" = "Locatievoorzieningen zijn uitgeschakeld";
+
+"product.wifi_read" = "Netwerknaam lezen";
+
+"product.wifi_settings" = "Instellingen openen";
+
+"product.current_address" = "Huidig adres";
+
+"product.relay_connection" = "Relay";
+"product.connection_unavailable" = "Niet verbonden";
+
+"product.download_album" = "Album downloaden";
+"product.download_album_message" = "%@.zip";
+
+"product.saved_to_album" = "Opgeslagen in systeemalbum “%@”";
+"product.download_queued" = "Toegevoegd aan downloads";
+"error.album_empty" = "Album is leeg";
+
+"product.task_cancel_title" = "Deze taak annuleren?";
+"product.task.permission" = "Wacht op toestemming";
+
+"product.pause_all" = "Alles pauzeren";
+"product.resume_all" = "Alles hervatten";
+"product.retry_all" = "Alles opnieuw proberen";
+"product.cancel_all" = "Alles annuleren";
+"product.backup_bulk_scope" = "Alle backuptaken voor het huidige account";
+
+"product.backup_config_load_failed" = "Kon back-upinstellingen niet laden. Probeer het opnieuw.";
+
+"product.feedback_message" = "Beschrijf het probleem";
+"product.feedback_app_logs" = "Inclusief telefoonlogs en crashrapporten";
+"product.feedback_server_logs" = "Verzend ook apparaatlogs";
+"product.feedback_checking" = "Serververbinding controleren…";
+"product.feedback_desktop" = "Verbind met je apparaat om de logs op te nemen.";
+"product.feedback_consent" = "Verzenden stuurt je beschrijving en apparaatcontext. Geselecteerde diagnostiek wordt opgenomen.";
+"product.feedback_sending" = "Verzenden…";
+"product.feedback_failed" = "Verzenden vanaf de telefoon niet voltooid. Probeer het opnieuw of exporteer de logboeken.";
+"product.feedback_unavailable" = "Feedback vanaf de telefoon is niet beschikbaar. Je kunt de logboeken exporteren.";
+"product.feedback_nas_ready" = "Apparaatlogs verzonden.";
+"product.feedback_nas_queued" = "De NAS heeft het verzoek aanvaard en uploadt de logboeken op de achtergrond.";
+"product.feedback_nas_failed" = "Kon de aflevering van apparaatlogs niet bevestigen. Controleer de verbinding en probeer opnieuw.";
+"product.feedback_submit" = "Feedback verzenden";
+"product.feedback_sent" = "App-feedback verzonden";
+
+"product.feedback_resume" = "Verzending voortzetten";
+"product.feedback_status" = "Status bekijken";
+"product.feedback_remove" = "Verwijderen";
+"product.feedback_remove_title" = "Deze feedback verwijderen?";
+"product.feedback_remove_note" = "Alleen de kopie op dit apparaat wordt verwijderd. Verzonden feedback blijft behouden. Taken die de NAS heeft geaccepteerd, gaan door.";
+"product.feedback_remove_failed" = "Verwijderen is mislukt. Probeer het opnieuw.";
+"product.feedback_retired" = "De oorspronkelijke feedback is verwijderd. Maak een nieuwe melding om door te gaan.";
+"product.feedback_attachment_removed" = "De diagnostische bijlage van de NAS is verwijderd.";
+"product.feedback_new" = "Nieuwe feedback";
+
+
+"product.updates_group" = "Updates";
+"product.server_updates" = "Serverupdates";
+"product.update_waiting" = "Wacht op de service";
+"product.update_current" = "Up-to-date";
+"product.update_unavailable" = "Geen passende update gevonden";
+"product.update_on_nas" = "Controleer op updates op je NAS en open deze mini-app opnieuw.";
+"product.update_failed" = "Kan de update niet bevestigen. Probeer opnieuw.";
+"product.update_apply" = "Bijwerken en herstarten";
+"product.update_check" = "Controleren op updates";
+
+"product.mini_search" = "Functies zoeken";
+"product.mini_details" = "Functiedetails";
+"product.mini_bundled" = "Inbegrepen";
+"product.mini_version_failed" = "Kan versie-informatie niet laden";
+"product.mini_open" = "Open";
+
+"product.network" = "Netwerk delen";
+"product.page.network" = "Netwerk delen";
+"product.network_note" = "SMB en WebDAV op deze NAS";
+
+"product.upload_queued" = "Toegevoegd aan uploads";
+
+// Shared licensing page
+"product.license_title" = "Proefperiode en activering";
+"product.license_until" = "Geldig tot";
+"product.license_pending" = "Resultaat wordt bevestigd. Vernieuw binnenkort.";
+"product.license_rejected" = "Verzoek geweigerd. Controleer en probeer opnieuw.";
+"product.license_input" = "Voer de activeringscode opnieuw in.";
+"product.license_failed" = "Kon licentiestatus niet ophalen. Probeer het opnieuw.";
+"product.license_refresh" = "Status vernieuwen";
+"product.license_start" = "Proefperiode starten";
+"product.license_code" = "Activeringscode";
+"product.license_activate" = "Activeren";
+"product.license_unknown" = "Licentiestatus onbekend";
+"product.license_active" = "Geactiveerd";
+"product.trial_info" = "Over de proefperiode";
+"product.trial_expired_access" = "Bestanden op deze NAS zijn alleen-lezen. Je kunt bestaande bestanden met je huidige rechten bekijken en downloaden. Uploads, back-ups, synchronisatie, externe downloads en NVR zijn niet beschikbaar.";
+"product.trial_contact_admin" = "Vraag de beheerder om deze NAS te activeren.";
+"product.trial_personal_folder" = "Zodra de persoonlijke map van de beheerder klaar is, begint de gratis proefperiode van %d dagen.";
+"product.trial_personal_folder_unspecified" = "Zodra de persoonlijke map van de beheerder klaar is, begint de gratis proefperiode automatisch.";
+"product.license_unstarted" = "Proefperiode niet gestart";
+"product.license_expired" = "Proefperiode verlopen";
+"product.license_remaining" = "Proeftijd resterend: %lld minuten";
+
+"product.upload_media" = "Upload foto's of video's";
+"product.album_upload_media" = "Foto of video uploaden";
+
+"product.upload_phone_media" = "Uploaden uit Foto's";
+
+"product.upload_local_media" = "Upload lokale media";
+
+"product.choose_album" = "Album kiezen";
+
+"product.operation_failed" = "De bewerking kan niet worden voltooid. Probeer het opnieuw.";
+
+
+
+
+
+
+"product.license_days" = "Proeftijd resterend: %lld d %lld u";
+
+"product.license_hours" = "Proeftijd resterend: %lld u %lld min";
+
+"product.legal_updated_title" = "Voorwaarden en privacybeleid bijgewerkt";
+
+"product.mini_order_edit" = "Volgorde wijzigen";
+"product.mini_order_done" = "Gereed";
+"product.mini_order_reset" = "Standaardwaarden herstellen";
+"product.mini_order_up" = "Omhoog verplaatsen";
+"product.mini_order_down" = "Omlaag verplaatsen";
+"product.mini_order_load_failed" = "Kan volgorde niet laden. Probeer opnieuw.";
+"product.mini_order_save_failed" = "Kan volgorde niet opslaan. Probeer opnieuw.";
+"product.sync" = "Synchronisatieruimte";
+"product.sync_note" = "Bestanden in beide richtingen synchroniseren met uw NAS";
+
+"product.p2p_authorize" = "Verbindingsgegevens ophalen";
+"product.p2p_clear" = "P2P-verbindingsgegevens wissen";
+"product.p2p_clear_hint" = "Alle accounts in deze app verliezen P2P-toegang tot deze server. Bestanden en accounts blijven behouden. Meld u aan via LAN om opnieuw te verifiëren.";
+
+"error.p2p_local_login_required" = "Verbind met hetzelfde lokale netwerk en meld u aan bij de NAS om P2P-toegang op te slaan. Werk de NAS bij als deze een oudere versie draait.";
+
+"product.page.sync" = "Synchronisatieruimte";
+"cache.viewing_local" = "Offline · Lokale cache weergeven";
+"cache.video_connect" = "Video niet gecachet. Verbind met uw NAS om af te spelen.";
+"cache.play_video" = "Video afspelen";
+
+"product.nas_disconnected" = "NAS niet verbonden";
+
+"product.play_motion" = "Bewegingsfoto afspelen";
+"product.filter.motion" = "Bewegende foto’s";
+"product.upload_done" = "Bestand geüpload";
+"product.backup_completed_label" = "Back-up gemaakt";
+"product.backup_remaining_label" = "Resterend";
+"product.backup_waiting_network" = "Wachten op netwerk";
+
+"product.restoring_connection" = "Laatste verbinding herstellen…";
+"error.invalid_login_credentials" = "Ongeldige gebruikersnaam of wachtwoord";
+
+"product.album_not_found" = "Dit album kan niet worden gevonden.";
+
+"product.signin_ended" = "Uw vorige aanmelding is niet meer geldig. Voer uw wachtwoord in om opnieuw verbinding te maken.";
+
+"playback.original" = "Origineel afspelen";
+"playback.compatible" = "Compatibel afspelen";
+
+"product.saved_computers" = "Eerder verbonden computers";
+
+"product.share_connection" = "Verbinding delen";
+"product.share_qr" = "Verbindings-QR-code";
+"product.share_copied" = "Link gekopieerd";
+"product.share_copy_failed" = "Kopiëren mislukt";
+"product.share_scan" = "Scan met %@ om verbinding te maken";
+"product.share_copy" = "Link kopiëren";
+"product.share_stale" = "Laatst bijgewerkt %@. De adressen kunnen zijn gewijzigd.";
+"product.share_use_saved" = "Opgeslagen kopie gebruiken";
+"product.share_missing" = "Kon volledige verbindingsgegevens niet ophalen.";
+"product.share_private" = "Deel deze privélink alleen met personen die u vertrouwt.";
+"product.share_qr_long" = "Te lang voor een QR-code. Kopieer de link.";
+"product.connection_addresses" = "Verbindingsadressen";
+
+"product.save_live_photo" = "Live Photo opslaan";
+"product.save_still_photo" = "Alleen stilstaande foto opslaan";
+
+"product.reanalyze" = "Opnieuw analyseren";
+"product.reanalyze_folder" = "Media opnieuw analyseren";
+"product.reanalyze_album" = "Dit album opnieuw analyseren";
+"product.reanalyze_all" = "Alle media";
+"library.grid_all_media" = "Alle media";
+"product.reanalyze_album_all" = "Alle foto’s en video’s";
+"product.reanalyze_images" = "Alleen foto’s";
+"product.reanalyze_videos" = "Alleen video’s";
+"product.reanalyze_audio" = "Alleen audio";
+"product.reanalyze_recursive" = "Submappen opnemen";
+"product.reanalyze_submitted" = "Toegevoegd aan achtergrondtaken";
+"library.collection" = "Verzameling";
+"library.new_collection" = "Nieuwe verzameling";
+"library.edit_collection" = "Verzameling beheren";
+"library.collection_name" = "Naam verzameling";
+"library.collection_info" = "Verzamelingen";
+"library.collection_remove" = "Verzameling verwijderen";
+"library.collection_remove_note" = "Alle albums en originele bestanden blijven behouden.";
+"library.collection_add_future" = "Nieuwe albums automatisch opnemen";
+"library.collection_no_target" = "Geen collectie";
+"library.collection_auto" = "Automatische collage";
+"library.collection_icon" = "Alleen pictogram";
+"library.collection_pick_cover" = "Omslag kiezen";
+"library.collection_up" = "Omhoog verplaatsen";
+"library.collection_down" = "Omlaag verplaatsen";
+"library.collection_remove_member" = "Uit collectie verwijderen";
+"library.collection_albums" = "Albums";
+"library.collection_save" = "Opslaan";
+"library.collection_failed" = "Opslaan mislukt. Vernieuwen en opnieuw proberen.";
+"library.collection_retry" = "Herladen";
+"library.collection_create_here" = "Maken en toevoegen aan collectie";
+"library.folder_album" = "Album maken van map";
+"library.album_merge" = "Samenvoegen in één album";
+"library.album_split" = "Aparte albums maken per map";
+"library.album_auto_track" = "Nieuwe foto’s en video’s automatisch opnemen";
+"library.album_show_in_all" = "Weergeven in Alles";
+"library.folder_album_accepted" = "Map verzonden. Uw NAS organiseert het album.";
+"library.preview_open" = "Openen in andere app";
+"library.preview_save_as" = "Opslaan als";
+"library.preview_remove" = "Lokale voorvertoning verwijderen";
+"library.preview_remove_note" = "Alleen de voorvertoningscache van dit account wordt gewist. Originelen op de NAS, offline bestanden en geëxporteerde kopieën blijven behouden.";
+"library.preview_replace" = "Opnieuw downloaden en vervangen";
+"library.preview_files" = "Lokale voorvertoningen";
+"library.preview_ready" = "Klaar op dit apparaat";
+"library.preview_missing" = "Voorvertoning niet beschikbaar hier";
+"library.preview_info" = "Details";
+"library.preview_local" = "Huidig account";
+"library.external_missing" = "Geen app kan dit bestand openen. Probeer het op te slaan of te delen.";
+"library.download_added" = "Download in wachtrij";
+"library.download_saved" = "Opgeslagen in";
+"library.file_preparing" = "Bestand voorbereiden…";
+"library.open_file" = "Open";
+"library.nas_test" = "Deelnemen aan testen op deze NAS";
+"library.nas_plan_retry" = "NAS-instelling kon niet worden gelezen. Probeer opnieuw.";
+"library.notice_progress" = "Overdrachtsvoortgang";
+"library.notice_failure" = "Meldingen bij fouten";
+"library.notice_settings" = "Meldingsinstellingen";
+"library.download_failed_hint" = "Download mislukt. Probeer opnieuw in Taken.";
+"library.saved_in_tasks" = "Opgeslagen in Taken › Downloads";
+"library.jump_to_year" = "Ga naar jaar…";
+"library.select_year" = "Jaar kiezen";
+"library.year_jump_offline" = "Maak verbinding met uw NAS en probeer het opnieuw.";
+"library.grid_month" = "Maanden";
+"library.grid_day" = "Dagen";
+"library.grid_photos" = "Foto's";
+"product.feedback_collecting" = "Logbestanden voorbereiden…";
+"product.feedback_uploading" = "Diagnostische gegevens uploaden…";
+"product.feedback_waiting_nas" = "Apparaat vragen logbestanden te verzenden…";
+"product.feedback_transmitting" = "Feedback verzenden…";
+"product.replay" = "Opnieuw afspelen";
+"product.replay_opening" = "Startanimatie afspelen";
+"library.nas_saving" = "NAS-instellingen opslaan…";
+"library.nas_unchanged" = "NAS-instelling kon niet worden gewijzigd. Deze blijft zoals weergegeven.";
+"product.feedback_status_unavailable" = "Kan apparaatlogboekbezorging nu niet controleren.";
+"product.license_import" = "Licentiecertificaat importeren";
+"product.license_invalid_certificate" = "Kies een geldig certificaatbestand van maximaal 16 KiB.";
+"product.connection_paste" = "Verbindingslink plakken";
+"product.connection_paste_hint" = "Gebruik de link die u op de NAS hebt gekopieerd";
+"product.connection_invalid" = "Scan de QR-code of plak een geldige verbindingslink.";
+"product.connection_nas" = "Verbinden met NAS";
+"product.license_clock" = "Controleer de datum en tijd op de NAS.";
+"product.path_pending" = "Verbonden, pad onbevestigd";
+"product.view_saved_addresses" = "Opgeslagen adressen bekijken";
+"product.saved_addresses" = "Opgeslagen adressen";
+"product.lan_addresses" = "Lokale adressen";
+"product.lan_only_hint" = "Alleen beschikbaar op hetzelfde lokale netwerk als de computer.";
+"product.public_addresses" = "Openbare adressen";
+"product.addresses_stale" = "Vernieuwen mislukt. De laatst opgeslagen adressen worden getoond.";
+"product.addresses_failed" = "Adressen laden mislukt. Vernieuw om het opnieuw te proberen.";
+"product.addresses_empty" = "Geen opgeslagen adressen.";
+
+"mobile_remove_local_account" = "Dit account van de telefoon verwijderen";
+"mobile_forget_device" = "Dit apparaat vergeten";
+"mobile_remove_local_account_note" = "Verwijder alle appgegevens van dit account op deze telefoon. Verbindingsgegevens, andere accounts, originelen op de NAS en telefoon en geëxporteerde bestanden blijven behouden.";
+"mobile_forget_device_note" = "Verwijder alle appgegevens van dit apparaat op deze telefoon, inclusief alle accounts en verbindingen. Originelen op de NAS en telefoon en geëxporteerde bestanden blijven behouden.";
+"mobile_account_with_number" = "%1$@ (%2$@)";
+"mobile_numbered_account" = "%2$@, Accountnummer %1$@";
+"mobile_current_label" = "Huidig";
+"mobile_removal_tasks" = "Uploads %1$d · Back-ups %2$d · Albumscans %3$d";
+"mobile_removal_files" = "Eerst opslaan — uploads %1$d · synchronisatie %2$d · offline %3$d";
+"mobile_removal_saved" = "Opgeslagen en gecontroleerde bestanden: %1$d";
+"mobile_removal_save" = "Bewaar in Bestanden";
+"mobile_removal_save_failed" = "Niet alles is opgeslagen. Controleer opslagruimte en machtigingen. Er is niets verwijderd.";
+"mobile_removal_unreadable" = "Niet alle bestanden konden worden gecontroleerd. Er is niets verwijderd. Probeer het opnieuw.";
+"mobile_removal_source" = "Sommige originelen konden niet worden gecontroleerd. Controleer de toegang of probeer de taken opnieuw.";
+"mobile_removal_stop_note" = "De bovenstaande taken stoppen. Originelen buiten de app blijven op de telefoon staan.";
+"mobile_removal_stop_device" = "Taken stoppen en apparaat vergeten";
+"mobile_removal_stop_account" = "Taken stoppen en account verwijderen";
+"mobile_removal_check_again" = "Opnieuw controleren";
+"mobile_removal_private" = "Sommige bestanden zijn nog niet geüpload of staan alleen in de app. Upload ze eerst of sla ze elders op.";
+"mobile_removal_shared" = "Andere apparaten gebruiken een synchronisatiemap van dit account. Controleer de gekoppelde apparaten in de synchronisatiegegevens en bewaar de originelen.";
+"mobile_removal_changed" = "De account- of apparaatgegevens zijn gewijzigd. Controleer ze voordat je opnieuw bevestigt.";
+"mobile_removal_incomplete" = "Niet alles is verwijderd. Probeer het opnieuw.";
+"library.join_testing" = "Deelnemen aan de test";
+"library.leave_testing" = "Test verlaten";
+"error.connection_clipboard" = "Plak een verbindingslink of kies een afbeelding met een QR-code.";
+"product.p2p_information" = "P2P-verbindingsgegevens";
+"product.p2p_saved" = "Opgeslagen";
+"product.p2p_missing" = "Niet opgeslagen";
+"product.p2p_cleared" = "Gewist";
+"product.p2p_unavailable" = "Kan niet lezen";
+"product.p2p_reading" = "Lezen…";
+"product.p2p_acquiring" = "Informatie ophalen…";
+"product.p2p_restore" = "Automatisch ophalen hervatten";
+"product.remove_download_history" = "Records verwijderen";
+"product.clear_download_history" = "Taakgeschiedenis wissen";
+"product.task_cancel_action" = "Taak annuleren";
+"product.tasks_cancel_action" = "Taken annuleren";
+
+"product.scan_instructions" = "Plaats de computer-QR-code in het kader, of kies een QR-afbeelding.";
+"product.scan_from_image" = "Afbeelding scannen";
+"product.start_scanning" = "Camera openen";
+"product.share_save" = "Opslaan";
+
+"product.move_system_trash" = "Verplaatsen naar systeemprullenbak";
+"product.album_import_library" = "Opslaan in fotobibliotheek";
+"product.album_import_empty" = "Er zijn nog geen foto's in dit album";
+"product.album_import_folder" = "Map kiezen";
+"product.album_import_open_settings" = "Instellingen openen";
+"product.album_import_permission" = "Geef in Instellingen toegang tot foto’s en probeer het opnieuw.";
+"product.album_import_zip" = "Opslaan als ZIP";
+"product.album_import_extract" = "Open het ZIP-bestand om de foto’s en video’s uit te pakken.";
+"product.album_import_complete" = "Album opgeslagen";
+"product.album_import_partial" = "Album gedeeltelijk opgeslagen";
+"product.album_import_failed" = "Album opslaan mislukt";
+"product.album_import_skipped" = "Lege albums overgeslagen";
+"product.album_import_progress" = "Opgeslagen";
+"product.album_import_group" = "Toevoeging aan het album niet bevestigd. Controleer fototoegang en probeer opnieuw.";

@@ -1,0 +1,65 @@
+FlashNAS integritetspolicy
+Revisionsdatum: 19 december 2026
+Version: 20261219-1
+Kontakt-e-post: {{contactEmail}}
+
+Denna policy förklarar vilken information FlashNAS behandlar vid vilka åtgärder, för vilka ändamål och hur du kan begära information om eller radera sådan information.
+
+1. Vad denna policy omfattar
+Denna policy omfattar FlashNAS mobilapp och dess funktionsidor. Den dator eller enhet du väljer att ansluta till är din NAS. Denna policy skiljer på information som hanteras på din telefon, på din NAS och av onlinetjänster. Skrivbordsprogramvaran har sin egen integritetspolicy.
+
+2. Information på mobil enhet och NAS
+Inloggning: Mobil enheten skickar den information som krävs för inloggning till den NAS som du har valt. NAS:en lagrar användar-ID, användarnamn, smeknamn, information som används för lösenordsverifiering och behörigheter; mobil enheten lagrar anslutna enheter, kontorelationer, autentiseringsuppgifter och inställningar som krävs för att upprätthålla inloggningen, vilket möjliggör framtida inloggningar, byte av konto och återställning av anslutningar.
+Filer och foton: När du bläddrar, laddar upp, laddar ner eller säkerhetskopierar överförs filinnehåll mellan mobil enheten och NAS:en, och information som filnamn, sökvägar, storlekar, tidsstämplar och albumägande behandlas. Ursprungliga foton kan redan innehålla platsinformation, vilket också kan behållas när du säkerhetskopierar originalfilerna.
+Bläddring och uppgifter: Mobil enheten och NAS:en lagrar filkatalogposter, miniatyrbildsförhandsvisningar, tillfälliga kopior och uppgiftsposter för att visa innehåll, lokalisera filer och fortsätta överföringar.
+Foto- och filbackuper lagras på den NAS du väljer. FlashNAS onlinetjänster hostar inte ditt fotobibliotek. Avsnitt 5 omfattar bilagor som du väljer att skicka.
+Appen läser en anslutningskod eller länk lokalt. Den kan innehålla enhetsnamn, en beständig identifierare, adresser och privata Tailcat-anslutningsuppgifter. När anslutningen är etablerad verifierar appen NAS-identiteten och uppdaterar adresser direkt från den NAS. Din telefon sparar anslutningsuppgifter för senare användning. Dela endast med betrodda personer. Att exportera igen återkallar inte äldre kopior.
+
+3. Nedladdningar, köp och licenssökning
+När du hämtar dokument, versionsinformation, program eller komponenter kan källan, till exempel Cloudflare, få IP-adress, tid, begärd resurs och nödvändiga feluppgifter. Plattform och version används för att välja rätt fil. FlashNAS Cloud räknar påbörjade hämtningar av installationspaket via sin offentliga ingång. Antalet visar inte hur många installationer eller personer det rör sig om.
+Nya versioner registrerar inte enheter i Cloud och skickar varken periodiska livstecken eller automatiska rapporter om NAS-adresser. Vissa äldre versioner skickar ett installations-ID för verifiering före uppdateringskontroll eller återkoppling. Kompatibilitetstjänsten skapar ingen enhetsprofil av detta.
+Försäljningen har ännu inte öppnat. Creem kommer att hantera betalning och kvitton. Vid orderkontroll, leverans, omsändning, licensfrågor, återbetalning och tvister behandlar vi vid behov köpets e-postadress, ordernummer, transaktionsstatus och tillhörande certifikatuppgifter. Inget molnkonto hos FlashNAS krävs. NAS verifierar certifikatet offline utan enhetsregistrering i Cloud. När du begär en e-postkod för köp eller återställning, ber om en ny kod eller vill få certifikatet skickat igen kontrollerar Cloudflare Turnstile signaler från webbläsaren och nätverket för att motverka automatiska förfrågningar. Kontrollen görs inte när du besöker webbplatsen, kontrollerar en beställning eller hämtar certifikatet, och inte heller vid det första automatiska utskicket efter betalningen. Resend behandlar mottagaradressen, koden eller det bifogade certifikatet och leveransstatus. Provtiden börjar automatiskt när den första administratörens personliga mapp är klar. NAS-enheten sparar datumen lokalt. Tiden är för närvarande 30 dagar. Kontrollera sluttiden på NAS-enheten. Ingen automatisk debitering.
+
+4. Vilka behörigheter krävs av systemet?
+Foton och videor: Läs innehållet som du tillåter åtkomst till, för att välja, visa och säkerhetskopiera. Om du bara auktoriserar vissa foton kan appen bara komma åt de foton som systemet tillåter.
+Plats i foton: Android kan begära behörigheter för ursprunglig mediaplats när fullständiga originalfoton läses för att behålla den platsinformation som redan finns i foton; detta är inte för att kontinuerligt registrera telefonens nuvarande plats.
+Kameran läser av NAS-enhetens anslutningskod lokalt på telefonen. Kamerabilder laddas inte upp till molnet.
+Lokalt nätverk och nätverksstatus: Upptäck och anslut till NAS, och avgör om du för närvarande är ansluten via Wi-Fi eller mobilnät. Vissa Android-system kräver platsbehörigheter och aktiverade platstjänster för att läsa Wi-Fi-namn; detta används för att fastställa nätverket, inte för kontinuerlig positionsbestämning.
+Filer: Välj filer att ladda upp via telefonens system, eller spara nedladdade filer.
+Aviseringar: Visa förlopp för uppladdning, nedladdning och säkerhetskopiering.
+När du väljer att klistra in läser appen aktuell text, exempelvis en anslutningslänk eller en kod från en extern fjärråtkomsttjänst. Appen läser inte kontinuerligt urklipp i bakgrunden.
+Hantera behörigheterna i telefonens inställningar. Om du stänger av en behörighet påverkas motsvarande funktion. Filer som redan har säkerhetskopierats till NAS-enheten finns kvar.
+
+5. Diagnostik och feedback
+När du skickar en rapport behandlar FlashNAS Cloud och vår support beskrivning, tidpunkt, plattform, version samt rapportens, installationens och i förekommande fall NAS-enhetens identifierare. Uppgifterna behövs för att utreda problemet, koppla ihop rapporter och visa status. De skickas även utan loggar.
+Du väljer separat om du vill skicka telefonens loggar med kraschrapporter och diagnostikloggar från din NAS. En ansluten administratör kan be sin NAS att skicka egen diagnostik för samma problem. Din NAS kan fortsätta att skicka rapporterna i kön i bakgrunden. Rapporten aktiverar varken automatisk rapportering eller enhetsidentifiering via molnet.
+Som standard bifogas inga loggar. Om du skickar en bilaga behandlar tjänsten även filens namn, storlek, kontrollsumma och innehåll för att kontrollera att filen är intakt och undersöka problemet.
+Lokala drift- och felloggar kan innehålla versioner, enhetsidentifierare, tider, nätverksadresser, filsökvägar, överföringsresultat och kraschdetaljer. Att exportera skapar endast en lokal fil. Granska den och ta bort känslig data först. Skicka inte lösenord, anslutningskoder, fullständiga certifikat eller orelaterade personliga filer.
+Om du e-postar till supporten behandlar din e-posttjänst, vår mottagningstjänst och supportpersonalen din avsändaradress, meddelande och valda bilagor för att svara och felsöka. Om du använder systemdelning tar även den app du väljer emot det delade innehållet.
+
+6. Komponenter och externa tjänster
+Skanna QR-kod: Android använder ZXing och CameraX för att bearbeta lokal skanning av QR-koder.
+Lokala register och bakgrundsaktiviteter: Room, DataStore och SQLite sparar lokala register; WorkManager schemalägger Androids bakgrundsaktiviteter.
+Uppspelning och funktionsidor: Media3 och WebView/WKWebView används för innehållsuppspelning och visning av miniprogram.
+Nätverk och komprimerade filer: Ktor och plattformens nätverkskomponenter skickar förfrågningar till den valda NAS, FlashNAS Cloud eller den innehållsadress som används; ZIPFoundation hanterar iOS-komprimerade filer.
+Dessa komponenter används för att implementera de ovan beskrivna funktionerna. För närvarande är de inte integrerade med reklam eller analys av personliga användningsvanor. När du aktivt använder systemdelning, externa länkar eller alternativet ”Kontakta oss” behandlar mottagaren den information du skickar enligt sina egna regler.
+Om du aktiverar fjärråtkomst eller synkronisering kan tredjepartstjänster för upptäckt eller relä bearbeta nätverksadresser, enhetsidentifierare och anslutningsdata, och kan vidarebefordra trafik. Android-mappar som stöds synkroniseras åt båda hållen med NAS-enheten. På iPhone kan du säkerhetskopiera album. Tvåvägssynkronisering sprider ändringar och raderingar till den andra enheten.
+
+7. Informationssparande och skydd
+NAS-filer lagras på hårddisken i den dator du väljer. Nedladdade filer lagras på den plats i telefonen eller datorn du väljer. Både telefonen och NAS lagrar även register över inloggningar, uppgifter, surfhistorik och åtgärder som krävs för dessa funktioner, vilka sparas i enlighet med relevanta funktioner och rensningsinställningar.
+När ett ärende avslutas raderar Cloud normalt bilagorna från telefon och NAS. Text, svar, kopplade identifierare och handläggningshistorik sparas vid behov. Lokal borttagning återkallar inte levererat innehåll och avbryter inte uppgifter som NAS tagit emot. Supportmejl och exporterade kopior hanteras separat.
+Tjänsterna behåller nödvändig information så länge som krävs för att behandla förfrågningar, fullgöra beställningar, tillhandahålla support eller följa lagen. Uppgifter raderas eller anonymiseras endast när de inte längre behövs för ändamålet med behandlingen och det inte finns något lagkrav på fortsatt lagring. Betalnings- och e-postleverantörer hanterar den information de får enligt sina egna integritetspolicyer.
+Vi skyddar information med hjälp av åtgärder som åtkomstkontroll, skydd av inloggningsuppgifter och loggfiltrering. Åtkomst till Public Cloud använder HTTPS för krypterad överföring; om NAS-anslutningar är krypterade beror på den anslutningsmetod och konfiguration du använder. Vid en säkerhetsincident vidtar vi nödvändiga åtgärder och meddelar berörda användare i enlighet med lagkrav.
+
+8. Så här begär du, rättar eller raderar du information
+Justera behörigheter i dina telefoninställningar och hantera nätverksmedgivande under Jag → Inställningar. Att återkalla medgivandet stoppar relaterade nya förfrågningar och bakgrundsaktiviteter. Förfrågningar som redan skickats kan fortfarande slutföras. Att ta bort en anslutning eller avinstallera appen raderar inte NAS-konton eller filer. Kontakta NAS-administratören angående den datan.
+För att få åtkomst till, kopiera, korrigera eller radera information vi behandlar, e-posta {{contactEmail}} och ange vilka uppgifter och vilken begäran det gäller. Vi verifierar endast det som behövs för att bekräfta äganderätt, frågar aldrig efter lösenord eller tokens och svarar inom den tillämpliga juridiska tidsgränsen. Vi förklarar eventuella avslag eller juridiska skyldigheter att behålla data. Du kan klaga hos en tillsynsmyndighet eller söka andra rättsliga medel.
+
+9. Information om minderåriga
+Innan du använder våra tjänster och lämnar personlig information bör minderåriga läsa denna policy under vägledning av sina vårdnadshavare och inhämta vårdnadshavarens samtycke enligt vad som krävs av tillämplig lag.
+Om vårdnadshavare upptäcker att information om minderåriga behandlas utan korrekt behörighet kan de kontakta {{contactEmail}}. Vi verifierar situationen och hanterar eller raderar relevant information i enlighet med lagen.
+
+10. Policyuppdateringar och kontakt
+När viktiga ändringar sker i informationskategorierna, deras syften, mottagare eller dina rättigheter uppdaterar vi denna policy och tillhandahåller lämpliga meddelanden; om nytt samtycke krävs enligt lag inhämtar vi det separat, och läsning, tystnad eller språkbyte anses inte utgöra samtycke.
+När appen startas om kontrollerar den först den publicerade versionen av villkoren och integritetspolicyn via nätverket; om en ny version finns visas hela texten så att du kan välja om du vill godkänna igen. Denna förfrågan överför inte NAS-inloggningsuppgifter eller enhets-ID:n, men nätverkstjänsten tar emot käll-IP och nödvändig förfrågningsinformation. När Cloud är tillfälligt otillgänglig gäller det lokalt sparade samtycket fortfarande.
+För frågor, klagomål eller begäranden om informationbehandling, kontakta {{contactEmail}}.

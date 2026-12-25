@@ -1,0 +1,1170 @@
+"host.title" = "iOS istemci testi";
+"host.scope" = "Yerel SwiftUI ve KMP / SKIE olanakları: albümler, QR, oturum açma, uzak dosyalar, görseller, oynatma ve mDNS.";
+"host.status" = "Durum";
+"section.shared" = "Paylaşılan durum ve iptal";
+"shared.phase" = "Aşama";
+"shared.revision" = "Revizyon";
+"shared.onboarding" = "Tanıtım tamamlandı (kaydedildi)";
+"shared.probe" = "10 saniyelik iptal testini başlat";
+"action.cancel" = "İptal";
+"section.photos" = "Fotoğraf arşivi";
+"photos.access" = "Erişim";
+"photos.authorize" = "Fotoğraflara erişim iste";
+"photos.manage_limited" = "Seçili fotoğrafları değiştir";
+"photos.settings" = "Uygulama ayarlarını aç";
+"photos.scan" = "Arşivde görünen öğelerin meta verilerini tara";
+"photos.images" = "Görseller";
+"photos.videos" = "Videolar";
+"photos.albums" = "Albümler";
+"photos.export_report" = "Envanter raporunu dışa aktar";
+"photos.report_note" = "Raporda fotoğraf verileri yerine öğe kimlikleri ve tarihler yer alır. Sınırlı erişimde yalnızca görünen öğeler sayılır. Albümler aynı öğeleri içerebilir. Arşiv değişirse yeniden tarayın.";
+"section.media" = "Yerel medya ve dosyalar";
+"media.pick_photo" = "Fotoğraf veya video seç";
+"media.pick_file" = "Dosya seç";
+"media.export" = "Seçili dosyayı paylaş veya kaydet";
+"media.note" = "Seçilen dosyalar 2 GiB sınırıyla kopyalanır. Görseller için sınırlı önizleme sunulur. Desteklenen ses ve videolar sistem oynatıcısında açılır. iOS geçici dosyaları silebilir.";
+"section.storage" = "Depolama ve tanılama";
+"storage.export_logs" = "Çalışma günlüklerini dışa aktar";
+"storage.clear_cache" = "Test uygulamasının önbelleğini temizle";
+"storage.confirm_clear" = "Yalnızca yeniden oluşturulabilen test önbelleği temizlensin mi?";
+"storage.note" = "Önbellek temizlendiğinde tercihler, raporlar ve seçilen geçici dosyalar korunur. Oturum bilgileri bellekte tutulur ve Anahtar Zinciri’ne kaydedilmez.";
+"section.pending" = "Daha sonra doğrulanacak";
+"pending.description" = "Bekleyenler: birden çok hesap, aktarım ve yedekleme, bildirimler, çekim ve kayıt, eşlenmiş Live Photos ve arka plan zamanlaması. Kamerayla tarama, ağ geçişleri ve kilit ekranı davranışı için iPhone gerekir.";
+"phase.idle" = "Boşta";
+"phase.ready" = "Hazır";
+"phase.waiting" = "Bekleniyor (10 saniye)";
+"phase.completed" = "Tamamlandı";
+"phase.cancelled" = "İptal edildi";
+"phase.failed" = "Başarısız";
+"access.not_determined" = "İstenmedi";
+"access.full" = "Tam erişim";
+"access.limited" = "Yalnızca seçili fotoğraflar";
+"access.denied" = "Reddedildi";
+"access.restricted" = "Sistem tarafından kısıtlandı";
+"status.idle" = "Başlatmaya hazır";
+"status.scanning" = "Taranıyor…";
+"status.completed" = "Tarama tamamlandı";
+"status.imported" = "Dosya içe aktarıldı";
+"status.cache_cleared" = "Önbellek temizlendi";
+"error.storage_unavailable" = "Depolama alanı kullanılamıyor";
+"error.storage_write_failed" = "Depolama alanına yazılamadı";
+"error.permission_denied" = "İzin gerekiyor";
+"error.library_changed" = "Arşiv veya erişim değişti. Yeniden tarayın";
+"error.operation_cancelled" = "İşlem iptal edildi";
+"error.media_unavailable" = "Dosya veya medya kullanılamıyor";
+"error.file_too_large" = "Dosya, test uygulamasının 2 GiB sınırını aşıyor";
+"error.operation_failed" = "İşlem başarısız. Tekrar deneyin veya günlükleri inceleyin";
+"section.network" = "Ağ ve mDNS keşfi";
+"section.remote" = "Bulut erişimi, oturum açma ve uzak dosyalar";
+"section.remote_files" = "Uzak dosyalar";
+"section.remote_albums" = "Uzak albümler";
+"section.remote_preview" = "Uzaktan önizleme ve oynatma";
+"section.local_albums" = "Cihaz albümleri";
+"remote.instructions" = "Kodu tarayın, erişim adını veya kodunu çözümleyin ya da mDNS veya doğrudan adres seçin. Bir uç nokta seçip oturum açın. Oturumlar bellekte tutulur.";
+"remote.access_name" = "Erişim adı";
+"remote.access_code" = "Erişim kodu";
+"remote.resolve" = "Erişim adını sağlayıcının bulutunda çözümle";
+"remote.direct_url" = "Doğrudan adres (http://LAN-IP:port)";
+"remote.use_direct" = "Doğrudan adres kullan";
+"remote.endpoint" = "Hizmet uç noktası";
+"remote.choose" = "Uç nokta seçin";
+"remote.user" = "Kullanıcı adı";
+"remote.password" = "Parola";
+"remote.login" = "Hizmetin kimliğini doğrula ve oturum aç";
+"remote.logout" = "Oturumu kapat";
+"remote.path" = "Uzak dizin / tam dosya yolu";
+"remote.list" = "Uzak dosyaları ve meta verileri listele";
+"remote.parent" = "Üst dizin";
+"remote.more" = "Sonraki sayfayı yükle";
+"remote.empty" = "Liste boş";
+"remote.albums" = "Uzak albümleri listele";
+"remote.all_media" = "Tüm fotoğraflar ve videolar";
+"remote.stat" = "Belirtilen uzak yolu sorgula";
+"remote.thumbnail" = "Uzak küçük resmi al";
+"remote.original" = "Uzak özgün görseli al";
+"remote.play" = "Uzak medyayı oynat";
+"remote.stop" = "Oynatmayı durdur";
+"remote.select_file" = "Yukarıdaki dosya veya albüm listesinden bir dosya seçin.";
+"remote.media_note" = "İleri geri sarmak için sistemin oynatma denetimlerini kullanın. Sunucuda Range desteği ve sistemle uyumlu bir kodek gerekir. Oynatma listeleri dönüştürülmez. Özgün görsel önizlemeleri en fazla 4096 pikseldir.";
+"remote.idle" = "Hizmet seçip oturum açın";
+"remote.working" = "İşleniyor…";
+"remote.completed" = "İstek tamamlandı";
+"remote.candidate_selected" = "Uç nokta seçildi. Devam etmek için oturum açın";
+"remote.signed_out" = "Oturum kapatıldı";
+"qr.scan" = "Kamerayla tara";
+"qr.image" = "QR kodu görseli seç";
+"qr.content" = "QR bağlantısını yapıştır";
+"qr.parse" = "Formu bağlantıdan doldur";
+"qr.ready" = "QR bilgileri girildi. Adresi bulun veya seçin ve oturum açın";
+"library.albums" = "Cihaz albümlerini listele";
+"library.all" = "Görünen tüm fotoğraflar ve videolar";
+"library.note" = "Verilen erişim kapsamında sayfa başına 100 öğe gösterilir. Fotoğraf veya video seçildiğinde iCloud’dan içerik indirilebilir. Arşiv değişince yeniden yükleyin.";
+"discovery.start" = "mDNS keşfini başlat";
+"discovery.stop" = "Keşfi durdur";
+"discovery.idle" = "Keşif başlatılmadı";
+"discovery.searching" = "Yerel ağdaki cihazlar aranıyor…";
+"discovery.empty" = "Cihaz bulunamadı. Tekrar deneyin veya doğrudan adres girin";
+"discovery.stopped" = "Keşif durduruldu. Yukarıdan bir cihaz seçin";
+"discovery.note" = "Arama en fazla 30 saniye sürer. Yerel ağ erişimine izin verin ve sunucuyla aynı ağa bağlanın. Sonuç seçildiğinde otomatik olarak oturum açılmaz.";
+"network.unknown" = "Ağ durumu bilinmiyor";
+"network.offline" = "Sistem ağın kullanılamadığını bildiriyor";
+"network.wifi" = "Geçerli ağ: Wi-Fi";
+"network.cellular" = "Geçerli ağ: hücresel";
+"network.available" = "Ağ kullanılabilir (hizmete erişim henüz doğrulanmadı)";
+"error.brand_missing" = "Marka yapılandırması eksik veya uyumsuz. Derleme çıktısını inceleyin";
+"error.missing_access" = "Erişim adı girin";
+"error.invalid_response" = "Hizmet yanıtı beklenen protokole uymuyor";
+"error.access_lookup_failed" = "Bu hizmet adıyla bir bağlantı bulunamadı. Adı kontrol edin veya NAS QR kodunu tarayın.";
+"error.no_candidates" = "Uç nokta seçilmedi. Bağlantıyı bulun veya doğrudan adres kullanın";
+"error.missing_credentials" = "Kullanıcı adını ve parolayı girin";
+"error.identity_mismatch" = "Cihaz kimliği eşleşmiyor. Oturum açma durduruldu";
+"error.unauthenticated" = "Kimlik doğrulanamadı. Yeniden oturum açın. Kaydedilen içerik korundu.";
+"error.http_failed" = "HTTP isteği başarısız. Durum kodu aşağıda";
+"error.response_too_large" = "Yanıt, test uygulamasının okuma sınırını aşıyor";
+"error.invalid_path" = "Geçersiz yol. /spaces/{spaceId}/files/ altında mantıksal bir yol kullanın";
+"error.rpc_failed" = "Hizmet hata döndürdü. Kod aşağıda";
+"error.invalid_address" = "Geçersiz adres. Yol veya sorgu içermeyen bir HTTPS ya da yerel ağ HTTP adresi kullanın";
+"error.invalid_qr" = "Tek bir geçerli giriş QR kodu veya bağlantısı bulunamadı";
+"error.unsupported_qr" = "Bu QR kodu giriş veya davet bağlantısı değil. Etkinleştirme kullanılamıyor";
+"error.camera_unavailable" = "Kamera kullanılamıyor. Bir QR kodu görseli seçin veya bağlantı adresini yapıştırın.";
+"error.camera_stopped" = "Kamera duraklatıldı. Yeniden tarayın.";
+"error.discovery_failed" = "mDNS keşfi başarısız. Yerel ağ iznini ve bağlantıyı kontrol edin";
+"error.playback_failed" = "Oynatılamadı. Kimlik doğrulamayı, Range desteğini ve medya kodeğini kontrol edin";
+"error.range_unsupported" = "Sunucu gerekli Range okuma işlemlerini desteklemiyor";
+"error.network_failed" = "Bağlanılamıyor. Ağı ve adresi kontrol edin. Yerel bağlantı için Ayarlar’da Yerel Ağ erişimine izin verin.";
+"remote.media_path" = "Uzak medya erişim yolu";
+"remote.media_path_note" = "Görseli okumak veya medyayı oynatmak için Android’deki /spaces/{spaceId}/files/ yolunu yapıştırın. Aşağıdan dosya seçtiğinizde de bu alan doldurulur.";
+"remote.connection_options" = "Kamerayla tarama, QR görseli, yapıştırılan bağlantı ve doğrudan adres";
+"media.thumbnail" = "Seçili görseli görüntüle";
+"media.play" = "Seçili yerel medyayı oynat";
+"media.pause" = "Oynatmayı duraklat";
+"media.resume" = "Oynatmayı sürdür";
+"media.seek" = "10 saniye ileri sar";
+"action.close" = "Kapat";
+"remote.layout" = "Dosya görünümü";
+"remote.layout_list" = "Liste";
+"remote.layout_grid" = "Simgeler";
+"remote.folder" = "Klasör";
+"remote.video" = "Video";
+"remote.open_folder" = "Klasörü aç";
+"remote.select_media" = "Görseli aç veya medyayı oynat. Diğer dosyalar için ayrıntıları göster";
+"remote.thumbnail_unavailable" = "Küçük resim yok. Dosya yine de seçilebilir";
+
+"tab.files" = "Dosyalar";
+"tab.albums" = "Albümler";
+"tab.transfers" = "Aktarımlar";
+"tab.backup" = "Yedekleme";
+"tab.account" = "Hesap";
+"account.signed_out" = "Oturum açılmadı";
+"account.connect" = "Tara / Sunucuya bağlan";
+"account.refresh_entitlement" = "Etkinleştirme ve deneme durumunu yenile";
+"account.open_offline" = "Bu hesabı çevrimdışı aç";
+"account.notifications" = "Bağlantı ve görev bildirimlerini aç";
+"account.advanced" = "Gelişmiş tanılama";
+"account.pending_note" = "Etkinleştirme, deneme durumu ve görev bildirimleri henüz kullanılamıyor. Çevrimdışı açılışta son doğrulanan hesap kullanılır ve çevrimiçi oturum açılmaz.";
+"account.entitlement_pending" = "Etkinleştirme ve deneme durumu sorguları henüz iOS’ta kullanılamıyor.";
+"account.notifications_pending" = "Bağlantı ve görev bildirimleri henüz iOS’ta kullanılamıyor. Bu seçenek izin istemez ve bildirim göndermez.";
+"app.not_connected" = "Henüz bağlı değil";
+"app.login_required" = "Önce Hesap sekmesinde sunucuya bağlanıp oturum açın.";
+"app.refresh" = "Yenile";
+"app.preview_unavailable" = "Bu dosya türü için önizleme yok.";
+"albums.remote" = "Sunucu albümleri";
+"albums.local" = "Cihaz albümleri";
+"action.done" = "Bitti";
+"transfers.pending" = "Yükleme ve indirme görevleri henüz iOS’ta kullanılamıyor. Buradan aktarım oluşturulamaz veya yönetilemez. Dosyalar’da görsel önizleme ve video oynatma aktarım görevi sayılmaz.";
+"backup.pending" = "Yedekleme görevleri ve arka plan zamanlaması henüz iOS’ta kullanılamıyor. Albümler’de cihaz fotoğraflarına göz atın veya Hesap → Gelişmiş tanılama bölümünden tarama raporu oluşturun. Bu işlemler fotoğraf yüklemez veya yedeklemez.";
+
+"transfer.foreground" = "Ön planda dosya aktarımı. Arka planda kurtarma, duraklatma, sürdürme ve klasörü ZIP olarak dışa aktarma henüz kullanılamıyor.";
+"transfer.destination" = "Hedef klasör";
+"transfer.upload" = "Dosya seç ve yükle";
+"transfer.download" = "Seçili dosyayı indir";
+"transfer.force_refresh" = "Sunucudan yenilemeye zorla";
+"transfer.export" = "İndirilen dosyayı dışa aktar";
+"transfer.uploading" = "Yükleniyor…";
+"transfer.downloading" = "İndiriliyor…";
+"transfer.failed" = "Aktarım başarısız oldu veya iptal edildi";
+"transfer.rpc_probe" = "Yüksek öncelikli JSON-RPC sınaması gönder";
+
+"account.offline_mode" = "Hesap çevrimdışı · Çevrimiçi işlemler için yeniden oturum açın";
+
+"error.offline_account_missing" = "Kayıtlı doğrulanmış hesap yok. Önce çevrimiçi oturum açın.";
+
+"error.offline_not_cached" = "Bu içerik kaydedilmedi. Yüklemek için sunucuya bağlanın.";
+
+"error.online_required" = "Bu işlem için çevrimiçi oturum açmanız gerekir.";
+
+"error.local_content_missing" = "Kaydedilen içerik bulunamadı. Tekrar almak için bağlanın.";
+
+"error.no_verified_endpoint" = "Sunucuya ulaşılamıyor. Kaydedilen içerik kullanılabilir durumda.";
+
+"error.storage_or_transport_failed" = "İçerik güncellenemedi. Önceden kaydedilen içerik korundu.";
+
+"cache.saved_pages" = "Kaydedilmiş sayfalar gösteriliyor. Sunucunun güncel ve tam listesi için bağlantı gerekir.";
+
+"cache.refreshing" = "Dizin güncelleniyor";
+
+"cache.saved_page" = "Kayıtlı sayfa";
+
+"cache.online_page" = "Sunucu sayfasının alınma zamanı";
+
+"cache.page" = "Sayfa %d";
+
+"cache.save_failed" = "Görüntülendi, ancak çevrimdışı kullanım için kaydedilemedi.";
+
+"cache.loading_original" = "Özgün dosya yüklenirken kayıtlı küçük resim gösteriliyor…";
+
+"cache.original_unavailable" = "Özgün dosya kullanılamıyor. Kayıtlı küçük resim gösteriliyor.";
+
+"error.content_invalidated" = "İçerik yükleme sırasında değişti. Yeniden açın.";
+
+"error.metadata_invalidated" = "Dizin güncelleme sırasında değişti. Kayıtlı sayfalar korundu. Tekrar yenileyin.";
+
+// New-server onboarding
+"ios.change_password" = "Parolayı değiştir";
+"ios.new_password" = "Yeni parola";
+"product.space_waiting" = "Yöneticinizden size kişisel alan ayırmasını isteyin.";
+"ios.setup_title" = "Kişisel alanınızı ayarlayın";
+"ios.setup_note" = "Bilgisayarınızda bir klasör seçin. Kişisel klasörünüzde İndirilenler ve Belgeler oluşturulacak.";
+"ios.nickname" = "Takma ad (isteğe bağlı)";
+"ios.choose_parent" = "Bilgisayarda bir klasör seçin";
+"ios.directory_name" = "Kişisel klasör adı";
+"ios.finish_setup" = "Kurulumu tamamla";
+"ios.setup_unavailable" = "Bu sunucu kuruluma izin vermiyor.";
+"ios.register_title" = "Yönetici hesabı oluştur";
+"ios.login_title" = "Oturum aç";
+"ios.confirm_password" = "Parolayı doğrula";
+"ios.select_current" = "Bu klasörü kullan";
+"error.password_confirmation_mismatch" = "Parolalar eşleşmiyor.";
+"error.personal_space_required" = "Önce kişisel alanınızı ayarlayın.";
+"error.password_change_required" = "Devam etmeden önce parolanızı değiştirin.";
+"error.registration_disabled" = "Kayıt kapalı. Lütfen oturum açın.";
+
+// Product UI aligned with prototype R33 and current onboarding
+"product.tab.files" = "Dosyalar";
+"product.tab.photos" = "Fotoğraflar";
+"product.tab.apps" = "Diğer";
+"product.tab.mine" = "Ben";
+"product.computers" = "Bilgisayarlarım";
+"product.connection_details" = "Bağlantı ayrıntıları";
+"product.personal_space" = "Kişisel alan";
+"product.search" = "Ara";
+"product.upload" = "Dosyaları yükle";
+"product.new_folder" = "Yeni klasör";
+"product.add" = "Ekle";
+"product.select" = "Seç";
+"product.more_actions" = "Diğer işlemler";
+"product.tasks" = "Görev geçmişi";
+"product.connect" = "Bilgisayara bağlan";
+"product.connect_intro" = "Dosyalarınıza ve fotoğraflarınıza dilediğiniz zaman göz atmak için ev veya ofis bilgisayarınıza bağlanın.";
+"product.connected" = "Bağlı";
+"product.frequent" = "Genel";
+"product.local_storage" = "Çevrimdışı kullanım ve depolama";
+"product.backup_group" = "Yedekleme";
+"product.backup" = "Albüm yedekleme";
+"product.help_settings" = "Yardım ve ayarlar";
+"product.help" = "Kullanım kılavuzu";
+"product.feedback" = "Geri bildirim ve destek";
+"product.settings" = "Ayarlar";
+"product.logout" = "Bu hesaptan çıkış yap";
+"product.management" = "Yönetim";
+"product.management_note" = "Oturumlar, etkinlikler ve kullanıcılar";
+"product.remote_access" = "Bağlantı ve erişim";
+"product.remote_access_note" = "Ev dışındayken bu bilgisayara bağlanın";
+"product.remote_download" = "Uzaktan indirme";
+"product.remote_download_note" = "Telefon kapalıyken bile bilgisayarınıza indirin";
+"product.nvr" = "Kameralar";
+"product.nvr_note" = "Canlı görüntü ve kayıtlar";
+"product.unavailable" = "Şu anda kullanılamıyor";
+"product.capability_pending" = "Bu özellik henüz iOS’ta kullanılamıyor.";
+"product.connect_title" = "Bilgisayarınıza bağlanın";
+"product.connect_note" = "Bilgisayardaki uygulamayı açıp QR kodu veya erişim adıyla bağlanın. Yakındaki bilgisayarları da bulabilirsiniz.";
+"product.scan" = "QR kodunu tara";
+"product.scan_note" = "Kamerayı kullanın veya bir görsel seçin";
+"product.code" = "Hızlı erişim";
+"product.code_note" = "Bilgisayarda gösterilen bilgileri girin";
+"product.nearby" = "Yakındaki bilgisayarları bul";
+"product.nearby_note" = "Yerel ağ erişimi gerekir";
+"product.direct" = "Adres gir";
+"product.direct_note" = "IP adresi veya alan adı, bağlantı noktası";
+"product.connection_help" = "Bağlantı yardımı";
+"product.help_computer" = "Bilgisayarı kontrol edin";
+"product.help_computer_note" = "Bilgisayarı uyku moduna almayın ve uygulamayı açık tutun.";
+"product.help_connection" = "Bağlantıyı kontrol edin";
+"product.help_connection_note" = "Telefonun ağa bağlı olduğunu ve seçilen bağlantı yönteminin kullanılabildiğini kontrol edin. Yakındaki cihazları bulmak için aynı yerel ağ ve yerel ağ erişim izni gerekir.";
+"product.help_login" = "Oturum açma durumunu kontrol edin";
+"product.help_login_note" = "Oturumunuz sona erdiyse yeniden oturum açın. Kaydedilmiş yerel içerik kullanılabilir durumda kalır.";
+"product.appearance_language" = "Görünüm ve dil";
+"product.page.language" = "Dil";
+"product.appearance" = "Görünüm";
+"product.system" = "Sistem varsayılanı";
+"product.light" = "Açık";
+"product.dark" = "Koyu";
+"product.about" = "Hakkında";
+"product.network_access" = "Ağ erişimi onayı";
+"product.revoke_consent_title" = "Ağ erişimi iptal edilsin mi?";
+"product.revoke_consent" = "İzni kaldır";
+"product.revoke_consent_note" = "Ağ istekleri ve arka plan aktarımları duracak. Yerel içerik korunacak.";
+"product.version" = "Sürüm";
+"product.terms" = "Hizmet koşulları";
+"product.privacy" = "Gizlilik politikası";
+"product.help_same_network" = "Yerel ağı kontrol edin";
+"product.help_same_network_note" = "Telefon ve bilgisayar aynı ağa bağlı olsun. İstendiğinde yerel ağ erişimine izin verin.";
+"product.help_address" = "Adresi kontrol edin";
+"product.help_address_note" = "Bilgisayar uygulamasında gösterilen adresi ve bağlantı noktasını kullanın. HTTPS adresi için geçerli bir sertifika gerekir.";
+"product.feedback_note" = "Mevcut tanılama günlüklerini kaydetmek veya destek ekibiyle paylaşmak için dışa aktarın.";
+"product.export_logs" = "Tanılama verilerini dışa aktar";
+"product.feedback_pending" = "Çevrimiçi geri bildirim henüz kullanılamıyor.";
+"product.add_computer" = "Bilgisayar ekle";
+"product.computer" = "Bilgisayar";
+"product.address" = "Adres";
+"product.consent_title" = "Gizlilik ve koşullar";
+"product.consent_note" = "Lütfen koşulları ve gizlilik politikasını okuyun. Kabul etmeden de yerel özellikleri kullanabilirsiniz. Bağlanmadan önce tekrar soracağız.";
+"product.agree" = "Kabul et ve devam et";
+"product.decline" = "Şimdi değil, yerel olarak devam et";
+"product.storage_devices" = "Depolama aygıtları";
+"product.empty_folder" = "Burada henüz bir şey yok";
+"product.empty_folder_note" = "Başlamak için bir dosya yükleyin.";
+"product.file_category" = "Dosya kategorisi";
+"product.all" = "Tümü";
+"product.documents" = "Belgeler";
+"product.sort" = "Sırala";
+"product.modified" = "Değiştirilme tarihi";
+"product.name" = "Ad";
+"product.ascending" = "Artan";
+"product.favorites" = "Favoriler";
+"product.trash" = "Çöp kutusu";
+"product.view_mode" = "Liste ve ızgara arasında geçiş yap";
+"product.details" = "Ayrıntılar";
+"product.download" = "İndir";
+"product.backup_start" = "Yedekle";
+"product.my_albums" = "Albümlerim";
+"product.filter.all" = "Tümü";
+"product.filter.photo" = "Fotoğraflar";
+"product.filter.video" = "Video";
+"product.no_photos" = "Burada henüz fotoğraf yok";
+"product.login_to" = "Oturum açılacak bilgisayar";
+"product.connect_by_code" = "Cihaz adıyla bağlan";
+"product.connect_by_address" = "Adresle bağlan";
+"product.device_name" = "Cihaz adı";
+"product.device_name_hint" = "Bilgisayarda görünen ad";
+"product.access_code" = "Erişim kodu";
+"product.access_code_hint" = "Bilgisayarda görünen kod";
+"product.show" = "Göster";
+"product.hide" = "Gizle";
+"product.address_auto" = "Uygulama bağlantı adresini bulur";
+"product.host" = "IP adresi veya alan adı";
+"product.protocol" = "Protokol";
+"product.port" = "Bağlantı noktası";
+"product.user_hint" = "Bilgisayardaki kullanıcı adı";
+"product.password_hint" = "Parolayı girin";
+"product.login" = "Oturum aç ve bağlan";
+"product.search_nearby" = "Yerel ağda ara";
+"product.search_hint" = "Dosya, belge, albüm veya fotoğraf ara";
+"product.search_scope" = "Yalnızca yüklenen dosyalarda ara";
+"product.active" = "Devam ediyor";
+"product.finished" = "Tamamlandı";
+"product.no_tasks" = "Görev kaydı yok";
+"product.tasks_note" = "Tamamlanan indirmeler burada görünür.";
+"product.backup_range" = "Fotoğraflara erişim";
+"product.backup_location" = "Yedekleme konumu";
+"product.connect_for_location" = "Yedekleme konumu ayarlanmadı";
+"product.auto_backup" = "Otomatik yedekleme";
+"product.wifi_only" = "Yalnızca Wi-Fi üzerinden yedekle";
+"product.backup_pending" = "Fotoğraf yedekleme henüz iOS’ta kullanılamıyor. Bilgisayarınızdaki içeriklere göz atabilirsiniz.";
+"product.backup_now" = "Şimdi yedekle";
+"product.page.connect" = "Bilgisayar ekle";
+"product.page.direct" = "Bilgisayarda oturum aç";
+"product.page.code" = "Bilgisayarda oturum aç";
+"product.page.nearby" = "Yakındaki bilgisayarları bul";
+"product.page.scan" = "QR kodunu tara";
+"product.page.computers" = "Bilgisayarlarım";
+"product.page.tasks" = "Görev geçmişi";
+"product.page.backup" = "Yedekleme";
+"product.page.storage" = "Çevrimdışı kullanım ve depolama";
+"product.page.search" = "Ara";
+"product.page.settings" = "Ayarlar";
+"product.page.about" = "Hakkında";
+"product.page.help" = "Bağlantı yardımı";
+"product.page.feedback" = "Geri bildirim ve destek";
+"product.page.unavailable" = "Şu anda kullanılamıyor";
+
+/* Personal space setup */
+"product.first_admin_note" = "Bu bilgisayarda henüz hesap yok. Devam etmek için ilk yönetici hesabını oluşturun.";
+"product.register_continue" = "Hesap oluştur ve devam et";
+"product.setup_intro" = "Bu bilgisayarda kişisel dosyalarınızı nerede saklayacağınızı seçin.";
+"product.nickname_hint" = "Varsayılan olarak kullanıcı adınız";
+"product.location" = "Depolama konumu";
+"product.use_existing_folder" = "Mevcut klasörü kullan";
+"product.existing_folder_index" = "Mevcut dosyalar korunacak ve dizine eklenecek.";
+"product.location_note" = "Bu konumda yeni bir kişisel klasör oluşturulacak.";
+"product.default_folders" = "İndirilenler ve Belgeler klasörlerini içerir.";
+
+"product.page.devices" = "Depolama aygıtları";
+"product.mini_failed" = "Açılamadı. Tekrar deneyin.";
+"product.retry" = "Yeniden dene";
+"product.loading" = "Yükleniyor…";
+"product.load_failed" = "Yüklenemedi";
+"product.download_complete" = "İndirme tamamlandı";
+"product.download_failed" = "İndirme başarısız";
+"product.cancel" = "İptal";
+"product.view_result" = "Sonucu görüntüle";
+"product.preview" = "Önizleme";
+"product.task.active" = "Devam ediyor";
+"product.task.finished" = "Tamamlandı";
+"product.task.failed" = "Başarısız";
+"product.task.cancelled" = "İptal edildi";
+"product.page.management" = "Yönetim";
+"product.page.access" = "Bağlantı ve erişim";
+"product.page.download" = "Uzaktan indirme";
+"product.page.nvr" = "Kameralar";
+
+"product.mini_locale" = "tr";
+"product.close" = "Kapat";
+
+"product.direct_connection" = "Doğrudan bağlantı";
+
+"product.filter.favorites" = "Favoriler";
+
+"product.unknown_date" = "Tarih bilinmiyor";
+
+
+"product.network.wifi" = "Wi-Fi";
+"product.network.cellular" = "Hücresel ağ";
+"product.network.wired" = "Ethernet";
+"product.network.offline" = "Ağ kullanılamıyor";
+"product.network.available" = "Ağ";
+"product.network.unknown" = "Ağ kontrol ediliyor";
+"product.server_channel" = "Sunucu etiketi";
+"network.wired" = "Geçerli ağ: Ethernet";
+
+"product.computer_info" = "Bilgisayar bilgileri";
+"product.server_version" = "Sunucu sürümü";
+"product.unfinished_transfers" = "Tamamlanmamış aktarımlar";
+"product.network_interface" = "Telefon ağı";
+"product.network_name" = "Ağ adı";
+"product.system_not_provided" = "Sistem tarafından sağlanmadı";
+"product.connection_route" = "Geçerli bağlantı";
+"product.connection_status" = "Bağlantı durumu";
+"product.back" = "Geri";
+"product.preview_failed" = "Önizleme açılamadı.";
+
+"product.search.all" = "Tümü";
+
+"product.search.files" = "Dosyalar";
+
+"product.search.documents" = "Belgeler";
+
+"product.search.albums" = "Albümler";
+
+"product.search.media" = "Fotoğraflar";
+
+"product.search_history" = "Arama geçmişi";
+
+"product.search_clear_history" = "Temizle";
+
+"product.search_remove_history" = "Geçmişten kaldır";
+
+"product.search_clear_confirm" = "Bu hesabın arama geçmişi temizlensin mi?";
+
+"product.search_clear_input" = "Arama metnini temizle";
+
+"product.search_empty" = "Sonuç yok";
+
+"product.search_view_all" = "Tüm sonuçları göster";
+
+"product.load_more" = "Daha fazla yükle";
+
+"product.search_too_long" = "Arama metni çok uzun. En fazla 200 karakter kullanın.";
+
+"product.album_back" = "Albümlere dön";
+"product.album_info" = "Albüm bilgileri";
+"product.album_name" = "Ad";
+"product.album_content" = "İçerik";
+
+"product.albums_empty" = "Henüz albüm yok";
+"product.favorites_empty" = "Henüz favori yok";
+"product.media_filter_empty" = "Eşleşen fotoğraf veya video yok";
+"product.show_all" = "Tümünü göster";
+"product.album_more_to_search" = "Başka öğeler de var. Bu filtreyi kontrol etmek için yüklemeye devam edin.";
+
+"product.refreshing" = "Yenileniyor…";
+"product.refreshed" = "Güncellendi";
+"product.refresh_failed_kept" = "Yenilenemedi. Önceki içerik korundu.";
+
+"product.preview_previous" = "Önceki öğe";
+"product.preview_next" = "Sonraki öğe";
+"product.preview_position" = "%d / %d";
+
+"product.orientation_landscape" = "Yatay";
+
+"product.orientation_auto" = "Otomatik döndürme";
+
+"product.orientation_unavailable" = "Bu pencerede yön değiştirilemiyor.";
+
+"product.preview_page_failed" = "Sonraki öğe yüklenemedi.";
+
+"product.parent_directory" = "Üst dizin";
+"product.directory_path" = "Klasör yolu";
+
+"product.page.favorites" = "Favoriler";
+"product.favorite" = "Favorilere ekle";
+"product.unfavorite" = "Favorilerden çıkar";
+"product.favorite_added" = "Favorilere eklendi.";
+"product.favorite_removed" = "Favorilerden çıkarıldı. Özgün dosya değişmedi.";
+"product.favorite_failed" = "Favoriler güncellenemedi. Listeyi yenileyip tekrar deneyin.";
+"product.file_favorites_note" = "Dosya ve klasörleri kendi menülerinden ekleyin. Favorilere eklemek dosyaları çevrimdışı kullanım için indirmez.";
+"product.favorites_load_failed" = "Favoriler yüklenemedi. Görüntülenen öğeler korundu.";
+"product.public_space" = "Ortak alan";
+
+"product.size" = "Boyut";
+"product.sort_direction" = "Sıralama yönü";
+"product.descending" = "Azalan sıra";
+"product.newest_first" = "Önce en yeniler";
+"product.oldest_first" = "Önce en eskiler";
+"product.largest_first" = "Önce en büyükler";
+"product.smallest_first" = "Önce en küçükler";
+"product.show_hidden" = "Gizli dosyaları göster";
+
+"product.original_image" = "Orijinal";
+"product.view_original" = "Orijinali görüntüle · %@";
+"product.zoom_image" = "Yakınlaştır";
+"product.fit_image" = "Görseli sığdır";
+"product.media_location" = "Konum";
+"product.media_information" = "Bilgi";
+"product.dimensions" = "Boyutlar";
+"product.offline_status" = "Çevrimdışı kullanılabilirlik";
+"product.original_cached" = "Çevrimdışı kullanılabilir";
+"product.original_not_cached" = "İçerik önbellekte yok";
+"product.cache_unknown" = "Kontrol edilmedi";
+"product.share" = "Paylaş";
+"product.save_photo" = "Fotoğraflar’a kaydet";
+"product.photo_saved" = "Fotoğraflar’a kaydedildi";
+"product.photo_album_access_denied" = "Aynı adlı albüme kaydetmek için Ayarlar’da Fotoğraflar’a dokunun ve Sınırlı Erişim veya Tam Erişim’i seçin.";
+"product.photo_add_denied" = "Ayarlar’da fotoğraf eklemeye izin verip tekrar deneyin.";
+"product.export_failed" = "Dosya dışa aktarılamadı. Tekrar deneyin.";
+
+"product.no_more_data" = "Başka veri yok";
+
+"product.device_count" = "%d cihaz";
+"product.no_storage_devices" = "Depolama aygıtı yok";
+"product.device_count_one" = "%d cihaz";
+"product.storage_usage" = "Kullanılan: %@ / Toplam: %@";
+"product.storage_no_access" = "Erişilebilir klasör yok";
+"product.storage_capacity_unknown" = "Kapasite bilgisi yok";
+
+"product.storage_data_only" = "Yerel veri kullanımı";
+"product.storage_scope_note" = "Tüm kayıtlı hesapları ve ortak uygulama verilerini dosya boyutuna göre içerir. Sistemin gösterdiği değerler farklı olabilir.";
+"product.storage_observed" = "Son güncelleme";
+"product.storage_breakdown" = "Depolama ayrıntıları";
+"product.storage_breakdown_pending" = "Kategori toplamları henüz yok. Yukarıdaki toplam, uygulamanın tüm yerel verilerini içerir.";
+"product.storage_clear" = "Önbelleği temizle";
+"product.storage_clear_pending" = "Önbellek temizleme henüz kullanılamıyor. İndirilen içerik korunur.";
+"product.storage_refresh" = "Depolama bilgilerini yenile";
+
+"product.consent_save_failed" = "Seçiminiz kaydedilemedi. Tekrar deneyin.";
+"product.legal_english" = "Bu sürümün gizlilik politikası ve kullanım koşulları İngilizce gösterilir.";
+"product.guide_open_failed" = "Kullanım kılavuzu açılamadı. Tarayıcı ayarlarını kontrol edip tekrar deneyin.";
+"product.legal_unavailable" = "Sözleşme bilgilerine ulaşılamıyor. Yerel özellikler kullanılabilir.";
+"error.credential_storage_failed" = "Oturum bilgileri güvenli şekilde kaydedilemedi. Tekrar deneyin veya uygulama kurulumunu kontrol edin.";
+"error.credential_unavailable" = "Oturum bilgileri geçici olarak kullanılamıyor. Cihazın kilidini açıp tekrar deneyin.";
+"error.session_index_corrupt" = "Kayıtlı hesap bilgileri okunamadı ancak korundu. Tanılama günlüklerini dışa aktarın.";
+"error.authentication_required" = "Bu hesapta yeniden oturum açın.";
+
+"error.invalid_password" = "Geçerli parola yanlış.";
+
+"product.notification_review_tasks" = "Görevi incelemek için uygulamayı açın.";
+
+"product.pause" = "Duraklat";
+
+"product.resume" = "Sürdür";
+
+"product.task.paused" = "Duraklatıldı";
+
+"product.task.queued" = "Sırada";
+
+"product.task.waiting" = "Yeniden deneme bekleniyor";
+
+"product.task.authentication" = "Devam etmek için oturum açın";
+
+"product.result_unavailable" = "Yerel sonuç kullanılamıyor.";
+
+"product.notification_account_required" = "Görevleri görmek için bu bildirimle ilişkili bilgisayarda ilgili hesapla oturum açın.";
+
+"product.page.trash" = "Çöp kutusu";
+
+"product.create" = "Oluştur";
+
+"product.delete" = "Sil";
+
+"product.rename" = "Yeniden adlandır";
+
+"product.move_to_trash" = "Çöp kutusuna taşınsın mı?";
+
+"product.file_operation_done" = "İşlem tamamlandı";
+
+"product.file_operation_failed" = "İşlem doğrulanamadı. Tekrar denemeden önce yenileyip kontrol edin.";
+
+"product.personal_trash" = "Kişisel çöp kutusu";
+
+"product.system_trash" = "Sistem çöp kutusu";
+
+"product.system_trash_help" = "Bu bilgisayarın sistem çöp kutusundasınız. Öğeleri buradan geri yükleyebilir veya kalıcı olarak silebilirsiniz.\n\nGeri yüklenen öğeler özgün konumlarına döner.";
+
+"product.trash_empty" = "Çöp kutusu boş";
+
+"product.restore" = "Geri yükle";
+
+"product.permanent_delete" = "Kalıcı olarak sil";
+
+"product.permanent_delete_warning" = "Bu işlem geri alınamaz.";
+
+"product.original_location" = "Özgün konum";
+
+"product.deleted_at" = "Silindi";
+
+"product.original_location_unknown" = "Özgün konum bilinmiyor";
+"product.trash_permission_required" = "Sistem çöp kutusunu yönetmek için bu bilgisayarda yönetici yetkisi gerekir.";
+"product.trash_operation_unsupported" = "Geçerli sunucu bu çöp kutusu işlemini henüz desteklemiyor.";
+"product.trash_item_missing" = "Bu öğe artık çöp kutusunda değil. Listeyi yenileyin.";
+
+"product.recycle_action" = "Çöp kutusuna taşı";
+
+"product.public_trash" = "Ortak çöp kutusu";
+
+
+
+"product.restored_as" = "Şu adla geri yüklendi: %@";
+
+"product.copy_to" = "Şuraya kopyala…";
+
+"product.move_to" = "Şuraya taşı…";
+
+"product.copy_here" = "Buraya kopyala";
+
+"product.move_here" = "Buraya taşı";
+
+"product.file_conflict" = "Bu adda bir öğe var";
+
+"product.file_conflict_message" = "İkisini de tutarsanız yeni bir ad kullanılır ve mevcut öğe korunur.";
+
+"product.keep_both" = "İkisini de tut";
+
+"product.skip_item" = "Atla";
+
+"product.choose_another_location" = "Başka bir konum seç";
+
+"product.file_transferred_to" = "Tamamlandı: %@";
+
+"product.recent_destination_unavailable" = "Son klasör kullanılamıyor. Bir klasör seçin.";
+"product.transfer_path_missing" = "Kaynak öğe veya hedef klasör artık yok. Yeniden seçin.";
+"product.file_operation_uncertain" = "İşlem başarısız oldu veya sonuç doğrulanamadı. Kaynağı ve hedefi kontrol edin.";
+"product.restore_original_unavailable" = "Bu sunucu öğeyi özgün konumuna geri yükleyemiyor. Öğe çöp kutusunda kalacak.";
+"product.restore_original_failed" = "Özgün konuma geri yükleme doğrulanamadı. Yeniden denemeden önce çöp kutusunu yenileyip özgün klasörü kontrol edin.";
+"product.refresh_trash" = "Çöp kutusunu yenile";
+"product.select_destination" = "Bir hedef seçin";
+"product.folder_name_exists" = "Burada bu adda bir öğe zaten var. Başka bir ad kullanın.";
+"product.folder_name_invalid" = "Klasör adı geçersiz. Düzenleyip tekrar deneyin.";
+"product.destination_permission_required" = "Buraya yazma izniniz yok. Yazılabilir bir klasör seçin.";
+"product.preparing_share" = "Dosya paylaşım için hazırlanıyor…";
+
+"product.file_type" = "Tür";
+
+"error.invalid_file_name" = "Eğik çizgi veya denetim karakteri içermeyen geçerli bir ad girin.";
+
+"product.open_location" = "Bulunduğu klasörü aç";
+
+// Native file multiselection results; no success notifications.
+"product.selection_done" = "Seçimden çık";
+"product.select_all_displayed" = "Görüntülenenleri seç";
+"product.selected" = "Seçili";
+"product.not_selected" = "Seçili değil";
+"product.batch_results" = "İşlem sonuçları";
+"product.batch_status.success" = "Tamamlandı";
+"product.batch_status.failed" = "Başarısız";
+"product.batch_status.pending" = "İşlenmedi";
+"product.batch_status.uncertain" = "Sonuç kontrol edilmeli";
+"product.batch_status.skipped" = "Ad çakışması atlandı";
+
+"product.name_exists" = "Bu adda bir öğe zaten var. Başka bir ad seçin.";
+
+/* Local user guide, separate from connection troubleshooting. */
+"product.page.guide" = "Kullanım kılavuzu";
+
+/* Photo access status and explicit system actions. */
+"product.photo_access" = "Fotoğraflara erişim";
+"access.unknown" = "Belirlenemedi";
+
+"product.task_control_unconfirmed" = "İşlem doğrulanamadı. Görev durumunu kontrol edin.";
+
+"product.file_folder" = "Klasör";
+"product.format_unknown" = "Bilinmiyor";
+
+"product.accounts_load_failed" = "Kayıtlı hesaplar yüklenemedi";
+"product.accounts_empty" = "Bilgisayar eklenmedi";
+
+"product.file_operation_rejected" = "İşlem reddedildi. Adı veya konumu kontrol edin.";
+
+"product.directory_created" = "Oluşturuldu: %@";
+"product.batch_status.queued" = "Sırada";
+"product.batch_count.success" = "Başarılı: %d";
+"product.batch_count.failed" = "Başarısız: %d";
+"product.batch_count.pending" = "Bekleyen: %d";
+"product.batch_count.uncertain" = "Kontrol edilecek: %d";
+"product.batch_count.skipped" = "Atlanan: %d";
+"product.batch_count.queued" = "Kuyrukta: %d";
+
+"product.search_location_failed" = "Konum kullanılamıyor";
+
+"product.folders_first" = "Önce klasörler";
+
+"product.deleted_by" = "Silen kişi";
+
+"product.new_album" = "Yeni albüm";
+"product.album_name_invalid" = "1–100 karakterlik bir albüm adı girin.";
+"product.album_create_failed" = "Albüm oluşturulamadı. Tekrar deneyin.";
+"product.album_create_uncertain" = "Albümün oluşturulduğu doğrulanamadı. Tekrar denemeden önce albüm listesini kontrol edin.";
+
+"product.trash_help" = "Görüntüleme ve geri yükleme bilgileri";
+"product.understood" = "Anladım";
+
+
+"product.refresh_size" = "Boyutu yenile";
+
+"product.preview_location" = "Konum";
+
+"product.preview_details" = "Ayrıntılar";
+
+"product.album_empty" = "Bu albümde henüz fotoğraf yok";
+
+"product.album_upload_location" = "Yükleme konumu";
+
+"product.permissions_privacy" = "İzinler ve gizlilik";
+
+"product.task_notifications" = "Bildirimler";
+"product.permission_allowed" = "İzin verildi";
+
+"product.permission_denied" = "İzin verilmedi";
+
+"product.consent_accepted" = "Onaylandı · geri alınabilir";
+
+"product.consent_local" = "Onaylanmadı · yalnızca yerel kullanım";
+
+"product.display_mode" = "Görüntüleme modu";
+
+"product.about_app" = "%@ hakkında";
+
+
+"product.backup_tag" = "Yedekleme etiketi";
+
+"product.source_albums" = "Kaynak albümler";
+
+"product.charging_backup" = "Yalnızca şarj olurken otomatik yedekle";
+
+"product.backup_records" = "Yedekleme geçmişi";
+
+"product.not_available" = "Henüz kullanılamıyor";
+
+"product.backup_unavailable" = "Fotoğraf yedekleme henüz iOS’ta kullanılamıyor.";
+
+"product.storage_saved" = "Saklanan içerik";
+
+"product.storage_cache" = "Geçici önbellek";
+
+"product.storage_transfers" = "Aktarım hazırlık alanı";
+
+"product.storage_other" = "Diğer uygulama verileri";
+
+"product.task_kind.all" = "Tüm türler";
+
+"product.task_kind.upload" = "Yükle";
+
+"product.task_kind.download" = "İndir";
+
+"product.task_kind.backup" = "Albüm yedekleme";
+
+"product.logout_confirm" = "Bu hesaptan çıkış yapılsın mı?";
+
+"product.logout_note" = "Görevler duracak. Yerel gezinme geçmişi ve önbellek korunacak.";
+
+"product.task_state" = "Durum";
+
+"product.task_details" = "Görev ayrıntıları";
+
+"product.search_computers" = "Bilgisayar veya hesap ara";
+
+"product.accounts_no_match" = "Eşleşen bilgisayar veya hesap yok";
+
+"product.clear_search" = "Aramayı temizle";
+
+"product.storage_released" = "%@ alan boşaltıldı";
+"product.storage_partial" = "Kullanımda olan veya değiştirilen bazı önbellek dosyaları atlandı.";
+"product.storage_confirm" = "Tüm hesapların incelenen geçici önbelleğini temizleyin (yaklaşık %@). Kaydedilmiş içerik, tamamlanmamış aktarımlar, hesaplar ve günlükler korunur.";
+
+"product.backup_default_tag" = "Varsayılan";
+"product.choose_source_albums" = "Kaynak albümleri seç";
+"product.selected_source_albums" = "Seçilen albüm sayısı: %d";
+"product.no_source_albums" = "Erişilebilir kaynak albüm yok";
+"product.backup_new_tag" = "Yeni etiket";
+"product.backup_config_failed" = "Yedekleme ayarları okunamadı veya kaydedilemedi. Tekrar deneyin.";
+"product.backup_execution_pending" = "Ayarlar kaydedilebilir. Yedekleme henüz kullanılamıyor.";
+"product.backup_location_note" = "Kaydettikten sonra konum değiştirilemez. Farklı bir konum için yeni etiket kullanın.";
+
+"product.backup_permission_needed" = "Kaynak albümleri seçmek için fotoğraf erişimine izin verin.";
+
+"product.storage_unclassified" = "Sınıflandırılmamış veriler";
+
+"product.backup_scanning" = "Yedeklenecek fotoğraflar kontrol ediliyor";
+"product.backup_on" = "Açık";
+"product.backup_off" = "Kapalı";
+"product.backup_waiting_access" = "İşlem gerekiyor";
+"product.backup_running" = "Yedekleniyor";
+"product.backup_finished" = "Yedekleme tamamlandı";
+"product.backup_summary" = "Tamamlanan: %d / %d · Önceden yedeklenen: %d";
+"product.backup_run_failed" = "Yedekleme tamamlanmadı. Görevleri kontrol edin veya tekrar deneyin.";
+"product.backup_pause" = "Yedeklemeyi duraklat";
+"product.backup_resume" = "Yedeklemeyi sürdür";
+
+"product.backup_history" = "Yedekleme geçmişi";
+
+"product.backup_access_full" = "Tüm fotoğraflar";
+"product.backup_count" = "Yedeklenen fotoğraf ve video sayısı: %d / %d";
+
+"product.storage_excludes_app" = "Uygulama kurulumu hariç";
+
+"product.storage_explanation" = "Önbellek, küçük resimleri, önizlemeleri ve kullanılmayan geçici dosyaları içerir. Bunlar tekrar alınabilir. Aktarımlar için gereken dosyalar ve kaydedilmiş içerik korunur. Diğer uygulama verilerine ayarlar, kayıtlar ve sistemin yönettiği veriler dahildir. Uygulama kurulumu toplama dahil değildir.";
+
+"product.storage_reclaimable" = "Boşaltılabilecek alan";
+
+"product.storage_scope" = "Tüm bilgisayarların ve hesapların önbelleğini temizleyin. Aktarımlar ve kaydedilen dosyalar korunur.";
+
+"product.device_id" = "Cihaz kimliği";
+
+"product.wifi_permission" = "Konum izni gerekiyor";
+
+"product.wifi_location_off" = "Konum hizmetleri kapalı";
+
+"product.wifi_read" = "Ağ adını oku";
+
+"product.wifi_settings" = "Ayarları aç";
+
+"product.current_address" = "Geçerli adres";
+
+"product.relay_connection" = "Aktarıcı";
+"product.connection_unavailable" = "Bağlı değil";
+
+"product.download_album" = "Albümü indir";
+"product.download_album_message" = "%@.zip";
+
+"product.saved_to_album" = "“%@” sistem albümüne kaydedildi";
+"product.download_queued" = "İndirmelere eklendi";
+"error.album_empty" = "Albüm boş";
+
+"product.task_cancel_title" = "Bu görev iptal edilsin mi?";
+"product.task.permission" = "İzin bekleniyor";
+
+"product.pause_all" = "Tümünü duraklat";
+"product.resume_all" = "Tümünü sürdür";
+"product.retry_all" = "Tümünü tekrar dene";
+"product.cancel_all" = "Tümünü iptal et";
+"product.backup_bulk_scope" = "Geçerli hesaptaki tüm yedekleme görevleri";
+
+"product.backup_config_load_failed" = "Yedekleme ayarları yüklenemedi. Tekrar deneyin.";
+
+"product.feedback_message" = "Sorunu açıklayın";
+"product.feedback_app_logs" = "Telefon günlüklerini ve kilitlenme raporlarını ekle";
+"product.feedback_server_logs" = "Cihaz günlüklerini de gönder";
+"product.feedback_checking" = "Sunucu bağlantısı kontrol ediliyor…";
+"product.feedback_desktop" = "Günlükleri eklemek için cihazınıza bağlanın.";
+"product.feedback_consent" = "Açıklamanız, cihaz bilgileri ve seçtiğiniz tanılama verileri gönderilir.";
+"product.feedback_sending" = "Gönderiliyor…";
+"product.feedback_failed" = "Telefondan gönderim tamamlanmadı. Tekrar deneyin veya günlükleri dışa aktarın.";
+"product.feedback_unavailable" = "Telefondan geri bildirim gönderilemiyor. Günlükleri dışa aktarabilirsiniz.";
+"product.feedback_nas_ready" = "Cihaz günlükleri gönderildi.";
+"product.feedback_nas_queued" = "NAS isteği aldı ve günlükleri arka planda yükleyecek.";
+"product.feedback_nas_failed" = "Cihaz günlüklerinin ulaştığı doğrulanamadı. Bağlantıyı kontrol edip tekrar deneyin.";
+"product.feedback_submit" = "Geri bildirim gönder";
+"product.feedback_sent" = "Uygulama geri bildirimi gönderildi";
+
+"product.feedback_resume" = "Göndermeye devam et";
+"product.feedback_status" = "Durumu gör";
+"product.feedback_remove" = "Kaldır";
+"product.feedback_remove_title" = "Bu geri bildirim kaldırılsın mı?";
+"product.feedback_remove_note" = "Yalnızca bu cihazdaki kayıt kaldırılır. Gönderilen içerik geri alınmaz. NAS tarafından kabul edilen görevler devam eder.";
+"product.feedback_remove_failed" = "Kayıt kaldırılamadı. Tekrar deneyin.";
+"product.feedback_retired" = "Önceki geri bildirim kaldırıldı. Devam etmek için yeni bir bildirim oluşturun.";
+"product.feedback_attachment_removed" = "NAS tanılama eki kaldırıldı.";
+"product.feedback_new" = "Yeni geri bildirim";
+
+
+"product.updates_group" = "Güncellemeler";
+"product.server_updates" = "Sunucu güncellemeleri";
+"product.update_waiting" = "Hizmet bekleniyor";
+"product.update_current" = "Güncel";
+"product.update_unavailable" = "Uygun güncelleme yok";
+"product.update_on_nas" = "NAS cihazınızda güncellemeleri kontrol edin, ardından bu mini uygulamayı yeniden açın.";
+"product.update_failed" = "Güncelleme doğrulanamadı. Tekrar deneyin.";
+"product.update_apply" = "Güncelle ve yeniden başlat";
+"product.update_check" = "Güncellemeleri kontrol et";
+
+"product.mini_search" = "Özellik ara";
+"product.mini_details" = "Özellik ayrıntıları";
+"product.mini_bundled" = "Yerleşik";
+"product.mini_version_failed" = "Sürüm bilgileri yüklenemedi";
+"product.mini_open" = "Aç";
+
+"product.network" = "Ağ paylaşımı";
+"product.page.network" = "Ağ paylaşımı";
+"product.network_note" = "Bu NAS’taki SMB ve WebDAV";
+
+"product.upload_queued" = "Yüklemelere eklendi";
+
+// Shared licensing page
+"product.license_title" = "Deneme ve etkinleştirme";
+"product.license_until" = "Geçerlilik sonu";
+"product.license_pending" = "Sonuç doğrulanıyor. Kısa süre sonra yenileyin.";
+"product.license_rejected" = "İstek reddedildi. Kontrol edip tekrar deneyin.";
+"product.license_input" = "Etkinleştirme kodunu tekrar girin.";
+"product.license_failed" = "Lisans durumu alınamadı. Tekrar deneyin.";
+"product.license_refresh" = "Durumu yenile";
+"product.license_start" = "Denemeyi başlat";
+"product.license_code" = "Etkinleştirme kodu";
+"product.license_activate" = "Etkinleştir";
+"product.license_unknown" = "Lisans durumu bilinmiyor";
+"product.license_active" = "Etkinleştirildi";
+"product.trial_info" = "Deneme hakkında";
+"product.trial_expired_access" = "Bu NAS üzerindeki dosyalar salt okunur durumda. İzinleriniz dahilinde mevcut dosyaları görüntüleyebilir ve indirebilirsiniz. Yükleme, yedekleme, eşitleme, uzaktan indirme ve NVR kullanılamıyor.";
+"product.trial_contact_admin" = "Bu NAS cihazını etkinleştirmek için yöneticiyle iletişime geçin.";
+"product.trial_personal_folder" = "Yöneticinin kişisel klasörü hazır olduğunda %d günlük ücretsiz deneme başlar.";
+"product.trial_personal_folder_unspecified" = "Yöneticinin kişisel klasörü hazır olduğunda ücretsiz deneme otomatik olarak başlar.";
+"product.license_unstarted" = "Deneme başlatılmadı";
+"product.license_expired" = "Deneme süresi doldu";
+"product.license_remaining" = "Kalan deneme süresi: %lld dakika";
+
+"product.upload_media" = "Fotoğraf veya video yükle";
+"product.album_upload_media" = "Fotoğraf veya video yükle";
+
+"product.upload_phone_media" = "Fotoğraflar’dan yükle";
+
+"product.upload_local_media" = "Yerel medya yükle";
+
+"product.choose_album" = "Albüm seç";
+
+"product.operation_failed" = "İşlem tamamlanamadı. Tekrar deneyin.";
+
+
+
+
+
+
+"product.license_days" = "Kalan deneme süresi: %lld gün %lld sa.";
+
+"product.license_hours" = "Kalan deneme süresi: %lld sa. %lld dk.";
+
+"product.legal_updated_title" = "Koşullar ve gizlilik politikası güncellendi";
+
+"product.mini_order_edit" = "Sırayı değiştir";
+"product.mini_order_done" = "Bitti";
+"product.mini_order_reset" = "Varsayılanlara dön";
+"product.mini_order_up" = "Yukarı taşı";
+"product.mini_order_down" = "Aşağı taşı";
+"product.mini_order_load_failed" = "Sıralama yüklenemedi. Tekrar deneyin.";
+"product.mini_order_save_failed" = "Sıralama kaydedilemedi. Tekrar deneyin.";
+"product.sync" = "Eşitleme alanı";
+"product.sync_note" = "NAS ile çift yönlü dosya eşitleme";
+
+"product.p2p_authorize" = "Bağlantı bilgilerini al";
+"product.p2p_clear" = "P2P bağlantı bilgilerini temizle";
+"product.p2p_clear_hint" = "Uygulamadaki tüm hesapların bu sunucuya P2P erişimi kaldırılacak. Dosyalar ve hesaplar korunacak. Yeniden izin vermek için yerel ağda oturum açın.";
+
+"error.p2p_local_login_required" = "P2P erişimini kaydetmek için aynı yerel ağa bağlanıp NAS’ta oturum açın. NAS eski bir sürüm kullanıyorsa güncelleyin.";
+
+"product.page.sync" = "Eşitleme alanı";
+"cache.viewing_local" = "Çevrimdışı · Yerel önbellek gösteriliyor";
+"cache.video_connect" = "Video önbellekte yok. Oynatmak için NAS’a bağlanın.";
+"cache.play_video" = "Videoyu oynat";
+
+"product.nas_disconnected" = "NAS bağlantısı kesildi";
+
+"product.play_motion" = "Hareketli fotoğrafı oynat";
+"product.filter.motion" = "Hareketli fotoğraflar";
+"product.upload_done" = "Dosya yüklendi";
+"product.backup_completed_label" = "Yedeklendi";
+"product.backup_remaining_label" = "Kalan";
+"product.backup_waiting_network" = "Ağ bekleniyor";
+
+"product.restoring_connection" = "Son bağlantınız geri yükleniyor…";
+"error.invalid_login_credentials" = "Kullanıcı adı veya parola yanlış";
+
+"product.album_not_found" = "Bu albüm bulunamadı.";
+
+"product.signin_ended" = "Önceki oturumunuz artık geçerli değil. Yeniden bağlanmak için parolanızı girin.";
+
+"playback.original" = "Özgün biçimde oynat";
+"playback.compatible" = "Uyumlu oynatma";
+
+"product.saved_computers" = "Önceden bağlanılan bilgisayarlar";
+
+"product.share_connection" = "Bağlantıyı paylaş";
+"product.share_qr" = "Bağlantı QR kodu";
+"product.share_copied" = "Bağlantı kopyalandı";
+"product.share_copy_failed" = "Kopyalanamadı";
+"product.share_scan" = "Bağlanmak için %@ ile tarayın";
+"product.share_copy" = "Bağlantıyı kopyala";
+"product.share_stale" = "Son güncelleme: %@. Adresler değişmiş olabilir.";
+"product.share_use_saved" = "Kayıtlı kopyayı kullan";
+"product.share_missing" = "Bağlantı ayrıntılarının tamamı alınamadı.";
+"product.share_private" = "Bu özel bağlantıyı yalnızca güvendiğiniz kişilerle paylaşın.";
+"product.share_qr_long" = "Bağlantı QR kodu için çok uzun. Bağlantıyı kopyalayın.";
+"product.connection_addresses" = "Bağlantı adresleri";
+
+"product.save_live_photo" = "Live Photo olarak kaydet";
+"product.save_still_photo" = "Yalnızca durağan fotoğrafı kaydet";
+
+"product.reanalyze" = "Yeniden analiz et";
+"product.reanalyze_folder" = "Medyayı yeniden analiz et";
+"product.reanalyze_album" = "Bu albümü yeniden analiz et";
+"product.reanalyze_all" = "Tüm medya";
+"library.grid_all_media" = "Tüm medya";
+"product.reanalyze_album_all" = "Tüm fotoğraflar ve videolar";
+"product.reanalyze_images" = "Yalnızca fotoğraflar";
+"product.reanalyze_videos" = "Yalnızca videolar";
+"product.reanalyze_audio" = "Yalnızca ses";
+"product.reanalyze_recursive" = "Alt klasörleri dahil et";
+"product.reanalyze_submitted" = "Arka plan görevlerine eklendi";
+"library.collection" = "Koleksiyon";
+"library.new_collection" = "Yeni koleksiyon";
+"library.edit_collection" = "Koleksiyonu yönet";
+"library.collection_name" = "Koleksiyon adı";
+"library.collection_info" = "Koleksiyonlar";
+"library.collection_remove" = "Koleksiyonu sil";
+"library.collection_remove_note" = "Tüm albümler ve özgün dosyalar korunacak.";
+"library.collection_add_future" = "Yeni albümleri otomatik ekle";
+"library.collection_no_target" = "Koleksiyon yok";
+"library.collection_auto" = "Otomatik kolaj";
+"library.collection_icon" = "Yalnızca simge";
+"library.collection_pick_cover" = "Kapak seç";
+"library.collection_up" = "Yukarı taşı";
+"library.collection_down" = "Aşağı taşı";
+"library.collection_remove_member" = "Koleksiyondan çıkar";
+"library.collection_albums" = "Albümler";
+"library.collection_save" = "Kaydet";
+"library.collection_failed" = "Kaydedilemedi. Yenileyip tekrar deneyin.";
+"library.collection_retry" = "Yeniden yükle";
+"library.collection_create_here" = "Oluştur ve koleksiyona ekle";
+"library.folder_album" = "Klasörden albüm oluştur";
+"library.album_merge" = "Tek albümde birleştir";
+"library.album_split" = "Her klasör için ayrı albüm oluştur";
+"library.album_auto_track" = "Yeni fotoğraf ve videoları otomatik ekle";
+"library.album_show_in_all" = "Tümü’nde göster";
+"library.folder_album_accepted" = "Klasör gönderildi. NAS albümü düzenliyor.";
+"library.preview_open" = "Başka uygulamada aç";
+"library.preview_save_as" = "Farklı kaydet";
+"library.preview_remove" = "Yerel önizlemeyi kaldır";
+"library.preview_remove_note" = "Yalnızca bu hesabın önizleme önbelleği temizlenecek. NAS’taki özgün dosyalar, çevrimdışı dosyalar ve dışa aktarılan kopyalar korunacak.";
+"library.preview_replace" = "Yeniden indir ve değiştir";
+"library.preview_files" = "Yerel önizlemeler";
+"library.preview_ready" = "Bu cihazda hazır";
+"library.preview_missing" = "Burada önizleme kullanılamıyor";
+"library.preview_info" = "Ayrıntılar";
+"library.preview_local" = "Geçerli hesap";
+"library.external_missing" = "Bu dosyayı açabilecek uygulama yok. Kaydetmeyi veya paylaşmayı deneyin.";
+"library.download_added" = "İndirme kuyruğa alındı";
+"library.download_saved" = "Kaydedildiği yer";
+"library.file_preparing" = "Dosya hazırlanıyor…";
+"library.open_file" = "Aç";
+"library.nas_test" = "Bu NAS’ta test programına katıl";
+"library.nas_plan_retry" = "NAS ayarı okunamadı. Tekrar deneyin.";
+"library.notice_progress" = "Aktarım ilerlemesi";
+"library.notice_failure" = "Hata uyarıları";
+"library.notice_settings" = "Bildirim ayarları";
+"library.download_failed_hint" = "İndirme başarısız. Görevler’de tekrar deneyin.";
+"library.saved_in_tasks" = "Görevler › İndirilenler konumuna kaydedildi";
+"library.jump_to_year" = "Yıla git…";
+"library.select_year" = "Yıl seç";
+"library.year_jump_offline" = "NAS’a bağlanıp tekrar deneyin.";
+"library.grid_month" = "Aylar";
+"library.grid_day" = "Günler";
+"library.grid_photos" = "Fotoğraflar";
+"product.feedback_collecting" = "Günlükler hazırlanıyor…";
+"product.feedback_uploading" = "Tanılama verileri yükleniyor…";
+"product.feedback_waiting_nas" = "Cihazınızdan günlükleri göndermesi isteniyor…";
+"product.feedback_transmitting" = "Geri bildirim gönderiliyor…";
+"product.replay" = "Tekrar oynat";
+"product.replay_opening" = "Açılış animasyonunu yeniden oynat";
+"library.nas_saving" = "NAS ayarları kaydediliyor…";
+"library.nas_unchanged" = "NAS ayarı değiştirilemedi. Görünen ayar geçerliliğini koruyor.";
+"product.feedback_status_unavailable" = "Cihaz günlüklerinin teslim durumu şu anda kontrol edilemiyor.";
+"product.license_import" = "Lisans sertifikasını içe aktar";
+"product.license_invalid_certificate" = "En fazla 16 KiB boyutunda geçerli bir sertifika dosyası seçin.";
+"product.connection_paste" = "Bağlantı adresini yapıştır";
+"product.connection_paste_hint" = "NAS’tan kopyalanan bağlantıyı kullanın";
+"product.connection_invalid" = "QR kodunu tarayın veya geçerli bir bağlantı adresi yapıştırın.";
+"product.connection_nas" = "NAS’a bağlan";
+"product.license_clock" = "NAS cihazındaki tarih ve saati kontrol edin.";
+"product.path_pending" = "Bağlı, yol doğrulanmadı";
+"product.view_saved_addresses" = "Kayıtlı adresleri göster";
+"product.saved_addresses" = "Kayıtlı adresler";
+"product.lan_addresses" = "Yerel ağ adresleri";
+"product.lan_only_hint" = "Yalnızca bilgisayarla aynı yerel ağdayken kullanılabilir.";
+"product.public_addresses" = "Genel adresler";
+"product.addresses_stale" = "Yenilenemedi. Son kaydedilen adresler gösteriliyor.";
+"product.addresses_failed" = "Adresler alınamadı. Yenileyip tekrar deneyin.";
+"product.addresses_empty" = "Kayıtlı adres yok.";
+
+"mobile_remove_local_account" = "Bu hesabı telefondan kaldır";
+"mobile_forget_device" = "Bu cihazı unut";
+"mobile_remove_local_account_note" = "Bu telefondaki uygulamadan bu hesaba ait tüm verileri kaldırır. Bağlantı bilgileri, diğer hesaplar, NAS ve telefondaki özgün dosyalar ve dışa aktarılan dosyalar korunur.";
+"mobile_forget_device_note" = "Bu telefondaki uygulamadan bu cihaza ait tüm hesapları, bağlantıları ve verileri kaldırır. NAS ve telefondaki özgün dosyalar ve dışa aktarılan dosyalar korunur.";
+"mobile_account_with_number" = "%1$@ (%2$@)";
+"mobile_numbered_account" = "%2$@, Hesap numarası %1$@";
+"mobile_current_label" = "Geçerli";
+"mobile_removal_tasks" = "Yükleme %1$d · Yedekleme %2$d · Albüm taraması %3$d";
+"mobile_removal_files" = "Önce kaydedin — yükleme %1$d · eşitleme %2$d · çevrimdışı %3$d";
+"mobile_removal_saved" = "Kaydedilip doğrulanan dosyalar: %1$d";
+"mobile_removal_save" = "Dosyalar’a kaydet";
+"mobile_removal_save_failed" = "Tüm dosyalar kaydedilemedi. Alanı ve izinleri kontrol edin. Hiçbir şey kaldırılmadı.";
+"mobile_removal_unreadable" = "Tüm dosyalar kontrol edilemedi. Hiçbir şey kaldırılmadı. Tekrar deneyin.";
+"mobile_removal_source" = "Bazı özgün dosyalar doğrulanamadı. Dosya erişimini kontrol edin veya görevleri yeniden deneyin.";
+"mobile_removal_stop_note" = "Yukarıdaki görevler duracak. Uygulama dışındaki özgün dosyalar telefonda kalacak.";
+"mobile_removal_stop_device" = "Görevleri durdur ve cihazı unut";
+"mobile_removal_stop_account" = "Görevleri durdur ve hesabı kaldır";
+"mobile_removal_check_again" = "Tekrar kontrol et";
+"mobile_removal_private" = "Bazı dosyalar henüz yüklenmedi veya yalnızca uygulamada. Önce yükleyin veya başka bir yere kaydedin.";
+"mobile_removal_shared" = "Bu hesabın eşitleme klasörünü başka cihazlar kullanıyor. Eşitleme ayrıntılarından bağlı cihazları kontrol edin ve asıl dosyaları saklayın.";
+"mobile_removal_changed" = "Hesap veya cihaz bilgileri değişti. Tekrar onaylamadan önce kontrol edin.";
+"mobile_removal_incomplete" = "Bazı öğeler kaldırılamadı. Tekrar deneyin.";
+"library.join_testing" = "Teste katıl";
+"library.leave_testing" = "Testten ayrıl";
+"error.connection_clipboard" = "Bağlantı adresini yapıştırın veya bir QR kodu görseli seçin.";
+"product.p2p_information" = "P2P bağlantı bilgileri";
+"product.p2p_saved" = "Kaydedildi";
+"product.p2p_missing" = "Kaydedilmedi";
+"product.p2p_cleared" = "Temizlendi";
+"product.p2p_unavailable" = "Okunamıyor";
+"product.p2p_reading" = "Okunuyor…";
+"product.p2p_acquiring" = "Bilgiler alınıyor…";
+"product.p2p_restore" = "Otomatik almayı sürdür";
+"product.remove_download_history" = "Kayıtları kaldır";
+"product.clear_download_history" = "Görev geçmişini temizle";
+"product.task_cancel_action" = "Görevi iptal et";
+"product.tasks_cancel_action" = "Görevleri iptal et";
+
+"product.scan_instructions" = "Bilgisayardaki QR kodunu çerçeveye getirin veya QR kodu içeren bir görsel seçin.";
+"product.scan_from_image" = "Görseli tara";
+"product.start_scanning" = "Kamerayı aç";
+"product.share_save" = "Kaydet";
+
+"product.move_system_trash" = "Sistem çöp kutusuna taşı";
+"product.album_import_library" = "Fotoğraf arşivine kaydet";
+"product.album_import_empty" = "Bu albümde henüz fotoğraf yok";
+"product.album_import_folder" = "Klasör seç";
+"product.album_import_open_settings" = "Ayarları aç";
+"product.album_import_permission" = "Ayarlar’da fotoğraflara erişime izin verip tekrar deneyin.";
+"product.album_import_zip" = "ZIP olarak kaydet";
+"product.album_import_extract" = "Fotoğrafları ve videoları çıkarmak için ZIP dosyasını açın.";
+"product.album_import_complete" = "Albüm kaydedildi";
+"product.album_import_partial" = "Albüm kısmen kaydedildi";
+"product.album_import_failed" = "Albüm kaydedilemedi";
+"product.album_import_skipped" = "Boş albümler atlandı";
+"product.album_import_progress" = "Kaydedilen";
+"product.album_import_group" = "Albüme ekleme doğrulanamadı. Fotoğraf erişimini kontrol edip tekrar deneyin.";

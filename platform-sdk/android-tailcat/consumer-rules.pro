@@ -1,0 +1,1 @@
+-keep class com.hea.cli.tailcat.NativeTailcat { *; }

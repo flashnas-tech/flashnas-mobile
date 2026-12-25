@@ -1,0 +1,65 @@
+Política de privacidade do FlashNAS
+Data de revisão: 19 de dezembro de 2026
+Versão: 20261219-1
+E-mail de contato: {{contactEmail}}
+
+Esta política descreve quais informações o FlashNAS processa em quais operações, para que são utilizadas e como você pode consultar ou excluir essas informações.
+
+1. O que esta política explica
+Esta política abrange o aplicativo móvel FlashNAS e suas páginas de recursos. O computador ou dispositivo que você escolher conectar é o seu NAS. Esta política distingue informações tratadas no seu telefone, no seu NAS e pelos serviços online. O software para desktop possui sua própria política de privacidade.
+
+2. Informações no celular e no NAS
+Entrar: O celular enviará as informações necessárias para o login para o NAS escolhido pelo usuário. O NAS salva o número de usuário, nome de usuário, apelido, informações para verificação de senha e permissões; o celular salva os dispositivos conectados, associações de conta, credenciais e preferências necessárias para manter o login, para permitir o próximo login, alternância e recuperação da conexão.
+Arquivos e fotos: Ao navegar, enviar, baixar e fazer backup, o celular e o NAS transferirão o conteúdo dos arquivos e processará informações como nome de arquivo, localização, tamanho, hora, pertencimento a álbuns, etc. As fotos originais podem já conter informações como localização de captura; essas informações também podem ser preservadas ao fazer backup dos arquivos originais.
+Navegação e tarefas: O celular e o NAS salvarão registros de diretórios de arquivos, miniaturas de navegação, cópias temporárias e registros de tarefas, para exibir conteúdo, localizar arquivos e continuar transferências.
+Backups de fotos e arquivos permanecem no NAS que você escolher. Os serviços online FlashNAS não hospedam sua biblioteca de fotos. A seção 5 cobre anexos que você escolher enviar.
+O aplicativo lê um código de conexão ou link localmente. Ele pode conter o nome do dispositivo, um identificador persistente, endereços e detalhes privados de conexão Tailcat. Uma vez conectado, o aplicativo verifica a identidade do NAS e atualiza endereços diretamente desse NAS. Seu telefone salva detalhes de conexão para uso posterior. Compartilhe apenas com pessoas de confiança. Exportar novamente não revoga cópias antigas.
+
+3. Downloads, compras e consulta de licenças
+Ao solicitar documentos, informações da versão, programas ou componentes, a fonte utilizada, como a Cloudflare, pode receber seu endereço IP, o horário, o recurso solicitado e os dados de erro necessários. A plataforma e a versão ajudam a selecionar os arquivos. O FlashNAS Cloud conta downloads de instaladores iniciados no próprio acesso público. O total não indica quantas pessoas ou instalações existem.
+As versões atuais não cadastram dispositivos no Cloud nem enviam sinais periódicos de atividade ou endereços do NAS automaticamente. Algumas versões anteriores enviam um identificador da instalação para autenticar a solicitação antes de procurar atualizações ou enviar feedback. O serviço de compatibilidade não cria perfis de dispositivos com esse dado.
+As vendas ao público ainda não começaram. A Creem cuidará da finalização da compra, do pagamento e do recibo. Para conferir pedidos, entregar ou reenviar certificados, consultar licenças e tratar de reembolsos e contestações, poderemos usar o e-mail de compra, o número do pedido, o status da transação e o registro do certificado associado. Não é preciso ter conta na nuvem do FlashNAS. O NAS verifica o certificado off-line sem cadastrar o dispositivo no Cloud. Ao solicitar o envio ou reenvio de um código por e-mail para compra ou recuperação ou o reenvio do certificado, o Cloudflare Turnstile analisa sinais do navegador e da rede para impedir solicitações automatizadas. Navegar no site, consultar um pedido, baixar o certificado e receber o primeiro envio automático após o pagamento não acionam essa verificação. A Resend processa o endereço de destino, o código ou certificado anexo e o status da entrega. A avaliação começa assim que a pasta pessoal do primeiro administrador está pronta. O NAS salva as datas localmente. O prazo atual é de 30 dias. Confira o vencimento no NAS. Não há cobrança automática.
+
+4. Para que são usados as permissões do sistema
+Fotos e vídeos: Leitura do conteúdo que você permite acessar, para seleção, visualização e backup. Se você autorizar apenas algumas fotos, o App poderá acessar apenas as fotos permitidas pelo sistema.
+Localização das fotos: O Android pode solicitar a permissão de mídia original ao ler fotos completas, para preservar as informações de localização existentes nas fotos, não para registrar continuamente a localização atual do telefone.
+A câmera lê o código de conexão do NAS localmente no celular. As imagens da câmera não são enviadas para a nuvem.
+Rede local e estado da rede: Descoberta e conexão com o NAS, determinação se está usando Wi-Fi ou rede móvel. Em alguns sistemas Android, a leitura do nome do Wi-Fi requer permissão de localização e serviço de localização ativado; aqui é usado apenas para determinar a rede, não para localização contínua.
+Arquivos: Seleção de arquivos para upload pelo sistema do telefone, ou salvamento de arquivos baixados.
+Notificações: Exibição do progresso de upload, download e backup.
+Ao colar texto, o app lê o conteúdo correspondente da área de transferência, como um link de conexão ou código de um serviço externo de acesso remoto. O app não monitora continuamente a área de transferência em segundo plano.
+Gerencie as permissões nos ajustes do celular. Desativar uma permissão afeta a função correspondente. Os arquivos já salvos no NAS permanecem intactos.
+
+5. Diagnóstico e feedback
+Quando você envia um relato, o FlashNAS Cloud e nossa equipe de suporte tratam a descrição, o horário, a plataforma, a versão e os identificadores do envio, da instalação e, quando aplicável, do NAS. Usamos esses dados para investigar o problema, associar os relatos e mostrar o status. Esses dados básicos são enviados mesmo sem registros.
+Você escolhe separadamente se quer enviar os registros do celular com os relatórios de falhas e os registros de diagnóstico do NAS. Um administrador conectado pode solicitar ao NAS o envio dos próprios diagnósticos sobre o mesmo problema. O NAS pode continuar enviando em segundo plano os relatos que já estão na fila. O relato não ativa o envio automático de relatórios nem a descoberta de dispositivos pela nuvem.
+Por padrão, os registros não são anexados. Se você enviar um anexo, o serviço também processará o nome, o tamanho, a soma de verificação e o conteúdo do arquivo para verificar sua integridade e investigar o problema.
+Os logs de operação e erro locais podem incluir versões, identificadores de dispositivos, horários, endereços de rede, caminhos de arquivos, resultados de transferências e detalhes de falhas. A exportação cria apenas um arquivo local. Revise-o e remova dados sensíveis antes. Não envie senhas, códigos de conexão, certificados completos ou arquivos pessoais não relacionados.
+Se você enviar um e-mail para o suporte, seu serviço de e-mail, nosso serviço de recebimento e a equipe de suporte processarão seu endereço de remetente, a mensagem e os anexos escolhidos para responder e solucionar problemas. Se você usar o compartilhamento do sistema, o aplicativo escolhido também receberá o conteúdo compartilhado.
+
+6. Componentes e Serviços Externos
+Escaneio de código: No Android, o ZXing e a CameraX processam a tela de escaneio local.
+Gravação local e tarefas de fundo: Room, DataStore e SQLite salvam gravações locais, enquanto o WorkManager agenda tarefas de fundo no Android.
+Reprodução e página de funcionalidades: Media3 e WebView/WKWebView são usados para reproduzir conteúdo e exibir páginas de mini-programas.
+Rede e arquivos comprimidos: Ktor e os componentes de rede da plataforma enviam solicitações para o NAS selecionado, FlashNAS Cloud ou o endereço de conteúdo utilizado; ZIPFoundation é usado para processar arquivos comprimidos no iOS.
+Estes componentes são usados para implementar as funcionalidades acima. Atualmente, eles não estão integrados com anúncios ou análise de hábitos de uso pessoal. Quando você usa ativamente o compartilhamento do sistema, links externos ou a opção “Fale conosco”, a parte receptora correspondente processará as informações que você submeteu de acordo com suas próprias regras.
+Se você ativar o acesso remoto ou a sincronização, serviços de descoberta ou retransmissão de terceiros podem processar endereços de rede, identificadores de dispositivos e dados de conexão, e podem retransmitir o tráfego. Pastas compatíveis do Android sincronizam nos dois sentidos com o NAS. No iPhone, faça backup dos álbuns. A sincronização bidirecional propaga alterações e exclusões para o outro dispositivo.
+
+7. Salvamento e proteção de informações
+Os arquivos do NAS são salvos no disco rígido do computador escolhido pelo usuário. Os arquivos baixados são salvos na localização escolhida do celular ou do computador. O celular e o NAS também salvam registros de login, tarefas, navegação e execução necessários, mantidos conforme as configurações de função e limpeza correspondentes.
+Ao fechar um chamado, o Cloud normalmente apaga os anexos enviados pelo celular e pelo NAS. O texto, as respostas, os identificadores vinculados e o histórico do atendimento ficam registrados enquanto forem necessários. Remover o registro local não desfaz envios recebidos nem cancela tarefas aceitas pelo NAS. E-mails de suporte e cópias exportadas são gerenciados separadamente.
+Os serviços mantêm as informações necessárias pelo tempo necessário para processar solicitações, cumprir pedidos, fornecer suporte ou cumprir a lei. Os dados só são excluídos ou anonimizados quando deixam de ser necessários para a finalidade do tratamento e não há obrigação legal de continuar a conservá-los. Os provedores de pagamento e e-mail tratam as informações que recebem sob suas próprias políticas de privacidade.
+Utilizamos medidas como controle de acesso, proteção de credenciais e filtragem de logs para proteger as informações. A entrada pública da nuvem usa transmissão criptografada HTTPS; a criptografia da conexão NAS depende do método de conexão e da configuração utilizados. Ao detectar um incidente de segurança, tomaremos as medidas necessárias e notificaremos os usuários afetados conforme exigido pela lei.
+
+8. Como consultar, corrigir ou excluir informações
+Ajuste as permissões nas configurações do seu telefone e gerencie o consentimento de rede em Eu → Configurações. Retirar o consentimento interrompe novas solicitações relacionadas e tarefas em segundo plano. As solicitações já enviadas ainda podem ser concluídas. Remover uma conexão ou desinstalar o aplicativo não exclui contas ou arquivos do NAS. Contate o administrador do NAS sobre esses dados.
+Para acessar, copiar, corrigir ou excluir informações que processamos, envie um e-mail para {{contactEmail}} e identifique os registros e sua solicitação. Verificamos apenas o necessário para confirmar a propriedade, nunca solicitamos senhas ou tokens e respondemos dentro do prazo legal aplicável. Explicamos qualquer recusa ou dever legal de reter dados. Você pode reclamar a um regulador ou buscar outros recursos legais.
+
+9. Informações sobre menores
+Antes de utilizar o serviço e fornecer informações pessoais, os menores devem ler esta política sob a orientação dos responsáveis legais e obter o consentimento dos responsáveis legais conforme exigido pela legislação aplicável.
+Se os responsáveis legais descobrirem que as informações dos menores foram processadas sem autorização adequada, podem entrar em contato com {{contactEmail}}. Verificaremos a situação e trataremos ou eliminaremos as informações relevantes conforme a lei.
+
+10. Atualização de Políticas e Contato
+Categorias de informações, finalidades, destinatários ou seus direitos sofrerem alterações importantes, atualizaremos esta política e forneceremos avisos apropriados; quando for necessário um novo consentimento conforme a lei, solicitaremos separadamente, não considerando a leitura, o silêncio ou a mudança de idioma como consentimento.
+Ao reiniciar o aplicativo, será realizado primeiro um check online da versão publicada dos termos e da política de privacidade; se houver uma nova versão, o texto completo será exibido para que você possa escolher novamente se concorda. Esta consulta não carrega credenciais de login NAS ou número de dispositivo, mas o serviço de rede receberá o IP de origem e informações de solicitação necessárias. Quando o Cloud estiver temporariamente indisponível, o consentimento salvo no dispositivo permanece válido.
+Para questões, reclamações ou pedidos de tratamento de dados, entre em contato com {{contactEmail}}.

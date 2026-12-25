@@ -1,0 +1,56 @@
+FlashNAS användarvillkor
+Revisionsdatum: 19 december 2026
+Version: 20261219-1
+Kontakt-e-post: {{contactEmail}}
+
+Välkommen till FlashNAS. Nedan beskrivs de tjänster som tillhandahålls av programvaran, samt dina rättigheter och skyldigheter och våra. Se avsnitt 5 för äganderätt till filer och avsnitt 8 för tjänsteansvar.
+
+1. Vad gäller detta avtal för
+Detta avtal fastställer reglerna för användning, filrättigheter och tjänsteansvar för FlashNAS mobila klient och dess funktionssidor. NAS-skrivbordet har sina egna användarvillkor.
+När klienten används för första gången eller när en ny version av avtalet släpps tillhandahålls hela texten för din granskning, så att du kan välja om du vill godkänna den. Att läsa, byta språk eller stänga sidan utgör inte godkännande. Om du inte godkänner aktiveras inte relevanta nätverksfunktioner.
+
+2. Vilka tjänster tillhandahåller FlashNAS?
+Den mobila klienten används för att ansluta till NAS-enheter, visa filer och album, ladda upp och ladda ner innehåll, säkerhetskopiera mobila fotoalbum och få åtkomst till funktionssidor för kameror, nätverksdelning och mer. NAS här avser den dator du väljer att ansluta till, med filer lagrade på dess hårddisk.
+På nätet finns offentlig dokumentation och tillgängliga program, komponenter och uppdateringar. Personliga filer och säkerhetskopior finns på vald NAS. Köp och licenssökning på nätet är ännu inte öppna för allmänheten.
+Du kan rapportera ett problem i programmet eller mejla supporten. Du väljer separat om du vill bifoga diagnostik. Att godkänna villkoren skickar inga loggar.
+Ett avbrott kan avbryta nedladdningar, köp eller licensuppslag. Du kan fortfarande använda lokala filer om NAS-enheten är nåbar, ditt konto är giltigt och de nödvändiga funktionerna är tillgängliga. NAS-enheten verifierar ett befintligt perpetual licenscertifikat offline.
+
+3. Konto och lösenord
+NAS-konton hanteras av motsvarande NAS. Användarnamn, lösenord och personliga utrymmen tillhör kontosystemet för denna NAS. Administratörer kan skapa konton för andra användare och ange deras åtkomstomfång.
+Om du glömmer NAS-lösenordet kan du öppna FlashNAS på den dator där NAS-enheten är installerad, navigera till ”Mer → Inställningar → Återställ användarlösenord”, välja kontot och ange ett nytt lösenord. Inget gammalt lösenord krävs; detta gäller även administratörskontot. Alla som har tillgång till datorns gränssnitt kan utföra denna återställning. Efter återställningen krävs en ny inloggning för kontot.
+I Linux kan den som har rätt behörighet köra sudo flashnas och välja 3 för att återställa lösenordet för ett NAS-konto. Linux-lösenordet ändras inte.
+En anslutningskod eller länk tillhandahåller endast anslutningsdetaljer. Den kan inte ersätta kontoinloggning. Dela den endast med personer du litar på. Att exportera den igen ogiltigförklarar inte befintliga kopior.
+
+4. Användningsregler
+Du får använda FlashNAS för att komma åt enheter och data som du äger eller har behörighet att använda. När du laddar upp, säkerhetskopierar eller delar filer som tillhör andra måste du skaffa nödvändig behörighet och respektera deras integritet och immateriella rättigheter.
+Du får inte använda denna tjänst för att utföra obehörig åtkomst, nätverksattacker, spridning av skadliga program, bedrägeri eller andra olagliga aktiviteter. Vid hantering av klagomål om intrång eller säkerhetsproblem vidtar vi endast nödvändiga åtgärder inom ramen för vad som tillåts av myndigheter och lag; detta avtal ger oss inte rätt att godtyckligt visa eller radera dina NAS-filer.
+
+5. Filägande och säkerhetskopieringstjänster
+Filerna förblir din egendom eller den ursprungliga rättighetsinnehavarens egendom. För att slutföra dina operationer läser och överför programvaran filer och skapar register och tillfälliga kopior som krävs för att visa miniatyrbilder och hitta filer. Detta ger oss inte rätt att använda dina filer för reklam, modellträning eller försäljning.
+Uppladdning och albumbackup sparar innehåll till den NAS-enhet du väljer. Enheten och lagringsmiljön hanteras av NAS-ägaren eller administratören. FlashNAS tillhandahåller funktioner för filöverföring och lagring men tillhandahåller inte tjänster för diskunderhåll, återställning av förlorad data eller katastrofåterställning. Ansvar för själva programvaran hanteras fortfarande i enlighet med avsnitt 8.
+
+6. Programvarulicens och externa tjänster
+FlashNAS-programvaran och dess tredjepartskomponenter ägs av respektive rättighetsinnehavare och regleras av respektive licens. Användning av programvaran överför inte dessa rättigheter och begränsar inte de rättigheter som tredjeparts öppen källkodslicenser ger dig.
+När du aktivt öppnar externa länkar, använder systemdelning eller skickar in information via alternativet ”Kontakta oss” kommer den valda tjänsten att ta emot motsvarande innehåll och behandla det enligt sina egna regler. Vi lämnar inga garantier för externa tjänster och befriar därmed inte FlashNAS från sina egna juridiska ansvar.
+Fjärråtkomst och synkronisering kan använda tredjepartstjänster. Kontrollera deras villkor och avgifter först. Android-mappar som stöds synkroniseras åt båda hållen med NAS-enheten. På iPhone kan du säkerhetskopiera album. Vid tvåvägssynkronisering påverkar ändringar och raderingar på ena sidan även den andra.
+
+7. Licenser, köp och uppdateringar
+Provtiden börjar automatiskt när den första administratörens personliga mapp är klar. NAS-enheten sparar datumen lokalt. Tiden är för närvarande 30 dagar. Kontrollera sluttiden på NAS-enheten. Ingen automatisk debitering.
+När provtiden löper ut utan giltig licens begränsas skrivåtkomsten. Du kan fortfarande visa och ladda ner befintliga filer med dina tidigare behörigheter. Ett giltigt certifikat kan importeras i det lokala administrationsgränssnittet. På telefonen kan bara en administratör som är ansluten till denna NAS importera det. Övriga medlemmar kan bara se licensstatus.
+När försäljningen öppnar kan du köpa utan molnkonto hos FlashNAS. Kontrollera pris, licensens omfattning, rätt till uppdateringar, leverans och återbetalning innan du betalar. Creem utfärdar kvittot. Vi skickar det permanenta licenscertifikatet separat. Säkerhetskopiera originalet för lokal kontroll efter ominstallation eller datorbyte. Ett godkännande av villkoren medger ingen debitering eller automatisk förnyelse.
+Varje permanent licens gäller den kompatibla version du köpt på en NAS i taget. När du byter NAS ska du sluta använda licensen på den gamla enheten. Kvittot kan inte importeras som certifikat. Licensen täcker inte nödvändigtvis alla framtida versioner.
+Om certifikatet saknas, certifikatet eller programmet inte fungerar eller du debiterats dubbelt, skicka ordernummer och beskrivning från köpets e-postadress till adressen i avsnitt 10. Efter kontroll hjälper vi till att lösa problemet, skickar originalet igen eller ordnar återbetalning via Creem. Kan vi inte fullgöra avtalet återbetalar vi hela beloppet. Vi återbetalar även bekräftade dubbeldebiteringar.
+Vid en begäran om återbetalning eller en tvist kan leveransen för den ordern pausas. Delåterbetalningar och tvister prövas var för sig. När full återbetalning bekräftats upphör licensen och du ska sluta använda den. Vi slutar utfärda, tillhandahålla för nedladdning och skicka om certifikatet. En sparad kopia kan fortfarande godkännas offline. Vi raderar inte dina filer på distans.
+Uppdateringar kan påverka funktioner eller kompatibilitet. Vi kommer att förklara väsentliga ändringar och inhämta förnyat samtycke där det krävs enligt lag. Dina lagstadgade konsumenträttigheter påverkas inte.
+
+8. Tjänsteunderhåll och ansvar
+Vi vidtar rimliga åtgärder för att underhålla programvaran och medföljande tjänster och åtgärda kända fel och säkerhetsproblem. Programvaran kan uppleva fel eller avbrott, och nätverksförhållanden, tredjepartstjänster och hårdvarustatus kan också påverka användningen; vid problem hjälper vi till inom ramen för våra egna tjänster.
+Varje part bär ansvar i enlighet med tillämplig lag och sitt eget fel. Ansvar som lagar kräver får inte befrias genom detta avtal; dina rättigheter som konsument, inklusive rätten att klaga och väcka talan, begränsas inte av detta avtal.
+
+9. Hur hanteras data efter användning
+Att logga ut, ta bort en sparad anslutning eller avinstallera appen stänger inte ditt NAS-konto eller raderar filer från NAS-enheten.
+NAS-administratören kan hjälpa till med lokala konton och filer. Beställningar, användarnas synpunkter och e-post till supporten hanteras separat. För förfrågningar om dessa uppgifter, kontakta oss enligt avsnitt 8 i integritetspolicyn. Att avsluta onlinetjänster ändrar inte äganderätten till dina filer eller ogiltigförklarar en evig licens som du redan har erhållit.
+
+10. Kontakta oss och tvistelösning
+Skicka frågor, klagomål och anmälningar om intrång till {{contactEmail}}. Ange plattform, version, tid, steg, meddelande och önskad åtgärd. Skicka inte lösenord, anslutningsuppgifter eller hela certifikat. Bifoga vid intrång bevis på rättigheter och uppgifter som identifierar innehållet.
+Tvister kan först lösas genom förhandling mellan parterna. Om förhandlingen misslyckas kan du fortfarande lämna in en klagan i enlighet med lagen eller vända dig till en domstol eller annan instans med behörighet. Detta avtal föreskriver inte exklusiv skiljedom. Om en bestämmelse är ogiltig enligt lag påverkar det inte giltigheten av övriga bestämmelser.

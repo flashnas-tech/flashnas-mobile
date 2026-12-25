@@ -1,0 +1,43 @@
+FlashNAS Mobile
+Project notice 1.0 · Revised 2026-12-25 · 简体中文见下文
+
+FlashNAS Mobile is an Android and iOS client for a NAS you control.
+
+SPDX-License-Identifier: AGPL-3.0-only
+
+Unless a file states otherwise, you may redistribute and modify this
+project's own code under version 3 only of the GNU Affero General Public
+License as published by the Free Software Foundation. See LICENSE for
+the complete terms. The example at the end of LICENSE illustrates how
+to apply the license. It does not grant a choice of later versions here.
+
+The individual who holds copyright in FlashNAS Mobile's own code is
+credited as “FlashNAS Tech”. Contributors retain copyright in their
+contributions.
+
+The software is provided without warranty to the extent permitted by
+applicable law. See sections 15 and 16 of LICENSE for the warranty
+disclaimer and limitation of liability.
+
+Third-party code and assets retain their own terms (THIRD-PARTY.md).
+See TRADEMARK.md for brand use and COMMERCIAL.md for separate licensing.
+This notice adds no conditions to the license.
+
+FlashNAS Mobile 项目声明
+版本 1.0 · 修订日期 2026-12-25
+
+FlashNAS Mobile 是用于连接自管 NAS 的 Android 和 iOS 客户端。
+
+除文件另有声明外，本项目自有代码按自由软件基金会发布的 GNU Affero
+通用公共许可证第 3 版授权，仅限此版本（AGPL-3.0-only），可依许可再分发
+和修改。完整条款见 LICENSE。该文件末尾的通用示例用于说明如何采用许可，
+不表示本项目允许选用后续版本。
+
+FlashNAS Mobile 自有代码的著作权归个人所有，公开署名为「FlashNAS Tech」。
+贡献者保留其贡献的著作权。
+
+在适用法律允许的范围内，本软件不附担保。担保免责与责任限制见 LICENSE
+第 15、16 节。
+
+第三方代码和素材依各自条款使用，见 THIRD-PARTY.md。品牌使用见
+TRADEMARK.md，单独授权见 COMMERCIAL.md。本声明不增加许可条件。
