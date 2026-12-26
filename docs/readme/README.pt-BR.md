@@ -195,7 +195,7 @@ Para atualizar a versão da comunidade, compile o código novamente. Para obter 
 
 O teste começa quando o administrador conclui a configuração. Não há pagamento antecipado nem cobrança automática. Ao fim do teste, sem licença, você ainda pode ver, baixar e exportar os arquivos a que tem acesso. Envios, edições e novos backups ficam limitados.
 
-Cada licença vale para um NAS por vez. Continue usando a versão que comprou. A atualização para futuras versões principais é opcional e pode ter custo adicional. O NAS verifica o certificado offline. Você pode recuperá-lo por e-mail.
+Cada licença vale para um NAS por vez. Você pode continuar usando a versão que comprou pelo tempo que quiser. Seu NAS verifica o certificado offline. Se perder o certificado, você pode recuperá-lo por e-mail.
 
 [Preços e teste grátis](https://flashnas.tech/pt-BR/pricing/) · [Termos](https://flashnas.tech/pt-BR/terms/)
 

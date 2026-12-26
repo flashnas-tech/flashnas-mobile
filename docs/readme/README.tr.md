@@ -195,7 +195,7 @@ Topluluk sürümünü güncellemek için kaynaktan yeniden derleyin. Yardım iç
 
 Deneme süresi yönetici ilk kurulumu bitirdiğinde başlar. Ön ödeme veya otomatik tahsilat yoktur. Süre sonunda lisansınız olmasa bile erişim izniniz olan dosyaları görüntüleyebilir, indirebilir ve dışa aktarabilirsiniz. Yüklemeler, düzenlemeler ve yeni yedekler kısıtlanır.
 
-Her lisans aynı anda tek bir NAS için geçerlidir. Satın aldığınız sürümü kullanmaya devam edebilirsiniz. Gelecekteki ana sürümlere yükseltmek isteğe bağlıdır ve ek ücrete tabi olabilir. NAS sertifikayı çevrimdışı doğrular. Kaybolursa e-postayla geri alabilirsiniz.
+Her lisans aynı anda tek bir NAS için geçerlidir. Satın aldığınız sürümü dilediğiniz kadar kullanabilirsiniz. NAS cihazınız sertifikayı çevrimdışı doğrular. Sertifikayı kaybederseniz e-posta yoluyla geri alabilirsiniz.
 
 [Fiyatlar ve deneme](https://flashnas.tech/tr/pricing/) · [Koşullar](https://flashnas.tech/tr/terms/)
 

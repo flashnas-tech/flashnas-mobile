@@ -195,7 +195,7 @@ Bygg om communityversionen för att uppdatera den. Kontakta oss via webbplatsen 
 
 Provperioden börjar när administratören är klar med installationen. Ingen förskottsbetalning eller automatisk debitering. Efteråt kan du även utan licens visa, ladda ned och exportera filer du har tillgång till. Uppladdningar, ändringar och nya säkerhetskopior begränsas.
 
-Varje licens gäller för en NAS i taget. Du kan fortsätta att använda den version du har köpt. Framtida uppgraderingar till nya huvudversioner är valfria och kan kosta extra. Din NAS kontrollerar certifikatet offline. Du kan få tillbaka det via e-post.
+Varje licens gäller för en NAS i taget. Du kan fortsätta använda den version du köpt så länge du vill. Din NAS verifierar certifikatet offline. Om du tappar bort det kan du få tillbaka det via e-post.
 
 [Priser och provperiod](https://flashnas.tech/sv/pricing/) · [Villkor](https://flashnas.tech/sv/terms/)
 

@@ -195,7 +195,7 @@ Recompilez la version communautaire pour la mettre à jour. Contactez-nous sur l
 
 L’essai commence dès que l’administrateur termine la configuration. Aucun prépaiement ni prélèvement automatique. À la fin de l’essai, sans licence, vous pouvez toujours consulter, télécharger et exporter les fichiers auxquels vous avez accès. Les envois, modifications et nouvelles sauvegardes sont limités.
 
-Chaque licence couvre un seul NAS à la fois. Vous pouvez continuer à utiliser la version achetée. Le passage aux futures versions majeures est facultatif et peut être payant. Le NAS vérifie le certificat hors ligne. Vous pouvez le récupérer par e-mail.
+Chaque licence couvre un seul NAS à la fois. Vous pouvez utiliser la version achetée aussi longtemps que vous le souhaitez. Votre NAS vérifie le certificat hors ligne. Si vous le perdez, vous pouvez le récupérer par e-mail.
 
 [Tarifs et essai](https://flashnas.tech/fr/pricing/) · [Conditions](https://flashnas.tech/fr/terms/)
 

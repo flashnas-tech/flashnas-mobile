@@ -195,7 +195,7 @@ Aktualisiere die Community-Version durch erneutes Kompilieren. Hilfe gibt es auf
 
 Die Testphase beginnt, sobald der Administrator die Einrichtung abschließt. Es gibt keine Vorauszahlung und keine automatische Abbuchung. Danach kannst du ohne Lizenz zugängliche Dateien weiterhin ansehen, herunterladen und exportieren. Uploads, Änderungen und neue Sicherungen sind eingeschränkt.
 
-Eine Lizenz gilt jeweils für ein NAS. Du kannst die gekaufte Version weiterverwenden. Der Wechsel auf künftige Hauptversionen ist freiwillig und kann extra kosten. Das NAS prüft das Zertifikat offline. Bei Verlust erhältst du es per E-Mail erneut.
+Eine Lizenz gilt jeweils für ein NAS. Du kannst die gekaufte Version so lange nutzen, wie du möchtest. Dein NAS prüft das Zertifikat offline. Falls du es verlierst, kannst du es dir erneut per E-Mail zusenden lassen.
 
 [Preise und Testzeitraum](https://flashnas.tech/de/pricing/) · [Nutzungsbedingungen](https://flashnas.tech/de/terms/)
 

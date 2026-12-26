@@ -195,7 +195,7 @@ Bouw de communityversie opnieuw om deze bij te werken. Hulp vind je op de websit
 
 De proefperiode begint zodra de beheerder de installatie afrondt. Je hoeft niets vooruit te betalen en er wordt niets automatisch afgeschreven. Ook zonder licentie kun je daarna bestanden waarvoor je toegang hebt bekijken, downloaden en exporteren. Uploads, wijzigingen en nieuwe back-ups zijn beperkt.
 
-Elke licentie geldt voor één NAS tegelijk. Je kunt de gekochte versie blijven gebruiken. Upgraden naar een volgende hoofdversie is optioneel en kan extra kosten. Je NAS controleert het certificaat offline. Je kunt het per e-mail terugkrijgen.
+Elke licentie geldt voor één NAS tegelijk. Je kunt de gekochte versie blijven gebruiken zolang je wilt. Je NAS controleert het certificaat offline. Als je het kwijtraakt, kun je het via e-mail terugkrijgen.
 
 [Prijzen en proefperiode](https://flashnas.tech/nl/pricing/) · [Voorwaarden](https://flashnas.tech/nl/terms/)
 

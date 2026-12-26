@@ -195,7 +195,7 @@ Ricompila la versione della community per aggiornarla. Per assistenza usa il sit
 
 La prova inizia quando l’amministratore completa la configurazione. Non sono previsti anticipi o addebiti automatici. Alla scadenza, senza licenza puoi ancora vedere, scaricare ed esportare i file a cui hai accesso. Caricamenti, modifiche e nuovi backup sono limitati.
 
-Ogni licenza vale per un NAS alla volta. Puoi continuare a usare la versione acquistata. Il passaggio alle future versioni principali è facoltativo e può comportare un costo aggiuntivo. Il NAS verifica il certificato offline. Puoi recuperarlo via e-mail.
+Ogni licenza vale per un NAS alla volta. Puoi continuare a usare la versione acquistata per tutto il tempo che vuoi. Il tuo NAS verifica il certificato offline. Se lo perdi, puoi recuperarlo via e-mail.
 
 [Prezzi e prova](https://flashnas.tech/it/pricing/) · [Condizioni](https://flashnas.tech/it/terms/)
 

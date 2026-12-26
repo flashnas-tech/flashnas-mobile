@@ -195,7 +195,7 @@ Rebuild the community app from source to update it. For help, contact us through
 
 The trial starts when the administrator finishes setup. No upfront payment or automatic charge. Without a license after the trial, you can still view, download and export files you have access to. Uploads, edits and new backups are restricted.
 
-Each license covers one NAS at a time. Keep using the version you bought. Future major upgrades are optional and may cost extra. Your NAS verifies the certificate offline. You can recover it by email.
+Each license covers one NAS at a time. Keep using the version you bought for as long as you like. Your NAS verifies the certificate offline, and you can recover it by email if you lose it.
 
 [Pricing and trial](https://flashnas.tech/en/pricing/) · [License terms](https://flashnas.tech/en/terms/)
 

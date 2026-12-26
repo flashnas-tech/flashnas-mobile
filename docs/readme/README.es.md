@@ -195,7 +195,7 @@ Para actualizar la edición comunitaria, vuelve a compilarla. Hay ayuda en la we
 
 La prueba empieza cuando el administrador termina la configuración. No hay pagos por adelantado ni cargos automáticos. Si al vencer no tienes licencia, podrás seguir viendo, descargando y exportando los archivos a los que tengas acceso. Se limitarán las subidas, los cambios y las nuevas copias.
 
-Cada licencia cubre un NAS a la vez. Puedes seguir usando la versión que compraste. Pasar a futuras versiones principales será opcional y puede tener un coste adicional. El NAS verifica el certificado sin conexión. Puedes recuperarlo por correo electrónico.
+Cada licencia cubre un NAS a la vez. Puedes seguir usando la versión que compraste tanto tiempo como quieras. Tu NAS verifica el certificado sin conexión. Si lo pierdes, puedes recuperarlo por correo electrónico.
 
 [Precios y prueba](https://flashnas.tech/es/pricing/) · [Condiciones](https://flashnas.tech/es/terms/)
 

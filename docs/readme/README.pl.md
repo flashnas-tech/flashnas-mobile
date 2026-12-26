@@ -195,7 +195,7 @@ Aby zaktualizować wersję społecznościową, skompiluj ją ponownie. Pomoc zna
 
 Okres próbny zaczyna się po zakończeniu konfiguracji przez administratora. Nie ma przedpłat ani automatycznych obciążeń. Po upływie tego czasu bez licencji nadal możesz wyświetlać, pobierać i eksportować dostępne pliki. Przesyłanie, edycja i nowe kopie są ograniczone.
 
-Jedna licencja obejmuje jeden NAS w danej chwili. Możesz dalej używać kupionej wersji. Przejście na przyszłe wersje główne jest dobrowolne i może wymagać dopłaty. NAS sprawdza certyfikat offline. Możesz go odzyskać przez e-mail.
+Każda licencja obejmuje jeden serwer NAS w danym momencie. Z kupionej wersji możesz korzystać tak długo, jak chcesz. Twój serwer NAS sprawdza certyfikat offline. Jeśli go zgubisz, możesz go odzyskać pocztą elektroniczną.
 
 [Ceny i okres próbny](https://flashnas.tech/pl/pricing/) · [Warunki](https://flashnas.tech/pl/terms/)
 
