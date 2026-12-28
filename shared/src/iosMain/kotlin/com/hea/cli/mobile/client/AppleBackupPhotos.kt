@@ -9,13 +9,33 @@ import kotlinx.coroutines.*
 import kotlinx.serialization.json.*
 import platform.Foundation.*
 import platform.Photos.*
-import platform.UIKit.UIDevice
+import com.hea.cli.common.scope.AccountScope
+import com.hea.cli.common.session.CredentialRef
 import kotlin.coroutines.resume
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /** PhotoKit IO only. Decisions and task identity are made by the common planner. */
-internal class AppleBackupPhotos(private val root:String):BackupSourceReader {
+internal class AppleBackupPhotos(private val root:String, private val scope: AccountScope):BackupSourceReader {
+    // A dedicated non-synchronizing device-only Keychain service, separate from login credentials.
+    // photo() serializes materialization. A second engine may win SecItemAdd, so read its value.
+    private var cachedBackupId: String? = null
+    private suspend fun backupId(): String {
+        cachedBackupId?.let { return it }
+        val store = AppleCredentialStore(".photoBackup.v1")
+        val ref = CredentialRef("source")
+        var id = store.read(scope, ref)
+        if (id == null) {
+            try { store.put(scope, ref, "photo-v1-" + uuid()) }
+            catch (error: ClientException) { if (error.code != "credential_storage_failed") throw error }
+            id = store.read(scope, ref)
+        }
+        val confirmed = id?.takeIf { it.startsWith("photo-v1-") && it.length == 45 }
+            ?: fail("device_identity_missing")
+        cachedBackupId = confirmed
+        return confirmed
+    }
+
     override fun hasCompleteVisibility() = PHPhotoLibrary.authorizationStatusForAccessLevel(PHAccessLevelReadWrite) == PHAuthorizationStatusAuthorized
     private val materialization=Mutex()
     private val readers=mutableMapOf<String,Int>()
@@ -69,7 +89,7 @@ internal class AppleBackupPhotos(private val root:String):BackupSourceReader {
         val captured=a.creationDate?.let {(it.timeIntervalSince1970*1000).toLong()}
         val modified=a.modificationDate?.let {(it.timeIntervalSince1970*1000).toLong()}
         val item=BackupItem(ref,version,name,if(AppleIO.regular(file)) AppleIO.size(file) else requireNotNull(knownSize),sourceTime=captured?.let {FileTime(it,FileTimeOrigin.CAPTURED)})
-        val source=SourceAlbum(UIDevice.currentDevice.identifierForVendor?.UUIDString ?: fail("device_identity_missing"),"ios",albumId,album.localizedTitle ?: "Photos").json()
+        val source=SourceAlbum(backupId(),"ios",albumId,album.localizedTitle ?: "Photos").json()
         val metadata=buildJsonObject {
             modified?.let {put("modifiedAt",it)}
             put("fileMetadata",buildJsonObject {
@@ -155,6 +175,20 @@ internal class AppleBackupPhotos(private val root:String):BackupSourceReader {
             AppleIO.remove(file);published.remove(key)
         }
     }}
+    suspend fun searchSiblings(current: ContentRef, matches: suspend (Long, suspend () -> String) -> Boolean) {
+        // A private scratch file avoids modifying a different task's materialization or reader count.
+        val scratch = "$root/probe-" + uuid()
+        val reader = AppleBackupPhotos(scratch, scope)
+        try {
+            reader.searchBackupSiblings(parts(current).first(), current) { item ->
+                val photo = reader.photo(item.source, item.revision, materialize = true)
+                try {
+                    matches(requireNotNull(photo.item.sizeBytes)) { sha256File(photo.file) }
+                } finally { AppleIO.remove(photo.file) }
+            }
+        } finally { AppleIO.remove(scratch) }
+    }
+
     private val snapshots = mutableMapOf<String, PHFetchResult>()
     override suspend fun scan(source:BackupSource,page:PageRequest):Outcome<BackupScanPage> = try {
         val album=(source as? BackupSource.MediaAlbum)?.albumId ?: fail("invalid_source")

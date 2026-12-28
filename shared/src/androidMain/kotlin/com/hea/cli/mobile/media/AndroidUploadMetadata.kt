@@ -13,13 +13,18 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 
 /** Read original provider facts before staging. Never substitute work-file timestamps. */
-class AndroidUploadMetadata(context: Context, private val motionPhotos: MotionPhotoCodec? = null) {
+class AndroidUploadMetadata(
+    context: Context,
+    private val motionPhotos: MotionPhotoCodec? = null,
+    private val backupScope: com.hea.cli.common.scope.AccountScope,
+) {
     private val context = context.applicationContext
     private val resolver = this.context.contentResolver
     data class Snapshot(val metadata: JSONObject, val album: JSONObject?,
         val captureTimeEvidence: Map<String, String> = emptyMap())
 
-    suspend fun read(ref: ContentRef, fileName: String, observedAt: Long, knownMotion: com.hea.cli.protocol.filecenter.MotionPhotoMetadata? = null): Snapshot = withContext(Dispatchers.IO) {
+    suspend fun read(ref: ContentRef, fileName: String, observedAt: Long, knownMotion: com.hea.cli.protocol.filecenter.MotionPhotoMetadata? = null,
+        includeBackupAlbum: Boolean = false): Snapshot = withContext(Dispatchers.IO) {
         val uri = com.hea.cli.mobile.storage.originalMediaUri(context, Uri.parse(ref.id))
         val columns = mutableMapOf<String, String>()
         if (uri.scheme == "content") runCatching {
@@ -158,7 +163,7 @@ class AndroidUploadMetadata(context: Context, private val motionPhotos: MotionPh
         }
         val metadata = JSONObject().put("fileMetadata", facts)
         modified?.let { metadata.put("modifiedAt", it) }
-        val album = columns["bucket_id"]?.let { bucket -> sourceAlbum(
+        val album = if (!includeBackupAlbum) null else columns["bucket_id"]?.let { bucket -> sourceAlbum(
             columns["volume_name"] ?: uri.pathSegments.firstOrNull() ?: "external", bucket,
             columns["bucket_display_name"] ?: "Photos", columns["relative_path"])
         }
@@ -175,9 +180,24 @@ class AndroidUploadMetadata(context: Context, private val motionPhotos: MotionPh
                 value("bucket_display_name") ?: "Photos", value("relative_path"))
         }
     }
+    // Scope the system value before it leaves the device. Never fall back to an installation UUID.
+    private val backupId by lazy {
+        val raw = android.provider.Settings.Secure.getString(resolver, android.provider.Settings.Secure.ANDROID_ID)
+        androidBackupId(raw, backupScope)
+    }
     private fun sourceAlbum(volume: String, bucket: String, name: String, path: String?) = JSONObject(
-        com.hea.cli.mobile.client.SourceAlbum.android(com.hea.cli.mobile.app.AndroidClientIdentity.get(context), volume, bucket, name, path).json().toString())
+        com.hea.cli.mobile.client.SourceAlbum.android(backupId, volume, bucket, name, path).json().toString())
     companion object {
         private val EXIF_TAGS = listOf("ExifVersion", "FlashpixVersion", "UserComment", "ComponentsConfiguration", "CompressedBitsPerPixel", "FileSource", "SceneType", "CustomRendered", "ExposureMode", "DeviceSettingDescription", "GPSVersionID", "GPSStatus", "GPSMeasureMode", "GPSDOP", "GPSTrackRef", "GPSTrack", "GPSMapDatum", "GPSDestLatitudeRef", "GPSDestLatitude", "GPSDestLongitudeRef", "GPSDestLongitude", "GPSDestBearingRef", "GPSDestBearing", "GPSDestDistanceRef", "GPSDestDistance", "GPSDifferential", "Make", "Model", "Software", "Artist", "Copyright", "ImageDescription", "DateTime", "DateTimeOriginal", "DateTimeDigitized", "OffsetTime", "OffsetTimeOriginal", "OffsetTimeDigitized", "SubSecTime", "SubSecTimeOriginal", "SubSecTimeDigitized", "Orientation", "ImageWidth", "ImageLength", "PixelXDimension", "PixelYDimension", "BitsPerSample", "Compression", "PhotometricInterpretation", "SamplesPerPixel", "XResolution", "YResolution", "ResolutionUnit", "YCbCrPositioning", "ExposureTime", "FNumber", "ExposureProgram", "PhotographicSensitivity", "SensitivityType", "StandardOutputSensitivity", "RecommendedExposureIndex", "ISOSpeed", "ShutterSpeedValue", "ApertureValue", "BrightnessValue", "ExposureBiasValue", "MaxApertureValue", "SubjectDistance", "MeteringMode", "LightSource", "Flash", "FocalLength", "ColorSpace", "WhiteBalance", "DigitalZoomRatio", "FocalLengthIn35mmFilm", "SceneCaptureType", "GainControl", "Contrast", "Saturation", "Sharpness", "SubjectDistanceRange", "LensSpecification", "LensMake", "LensModel", "LensSerialNumber", "CameraOwnerName", "BodySerialNumber", "ImageUniqueID", "GPSLatitudeRef", "GPSLatitude", "GPSLongitudeRef", "GPSLongitude", "GPSAltitudeRef", "GPSAltitude", "GPSTimeStamp", "GPSDateStamp", "GPSSpeedRef", "GPSSpeed", "GPSImgDirectionRef", "GPSImgDirection", "GPSProcessingMethod", "GPSAreaInformation", "GPSHPositioningError")
     }
+}
+
+internal fun androidBackupId(raw: String?, scope: com.hea.cli.common.scope.AccountScope): String {
+    if (raw == null || !raw.matches(Regex("[0-9a-fA-F]{1,16}")) || raw.all { it == '0' } ||
+        raw.equals("9774d56d682e549c", ignoreCase = true)) throw java.io.IOException("device_identity_missing")
+    val input = com.hea.cli.mobile.backup.backupIdentity(
+        "FlashNAS.photoBackup.v1", raw.lowercase(), scope.server.deviceId, scope.userId
+    )
+    return "photo-v1-" + java.security.MessageDigest.getInstance("SHA-256").digest(input.encodeToByteArray())
+        .joinToString("") { "%02x".format(java.util.Locale.ROOT, it) }
 }

@@ -14,6 +14,12 @@ Sign-out applies only to the account active at confirmation. If the phone and NA
 
 ## Photos, connections, and accounts
 
+### Recovering a photo backup
+
+Reinstalling the app on the same phone must preserve its backup identity. The identifier is scoped to the signed-in NAS account. Android derives it from the system app identifier. iOS keeps a separate, device-only Keychain entry. Neither value grants access or restores a session.
+
+Before creating an album, check the account’s original backup sources, including albums renamed on the NAS. Recover a matching source and destination from older installations. Another phone may have a different folder or filename. Inspect the original album’s members and confirm the entire file by content before reusing it. A name or file size alone cannot establish a match. Preserve existing albums, files, custom backup tags and active transfer checkpoints. A failed lookup is retryable and must not be interpreted as an empty album.
+
 ### Thumbnails and refresh
 
 The phone generates small thumbnails for the Months view. Bound the cache and key entries by device, account, media item, version, and thumbnail specification. When a region comes back into view, check memory first, then read local thumbnails in batches by row or window. Fill only missing or stale cells. When clearing a directory, distinguish it from sibling directories with the same name prefix. Discard outstanding results from an earlier account after a switch.
@@ -163,6 +169,12 @@ The app name is FlashNAS. Users do not choose the name, app identifier, discover
 两端相册分类与刷新、扫码和粘贴、连接详情、抽屉底部的帮助与退出、集合创建、任务筛选与记录移除、联系与反馈、通知和独立的 NAS 测试确认遵循同一交互。退出仅作用于确认时的当前账号。两端均只重试可以恢复的一端，保留另一端的回执。只有 iOS 停用手机端小程序在线分发。Android 原有手机测试、来源和安装更新能力保留。
 
 ## 相册、连接与账号操作
+
+### 恢复相册备份
+
+同一部手机卸载重装应用后沿用同一 NAS 账号的备份身份。Android 从系统提供的应用标识派生，iOS 单独使用仅限本机的钥匙串记录。该身份不授予访问权限，也不恢复登录。
+
+建册前先查当前账号的原备份相册，包括用户在 NAS 上改过名的相册。旧版按原来源与目标位置恢复。换机后目录和文件名可能变化，先查原册成员，核对完整文件内容后复用。不得单凭名称或大小认定相同。保留现存相册、原件、自定义标签和进行中传输的检查点。查询失败允许重试，不能当作空册。
 
 - 月档的微图由手机生成。按设备、账号、媒体、版本和规格限额保存，回到可见区域先用内存，再按行或窗口批读本机微图。仅为缺失或失效的格子补图。清理目录要区分同名前缀的兄弟目录，账号变更后丢弃旧请求结果。
 - 文件和相册只在当前内容栏标题下沿显示一条高 2 dp（iOS 为 2 pt）的蓝线。起点固定在内容栏物理左缘，右到左布局也一样。相册两个菜单之间留空。下拉时蓝线跟手伸缩，达标最长占栏宽 24%。回拉至不足、未达标松手或系统取消时收起，不请求。

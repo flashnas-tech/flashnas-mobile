@@ -37,8 +37,9 @@ internal class AppleBackupEngine(
     private val conditions=MutableSharedFlow<Unit>(extraBufferCapacity=1)
     val conditionChanges:Flow<Unit> get()=conditions
     private val monitor=ApplePathMonitor {value ->path=value;conditions.tryEmit(Unit);wake();automatic()}
-    private val photos=AppleBackupPhotos(configuration.directory+"/work")
+    private val photos=AppleBackupPhotos(configuration.directory+"/work", configuration.scope)
     private val api=ServerAccountApi {method,params,replay -> remote.authenticated(method,params,replay)}
+    private val backupAlbums = BackupAlbumRecovery(api, configuration::verifiedPhotoRoots)
     private val scope=configuration.scope
     private val controlFile = configuration.directory + "/control.plist"
     private val savedControl = AppleIO.readPlist(controlFile)
@@ -243,6 +244,8 @@ internal class AppleBackupEngine(
         val payload=record.request.payload as? TaskPayload.Backup ?: return TaskExecutionResult.Failed("invalid_task",false)
         var photo:AppleBackupPhotos.Photo?=null
         var published=false
+        var fullDigest: String? = null
+        suspend fun contentDigest(): String = fullDigest ?: sha256File(requireNotNull(photo).file).also { fullDigest = it }
         photos.retain(payload.source,payload.sourceRevision)
         return try {
             UploadSessionRunner(logger).run(record,object:UploadSessionIo {
@@ -250,13 +253,18 @@ internal class AppleBackupEngine(
                 override suspend fun prepare(checkpoint:suspend (TaskCheckpoint,TransferProgress)->Unit):UploadPreparation {
                     configuration.verifyDestination(payload.backupRoot ?: fail("backup_root_missing"), payload.profile).required()
                     val value=photos.photo(payload.source,payload.sourceRevision,materialize=true);photo=value
-                    val album=record.checkpoint?.albumId ?: api.syncSource(value.album,payload.destination.value,profile=payload.profile)
+                    val size = value.item.sizeBytes ?: fail("invalid_source")
+                    val target = if (record.checkpoint?.transferId == null)
+                        backupAlbums.resolve(value.album, payload.destination.value, payload.profile,
+                            payload.fileName, size, payload.recoverExisting,
+                            { matches -> photos.searchSiblings(payload.source, matches) }, ::contentDigest)
+                    else BackupAlbumTarget(record.checkpoint.albumId ?: fail("album_missing"))
+                    val album = target.albumId
                     val saved=(record.checkpoint ?: TaskCheckpoint(0)).copy(sourceRevision=payload.sourceRevision,sourceMetadata=record.checkpoint?.sourceMetadata ?: value.metadata,albumId=album)
-                    return UploadPreparation.Ready(saved,value.item.sizeBytes!!)
+                    return UploadPreparation.Ready(saved, size, target.existing)
                 }
                 override suspend fun recover(checkpoint:TaskCheckpoint,total:Long):UploadSessionStatus? {
-                    val value=requireNotNull(photo)
-                    val digest=sha256File(value.file)
+                    val digest=contentDigest()
                     return api.recoverBackup(payload.destination.value.trimEnd('/')+"/"+payload.fileName,total,digest,checkpoint.albumId ?: fail("album_missing"))?.let(::decodeUploadSession)
                 }
                 override suspend fun verifyPrefix(status:UploadSessionStatus.Receiving):Boolean {

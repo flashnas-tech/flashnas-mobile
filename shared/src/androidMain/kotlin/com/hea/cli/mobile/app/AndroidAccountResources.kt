@@ -260,7 +260,7 @@ class AndroidAccountResources internal constructor(
                 is Outcome.Success -> Unit
             }
             trace.stage("metadata")
-            val snapshot = AndroidUploadMetadata(context, motionPhotos).read(original, name, System.currentTimeMillis())
+            val snapshot = AndroidUploadMetadata(context, motionPhotos, session.account.scope).read(original, name, System.currentTimeMillis())
             trace.stage("staging")
             val staged = content.stage(original).also { stagedRefs += it }
             val stagedPair = pair?.let {
@@ -306,7 +306,7 @@ class AndroidAccountResources internal constructor(
                     val api = wire.accountApi()
                     val result = com.hea.cli.mobile.client.verifyBackupBatch(api, policy, items, backupCatalog) { item ->
                         if (policy.kind != BackupKind.PHOTO_BACKUP) null else {
-                            val sourceAlbum = com.hea.cli.mobile.media.AndroidUploadMetadata(context, motionPhotos).album(item.source)
+                            val sourceAlbum = com.hea.cli.mobile.media.AndroidUploadMetadata(context, motionPhotos, session.account.scope).album(item.source)
                                 ?: throw java.io.IOException("backup_source_album_unavailable")
                             val key = policy.id + "\n" + sourceAlbum.toString() + "\n" + policy.destinationFor(item).value
                             sourceAlbums[key] ?: api.syncSource(
@@ -336,7 +336,9 @@ class AndroidAccountResources internal constructor(
             Logger("mobile.wire", logs), authorization, persistVerified)
         val delegate = AndroidCoreTaskExecutor(wire, token, routeRouter, networkMonitor, taskNetwork, content,
             downloads, traffic, backupCatalog, context.applicationInfo.loadLabel(context.packageManager).toString()
-                .replace(Regex("[/\\\\\\u0000]"), "_").trim().take(120), Logger("mobile.transfer", logs), com.hea.cli.mobile.media.AndroidUploadMetadata(context, motionPhotos), motionPhotos, motionSources, verifyBackupRoot = ::verifyBackupDestination)
+                .replace(Regex("[/\\\\\\u0000]"), "_").trim().take(120), Logger("mobile.transfer", logs), com.hea.cli.mobile.media.AndroidUploadMetadata(context, motionPhotos, session.account.scope), motionPhotos, motionSources,
+            verifyBackupRoot = ::verifyBackupDestination, verifiedRoots = backupRoots::verifiedPhotoRoots,
+            siblingReader = { AndroidBackupSourceReader(context, photos, grants, motionSources) })
         return object : TaskExecutor {
             override suspend fun execute(record: TaskRecord, checkpoint: suspend (TaskCheckpoint, com.hea.cli.protocol.common.TransferProgress) -> Unit): TaskExecutionResult =
                 if (record.request.payload is TaskPayload.Upload || record.request.payload is TaskPayload.Backup)
@@ -359,7 +361,7 @@ class AndroidAccountResources internal constructor(
     val motionSources = AndroidMotionPhotoSources(photos, motionPhotos)
     val backupSources = AndroidBackupSourceReader(context, photos, grants, motionSources, Logger("mobile.backup.source", logs))
     val backupPolicies = AndroidBackupPolicyStore(session.account.scope, database, ::checkOpen)
-    val backupRoots: BackupRoots = DefaultBackupRoots(
+    val backupRoots = DefaultBackupRoots(
         scope = session.account.scope,
         deviceName = android.os.Build.MODEL.replace(Regex("[<>:\"/\\\\|?* ]"), "_").trim().ifEmpty { "Unknown_Device" },
         local = AndroidBackupRootStore(session.account.scope, database, ::checkOpen),

@@ -57,6 +57,7 @@ internal class AppleBackupConfiguration(private val session:ClientSession, stora
         val value=settings(init.profile)
         (if(value.albums.isEmpty()) null else value.policy(scope,RemotePath(SpacePaths.personalRoot(scope.userId)+"/"+root.value),init.profile)).also {currentPolicy=it}
     }
+    suspend fun verifiedPhotoRoots() = roots.verifiedPhotoRoots()
     suspend fun verify(policy:BackupPolicy):Outcome<Unit> = verifyDestination(policy.destination, policy.profile)
     suspend fun verifyDestination(destination:RemotePath, profile:BackupProfile?):Outcome<Unit> {
         check();profile ?: return Outcome.Failure(ProtocolFailure.InvalidInput)

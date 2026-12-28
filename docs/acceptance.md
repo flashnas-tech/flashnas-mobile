@@ -12,6 +12,12 @@ These are checks to run when validating the standalone mobile repository.
 4. Upgrade from an older catalog with extra entries, existing installation records, and a custom order. Search and sorting on both platforms must show only the default entries. Reject direct requests for details, loading, or updates for other IDs. Preserve user data on the device.
 5. Verify that Markdown files retain ordinary file operations, audio files can still be previewed, and administrators can still prepare the NAS components for the default features.
 
+## Reinstalling and changing phones
+
+- Back up two albums, reinstall on the same phone, sign back in to the same NAS account and select both sources again. Verify the original album IDs, including a renamed album. Add one photo and check that only that file uploads.
+- Repeat on another phone with a renamed copy of an existing photo. Verify content against the original album, including later pages. Check equal-size different bytes, distinct folders with the same name, custom tags, account switches, retry after an interrupted lookup, and two existing copies of the album. Never remove an album or its files.
+- An official test or stable build must include the matching phone feedback configuration. Check the final signed package and distinguish configuration from a successful submission.
+
 ## Platform coverage
 
 Run checks 1–7 in the next section on both Android and iOS. For check 8, verify notification handling and separate confirmation of NAS test participation on both platforms.
@@ -112,6 +118,12 @@ Check entry points and outcomes on narrow screens, with large text, with a scree
 3. 在发布目录中缺一页、重复 ID、遗漏版本、混入额外页面，或共享包校验失败时应中止。Android 已安装的更高版本不因重装资源而降级。iOS 保留原记录但只运行随包版本。
 4. 用包含额外条目的旧目录、已装记录和自定义排序升级。两端搜索和排序只显示默认项，直接请求其他 ID 的详情、加载与更新均被拒绝，不清理设备上的用户数据。
 5. Markdown 文件保留普通文件操作，音频文件仍可预览。管理员仍可为默认功能准备 NAS 组件。
+
+## 重装与换机备份
+
+- 两端分别备份两本相册后卸载重装，重新登录同一 NAS 账号并重选来源。检查原册 ID 和 NAS 上改过的相册名保持不变。新增一张照片只上传一张。
+- 换手机后改名保存原图，核对原册后续分页的相同内容也可复用。覆盖同大小不同内容、不同目录同名相册、自定义标签、切换账号、查询中断重试和已有两本重复相册。不得删除相册或文件。
+- 官方测试包和正式包均须包含匹配的手机反馈配置。核实最终签名包，并分别记录配置和实际提交结果。
 
 ## 双端一致性
 

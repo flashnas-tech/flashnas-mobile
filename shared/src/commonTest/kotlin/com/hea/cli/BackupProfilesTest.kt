@@ -56,6 +56,19 @@ class BackupProfilesTest {
         assertTrue(control.start(candidate))
         candidate.cancel()
     }
+    @Test fun verificationRetainsEveryPhoneTagWithinThisPersonalSpace() = runTest {
+        val previous = document("""{"Phone":"Photos","Other":{"work":{"photoLibrary":{"root":"Photos/Work"}}}}""")
+        val remote = Remote(scope, previous)
+        val roots = roots(Store(scope), remote)
+        assertTrue(roots.verifiedPhotoRoots().isEmpty())
+        assertEquals(BackupRoot("Photos"), roots.refresh(BackupProfile("Phone")).ok())
+        assertEquals(mapOf("/spaces/sp_user/files/Photos" to setOf("default"),
+            "/spaces/sp_user/files/Photos/Work" to setOf("work")), roots.verifiedPhotoRoots())
+        remote.document = previous.withRoot(BackupProfile("Other", "private"), BackupRoot("Photos"))
+        roots.refresh(BackupProfile("Phone")).ok()
+        assertEquals(setOf("default", "private"), roots.verifiedPhotoRoots()["/spaces/sp_user/files/Photos"])
+    }
+
     @Test fun oldDefaultAndUnknownTypesSurviveAddingCustomProfile() {
         val doc = document("""{"Phone":"Old/Photos","Other":{"work":{"contacts":{"opaque":true}}}}""")
         val custom = BackupProfile("Phone", "工作机")

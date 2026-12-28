@@ -154,12 +154,28 @@ class DefaultBackupRoots(
                 selected == null && key.tag == DEFAULT_BACKUP_TAG && restored.value == null && observed.tags(deviceName).isNotEmpty()))
         }
     }
+    // Reuse the complete, account-scoped configuration read by destination verification.
+    // gallery.list lacks a tag, so a directory belonging to a different tag must be excluded.
+    private var verifiedRoots: BackupRootDocument? = null
+    internal suspend fun verifiedPhotoRoots(): Map<String, Set<String>> = mutex.withLock {
+        val document = verifiedRoots ?: return@withLock emptyMap()
+        val personal = com.hea.cli.mobile.client.SpacePaths.personalRoot(scope.userId)
+        val roots = mutableMapOf<String, MutableSet<String>>()
+        for (model in document.json.keys) for ((tag, root) in document.tags(model)) {
+            roots.getOrPut("$personal/${root.value}") { mutableSetOf() }.add(tag)
+        }
+        roots
+    }
+
     override suspend fun refresh(profile: BackupProfile?): Outcome<BackupRoot?> = mutex.withLock {
         val key = profile ?: when(val current = this.profile()) { is Outcome.Failure -> return@withLock current; is Outcome.Success -> current.value }
         require(key.deviceModel == deviceName)
         when(val read = remote?.read() ?: Outcome.Failure(ProtocolFailure.Unavailable)) {
             is Outcome.Failure -> read
-            is Outcome.Success -> restore(key, read.value?.root(key))
+            is Outcome.Success -> {
+                verifiedRoots = read.value
+                restore(key, read.value?.root(key))
+            }
         }
     }
     override suspend fun confirm(root: BackupRoot): Outcome<BackupRoot> = mutex.withLock {

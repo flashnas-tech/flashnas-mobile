@@ -1,6 +1,8 @@
 package com.hea.cli.mobile.task
 
 import com.hea.cli.mobile.client.ServerContract
+import com.hea.cli.mobile.client.searchBackupSiblings
+import com.hea.cli.mobile.backup.BackupSourceReader
 import com.hea.cli.mobile.media.MediaTime
 import com.hea.cli.mobile.media.AndroidUploadMetadata
 import com.hea.cli.mobile.media.MotionPhotoCodec
@@ -53,7 +55,12 @@ class AndroidCoreTaskExecutor(
     private val motionPhotos: MotionPhotoCodec,
     private val motionSources: com.hea.cli.mobile.media.AndroidMotionPhotoSources,
     private val verifyBackupRoot: suspend (RemotePath, com.hea.cli.mobile.backup.BackupProfile?) -> Outcome<Unit>,
+    private val verifiedRoots: suspend () -> Map<String, Set<String>>,
+    private val siblingReader: () -> BackupSourceReader,
 ) : TaskExecutor {
+    private val backupApi = wire.accountApi()
+    private val backupAlbums = com.hea.cli.mobile.client.BackupAlbumRecovery(backupApi, verifiedRoots)
+
     override suspend fun execute(record: TaskRecord, checkpoint: suspend (TaskCheckpoint, TransferProgress) -> Unit): TaskExecutionResult = try {
         wire.requireAuthorization()
         when (val payload = record.request.payload) {
@@ -82,6 +89,9 @@ class AndroidCoreTaskExecutor(
     }
     catch (error: com.hea.cli.mobile.storage.OriginalMediaPermissionRequired) { TaskExecutionResult.Blocked(TaskState.WAITING_PERMISSION, "original_media_permission_required") }
     catch (error: SecurityException) { TaskExecutionResult.Blocked(TaskState.WAITING_PERMISSION, "permission_denied") }
+    catch (error: com.hea.cli.mobile.client.ClientException) {
+        TaskExecutionResult.Failed(error.code, true)
+    }
     catch (error: IOException) {
         logger.warn("task.core_transport_failed", mapOf("taskId" to record.ref.id, "type" to error.javaClass.simpleName))
         if (networks.current().hasNoNetwork()) TaskExecutionResult.Blocked(TaskState.WAITING_NETWORK, "network_unavailable")
@@ -105,6 +115,44 @@ class AndroidCoreTaskExecutor(
         checkpoint: suspend (TaskCheckpoint, TransferProgress) -> Unit,
     ): TaskExecutionResult {
         lateinit var source: BinarySource
+        var fullDigest: String? = null
+        suspend fun hashSource(source: BinarySource): String {
+            val hash = java.security.MessageDigest.getInstance("SHA-256")
+            val reader = source.open(0)
+            var bytesRead = 0L
+            try {
+                while (true) {
+                    currentCoroutineContext().ensureActive()
+                    val bytes = reader.read(65536) ?: break
+                    if (bytes.isEmpty()) break
+                    hash.update(bytes)
+                    bytesRead += bytes.size
+                }
+            } finally { withContext(kotlinx.coroutines.NonCancellable) { reader.close() } }
+            if (bytesRead != source.sizeBytes) throw IOException("source_truncated")
+            return hash.digest().joinToString("") { "%02x".format(it) }
+        }
+        suspend fun contentDigest() = fullDigest ?: hashSource(source).also { fullDigest = it }
+        suspend fun searchAlbum(album: JSONObject, matches: suspend (Long, suspend () -> String) -> Boolean) {
+            val id = album.getString("volume") + ":" + album.getString("bucketId")
+            siblingReader().searchBackupSiblings(id, original) { item ->
+                val motion = item.motionPhoto
+                if (motion == null && item.sizeBytes != null) {
+                    matches(item.sizeBytes) { hashSource(content.source(item.source)) }
+                } else {
+                    val merged = motion?.let {
+                        when (val result = motionPhotos.prepareUpload(it.source, item.fileName)) {
+                            is Outcome.Success -> result.value.merged
+                            is Outcome.Failure -> throw IOException("motion_prepare_failed")
+                        }
+                    }
+                    try {
+                        val candidate = content.source(merged ?: item.source)
+                        matches(candidate.sizeBytes) { hashSource(candidate) }
+                    } finally { merged?.let { content.privateFile(it)?.delete() } }
+                }
+            }
+        }
         var opened: RouteHttpClient? = null
         suspend fun client(): RouteHttpClient = opened ?: taskNetwork.open(record, route(record).second).also { opened = it }
         try {
@@ -259,14 +307,23 @@ class AndroidCoreTaskExecutor(
                     val metadataObservedAt = record.checkpoint?.metadataObservedAt ?: System.currentTimeMillis()
                     val provided = (payload as? TaskPayload.Upload)?.sourceMetadata
                     phase(TaskPhase.EXTRACTING)
-                    val extracted = if (record.checkpoint?.sourceMetadata == null && provided == null) metadataReader.read(original, fileName, metadataObservedAt, knownMotion = motionMetadata) else null
+                    val extracted = if (record.checkpoint?.sourceMetadata == null && provided == null) metadataReader.read(
+                        original, fileName, metadataObservedAt, knownMotion = motionMetadata,
+                        includeBackupAlbum = payload is TaskPayload.Backup && payload.kind == BackupKind.PHOTO_BACKUP
+                    ) else null
                     val snapshot = record.checkpoint?.sourceMetadata ?: provided ?: Json.parseToJsonElement(requireNotNull(extracted).metadata.toString()).jsonObject
                     var albumId = record.checkpoint?.albumId ?: (payload as? TaskPayload.Upload)?.albumId
-                    if ((payload as? TaskPayload.Backup)?.kind == BackupKind.PHOTO_BACKUP && albumId == null) {
+                    var recovered: UploadPublication? = null
+                    if (payload is TaskPayload.Backup && payload.kind == BackupKind.PHOTO_BACKUP &&
+                        record.checkpoint?.transferId == null) {
                         val album = extracted?.album ?: metadataReader.album(original)
                             ?: return UploadPreparation.Failed(TaskExecutionResult.Failed("source_album_unavailable", false))
                         phase(TaskPhase.SYNCING)
-                        albumId = wire.accountApi().syncSource(Json.parseToJsonElement(album.toString()).jsonObject, destination, profile = (payload as? TaskPayload.Backup)?.profile)
+                        val target = backupAlbums.resolve(Json.parseToJsonElement(album.toString()).jsonObject,
+                            destination, payload.profile, fileName, total, payload.recoverExisting,
+                            { matches -> searchAlbum(album, matches) }, ::contentDigest)
+                        albumId = target.albumId
+                        recovered = target.existing
                     }
                     val completeMetadata = JSONObject(snapshot.toString())
                     // Original source fields are kept separately; older task snapshots may supply the fallback.
@@ -292,16 +349,12 @@ class AndroidCoreTaskExecutor(
                     val frozen = Json.parseToJsonElement(completeMetadata.toString()).jsonObject
                     return UploadPreparation.Ready(phaseCheckpoint.copy(sourceRevision = fingerprint,
                         metadataObservedAt = metadataObservedAt, sourceMetadata = frozen, albumId = albumId,
-                        captureTimeEvidence = captureTimeEvidence, phase = TaskPhase.TRANSFERRING), total)
+                        captureTimeEvidence = captureTimeEvidence, phase = TaskPhase.TRANSFERRING), total, recovered)
                 }
                 override suspend fun recover(checkpoint: TaskCheckpoint, total: Long): UploadSessionStatus? {
                     val album = checkpoint.albumId ?: throw IOException("backup_album_missing")
-                    val hash = java.security.MessageDigest.getInstance("SHA-256")
-                    val reader = source.open(0)
-                    try { while (true) { currentCoroutineContext().ensureActive(); val bytes = reader.read(65536) ?: break; if(bytes.isEmpty()) break; hash.update(bytes) } }
-                    finally { withContext(kotlinx.coroutines.NonCancellable) { reader.close() } }
-                    return wire.accountApi().recoverBackup(destination.trimEnd('/') + "/" + fileName, total,
-                        hash.digest().joinToString("") { "%02x".format(it) }, album)?.let { decode(JSONObject(it.toString())) }
+                    return backupApi.recoverBackup(destination.trimEnd('/') + "/" + fileName, total,
+                        contentDigest(), album)?.let { decode(JSONObject(it.toString())) }
                 }
                 override suspend fun verifyPrefix(status: UploadSessionStatus.Receiving): Boolean {
                     if (status.prefixBytes == 0L) return true

@@ -29,7 +29,8 @@ sealed interface UploadSessionStatus {
     data class Rejected(val code: String) : UploadSessionStatus
 }
 sealed interface UploadPreparation {
-    data class Ready(val checkpoint: TaskCheckpoint, val totalBytes: Long) : UploadPreparation
+    data class Ready(val checkpoint: TaskCheckpoint, val totalBytes: Long,
+        val recoveredMember: UploadPublication? = null) : UploadPreparation
     data class Failed(val result: TaskExecutionResult) : UploadPreparation
 }
 
@@ -124,6 +125,11 @@ class UploadSessionRunner(private val logger: Logger? = null) {
                         total = result.totalBytes
                         save(result.checkpoint)
                         prepared = true
+                        if (state == null && result.recoveredMember != null) {
+                            // Persist the resolved original album before consuming its verified file receipt.
+                            state = UploadSessionStatus.Published(result.recoveredMember)
+                            continue
+                        }
                         if (state == null && (record.request.payload as? TaskPayload.Backup)?.recoverExisting == true) {
                             trace.stage("ledger_recovery")
                             state = io.recover(saved, result.totalBytes)

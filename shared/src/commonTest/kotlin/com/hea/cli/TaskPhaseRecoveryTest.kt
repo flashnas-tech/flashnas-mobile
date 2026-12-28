@@ -43,6 +43,18 @@ class TaskPhaseRecoveryTest {
         suspend fun run(record: TaskRecord = row) = UploadSessionRunner(Logger("test", LogSink { events += it })).run(record, this) { cp, _ -> last = cp }
     }
     private fun recoveryRow() = row.copy(request=row.request.copy(payload=(row.request.payload as TaskPayload.Backup).copy(recoverExisting=true)))
+    @Test fun originalMemberFinishesWithoutUploadOrSecondLookup() = runTest {
+        val io = object : Io() {
+            override suspend fun prepare(checkpoint: suspend (TaskCheckpoint, TransferProgress) -> Unit) =
+                UploadPreparation.Ready(frozen, 20, receipt)
+            override suspend fun recover(checkpoint: TaskCheckpoint, total: Long): UploadSessionStatus? =
+                error("the original album already confirmed this file")
+        }
+        assertEquals(TaskExecutionResult.Completed, io.run(recoveryRow()))
+        assertEquals(receipt, io.last?.publication)
+        assertEquals(1, io.mappings)
+        assertEquals(0, io.sends)
+    }
     @Test fun lostLedgerUsesExactRecoveryWithoutSendingBytes() = runTest {
         val io=object:Io() { override suspend fun recover(checkpoint:TaskCheckpoint,total:Long)=UploadSessionStatus.Published(receipt) }
         assertEquals(TaskExecutionResult.Completed,io.run(recoveryRow()))

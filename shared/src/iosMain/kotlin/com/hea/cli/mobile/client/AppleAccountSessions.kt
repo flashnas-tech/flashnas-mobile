@@ -36,8 +36,8 @@ internal class AppleSessionIndex(private val storage: IosPlatformStorage) : Sess
 }
 
 /** No enumeration, no synchronizable items, no access group override and no secret logging. */
-internal class AppleCredentialStore : CredentialStore {
-    private val service = (NSBundle.mainBundle.bundleIdentifier ?: "com.hea.cli.mobile") + ".sessions.v1"
+internal class AppleCredentialStore(serviceSuffix: String = ".sessions.v1") : CredentialStore {
+    private val service = (NSBundle.mainBundle.bundleIdentifier ?: "com.hea.cli.mobile") + serviceSuffix
     // Security requires CFBoolean constants, not Kotlin/NSNumber bridge wrappers.
     // This dictionary does not retain values; all dynamic values live through the call.
     private inline fun <T> query(subject: String, reference: CredentialRef, block: (CFMutableDictionaryRef) -> T): T {
