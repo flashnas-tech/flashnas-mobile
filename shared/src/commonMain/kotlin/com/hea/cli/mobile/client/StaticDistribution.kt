@@ -61,10 +61,13 @@ internal class StaticDistribution(private val policy: UpdatePolicy, private val 
     suspend fun resolve(scope: String): StaticSelection {
         checkCurrent()
         if (sites.isEmpty()) fail("source_disabled")
+        // The legacy Android test track has an incompatible application signer.
+        // Only its location changes. Keep the signed scope and revision history intact.
+        val file = if (test && scope == "android-arm64") "android-arm64-v5" else scope
         for (site in sites) {
             checkCurrent()
             val bytes = try {
-                io.get("${site.root}manifests/$label/$scope.json", MANIFEST_LIMIT, policy.manifestTimeoutMs, false)
+                io.get("${site.root}manifests/$label/$file.json", MANIFEST_LIMIT, policy.manifestTimeoutMs, false)
             } catch (_: SourceUnavailable) { continue }
             checkCurrent()
             val manifest = withContext(Dispatchers.Default) { verifyManifest(bytes, scope, label, group, io) }
