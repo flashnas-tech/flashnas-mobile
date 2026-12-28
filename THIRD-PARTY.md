@@ -47,6 +47,8 @@ The [version catalog](gradle/libs.versions.toml), [shared module](community/sour
 
 ## Obtaining and distributing source
 
+For the Android ARM64 release client, see the [build instructions and modification notice](android-release/README.md) and [resolved dependency sources](android-release/dependencies.md). The Android build uses unmodified Syncthing source. AndroidX DataStore repackages [Protobuf Java Lite](third-party/Protobuf/LICENSE), and CameraX includes [libyuv](third-party/libyuv/LICENSE).
+
 The community build places [Tailcat notices](platform-sdk/android-tailcat/build.gradle.kts) in the Android asset directory `third-party/tailcat/` and [Syncthing notices](community/build.py), including `SOURCE.txt`, in `third-party/syncthing/`. The [iOS resource step](community/source/tools/native/ios_mobile_native.py.in) places `SOURCE.json` and `THIRD_PARTY/` in `NativeNotices/`. These locations cover the native dependencies prepared by those steps.
 
 1. Start with the source revision for your app version and its [build instructions](README.md#development). The KSCrash sources and patch are in [this repository](third-party/KSCrash/). Use the ZIPFoundation SwiftPM revision and the Tailcat repository and commit in the table above. For the mini apps, use the archive URLs and integrity values in the Yarn lock.
@@ -60,6 +62,8 @@ The community build places [Tailcat notices](platform-sdk/android-tailcat/build.
 # 第三方组件与对应源码
 
 [组件版本与许可原文](#components) · [对应源码获取方式](#source-zh) · [English](#third-party-components-and-corresponding-source)
+
+Android ARM64 正式版客户端见[构建说明与修改声明](android-release/README.md#zh-hans)和[依赖源码表](android-release/dependencies.md)。Android 端使用未修改的 Syncthing 源码。AndroidX DataStore 重新打包了 [Protobuf Java Lite](third-party/Protobuf/LICENSE)，CameraX 包含 [libyuv](third-party/libyuv/LICENSE)。
 
 除文件另有声明外，FlashNAS Mobile 自有代码适用[项目声明](NOTICE)和 [AGPL-3.0-only](LICENSE)。第三方代码、数据和素材各自保留原许可。FlashNAS 名称和标志见[商标政策](TRADEMARK.md)。
 

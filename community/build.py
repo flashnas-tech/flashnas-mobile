@@ -60,7 +60,7 @@ def inputs(offline):
     return tailcat, source
 
 
-def android(tailcat, archive):
+def android(tailcat, archive, *, syncthing_go="go"):
     sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
     if not sdk:
         raise SystemExit("Set ANDROID_HOME first")
@@ -71,7 +71,8 @@ def android(tailcat, archive):
     sync = dest / "syncthing"
     if not sync.exists():
         os.environ["FLASH_SYNC_SOURCE_ARCHIVE"] = str(archive)
-        run(PY, "tools/native/build_syncthing_android.py", "--ndk", ndk, "--output", sync)
+        run(PY, "tools/native/build_syncthing_android.py", "--ndk", ndk,
+            "--go", syncthing_go, "--output", sync)
     report = json.loads((sync / "build.json").read_text())
     binary = sync / "libflashnas_syncthing.so"
     if (report["target"] != "android-arm64" or report["version"] != ST["version"]

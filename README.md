@@ -253,6 +253,8 @@ FlashNAS integrates FFmpeg for media, Syncthing for folder sync, Gopeed for down
 
 The community app connects to your NAS over the local network. Its app ID is `tech.flashnas.community`.
 
+For the Android release client, follow the [separate unsigned build instructions](android-release/README.md) in a fresh checkout of the commit linked from the release.
+
 Build once on an Apple silicon Mac before opening the project. Select the full Xcode installation and allow Go to select its toolchain. The first build downloads pinned dependencies.
 
 - macOS · Xcode · Python 3.12 · JDK 21 · Go · Node.js 22 · Yarn Classic 1.22
