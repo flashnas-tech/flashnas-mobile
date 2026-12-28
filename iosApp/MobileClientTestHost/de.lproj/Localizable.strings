@@ -1110,7 +1110,8 @@
 "mobile_removal_stop_account" = "Aufgaben stoppen und Konto entfernen";
 "mobile_removal_check_again" = "Erneut prüfen";
 "mobile_removal_private" = "Einige Dateien sind noch nicht hochgeladen oder nur in der App vorhanden. Laden Sie sie zuerst hoch oder speichern Sie sie woanders.";
-"mobile_removal_shared" = "Andere Geräte nutzen noch einen Synchronisationsordner dieses Kontos. Prüfen Sie die verknüpften Geräte in den Synchronisationsdetails und behalten Sie die Originale.";
+"mobile_removal_shared" = "Die Synchronisierung dieses Kontos zwischen diesem Smartphone und dem NAS wird beendet. Andere Geräte und Konten bleiben verbunden.";
+"mobile_removal_sync_retry" = "Die Trennung konnte nicht bestätigt werden. Konto und Dateien bleiben erhalten. Verbinde dich mit dem NAS oder melde dich erneut an und versuche es noch einmal.";
 "mobile_removal_changed" = "Konto- oder Gerätedaten haben sich geändert. Bitte erneut prüfen und bestätigen.";
 "mobile_removal_incomplete" = "Nicht alles wurde entfernt. Bitte erneut versuchen.";
 "library.join_testing" = "Am Test teilnehmen";

@@ -1130,7 +1130,8 @@
 "mobile_removal_stop_account" = "Taken stoppen en account verwijderen";
 "mobile_removal_check_again" = "Opnieuw controleren";
 "mobile_removal_private" = "Sommige bestanden zijn nog niet geüpload of staan alleen in de app. Upload ze eerst of sla ze elders op.";
-"mobile_removal_shared" = "Andere apparaten gebruiken een synchronisatiemap van dit account. Controleer de gekoppelde apparaten in de synchronisatiegegevens en bewaar de originelen.";
+"mobile_removal_shared" = "Deze telefoon stopt met synchroniseren met de NAS voor dit account. Andere apparaten en accounts blijven synchroniseren.";
+"mobile_removal_sync_retry" = "Het ontkoppelen kon niet worden bevestigd. Je account en bestanden blijven behouden. Maak opnieuw verbinding met de NAS of meld je opnieuw aan en probeer het nogmaals.";
 "mobile_removal_changed" = "De account- of apparaatgegevens zijn gewijzigd. Controleer ze voordat je opnieuw bevestigt.";
 "mobile_removal_incomplete" = "Niet alles is verwijderd. Probeer het opnieuw.";
 "library.join_testing" = "Deelnemen aan de test";

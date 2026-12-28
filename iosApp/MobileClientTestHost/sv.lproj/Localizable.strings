@@ -1130,7 +1130,8 @@
 "mobile_removal_stop_account" = "Stoppa uppgifter och ta bort kontot";
 "mobile_removal_check_again" = "Kontrollera igen";
 "mobile_removal_private" = "Vissa filer har inte laddats upp eller finns bara i appen. Ladda upp dem eller spara dem någon annanstans först.";
-"mobile_removal_shared" = "Andra enheter använder en synkmapp för kontot. Granska länkade enheter i synkdetaljerna och behåll originalen.";
+"mobile_removal_shared" = "Den här telefonen slutar synkronisera med NAS-enheten för det här kontot. Andra enheter och konton fortsätter att synkronisera.";
+"mobile_removal_sync_retry" = "Det gick inte att bekräfta frånkopplingen. Kontot och filerna finns kvar. Anslut till NAS-enheten eller logga in igen och försök på nytt.";
 "mobile_removal_changed" = "Konto- eller enhetsuppgifterna har ändrats. Granska dem innan du bekräftar igen.";
 "mobile_removal_incomplete" = "Allt kunde inte tas bort. Försök igen.";
 "library.join_testing" = "Delta i testet";

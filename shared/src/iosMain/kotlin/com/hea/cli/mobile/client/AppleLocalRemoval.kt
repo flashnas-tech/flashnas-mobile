@@ -7,6 +7,9 @@ import com.hea.cli.common.scope.*
 import com.hea.cli.common.storage.StagedContentCodec
 import com.hea.cli.mobile.app.IosPlatformStorage
 import com.hea.cli.mobile.task.*
+import com.hea.cli.mobile.miniapp.removalSyncLink
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
 import kotlinx.cinterop.*
 import kotlinx.coroutines.*
 import platform.Foundation.*
@@ -157,6 +160,18 @@ internal class AppleLocalRemoval(private val storage: IosPlatformStorage) {
         this@AppleLocalRemoval.root(scope, storage.temporary)
         ownsOfflineIndex(scope.server, scope.userId)
         grants(scope, root, false)
+        val folders = "$root/sync/folders"
+        val links = names(folders).mapNotNull { id ->
+            val directory = "$folders/$id"
+            check(AppleIO.fm.attributesOfItemAtPath(directory, null)?.get(NSFileType) == NSFileTypeDirectory)
+            val path = "$directory/state.json"
+            if (!present(path)) return@mapNotNull null
+            check(AppleIO.regular(path))
+            val data = checkNotNull(NSData.dataWithContentsOfFile(path))
+            check(data.length <= 1_048_576uL)
+            val state = Json.parseToJsonElement(data.bytesArray().decodeToString(throwOnInvalidSequence = true)).jsonObject
+            removalSyncLink(state, id)
+        }.toSet()
         val tasks = LocalRemovalFiles(scope)
         val photos = mutableMapOf<String, TaskPayload.Backup>()
         val downloads = mutableSetOf<String>()
@@ -228,7 +243,8 @@ internal class AppleLocalRemoval(private val storage: IosPlatformStorage) {
                 (name.endsWith(".part") || name.endsWith(".photos.plist") || name.matches(Regex(".*[.]part-[A-Fa-f0-9-]{36}")))) continue
             protect(file, name, LocalOriginalKind.OFFLINE)
         }
-        LocalRemovalReview(pending, originals, LocalRemovalIssue.SOURCE_UNAVAILABLE.takeIf { required.isNotEmpty() })
+        LocalRemovalReview(pending, originals, LocalRemovalIssue.SOURCE_UNAVAILABLE.takeIf { required.isNotEmpty() },
+            syncLinks = links)
     }
 
     suspend fun save(scope: AccountScope, review: LocalRemovalReview, copies: AppleRemovalCopies, destination: NSURL) {
@@ -264,6 +280,7 @@ class IosRemovalMember internal constructor(account: AccountRecord, plan: LocalR
     val name = account.user.userName
     val number = plan.accountNumber(account)
     val problem = counts.issue?.name
+    val disconnectsSync = plan.disconnectsSync(account.scope)
 }
 
 class IosRemovalReview internal constructor(

@@ -7295,7 +7295,8 @@ private struct ProductLocalRemoval: View {
         switch problem {
         case "CHANGED": return "mobile_removal_changed"
         case "READ_FAILED": return "mobile_removal_unreadable"
-        case "SHARED_OWNER": return "mobile_removal_shared"
+        case "SYNC_DISCONNECT": return "mobile_removal_sync_retry"
+        case "SHARED_OWNER": return "mobile_removal_unreadable"
         case "UNCOMMITTED_FILES": return "mobile_removal_private"
         case "SOURCE_UNAVAILABLE": return "mobile_removal_source"
         default: return "mobile_removal_incomplete"
@@ -7336,6 +7337,7 @@ private struct ProductLocalRemoval: View {
         let current = model.account.map { $0.deviceID == target.deviceID && $0.userID == row.userId && model.isCurrent($0) } == true
         Section {
             ProductAccountValue(name:row.name, number:row.number, current:current, multiple:multiple)
+            if row.disconnectsSync { Text(ProductStrings.text("mobile_removal_shared")) }
             if counts.pendingTasks > 0 {
                 Text(String(format:ProductStrings.text("mobile_removal_tasks"), counts.uploads, counts.backups, counts.albums))
             }

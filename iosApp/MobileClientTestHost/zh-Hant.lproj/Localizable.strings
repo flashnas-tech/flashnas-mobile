@@ -925,7 +925,8 @@
 "mobile_removal_stop_account" = "停止工作並移除帳號";
 "mobile_removal_check_again" = "重新檢查";
 "mobile_removal_private" = "還有檔案未上傳或僅儲存在 App 內，請先完成上傳或另存，再移除。";
-"mobile_removal_shared" = "其他裝置仍在使用此帳號的同步目錄。請先到同步詳細資訊查看關聯裝置，保留原始檔案。";
+"mobile_removal_shared" = "將解除這支手機與 NAS 上此帳號的同步連結。其他裝置和帳號的同步不受影響。";
+"mobile_removal_sync_retry" = "無法確認同步已解除，帳號和檔案仍保留。請連線至 NAS 或重新登入後再試。";
 "mobile_removal_changed" = "帳號或裝置資訊已變更，請重新核對後再確認。";
 "mobile_removal_incomplete" = "未能全部移除，請重試。";
 "library.join_testing" = "加入測試";

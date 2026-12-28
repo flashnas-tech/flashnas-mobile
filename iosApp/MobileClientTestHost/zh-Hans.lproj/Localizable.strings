@@ -1130,7 +1130,8 @@
 "mobile_removal_stop_account" = "停止任务并移除账号";
 "mobile_removal_check_again" = "重新检查";
 "mobile_removal_private" = "还有文件未上传或仅保存在 App 内，请先完成上传或另存，再移除。";
-"mobile_removal_shared" = "其他设备仍在使用此账号的同步目录。请先到同步详情查看关联设备，保留原文件。";
+"mobile_removal_shared" = "将解除这台手机与 NAS 上此账号的同步关联。其他设备和账号的同步不受影响。";
+"mobile_removal_sync_retry" = "未能确认同步已解除，账号和文件仍保留。请连接 NAS 或重新登录后重试。";
 "mobile_removal_changed" = "账号或设备信息已变化，请重新核对后再确认。";
 "mobile_removal_incomplete" = "未能全部移除，请重试。";
 "library.join_testing" = "加入测试";

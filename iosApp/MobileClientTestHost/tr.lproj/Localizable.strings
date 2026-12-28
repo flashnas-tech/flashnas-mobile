@@ -1130,7 +1130,8 @@
 "mobile_removal_stop_account" = "Görevleri durdur ve hesabı kaldır";
 "mobile_removal_check_again" = "Tekrar kontrol et";
 "mobile_removal_private" = "Bazı dosyalar henüz yüklenmedi veya yalnızca uygulamada. Önce yükleyin veya başka bir yere kaydedin.";
-"mobile_removal_shared" = "Bu hesabın eşitleme klasörünü başka cihazlar kullanıyor. Eşitleme ayrıntılarından bağlı cihazları kontrol edin ve asıl dosyaları saklayın.";
+"mobile_removal_shared" = "Bu hesap için bu telefon ile NAS arasındaki eşitleme sonlandırılacak. Diğer cihazlar ve hesaplar eşitlemeye devam edecek.";
+"mobile_removal_sync_retry" = "Eşitlemenin sonlandırıldığı doğrulanamadı. Hesabınız ve dosyalarınız korundu. NAS’a bağlanın veya tekrar oturum açıp yeniden deneyin.";
 "mobile_removal_changed" = "Hesap veya cihaz bilgileri değişti. Tekrar onaylamadan önce kontrol edin.";
 "mobile_removal_incomplete" = "Bazı öğeler kaldırılamadı. Tekrar deneyin.";
 "library.join_testing" = "Teste katıl";

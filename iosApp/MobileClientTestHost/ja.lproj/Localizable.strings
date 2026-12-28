@@ -925,7 +925,8 @@
 "mobile_removal_stop_account" = "タスクを停止してアカウントを削除";
 "mobile_removal_check_again" = "もう一度確認";
 "mobile_removal_private" = "未アップロードのファイル、またはアプリにしかないファイルがあります。先にアップロードするか、別の場所に保存してください。";
-"mobile_removal_shared" = "このアカウントの同期フォルダをほかのデバイスが使用中です。同期の詳細で関連デバイスを確認し、元のファイルは残してください。";
+"mobile_removal_shared" = "このアカウントでのこのスマートフォンと NAS の同期を解除します。他のデバイスやアカウントの同期には影響しません。";
+"mobile_removal_sync_retry" = "同期の解除を確認できませんでした。アカウントとファイルは保持されています。NAS に接続するか、再度ログインしてからやり直してください。";
 "mobile_removal_changed" = "アカウントまたはデバイスの情報が変わりました。もう一度内容を確認してください。";
 "mobile_removal_incomplete" = "削除が完了しませんでした。もう一度お試しください。";
 "library.join_testing" = "テストに参加";

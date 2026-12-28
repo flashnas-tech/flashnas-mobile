@@ -1130,7 +1130,8 @@
 "mobile_removal_stop_account" = "Stop tasks and remove account";
 "mobile_removal_check_again" = "Check again";
 "mobile_removal_private" = "Some files have not been uploaded or exist only in the app. Upload or save them elsewhere first.";
-"mobile_removal_shared" = "Other devices still use a sync folder owned by this account. Review linked devices in sync details and keep the original files.";
+"mobile_removal_shared" = "This phone will stop syncing with the NAS for this account. Other devices and accounts will keep syncing.";
+"mobile_removal_sync_retry" = "Couldn’t confirm that sync was disconnected. Your account and files are still here. Reconnect to the NAS or sign in again, then retry.";
 "mobile_removal_changed" = "Account or device details changed. Review them before confirming again.";
 "mobile_removal_incomplete" = "Removal is incomplete. Please try again.";
 "library.join_testing" = "Join testing";

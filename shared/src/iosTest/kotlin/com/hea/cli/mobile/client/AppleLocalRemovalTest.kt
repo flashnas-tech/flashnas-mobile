@@ -22,6 +22,19 @@ class AppleLocalRemovalTest {
         }
     }
 
+    @Test fun reviewCapturesOnlyThisPhonesExactEnrollmentWithoutWriting() = fixture { storage ->
+        val store = AppleFsStore(owner, storage.durable)
+        store.reserveStage()
+        val root = "${storage.durable}/accounts/${owner.appleKey()}/sync/folders/photos"
+        AppleIO.mkdir(root)
+        val state = """{"paused":true,"enrollment":{"folderId":"photos","enrollmentId":"mine","serverDeviceId":"nas","revision":4}}"""
+        assertTrue(state.encodeToByteArray().data().writeToFile("$root/state.json", true))
+        val review = AppleLocalRemoval(storage).inspect(owner, AppleRemovalCopies())
+        assertEquals("mine", review.syncLinks.single().enrollment)
+        assertEquals("photos", review.syncLinks.single().folder)
+        assertEquals(state, NSData.dataWithContentsOfFile("$root/state.json")!!.bytesArray().decodeToString())
+    }
+
     @Test fun cachedContentBecomesProtectedWhenRetainedOffline() = fixture { storage ->
         val store = AppleFsStore(owner, storage.durable)
         val path = AccessPath("/spaces/sp_fixture/files/original.bin")

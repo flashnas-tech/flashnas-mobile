@@ -185,6 +185,55 @@ class IosRemoteClient(
         }
     }
 
+    private suspend fun savedSyncTransport(
+        saved: StoredAccount, reference: CredentialRef, ensureCurrent: () -> Unit, valid: () -> Boolean,
+    ): Pair<AppleFsRemote, AuthorizedRequests> {
+        val token = savedAccounts.token(saved, nowMillis())
+        val status = authorization.bind(saved.scope, token, saved.session.expiresAtEpochMillis)
+        val requests = AuthorizedRequests(AccountAuthorizationLease(status, authorization),
+            { clientAuthorizationFailure(it as? ClientException, true) }) { state ->
+            if (state == AuthorizationState.PASSWORD_CHANGE_REQUIRED) savedAccounts.restrictGrant(saved.scope, reference)
+            else savedAccounts.invalidateGrant(saved.scope, reference)
+        }
+        val value = clientSession(saved, false)
+        val candidates = savedAccounts.savedCard(saved.scope)?.let { cardEndpoints(it, value.deviceId, wire::origin) }.orEmpty()
+        val transport = saved.tailcatCredential?.let {
+            AppleTailcatAccount(saved.scope, value.candidate.address, gate, logs, ensureCurrent,
+                { savedAccounts.tailcatConnection(saved.scope, reference, ensureCurrent) }, { storage.legalNetwork.allowed })
+        }
+        val owner = AppleFsRemote(value, token, wire, AppleFsStore(saved.scope, storage.durable), logs, gate,
+            candidates, storage.temporary, requests, valid = valid, tailcat = transport, foreground = connectionForeground)
+        return owner to requests
+    }
+
+    /** Use the confirmed login even after closing the foreground runtime. The normal
+     * shared member channel is read-only and never receives this mutation capability. */
+    private suspend fun disconnectRemovalSync(saved: StoredAccount, links: Set<RemovalSyncLink>) {
+        val reference = saved.session.credential ?: fail("authentication_required")
+        val generation = epoch
+        fun valid() = removingLocalData && epoch == generation && storage.legalNetwork.allowed
+        fun ensureCurrent() { check(valid()) { "session_closed" } }
+        suspend fun validate() {
+            ensureCurrent()
+            val now = checkNotNull(savedAccounts.find(saved.scope))
+            check(now.sameLogin(saved) && now.tailcatCredential == saved.tailcatCredential &&
+                now.session.permits(nowMillis())) { "authentication_required" }
+        }
+        validate()
+        val (owner, requests) = savedSyncTransport(saved, reference, ::ensureCurrent, ::valid)
+        try {
+            val removalWire = AccessWire { method, params, mutation ->
+                check(if (mutation) method == "sync.revoke" else method == "sync.list" || method == "sync.status")
+                validate()
+                owner.authenticated(method, params, if (mutation) ReplaySafety.NON_REPLAYABLE else ReplaySafety.READ_ONLY)
+                    .also { validate() }
+            }
+            checkNotNull(withTimeoutOrNull(30_000L) { removalWire.disconnectRemovalLinks(links) { uuid() } })
+        } finally {
+            try { requests.close() } finally { owner.close().join() }
+        }
+    }
+
     private fun syncOwner(): AppleSyncRuntime? {
         if (removingLocalData) fail("session_closed")
         syncRuntime?.let { return it }
@@ -228,23 +277,9 @@ class IosRemoteClient(
                 check(reference == savedGrant?.session?.credential) { "session_closed" }
                 return AppleSyncMember(adapter, null, ::validate)
             }
-            val token = savedAccounts.token(saved, nowMillis())
-            val status = authorization.bind(saved.scope, token, saved.session.expiresAtEpochMillis)
-            val requests = AuthorizedRequests(AccountAuthorizationLease(status, authorization),
-                { clientAuthorizationFailure(it as? ClientException, true) }) { state ->
-                if (state == AuthorizationState.PASSWORD_CHANGE_REQUIRED) savedAccounts.restrictGrant(saved.scope, reference)
-                else savedAccounts.invalidateGrant(saved.scope, reference)
+            val (owner, requests) = savedSyncTransport(saved, reference, ::ensureCurrent) {
+                session?.generation == current.generation && downloadsForeground && storage.legalNetwork.allowed
             }
-            val value = clientSession(saved, false)
-            val candidates = savedAccounts.savedCard(saved.scope)?.let { cardEndpoints(it, value.deviceId, wire::origin) }.orEmpty()
-            val transport = saved.tailcatCredential?.let {
-                AppleTailcatAccount(saved.scope, value.candidate.address, gate, logs, ::ensureCurrent,
-                    { savedAccounts.tailcatConnection(saved.scope, reference, ::ensureCurrent) }, { storage.legalNetwork.allowed })
-            }
-            val owner = AppleFsRemote(value, token, wire, AppleFsStore(saved.scope, storage.durable), logs, gate,
-                candidates, storage.temporary, requests, valid = {
-                    session?.generation == current.generation && downloadsForeground && storage.legalNetwork.allowed
-                }, tailcat = transport, foreground = connectionForeground)
             return AppleSyncMember(owner, requests, ::validate)
         }
         val local = nativeFor(active)
@@ -1036,7 +1071,8 @@ class IosRemoteClient(
         LocalRemoval(savedAccounts, { device ->
             savedComputers.all(savedAccounts.accounts()).singleOrNull { it.identity == device }
         }, { scope -> localFiles.inspect(scope, copies) }, stopping,
-            localFiles::erase, localFiles::eraseDevice, savedComputers::forget)
+            localFiles::erase, localFiles::eraseDevice, savedComputers::forget,
+            disconnectSync = ::disconnectRemovalSync)
 
     private suspend fun review(device: ServerIdentity, scope: AccountScope?, copies: AppleRemovalCopies): IosRemovalReview {
         val start = epoch
