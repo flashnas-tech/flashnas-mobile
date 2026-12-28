@@ -752,7 +752,8 @@
     <string name="mobile_remove_local_account_note">Efface toutes les données de ce compte dans l’app sur ce téléphone. La connexion, les autres comptes, les originaux sur le NAS et le téléphone et les fichiers exportés sont conservés.</string>
     <string name="mobile_forget_device_note">Efface toutes les données de cet appareil dans l’app sur ce téléphone, y compris ses comptes et connexions. Les originaux sur le NAS et le téléphone et les fichiers exportés sont conservés.</string>
     <string name="mobile_removal_private">Certains fichiers ne sont pas envoyés ou sont uniquement dans l’appli. Envoyez-les ou enregistrez-les ailleurs avant de continuer.</string>
-    <string name="mobile_removal_shared">D’autres appareils utilisent un dossier synchronisé de ce compte. Vérifiez les appareils associés dans les détails de synchronisation et conservez les originaux.</string>
+    <string name="mobile_removal_shared">Ce téléphone cessera de se synchroniser avec le NAS pour ce compte. Les autres appareils et comptes continueront à se synchroniser.</string>
+    <string name="mobile_removal_sync_retry">Impossible de confirmer la déconnexion. Votre compte et vos fichiers sont conservés. Reconnectez-vous au NAS ou à votre compte, puis réessayez.</string>
     <string name="mobile_removal_changed">Les informations du compte ou de l’appareil ont changé. Vérifiez-les avant de confirmer à nouveau.</string>
     <string name="mobile_removal_incomplete">Le retrait est incomplet. Veuillez réessayer.</string>
     <string name="mobile_sync_remove_folders">Dossiers synchronisés concernés</string>

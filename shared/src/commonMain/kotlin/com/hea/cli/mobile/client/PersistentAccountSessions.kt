@@ -215,11 +215,15 @@ internal class PersistentAccountSessions(
     }
     /** Only a confirmed local removal enters these two operations. Retain a login-required
      * row until cleanup succeeds. Device access data belongs to every account on the NAS. */
-    suspend fun eraseLocalAccount(expected: StoredAccount, erase: suspend () -> Unit) = mutex.withLock {
+    suspend fun eraseLocalAccount(
+        expected: StoredAccount, releaseBindings: suspend () -> Unit, erase: suspend () -> Unit,
+    ) = mutex.withLock {
         val scope = expected.scope
         val index = load()
         val row = index.accounts.single { it.scope == scope }
         check(row.sameLogin(expected))
+        // A locked or unreadable shared engine must leave the login available for retry.
+        releaseBindings()
         val detached = index.copy(
             accounts = index.accounts.map { if (it.scope != scope) it else it.copy(session = it.session.copy(
                 credential = null, expiresAtEpochMillis = null, authorizationState = AuthorizationState.LOGIN_REQUIRED

@@ -16,33 +16,39 @@ import java.net.ServerSocket
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
+internal fun syncMobileId(context: Context, accountScope: com.hea.cli.common.scope.AccountScope): String? {
+    val systemId = android.provider.Settings.Secure.getString(
+        context.contentResolver, android.provider.Settings.Secure.ANDROID_ID
+    ) ?: return null
+    if (!systemId.matches(Regex("[0-9a-fA-F]{1,16}")) || systemId.all { it == '0' } ||
+        systemId.equals("9774d56d682e549c", ignoreCase = true)) return null
+    val digest = java.security.MessageDigest.getInstance("SHA-256")
+    for (part in listOf("FlashNAS.sync.mobile.v1", systemId.lowercase(), accountScope.server.deviceId, accountScope.userId)) {
+        val bytes = part.encodeToByteArray()
+        digest.update(java.nio.ByteBuffer.allocate(4).putInt(bytes.size).array())
+        digest.update(bytes)
+    }
+    return digest.digest().joinToString("") { "%02x".format(java.util.Locale.ROOT, it) }
+}
+
 /** Executes only the APK-installed PIE library. Never downloads executable code. */
 internal class AndroidSyncNative(context: Context, locations: AccountStorage,
     private val log: Logger,
     private val activity: () -> com.hea.cli.mobile.interaction.AndroidActivityGateway,
     private val checkSession: suspend () -> Unit,
     internal val diagnosticOutput: ((String)->Unit)? = null,
-    private val syncAccount: () -> com.hea.cli.mobile.network.AndroidTailcatAccount? = { null }) : SyncNative, SyncSummaryNative {
+    private val syncAccount: () -> com.hea.cli.mobile.network.AndroidTailcatAccount? = { null },
+    private val retainedRoot: File? = null) : SyncNative, SyncSummaryNative {
+    private val accountStorage = locations
     internal val accountScope = locations.scope
-    override val mobileId: String? by lazy {
-        val systemId = android.provider.Settings.Secure.getString(
-            context.contentResolver, android.provider.Settings.Secure.ANDROID_ID
-        ) ?: return@lazy null
-        if (!systemId.matches(Regex("[0-9a-fA-F]{1,16}")) || systemId.all { it == '0' } ||
-            systemId.equals("9774d56d682e549c", ignoreCase = true)) return@lazy null
-        val digest = java.security.MessageDigest.getInstance("SHA-256")
-        for (part in listOf("FlashNAS.sync.mobile.v1", systemId.lowercase(), accountScope.server.deviceId, accountScope.userId)) {
-            val bytes = part.encodeToByteArray()
-            digest.update(java.nio.ByteBuffer.allocate(4).putInt(bytes.size).array())
-            digest.update(bytes)
-        }
-        digest.digest().joinToString("") { "%02x".format(java.util.Locale.ROOT, it) }
-    }
+    override val mobileId: String? by lazy { syncMobileId(context, accountScope) }
+    internal fun retainedEngine(directory: File) =
+        AndroidSyncNative(context, accountStorage, log, { error("capability_denied") }, checkSession, retainedRoot = directory)
     private val context=context.applicationContext
     private val binary = File(context.applicationInfo.nativeLibraryDir,"libflashnas_syncthing.so")
     // Android may expose the same private sandbox through /data/data and /data/user/0.
     // Normalize the trusted account base once, then reject redirects inside sync.
-    private val root=File(File(locations.root.value).canonicalFile,"sync")
+    private val root=retainedRoot ?: File(File(locations.root.value).canonicalFile,"sync")
     private var selected: String? = null
     internal var legacyFolder: String? = null
         private set
@@ -260,6 +266,12 @@ internal class AndroidSyncNative(context: Context, locations: AccountStorage,
         check(folderRoot.canonicalFile==folderRoot.absoluteFile) {"sync_root_changed"}
         check(folderRoot.isDirectory||folderRoot.mkdirs()) {"sync_storage_unavailable"}
         val bindingLocation=external
+        if (retainedRoot != null) {
+            check(bindingLocation?.get("retained") == JsonPrimitive(true) &&
+                bindingLocation["certificate"] == JsonPrimitive(retainedRoot.name) &&
+                bindingLocation["anchor"] == JsonPrimitive(locations.key(requireNotNull(selected))) &&
+                rootBinding.baseFile.isFile) { "sync_root_changed" }
+        }
         val previousBinding=if(rootBinding.baseFile.exists()) Json.parseToJsonElement(rootBinding.openRead().bufferedReader().use{it.readText()}).jsonObject else null
         val markerProof=previousBinding?.takeIf{it["initialized"]?.jsonPrimitive?.boolean==true}?.get("marker")?.jsonPrimitive?.content
         val sharedId = bindingLocation?.let { requireNotNull(selected) }
@@ -313,9 +325,6 @@ internal class AndroidSyncNative(context: Context, locations: AccountStorage,
         check(marker.isFile && marker.length()<=64 && marker.canonicalFile==marker.absoluteFile && marker.readText()==binding.getValue("marker").jsonPrimitive.content) {"sync_root_missing"}
         if(binding["initialized"]?.jsonPrimitive?.boolean==false)writeBinding(JsonObject(binding+("initialized" to JsonPrimitive(true))))
         if(bindingLocation?.containsKey("adoptMarker")==true)locations.finishAdoption(selected!!)
-        if(bindingLocation?.get("members")==null || !locations.isGuest(requireNotNull(selected))) {
-            check(config.isDirectory||config.mkdirs());check(database.isDirectory||database.mkdirs())
-        }
         AndroidSyncRoot(files.absolutePath, sharedId)
     }
     /** Only recover folder IDs and paths. The account restores peer trust after validating each root. */
@@ -353,13 +362,32 @@ internal class AndroidSyncNative(context: Context, locations: AccountStorage,
         catch(error:Exception){lock.close();throw error}
         try {
         ensureFiles()
+        // A crash may have left the only index at its new address just before registry
+        // publication. Never start the old identity with an empty replacement index.
+        check(config.canonicalFile == config && database.canonicalFile == database)
+        if (retainedRoot != null) {
+            check(config.isDirectory && database.isDirectory && certificate() == retainedRoot.name)
+        } else {
+            if (File(config, "cert.pem").exists()) {
+                val retained = retainedSyncRoot(context.noBackupFilesDir, certificate())
+                check(!File(retained, "database").exists()) { "sync_identity_changed" }
+            }
+            check(config.isDirectory || config.mkdirs())
+            check(database.isDirectory || database.mkdirs())
+        }
         val api=ServerSocket(0,0,java.net.InetAddress.getLoopbackAddress()).use{it.localPort}
         val port=ServerSocket(0).use{it.localPort}
         apiKey=UUID.randomUUID().toString().replace("-","")+UUID.randomUUID().toString().replace("-","")
         origin="http://127.0.0.1:$api"
         // Start unpaired on every launch. Persisted trust is applied only by the account coordinator.
         val conf=AtomicFile(File(config,"config.xml"))
-        val xml=SyncEngineSecurity.configuration(api,port,apiKey,indexedFolders(conf))
+        val folders = if (retainedRoot == null) indexedFolders(conf) else {
+            locations.groups().filter { it["retained"] == JsonPrimitive(true) &&
+                it["certificate"] == JsonPrimitive(retainedRoot.name) }.associate {
+                it.getValue("folderId").jsonPrimitive.content to it.getValue("path").jsonPrimitive.content
+            }.also { check(requireNotNull(selected) in it.keys) { "sync_root_changed" } }
+        }
+        val xml=SyncEngineSecurity.configuration(api,port,apiKey,folders)
         val output=conf.startWrite()
         try{output.write(xml.toByteArray());conf.finishWrite(output)}catch(e:Exception){conf.failWrite(output);throw e}
         val builder=ProcessBuilder(binary.absolutePath,"--config",config.absolutePath,"--data",database.absolutePath,"serve","--no-browser","--no-upgrade","--no-restart","--internal-inner-process","--log-file=-").redirectErrorStream(true)

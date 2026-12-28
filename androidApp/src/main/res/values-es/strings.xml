@@ -752,7 +752,8 @@
     <string name="mobile_remove_local_account_note">Elimina todos los datos de esta cuenta en la app de este teléfono. Se conservan la conexión, las otras cuentas, los originales del NAS y del teléfono y los archivos exportados.</string>
     <string name="mobile_forget_device_note">Elimina todos los datos de este dispositivo en la app de este teléfono, incluidas sus cuentas y conexiones. Se conservan los originales del NAS y del teléfono y los archivos exportados.</string>
     <string name="mobile_removal_private">Hay archivos sin subir o que solo están en la app. Súbelos o guárdalos en otro lugar antes de continuar.</string>
-    <string name="mobile_removal_shared">Otros dispositivos usan una carpeta sincronizada de esta cuenta. Revisa los dispositivos vinculados en los detalles de sincronización y conserva los originales.</string>
+    <string name="mobile_removal_shared">Este teléfono dejará de sincronizarse con el NAS para esta cuenta. Los demás dispositivos y cuentas seguirán sincronizándose.</string>
+    <string name="mobile_removal_sync_retry">No se pudo confirmar la desconexión. Se conservan tu cuenta y tus archivos. Conéctate al NAS o vuelve a iniciar sesión e inténtalo de nuevo.</string>
     <string name="mobile_removal_changed">Los datos de la cuenta o el dispositivo han cambiado. Revísalos antes de volver a confirmar.</string>
     <string name="mobile_removal_incomplete">No se pudo quitar todo. Inténtalo de nuevo.</string>
     <string name="mobile_sync_remove_folders">Carpetas sincronizadas afectadas</string>

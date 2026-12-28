@@ -2134,7 +2134,11 @@ class AppModel(application: Application, private val savedState: androidx.lifecy
                         }
                     } else mutable.update { it.withSavedDirectory() }
                 } else if (result.problem == LocalRemovalIssue.CHANGED) savedDirectory.refresh()
-                removal = result.problem?.let { RemovalPrompt(request.device, request.account, issue = it) }
+                removal = result.problem?.let {
+                    if (it == LocalRemovalIssue.SYNC_DISCONNECT)
+                        RemovalPrompt(request.device, request.account, plan = plan, issue = it, reviewing = true)
+                    else RemovalPrompt(request.device, request.account, issue = it)
+                }
             } catch (cancel: CancellationException) { throw cancel }
             catch (_: Exception) {
                 savedDirectory.refresh()

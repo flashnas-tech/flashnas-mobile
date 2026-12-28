@@ -12,6 +12,9 @@ import com.hea.cli.mobile.client.LocalRemovalFiles
 import com.hea.cli.mobile.client.LocalRemovalIssue
 import com.hea.cli.mobile.client.LocalRemovalReview
 import com.hea.cli.mobile.miniapp.AndroidSyncLocations
+import com.hea.cli.mobile.miniapp.removalSyncLink
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
 import com.hea.cli.mobile.task.TaskJson
 import com.hea.cli.protocol.common.Outcome
 import kotlinx.coroutines.currentCoroutineContext
@@ -60,8 +63,8 @@ internal class AndroidLocalRemoval(private val context: Context, private val sto
                 check(identity.getString("deviceId") == scope.server.deviceId && identity.getString("userId") == scope.userId)
             }
         }
-        val anchor = !bindings(scope).releaseAccount(scope, commit = false)
-        if (!exists) return LocalRemovalReview(issue = LocalRemovalIssue.SHARED_OWNER.takeIf { anchor })
+        val syncBindings = bindings(scope).releaseAccount(scope, commit = false)
+        if (!exists) return LocalRemovalReview(syncBindings = syncBindings)
         val guard = LocalRemovalFiles(scope)
         val inspection = currentCoroutineContext()
         fun files(folder: File, kind: LocalOriginalKind) = localFilesUnder(root, folder, kind) { inspection.ensureActive() }
@@ -91,6 +94,15 @@ internal class AndroidLocalRemoval(private val context: Context, private val sto
         }
         val sync = File(root, "sync")
         val homes = listOf(sync) + children(File(sync, "folders")) + children(File(sync, "shared-folders"))
+        val syncLinks = homes.mapNotNull { home ->
+            val record = File(home, "state.json")
+            check(record.canonicalFile == record && !Files.isSymbolicLink(File(home, "state.json.bak").toPath()))
+            val state = openAtomicReadOrNull(record)?.bufferedReader()?.use {
+                Json.parseToJsonElement(it.readText()).jsonObject
+            } ?: return@mapNotNull null
+            removalSyncLink(state, home.name.takeUnless { home == sync })
+        }
+        check(syncLinks.distinctBy { it.folder }.size == syncLinks.size)
         val prefix = "hea-private:" + storageKey(scope.server.deviceId + "\u0000" + scope.userId) + ":0:"
         val tasks = guard.pending
         val sources = tasks.flatMap { it.sources }.toSet()
@@ -112,12 +124,11 @@ internal class AndroidLocalRemoval(private val context: Context, private val sto
                 collect(file, LocalOriginalKind.UPLOAD)
         val local = originals.mapTo(mutableSetOf()) { it.id }
         val problem = when {
-            anchor -> LocalRemovalIssue.SHARED_OWNER
             tasks.any { !it.reconstructible } || sources.any { it !in local && !readableOriginal(it) } ->
                 LocalRemovalIssue.SOURCE_UNAVAILABLE
             else -> null
         }
-        return LocalRemovalReview(tasks, originals, problem)
+        return LocalRemovalReview(tasks, originals, problem, syncBindings, syncLinks.toSet())
     }
 
     suspend fun save(owner: AndroidAccountResources, review: LocalRemovalReview) {
@@ -137,8 +148,8 @@ internal class AndroidLocalRemoval(private val context: Context, private val sto
         }
     }
 
-    fun release(scope: AccountScope) {
-        check(bindings(scope).releaseAccount(scope, commit = true))
+    fun release(scope: AccountScope, expected: String?) {
+        bindings(scope).releaseAccount(scope, commit = true, expected)
         copies.clear(scope)
     }
 }

@@ -96,7 +96,8 @@ internal fun SavedDeviceDetails(
 private fun RemovalIssueMessage(issue: LocalRemovalIssue) {
     Text(stringResource(when (issue) {
         LocalRemovalIssue.UNCOMMITTED_FILES -> R.string.mobile_removal_changed
-        LocalRemovalIssue.SHARED_OWNER -> R.string.mobile_removal_shared
+        LocalRemovalIssue.SHARED_OWNER -> R.string.mobile_removal_unreadable
+        LocalRemovalIssue.SYNC_DISCONNECT -> R.string.mobile_removal_sync_retry
         LocalRemovalIssue.CHANGED -> R.string.mobile_removal_changed
         LocalRemovalIssue.INCOMPLETE -> R.string.mobile_removal_incomplete
         LocalRemovalIssue.READ_FAILED -> R.string.mobile_removal_unreadable
@@ -149,7 +150,17 @@ internal fun LocalRemovalDialog(model: AppModel, state: AppModel.State, showTask
     PaneDialog(model::dismissRemoval) {
         Text(stringResource(title), style = MaterialTheme.typography.titleLarge)
         when {
-            request.issue != null -> RemovalIssueMessage(request.issue)
+            request.issue != null -> {
+                RemovalIssueMessage(request.issue)
+                if (request.issue == LocalRemovalIssue.SYNC_DISCONNECT && plan != null) {
+                    for (account in plan.accounts.filter { plan.disconnectsSync(it.scope) }) {
+                        AccountIdentityLabel(account.user.userName, plan.accountNumber(account), account.scope == state.effectiveScope)
+                        TextButton(onClick = { model.selectRemovalAccount(request, account, signIn) }, enabled = !state.busy) {
+                            Text(stringResource(R.string.mobile_removal_open_account))
+                        }
+                    }
+                }
+            }
             plan == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
             else -> {
                 RemovalIdentity(plan.server)
@@ -160,6 +171,7 @@ internal fun LocalRemovalDialog(model: AppModel, state: AppModel.State, showTask
                     HorizontalDivider()
                     AccountIdentityLabel(account.user.userName, plan.accountNumber(account), account.scope == state.effectiveScope)
                     PendingCounts(counts)
+                    if (plan.disconnectsSync(account.scope)) Text(stringResource(R.string.mobile_removal_shared))
                     if (request.reviewing && !working && !unreadable)
                         RemovalOptions(model, state, request, account, counts, showTasks, signIn)
                 }
@@ -188,7 +200,10 @@ internal fun LocalRemovalDialog(model: AppModel, state: AppModel.State, showTask
         if (!working && (request.issue != null || request.saveFailed ||
                 plan != null && (!plan.canRemove || request.reviewing))) {
             TextButton(onClick = { model.prepareRemoval(request.device, request.account, reviewing = true) },
-                enabled = !state.busy) { Text(stringResource(R.string.mobile_removal_check_again)) }
+                enabled = !state.busy) {
+                Text(stringResource(if (request.issue == LocalRemovalIssue.SYNC_DISCONNECT)
+                    R.string.mobile_retry else R.string.mobile_removal_check_again))
+            }
         }
         if (!request.applying) TextButton(onClick = model::dismissRemoval) { Text(stringResource(R.string.mobile_cancel)) }
     }

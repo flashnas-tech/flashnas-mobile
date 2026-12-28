@@ -749,7 +749,8 @@
     <string name="mobile_remove_local_account_note">清除此账号在本机的全部 App 数据。保留设备连接信息、其他账号、NAS 和手机原文件及已导出的文件。</string>
     <string name="mobile_forget_device_note">清除此设备在本机的全部 App 数据，包括所有账号和连接信息。保留 NAS 和手机原文件及已导出的文件。</string>
     <string name="mobile_removal_private">还有文件未上传或仅保存在 App 内，请先完成上传或另存，再移除。</string>
-    <string name="mobile_removal_shared">其他设备仍在使用此账号的同步目录。请先到同步详情查看关联设备，保留原文件。</string>
+    <string name="mobile_removal_shared">将解除这台手机与 NAS 上此账号的同步关联。其他设备和账号的同步不受影响。</string>
+    <string name="mobile_removal_sync_retry">未能确认同步已解除，账号和文件仍保留。请连接 NAS 或重新登录后重试。</string>
     <string name="mobile_removal_changed">账号或设备信息已变化，请重新核对后再确认。</string>
     <string name="mobile_removal_incomplete">未能全部移除，请重试。</string>
     <string name="mobile_sync_remove_folders">受影响的同步文件夹</string>

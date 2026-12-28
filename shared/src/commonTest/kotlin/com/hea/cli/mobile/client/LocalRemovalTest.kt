@@ -42,13 +42,15 @@ class LocalRemovalTest {
     private var failUnlist = false
     private var inspect: (AccountScope) -> LocalRemovalIssue? = { null }
     private var review: (AccountScope) -> LocalRemovalReview = { LocalRemovalReview(issue = inspect(it)) }
+    private var disconnect: suspend (StoredAccount) -> Unit = {}
+    private var failRelease = false
     private val removal = LocalRemoval(sessions, { registry[it] }, { review(it) }, { stopped.add(it) }, {
         check(it != failure)
         contents.remove(it)
     }, { erasedServers.add(it) }, {
         check(!failUnlist)
         registry.remove(it.identity)
-    })
+    }, disconnectSync = { old, _ -> disconnect(old) }, releaseBindings = { _, _ -> check(!failRelease) })
     private suspend fun add(user: String = "123456", server: ServerIdentity = device): StoredAccount {
         val id = server.deviceId
         val row = sessions.remember(AuthenticatedClient(
@@ -292,6 +294,58 @@ class LocalRemovalTest {
         assertNull(review("rescan").blocker(true))
         assertEquals(LocalRemovalIssue.UNCOMMITTED_FILES, review("rescan").blocker(false))
         assertEquals(LocalRemovalIssue.SOURCE_UNAVAILABLE, review("edit").blocker(true))
+    }
+
+    @Test fun lockedEngineKeepsTheSameLoginForRetry() = runTest {
+        val owner = add()
+        failRelease = true
+        val first = removal.confirm(removal.plan(device, owner.scope))
+        assertEquals(LocalRemovalIssue.INCOMPLETE, first.problem)
+        assertEquals(owner, reopen().find(owner.scope))
+        assertEquals(setOf(owner.scope), contents)
+        failRelease = false
+        assertEquals(setOf(owner.scope), removal.confirm(removal.plan(device, owner.scope)).removed)
+    }
+
+    @Test fun unconfirmedDisconnectKeepsAccountAndLoginAndRequiresFreshConsent() = runTest {
+        val owner = add()
+        val another = add(server = peer)
+        val link = com.hea.cli.mobile.miniapp.RemovalSyncLink("folder", "phone", "server", 3)
+        review = { LocalRemovalReview(syncLinks = setOf(link)) }
+        var attempts = 0
+        disconnect = {
+            assertEquals(owner, it)
+            assertTrue(owner.scope in stopped)
+            assertEquals(owner, reopen().find(owner.scope))
+            if (++attempts == 1) error("offline")
+        }
+        val plan = removal.plan(device, owner.scope)
+        assertTrue(plan.disconnectsSync(owner.scope))
+        assertEquals(0, attempts)
+        assertEquals(LocalRemovalIssue.SYNC_DISCONNECT, removal.confirm(plan).problem)
+        assertEquals(owner, reopen().find(owner.scope))
+        assertEquals(setOf(owner.scope, another.scope), contents)
+        assertNull(removal.confirm(removal.plan(device, owner.scope)).problem)
+        assertEquals(2, attempts)
+        assertEquals(setOf(another.scope), contents)
+        assertEquals(another, reopen().find(another.scope))
+    }
+
+    @Test fun changedSharedMembershipCancelsOldConsentBeforeAnythingIsStopped() = runTest {
+        val owner = add()
+        val other = add(server = peer)
+        review = { LocalRemovalReview(syncBindings = "original set") }
+        val consent = removal.plan(device, owner.scope)
+        assertTrue(consent.canRemove)
+        review = { LocalRemovalReview(syncBindings = "changed set") }
+        assertEquals(LocalRemovalIssue.CHANGED, removal.confirm(consent).problem)
+        assertTrue(stopped.isEmpty())
+        assertEquals(setOf(owner.scope, other.scope), contents)
+        assertEquals(owner, reopen().find(owner.scope))
+        val result = removal.confirm(removal.plan(device, owner.scope))
+        assertNull(result.problem)
+        assertEquals(setOf(owner.scope), result.removed)
+        assertEquals(other, reopen().find(other.scope))
     }
 
     @Test fun guestReleasePreservesAnchorAndUnknownOwnersAndRefusesBusyAnchor() {

@@ -753,7 +753,8 @@
     <string name="mobile_remove_local_account_note">Verwijder alle appgegevens van dit account op deze telefoon. Verbindingsgegevens, andere accounts, originelen op de NAS en telefoon en geëxporteerde bestanden blijven behouden.</string>
     <string name="mobile_forget_device_note">Verwijder alle appgegevens van dit apparaat op deze telefoon, inclusief alle accounts en verbindingen. Originelen op de NAS en telefoon en geëxporteerde bestanden blijven behouden.</string>
     <string name="mobile_removal_private">Sommige bestanden zijn nog niet geüpload of staan alleen in de app. Upload ze eerst of sla ze elders op.</string>
-    <string name="mobile_removal_shared">Andere apparaten gebruiken een synchronisatiemap van dit account. Controleer de gekoppelde apparaten in de synchronisatiegegevens en bewaar de originelen.</string>
+    <string name="mobile_removal_shared">Deze telefoon stopt met synchroniseren met de NAS voor dit account. Andere apparaten en accounts blijven synchroniseren.</string>
+    <string name="mobile_removal_sync_retry">Het ontkoppelen kon niet worden bevestigd. Je account en bestanden blijven behouden. Maak opnieuw verbinding met de NAS of meld je opnieuw aan en probeer het nogmaals.</string>
     <string name="mobile_removal_changed">De account- of apparaatgegevens zijn gewijzigd. Controleer ze voordat je opnieuw bevestigt.</string>
     <string name="mobile_removal_incomplete">Niet alles is verwijderd. Probeer het opnieuw.</string>
     <string name="mobile_sync_remove_folders">Betrokken synchronisatiemappen</string>

@@ -1,6 +1,7 @@
 package com.hea.cli.mobile.client
 
 import com.hea.cli.common.scope.*
+import com.hea.cli.mobile.miniapp.RemovalSyncLink
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
@@ -20,6 +21,7 @@ class LocalRemovalPlan internal constructor(
         record.disambiguatingNumber(deviceAccounts).takeIf { record in accounts }
     internal val scopes = accounts.map { it.scope }.toSet()
     val counts = accounts.map { reviews.getValue(it.scope).counts(it.scope) }
+    fun disconnectsSync(scope: AccountScope) = reviews[scope]?.syncLinks?.isNotEmpty() == true
     val needsTaskConsent = counts.any { it.pendingTasks > 0 }
     val canRemove = reviews.values.all { it.blocker(stopPending = true) == null }
     init {
@@ -29,7 +31,7 @@ class LocalRemovalPlan internal constructor(
     }
 }
 
-enum class LocalRemovalIssue { UNCOMMITTED_FILES, SHARED_OWNER, CHANGED, INCOMPLETE, READ_FAILED, SOURCE_UNAVAILABLE }
+enum class LocalRemovalIssue { UNCOMMITTED_FILES, SHARED_OWNER, CHANGED, INCOMPLETE, READ_FAILED, SOURCE_UNAVAILABLE, SYNC_DISCONNECT }
 
 data class LocalRemovalResult(
     val removed: Set<AccountScope>,
@@ -48,6 +50,8 @@ internal class LocalRemoval(
     private val erase: suspend (AccountScope) -> Unit,
     private val eraseDevice: suspend (ServerIdentity) -> Unit,
     private val unlist: suspend (ServerRecord) -> Unit,
+    private val disconnectSync: suspend (StoredAccount, Set<RemovalSyncLink>) -> Unit = { _, links -> check(links.isEmpty()) },
+    private val releaseBindings: suspend (AccountScope, String?) -> Unit = { _, _ -> },
 ) {
     suspend fun plan(device: ServerIdentity, account: AccountScope?): LocalRemovalPlan {
         require(account == null || account.server == device)
@@ -103,9 +107,22 @@ internal class LocalRemoval(
                 }
                 // Drain every writer and recheck all members before erasing even the first.
                 checkAll()?.let { return@withContext failed(it) }
+                // Keep login material and local receipts available through the last NAS acknowledgement.
+                if (plan.reviews.values.any { it.syncLinks.isNotEmpty() }) {
+                    for (old in plan.captured) {
+                        val links = plan.reviews.getValue(old.scope).syncLinks
+                        if (links.isEmpty()) continue
+                        try { disconnectSync(old, links) }
+                        catch (cancel: CancellationException) { throw cancel }
+                        catch (_: Exception) { return@withContext failed(LocalRemovalIssue.SYNC_DISCONNECT) }
+                    }
+                    checkAll()?.let { return@withContext failed(it) }
+                }
                 for (old in plan.captured) {
                     val scope = old.scope
-                    sessions.eraseLocalAccount(old) { erase(scope) }
+                    sessions.eraseLocalAccount(old, releaseBindings = {
+                        releaseBindings(scope, plan.reviews.getValue(scope).syncBindings)
+                    }) { erase(scope) }
                     removed += scope
                 }
                 if (plan.wholeDevice) {

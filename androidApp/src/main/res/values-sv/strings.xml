@@ -753,7 +753,8 @@
     <string name="mobile_remove_local_account_note">Ta bort alla appdata för det här kontot på telefonen. Anslutningsuppgifter, andra konton, original på NAS och telefon samt exporterade filer behålls.</string>
     <string name="mobile_forget_device_note">Ta bort alla appdata för den här enheten på telefonen, inklusive alla konton och anslutningar. Original på NAS och telefon samt exporterade filer behålls.</string>
     <string name="mobile_removal_private">Vissa filer har inte laddats upp eller finns bara i appen. Ladda upp dem eller spara dem någon annanstans först.</string>
-    <string name="mobile_removal_shared">Andra enheter använder en synkmapp för kontot. Granska länkade enheter i synkdetaljerna och behåll originalen.</string>
+    <string name="mobile_removal_shared">Den här telefonen slutar synkronisera med NAS-enheten för det här kontot. Andra enheter och konton fortsätter att synkronisera.</string>
+    <string name="mobile_removal_sync_retry">Det gick inte att bekräfta frånkopplingen. Kontot och filerna finns kvar. Anslut till NAS-enheten eller logga in igen och försök på nytt.</string>
     <string name="mobile_removal_changed">Konto- eller enhetsuppgifterna har ändrats. Granska dem innan du bekräftar igen.</string>
     <string name="mobile_removal_incomplete">Allt kunde inte tas bort. Försök igen.</string>
     <string name="mobile_sync_remove_folders">Berörda synkroniseringsmappar</string>

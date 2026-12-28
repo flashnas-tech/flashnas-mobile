@@ -6,7 +6,9 @@ import kotlinx.serialization.json.*
 /** A member can leave its local group independently. An anchor still supplying the
  * certificate/index to another NAS cannot be destroyed or reassigned by name. */
 internal fun releaseLocalBindings(
-    rows: JsonObject, scope: AccountScope, knownFolders: Set<String>, key: (String) -> String,
+    rows: JsonObject, scope: AccountScope, knownFolders: Set<String>,
+    retain: ((row: JsonObject, survivors: JsonObject) -> Pair<String, JsonObject>)? = null,
+    key: (String) -> String,
 ): JsonObject? {
     val owned = knownFolders.mapTo(mutableSetOf(), key)
     val next = rows.toMutableMap()
@@ -28,12 +30,22 @@ internal fun releaseLocalBindings(
                 member.getValue("user").jsonPrimitive.content == scope.userId
         }.keys
         if (matches.isEmpty() && local !in members.keys && id !in owned) continue
-        check(local != null && matches.single() == local && id == row.getValue("anchor").jsonPrimitive.content && id in members)
-        if (id == local) {
-            if (members.size > 1) return null
-            next.remove(id)
-        } else {
-            next[id] = JsonObject(row + ("members" to JsonObject(members - local)))
+        check(local != null && matches.single() == local && id == row.getValue("anchor").jsonPrimitive.content)
+        val retained = row["retained"] == JsonPrimitive(true)
+        check((id in members) == !retained)
+        val survivors = JsonObject(members - local)
+        when {
+            survivors.isEmpty() -> next.remove(id)
+            id != local -> next[id] = JsonObject(row + ("members" to survivors))
+            else -> {
+                // Only a platform that can keep the existing engine may remove its first member.
+                val (anchor, updated) = retain?.invoke(row, survivors) ?: return null
+                check(anchor !in rows && anchor !in next && anchor !in members)
+                check(updated["anchor"] == JsonPrimitive(anchor) && updated["retained"] == JsonPrimitive(true))
+                check(updated.getValue("members").jsonObject.keys == survivors.keys)
+                next.remove(id)
+                next[anchor] = updated
+            }
         }
     }
     return JsonObject(next)

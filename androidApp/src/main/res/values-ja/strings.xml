@@ -748,7 +748,8 @@
     <string name="mobile_remove_local_account_note">このスマートフォンのアプリからこのアカウントの全データを削除します。接続情報、他のアカウント、NAS とスマートフォンの元ファイル、エクスポートしたファイルは残ります。</string>
     <string name="mobile_forget_device_note">このスマートフォンのアプリからこのデバイスの全データ（すべてのアカウントと接続情報を含む）を削除します。NAS とスマートフォンの元ファイル、エクスポートしたファイルは残ります。</string>
     <string name="mobile_removal_private">未アップロードのファイル、またはアプリにしかないファイルがあります。先にアップロードするか、別の場所に保存してください。</string>
-    <string name="mobile_removal_shared">このアカウントの同期フォルダをほかのデバイスが使用中です。同期の詳細で関連デバイスを確認し、元のファイルは残してください。</string>
+    <string name="mobile_removal_shared">このアカウントでのこのスマートフォンと NAS の同期を解除します。他のデバイスやアカウントの同期には影響しません。</string>
+    <string name="mobile_removal_sync_retry">同期の解除を確認できませんでした。アカウントとファイルは保持されています。NAS に接続するか、再度ログインしてからやり直してください。</string>
     <string name="mobile_removal_changed">アカウントまたはデバイスの情報が変わりました。もう一度内容を確認してください。</string>
     <string name="mobile_removal_incomplete">削除が完了しませんでした。もう一度お試しください。</string>
     <string name="mobile_sync_remove_folders">対象の同期フォルダ</string>

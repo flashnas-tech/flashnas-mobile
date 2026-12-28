@@ -9,10 +9,15 @@ import com.hea.cli.common.logging.Logger
 import com.hea.cli.common.logging.businessOutcome
 import com.hea.cli.common.logging.BusinessDiagnostics
 import com.hea.cli.common.routing.RouteStatus
+import com.hea.cli.common.routing.ReplaySafety
 import com.hea.cli.common.scope.*
 import com.hea.cli.common.session.*
 import com.hea.cli.mobile.media.AndroidPlayback
 import com.hea.cli.mobile.miniapp.AccessWire
+import com.hea.cli.mobile.miniapp.RemovalSyncLink
+import com.hea.cli.mobile.miniapp.disconnectRemovalLinks
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
 import com.hea.cli.mobile.miniapp.AndroidSharedSync
 import com.hea.cli.mobile.miniapp.AndroidSyncNative
 import com.hea.cli.mobile.miniapp.SyncCoordinator
@@ -135,6 +140,9 @@ class AndroidClientRuntime(context: Context, private val legalRequirements: List
     // Switching selection stops normal tasks but does not revoke a shared member.
     private val revokedSyncScopes = java.util.concurrent.ConcurrentHashMap.newKeySet<AccountScope>()
     @Volatile private var sharedWindow: SyncCoordinator? = null
+    // An inactive account may still own the engine used by the foreground member.
+    private val removingSyncScopes = java.util.concurrent.ConcurrentHashMap.newKeySet<AccountScope>()
+    internal fun removingSyncMember(scope: AccountScope) = scope in removingSyncScopes
     private suspend fun revokeSyncMember(scope: AccountScope) {
         revokedSyncScopes.add(scope)
         invalidateSyncMember(scope)
@@ -783,6 +791,43 @@ class AndroidClientRuntime(context: Context, private val legalRequirements: List
         }
     }
 
+    /** A separate, short-lived transport for the exact account being removed. Shared
+     * sync channels stay read-only and no foreground account has to be activated. */
+    private suspend fun disconnectRemovalSync(old: StoredAccount, links: Set<RemovalSyncLink>) {
+        val scope = old.scope
+        val saved = old.session
+        val login = requireNotNull(saved.credential)
+        suspend fun current() {
+            requireBusinessNetwork()
+            check(scope in removingSyncScopes && scope in revokedSyncScopes)
+            val now = requireNotNull(accountSessions.common.find(scope))
+            check(now.sameLogin(old) && now.tailcatCredential == old.tailcatCredential &&
+                now.session.permits(System.currentTimeMillis())) { "authentication_required" }
+        }
+        current()
+        val token = requireNotNull((credentials.read(scope, login) as? Outcome.Success)?.value)
+        val route = AndroidRouteHttp(networks, reuseConnections = true)
+        try {
+            val lease = AccountAuthorizationLease(authorization.bind(scope, token, saved.expiresAtEpochMillis), authorization)
+            lease.requireAccess()
+            route.installNative(nativeAccount(AccountSession(saved.account, UUID.randomUUID().toString(), SessionMode.ONLINE)))
+            val wire = AndroidAccountWire(scope, token, accountRouter(route), networks, route, removalLog, lease)
+            val transport = AccessWire { method, params, mutation ->
+                check(if (mutation) method == "sync.revoke" else method == "sync.list" || method == "sync.status")
+                current()
+                val reply = wire.call(method, org.json.JSONObject(params.toString()),
+                    if (mutation) ReplaySafety.NON_REPLAYABLE else ReplaySafety.READ_ONLY, beforeDispatch = ::current)
+                current()
+                Json.parseToJsonElement(reply.toString()).jsonObject
+            }
+            checkNotNull(withTimeoutOrNull(30_000L) {
+                transport.disconnectRemovalLinks(links) { UUID.randomUUID().toString() }
+            })
+        } finally {
+            try { route.awaitClosed() } finally { authorization.forget(scope) }
+        }
+    }
+
     private val privateRemoval = AndroidLocalRemoval(this.context, storage)
     private val removalLog = Logger("mobile.removal", logs)
     private val localRemoval = LocalRemoval(
@@ -790,6 +835,7 @@ class AndroidClientRuntime(context: Context, private val legalRequirements: List
         server = { id -> registry.servers().valueOrThrow().singleOrNull { it.identity == id } },
         inspect = { scope -> privateRemoval.inspect(scope) },
         stop = { scope ->
+            removingSyncScopes.add(scope)
             revokeSyncMember(scope)
             stopTasksLocked(scope, removing = true).valueOrThrow()
             if (active?.session?.account?.scope == scope) closeActive()
@@ -798,8 +844,9 @@ class AndroidClientRuntime(context: Context, private val legalRequirements: List
             withdrawTaskWindows(scope)
             taskRoutes.clearAccount(scope)
         },
+        disconnectSync = ::disconnectRemovalSync,
+        releaseBindings = privateRemoval::release,
         erase = { scope ->
-            privateRemoval.release(scope)
             credentials.remove(scope).valueOrThrow()
             accounts.delete(scope).valueOrThrow()
             scanControls.remove(scope)
@@ -857,7 +904,15 @@ class AndroidClientRuntime(context: Context, private val legalRequirements: List
         withContext(Dispatchers.IO) {
             // Backup control opens a second account handle and may persist hold/notification
             // state after releasing the lifecycle lock. Drain it first, in its own lock order.
-            backupControlMutex.withLock { mutex.withLock { localRemoval.confirm(plan, stopPending) } }.also {
+            backupControlMutex.withLock {
+                mutex.withLock {
+                    try { localRemoval.confirm(plan, stopPending) }
+                    finally {
+                        val drained = removingSyncScopes.removeAll(plan.scopes)
+                        if (drained && foreground) active?.takeIf { it.session.account.scope !in plan.scopes }?.resumeSync()
+                    }
+                }
+            }.also {
                 removalLog.info("removal.confirm", mapOf("method" to if (plan.wholeDevice) "local.forget" else "local.remove",
                     "code" to (it.problem?.name?.lowercase() ?: "removed"), "accounts" to it.removed.size.toString()))
             }

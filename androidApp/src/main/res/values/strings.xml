@@ -753,7 +753,8 @@
     <string name="mobile_remove_local_account_note">Remove all app data for this account on this phone. This device’s connection details, other accounts, originals on the NAS and phone, and exported files will stay.</string>
     <string name="mobile_forget_device_note">Remove all app data for this device on this phone, including every account and connection. Originals on the NAS and phone and exported files will stay.</string>
     <string name="mobile_removal_private">Some files have not been uploaded or exist only in the app. Upload or save them elsewhere first.</string>
-    <string name="mobile_removal_shared">Other devices still use a sync folder owned by this account. Review linked devices in sync details and keep the original files.</string>
+    <string name="mobile_removal_shared">This phone will stop syncing with the NAS for this account. Other devices and accounts will keep syncing.</string>
+    <string name="mobile_removal_sync_retry">Couldn’t confirm that sync was disconnected. Your account and files are still here. Reconnect to the NAS or sign in again, then retry.</string>
     <string name="mobile_removal_changed">Account or device details changed. Review them before confirming again.</string>
     <string name="mobile_removal_incomplete">Removal is incomplete. Please try again.</string>
     <string name="mobile_sync_remove_folders">Affected sync folders</string>

@@ -6,6 +6,7 @@ import android.os.Environment
 import android.os.storage.StorageManager
 import android.util.AtomicFile
 import com.hea.cli.mobile.storage.openAtomicReadOrNull
+import com.hea.cli.mobile.storage.storageKey
 import kotlinx.serialization.json.*
 import java.io.File
 
@@ -21,7 +22,7 @@ internal class AndroidSyncLocations(private val context:Context, private val own
         Json.parseToJsonElement(it.readText()).jsonObject
     } ?: buildJsonObject {}
     private fun write(value:JsonObject){val out=registry.startWrite();try{out.write(value.toString().toByteArray());registry.finishWrite(out)}catch(e:Exception){registry.failWrite(out);throw e}}
-    internal fun key(folder:String)=java.security.MessageDigest.getInstance("SHA-256").digest((owner+"\u0000"+folder).toByteArray()).joinToString(""){"%02x".format(it)}
+    internal fun key(folder:String) = syncLocationKey(owner, folder)
     private fun ownerKey(all: JsonObject, folder: String): String? {
         val id = key(folder)
         return all.keys.singleOrNull { it == id || id in (all.getValue(it).jsonObject["members"] as? JsonObject).orEmpty() }
@@ -53,7 +54,8 @@ internal class AndroidSyncLocations(private val context:Context, private val own
                             anchor:String, row:JsonObject, proof:JsonObject) {
         if (row["members"] != null) check(row["marker"] == JsonPrimitive(marker) &&
             row["folderId"] == JsonPrimitive(folder) && row["anchor"] == JsonPrimitive(anchor) &&
-            key(folder) in row.getValue("members").jsonObject) { "sync_root_changed" }
+            (key(folder) in row.getValue("members").jsonObject ||
+                (row["retained"] == JsonPrimitive(true) && key(folder) == anchor))) { "sync_root_changed" }
         check(proof["initialized"]==JsonPrimitive(true) && proof["marker"]==JsonPrimitive(marker))
         for (value in listOf(row,proof))
             check(AndroidSyncIdentity.verified(context,directory,value.getValue("identity").jsonPrimitive.content,marker)==id)
@@ -64,7 +66,7 @@ internal class AndroidSyncLocations(private val context:Context, private val own
         val anchor=requireNotNull(ownerKey(all,folder))
         check(memberKey !in all && all.values.none { memberKey in (it.jsonObject["members"] as? JsonObject).orEmpty() })
         check(verifiedRoot(folder,expected.getValue("path").jsonPrimitive.content,binding)==expected)
-        check(anchor in members && memberKey in members)
+        check((anchor in members || expected["retained"] == JsonPrimitive(true)) && memberKey in members)
         val row=JsonObject(expected+buildJsonObject {
             put("anchor",anchor);put("folderId",folder);put("members",members);put("certificate",certificate)
         })
@@ -253,7 +255,8 @@ internal class AndroidSyncLocations(private val context:Context, private val own
     }
 
     /** Only the private registry changes. Never follow a stored path into the user's files. */
-    fun releaseAccount(scope: com.hea.cli.common.scope.AccountScope, commit: Boolean): Boolean = synchronized(lock) {
+    fun releaseAccount(scope: com.hea.cli.common.scope.AccountScope, commit: Boolean,
+                       expected: String? = null): String? = synchronized(lock) {
         val root = File(owner)
         val known = mutableSetOf<String>()
         for (name in listOf("folders", "shared-folders")) {
@@ -268,9 +271,24 @@ internal class AndroidSyncLocations(private val context:Context, private val own
             folder?.get("folderId")?.jsonPrimitive?.content?.let { known += it }
         }
         val all = rows()
-        val revised = releaseLocalBindings(all, scope, known, ::key) ?: return@synchronized false
-        if (commit && revised != all) write(revised)
-        true
+        val transfer = AndroidRetainedSync(context.noBackupFilesDir, root, scope) { syncMobileId(context, it) }
+        val revised = checkNotNull(releaseLocalBindings(all, scope, known, transfer::retain, ::key))
+        val changed = (all.keys + revised.keys).filter { all[it] != revised[it] }.sorted()
+        val fingerprint = if (changed.isEmpty()) null else storageKey(buildJsonArray {
+            for (id in changed) {
+                add(id)
+                add(all[id] ?: JsonNull)
+                add(revised[id] ?: JsonNull)
+            }
+        }.toString())
+        if (commit) {
+            check(fingerprint == expected) { "sync_root_changed" }
+            if (revised != all) transfer.publish(all, revised, canRollBack = { rows() == all }) { updated ->
+                write(updated)
+                check(rows() == updated) { "sync_storage_unavailable" }
+            }
+        }
+        fingerprint
     }
     companion object {private val lock=Any(); internal val uuid=Regex("[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}")}
 }

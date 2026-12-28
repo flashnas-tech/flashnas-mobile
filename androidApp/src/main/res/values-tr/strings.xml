@@ -753,7 +753,8 @@
     <string name="mobile_remove_local_account_note">Bu telefondaki uygulamadan bu hesaba ait tüm verileri kaldırır. Bağlantı bilgileri, diğer hesaplar, NAS ve telefondaki özgün dosyalar ve dışa aktarılan dosyalar korunur.</string>
     <string name="mobile_forget_device_note">Bu telefondaki uygulamadan bu cihaza ait tüm hesapları, bağlantıları ve verileri kaldırır. NAS ve telefondaki özgün dosyalar ve dışa aktarılan dosyalar korunur.</string>
     <string name="mobile_removal_private">Bazı dosyalar henüz yüklenmedi veya yalnızca uygulamada. Önce yükleyin veya başka bir yere kaydedin.</string>
-    <string name="mobile_removal_shared">Bu hesabın eşitleme klasörünü başka cihazlar kullanıyor. Eşitleme ayrıntılarından bağlı cihazları kontrol edin ve asıl dosyaları saklayın.</string>
+    <string name="mobile_removal_shared">Bu hesap için bu telefon ile NAS arasındaki eşitleme sonlandırılacak. Diğer cihazlar ve hesaplar eşitlemeye devam edecek.</string>
+    <string name="mobile_removal_sync_retry">Eşitlemenin sonlandırıldığı doğrulanamadı. Hesabınız ve dosyalarınız korundu. NAS’a bağlanın veya tekrar oturum açıp yeniden deneyin.</string>
     <string name="mobile_removal_changed">Hesap veya cihaz bilgileri değişti. Tekrar onaylamadan önce kontrol edin.</string>
     <string name="mobile_removal_incomplete">Bazı öğeler kaldırılamadı. Tekrar deneyin.</string>
     <string name="mobile_sync_remove_folders">Etkilenen eşitleme klasörleri</string>

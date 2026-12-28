@@ -1,6 +1,7 @@
 package com.hea.cli.mobile.client
 
 import com.hea.cli.common.scope.AccountScope
+import com.hea.cli.mobile.miniapp.RemovalSyncLink
 import com.hea.cli.mobile.task.TaskRef
 import com.hea.cli.mobile.task.TaskState
 
@@ -21,6 +22,9 @@ internal data class LocalRemovalReview(
     val tasks: Set<RemovalTask> = emptySet(),
     val originals: Set<LocalOriginal> = emptySet(),
     val issue: LocalRemovalIssue? = null,
+    // In-memory fingerprint only. A changed set of shared sync members invalidates consent.
+    val syncBindings: String? = null,
+    val syncLinks: Set<RemovalSyncLink> = emptySet(),
 ) {
     fun counts(scope: AccountScope): RemovalCounts {
         val remaining = originals.filter { it.verifiedCopy == null }

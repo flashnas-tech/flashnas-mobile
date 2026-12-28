@@ -72,6 +72,7 @@ internal class AndroidSharedSync(
     private val scope = local.accountScope
     private val registry = local.locations
     private val engines = mutableMapOf(scope to local)
+    private val retainedEngines = mutableMapOf<String, AndroidSyncNative>()
     private val channels = mutableMapOf<AccountScope,SyncMemberChannel>()
     private val log = Logger("mobile.sync",runtime.logs)
     private var selected: String? = null
@@ -87,7 +88,8 @@ internal class AndroidSharedSync(
     private fun JsonObject.text(key:String) = getValue(key).jsonPrimitive.content
     private fun JsonObject.account() = AccountScope(ServerIdentity(text("device")),text("user"))
     private fun JsonObject.members() = getValue("members").jsonObject
-    private fun JsonObject.anchor() = members().getValue(text("anchor")).jsonObject.account()
+    private fun JsonObject.anchor() = if (this["retained"] == JsonPrimitive(true)) null
+        else members().getValue(text("anchor")).jsonObject.account()
     private fun AccountScope.member(grant:String) = buildJsonObject {
         put("device",server.deviceId);put("user",userId);put("grant",grant)
     }
@@ -124,11 +126,15 @@ internal class AndroidSharedSync(
         if(selected!=folderId) local.select(selected)
         // A guest uses another account's engine certificate. Using the ordinary identity
         // here would retire the target account's own key on every other folder.
-        val anchor = withContext(Dispatchers.IO) { group()?.anchor() }
+        val row = withContext(Dispatchers.IO) { group() }
         currentMobileId = local.mobileId?.let { id ->
-            if (anchor == null || anchor == scope) id else {
-                val value = listOf("FlashNAS.sync.guest.v1", id, anchor.server.deviceId, anchor.userId).joinToString("\u0000")
-                MessageDigest.getInstance("SHA-256").digest(value.encodeToByteArray()).joinToString("") { "%02x".format(it) }
+            val anchor = row?.anchor()
+            when {
+                row == null || anchor == scope -> id
+                anchor != null -> guestMobileId(id, anchor)
+                else -> row.members().getValue(registry.key(row.text("folderId"))).jsonObject["mobileId"]
+                    ?.jsonPrimitive?.content ?: com.hea.cli.mobile.storage.storageKey(
+                    "FlashNAS.sync.retained.v1\u0000$id\u0000" + row.text("certificate"))
             }
         }
     }
@@ -183,7 +189,18 @@ internal class AndroidSharedSync(
         requireMemberFiles()
         return local.removeFile(path)
     }
-    private suspend fun owner(row:JsonObject) = engine(row.anchor()).also { it.select(row.text("folderId")) }
+    private suspend fun owner(row:JsonObject): AndroidSyncNative {
+        val anchor = row.anchor()
+        check(!draining(row)) { "sync_engine_in_use" }
+        val native = if (anchor != null) engine(anchor) else {
+            val certificate = row.text("certificate")
+            retainedEngines.getOrPut(certificate) {
+                local.retainedEngine(retainedSyncRoot(context.noBackupFilesDir, certificate))
+            }
+        }
+        native.select(row.text("folderId"))
+        return native
+    }
 
     private suspend fun source(path:String, expected:Choice?=null):Choice? {
         for (stored in runtime.accountSessions.common.accounts()) {
@@ -297,8 +314,10 @@ internal class AndroidSharedSync(
         check(grant(scope)==current && source(path,item)==item)
         val source=engine(item.source)
         source.select(item.id)
-        val members=JsonObject((item.root["members"] as? JsonObject).orEmpty() + mapOf(
-            source.locations.key(item.id) to item.source.member(item.grant),key to scope.member(current)))
+        val priorMembers = (item.root["members"] as? JsonObject).orEmpty()
+        val sourceKey = source.locations.key(item.id)
+        val sourceMember = JsonObject(priorMembers[sourceKey]?.jsonObject.orEmpty() + item.source.member(item.grant))
+        val members = JsonObject(priorMembers + mapOf(sourceKey to sourceMember, key to scope.member(current)))
         source.locations.share(item.id,source.rootBinding.baseFile,item.root,key,members,item.certificate)
         choice=null
         result
@@ -382,7 +401,7 @@ internal class AndroidSharedSync(
         } catch(error:Exception) {
             unavailable.add(key)
             withContext(NonCancellable) {
-                engines[row.anchor()]?.let { anchor ->
+                (row.anchor()?.let { engines[it] } ?: retainedEngines[row.text("certificate")])?.let { anchor ->
                     try { anchor.select(id);anchor.stop() } catch(_:Exception) { anchor.shutdown() }
                 }
             }
@@ -503,8 +522,25 @@ internal class AndroidSharedSync(
         install(row,previous-account)
         sampleAt=null
     }
+    private fun draining(row: JsonObject): Boolean {
+        val anchor = row.anchor()
+        return if (anchor != null) runtime.removingSyncMember(anchor)
+        else row.members().values.all { runtime.removingSyncMember(it.jsonObject.account()) }
+    }
+
     override suspend fun invalidateMember(scope:AccountScope) = preservingSelection {
         choice=null
+        if (runtime.removingSyncMember(scope)) {
+            // Do not re-install the surviving peers onto an engine about to move.
+            // The next refresh re-reads the registry and validates their own grants.
+            val rows = registry.groups().filter(::draining)
+            val certificates = rows.map { it.text("certificate") }.toSet()
+            engines[scope]?.shutdown()
+            if (scope != this@AndroidSharedSync.scope) engines.remove(scope)
+            for (cert in certificates) retainedEngines.remove(cert)?.shutdown()
+            applied.entries.removeAll { it.value.row.text("certificate") in certificates }
+            wanted = wanted.filterNot { it.account == scope || it.row.text("certificate") in certificates }
+        }
         for(active in applied.values.toList()) if(scope in active.peers || active.row.anchor()==scope) {
             attempt { detach(active.row,scope) }
         }
@@ -568,7 +604,9 @@ internal class AndroidSharedSync(
         trimChannels()
     }
     override suspend fun shutdown() = withContext(NonCancellable+Dispatchers.IO) {
-        for(engine in engines.values) try { engine.shutdown() } catch (_:Exception) { log.warn("sync.engine_shutdown_failed",emptyMap()) }
+        for(engine in engines.values + retainedEngines.values) try { engine.shutdown() } catch (_:Exception) { log.warn("sync.engine_shutdown_failed",emptyMap()) }
+        retainedEngines.clear()
+        engines.keys.retainAll(setOf(scope))
         applied.clear()
         for(channel in channels.values) try { channel.close() } catch (_:Exception) { log.warn("sync.channel_close_failed",emptyMap()) }
         channels.clear()
