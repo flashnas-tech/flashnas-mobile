@@ -14,6 +14,14 @@ Sign-out applies only to the account active at confirmation. If the phone and NA
 
 ## Photos, connections, and accounts
 
+### Photo backup network and status
+
+**Back up only on Wi-Fi** defaults to on. Each NAS account on this phone has one saved setting for all albums and tags, including manual backups. On upgrade, use the selected profile’s saved choice. If no valid choice exists, require Wi-Fi. Changing the setting leaves album selections, destinations, scans, manual pauses and other transfers alone. A failed save leaves the prior choice in effect.
+
+Recheck the saved setting and the actual route on a network or setting change, on restart and before sending more data. Resume eligible work from the server-confirmed offset. If Wi-Fi becomes required, stop sending over cellular at a safe boundary. The original task’s network field is historical. A network wait never consumes a retry.
+
+Use the same account-wide status in the notification, backup screen and account overview. Actual transfer takes precedence. When the entire pending queue is blocked, show the reason (Wi-Fi required, offline or NAS unavailable) even during scanning. Show checking only when appropriate and never report completion during a scan. Keep tag-specific counts separate.
+
 ### Recovering a photo backup
 
 Reinstalling the app on the same phone must preserve its backup identity. The identifier is scoped to the signed-in NAS account. Android derives it from the system app identifier. iOS keeps a separate, device-only Keychain entry. Neither value grants access or restores a session.
@@ -169,6 +177,14 @@ The app name is FlashNAS. Users do not choose the name, app identifier, discover
 两端相册分类与刷新、扫码和粘贴、连接详情、抽屉底部的帮助与退出、集合创建、任务筛选与记录移除、联系与反馈、通知和独立的 NAS 测试确认遵循同一交互。退出仅作用于确认时的当前账号。两端均只重试可以恢复的一端，保留另一端的回执。只有 iOS 停用手机端小程序在线分发。Android 原有手机测试、来源和安装更新能力保留。
 
 ## 相册、连接与账号操作
+
+### 相册备份网络与状态
+
+「仅在 Wi-Fi 下备份」默认开启。本机每个 NAS 账号只保存一份设置，所有相册、标签、自动备份和立即备份共用。升级时沿用已选配置中明确保存的选择，缺失或无效时仅允许 Wi-Fi。切换开关不提交相册草稿，不改变目的地，不重扫、不解除手动暂停，不影响其他传输。保存失败保留原值。
+
+网络或开关变化、重启、继续发送前均按最新设置和实际链路判断。放行后从服务器确认的断点继续，收紧时在安全边界停止蜂窝传输。任务创建时的网络值仅供追溯，条件等待不消耗重试次数。
+
+通知、备份页和「我的」共用账号级主状态。实际传输优先。全部待传项因网络受阻时，即使正在扫描也显示等待原因，区分等待 Wi-Fi、无网和 NAS 不可达。仅检查时显示检查中，扫描未结束不能报完成。标签明细单列。
 
 ### 恢复相册备份
 

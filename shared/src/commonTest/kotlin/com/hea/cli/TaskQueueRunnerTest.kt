@@ -4,6 +4,9 @@ import com.hea.cli.common.scope.*
 import com.hea.cli.common.logging.*
 import com.hea.cli.fs.ContentRef
 import com.hea.cli.mobile.backup.BackupScanControl
+import com.hea.cli.mobile.backup.effectiveNetwork
+import com.hea.cli.mobile.backup.networkBlockReason
+import com.hea.cli.mobile.backup.savedPhotoNetwork
 import com.hea.cli.mobile.task.*
 import com.hea.cli.protocol.common.*
 import kotlinx.coroutines.*
@@ -13,6 +16,88 @@ import kotlin.test.*
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TaskQueueRunnerTest {
+    @Test fun oldPhotoConstraintsDoNotOverrideAccountPreferenceOrAffectOtherTransfers() {
+        val old = row("old")
+        fun withNetwork(value: NetworkRequirement) = old.copy(request = old.request.copy(
+            constraints = TaskConstraints(network = value, chargingOnly = true)))
+        val strict = withNetwork(NetworkRequirement.WIFI_ONLY)
+        val any = withNetwork(NetworkRequirement.ANY)
+        assertEquals(NetworkRequirement.ANY, strict.effectiveNetwork(savedPhotoNetwork("ANY")))
+        assertTrue(strict.request.constraints.chargingOnly)
+        for (missing in listOf(null, "", "not-a-choice", "WIFI_ONLY"))
+            assertEquals(NetworkRequirement.WIFI_ONLY, any.effectiveNetwork(savedPhotoNetwork(missing)))
+        assertEquals(NetworkRequirement.WIFI_ONLY, any.effectiveNetwork(null))
+        val file = strict.copy(request = strict.request.copy(payload =
+            (strict.request.payload as TaskPayload.Backup).copy(kind = BackupKind.FILE_BACKUP)))
+        assertEquals(NetworkRequirement.WIFI_ONLY, file.effectiveNetwork(NetworkRequirement.ANY))
+        val upload = any.copy(request = any.request.copy(payload = TaskPayload.Upload(ContentRef("x"), RemotePath("/out"), "x")))
+        assertEquals(NetworkRequirement.ANY, upload.effectiveNetwork(NetworkRequirement.WIFI_ONLY))
+        assertEquals("network_unavailable", networkBlockReason(NetworkRequirement.WIFI_ONLY, false, false, false, true))
+        assertEquals("unmetered_required", networkBlockReason(NetworkRequirement.ANY, true, false, true, false))
+        assertNull(networkBlockReason(NetworkRequirement.WIFI_ONLY, true, true, false, true))
+    }
+
+    @Test fun liveSwitchInterruptsCellularAndReopensTheSameCheckpointWithNoDuplicate() = runTest {
+        val initial = row("old")
+        val strict = initial.copy(request = initial.request.copy(constraints = TaskConstraints(NetworkRequirement.WIFI_ONLY)))
+        val paused = row("paused", TaskState.PAUSED)
+        val cancelled = row("cancelled", TaskState.CANCELLED)
+        val store = Store(listOf(strict, paused, cancelled))
+        val preference = MutableStateFlow(NetworkRequirement.WIFI_ONLY)
+        var online = true
+        val checkpoint = TaskCheckpoint(80, "existing-session")
+        val reached = CompletableDeferred<Unit>()
+        val attempts = mutableListOf<TaskRecord>()
+        val delegate = host(store) { task, save ->
+            attempts += task
+            if (attempts.size == 1) {
+                save(checkpoint, TransferProgress(80, 300))
+                reached.complete(Unit)
+                awaitCancellation()
+            }
+            TaskExecutionResult.Completed
+        }
+        val network = object : TaskQueueHost {
+            override suspend fun open(record: TaskRecord): Outcome<TaskRunEnvironment> {
+                val base = delegate.open(record).value
+                return Outcome.Success(object : TaskRunEnvironment by base {
+                    override val conditionChanges = preference.map { Unit }
+                    override val conditionBlockCode get() = networkBlockReason(record.effectiveNetwork(preference.value), online, false, true, true)
+                    override suspend fun conditionsMet(record: TaskRecord) = conditionBlockCode == null
+                })
+            }
+        }
+        suspend fun drain() {
+            val old = store.values.value.getValue("old")
+            store.values.value += "old" to old.copy(nextAttemptAtEpochMillis = null)
+            assertIs<Outcome.Success<Unit>>(TaskQueueRunner(store, network) { testScheduler.currentTime }.drain())
+        }
+        drain()
+        assertTrue(attempts.isEmpty())
+        assertEquals("wifi_required", store.values.value.getValue("old").failureCode)
+        preference.value = NetworkRequirement.ANY
+        val active = launch { drain() }
+        reached.await()
+        preference.value = NetworkRequirement.WIFI_ONLY
+        active.join()
+        val held = store.values.value.getValue("old")
+        assertEquals(TaskState.WAITING_NETWORK, held.state)
+        assertEquals(checkpoint, held.checkpoint)
+        assertEquals(0, held.attempts)
+        assertEquals("wifi_required", held.failureCode)
+        online = false
+        preference.value = NetworkRequirement.ANY
+        drain()
+        assertEquals("network_unavailable", store.values.value.getValue("old").failureCode)
+        online = true
+        drain()
+        assertEquals(listOf(strict.ref, strict.ref), attempts.map { it.ref })
+        assertEquals(checkpoint, attempts.last().checkpoint)
+        assertEquals(TaskState.SUCCEEDED, store.values.value.getValue("old").state)
+        assertEquals(paused, store.values.value.getValue("paused"))
+        assertEquals(cancelled, store.values.value.getValue("cancelled"))
+    }
+
     @Test fun networkWaitKeepsRetryBudgetAndSourceRemovalIsDurable() = runTest {
         val store = Store(listOf(row("offline")))
         val runner = TaskQueueRunner(store, host(store) { _, _ -> TaskExecutionResult.Blocked(TaskState.WAITING_NETWORK, "network_unavailable") }) { testScheduler.currentTime }

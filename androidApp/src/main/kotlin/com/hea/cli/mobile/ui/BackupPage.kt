@@ -1,7 +1,5 @@
 package com.hea.cli.mobile.ui
 
-import com.hea.cli.common.routing.hasNoNetwork
-
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -35,7 +33,7 @@ import com.hea.cli.mobile.testhost.R
     val requestPhotos = photoPermissionAction(model) { permissionRevision++ }
     var path by rememberSaveable(s.backupRoot, s.suggestedRoot) { mutableStateOf(s.backupRoot ?: s.suggestedRoot) }
     var selected by remember(s.activeSession, s.backupProfile, s.policy) { mutableStateOf(s.policy?.sources?.filterIsInstance<BackupSource.MediaAlbum>()?.map { it.albumId }?.toSet() ?: emptySet()) }
-    var wifi by remember(s.policy) { mutableStateOf(s.policy?.conditions?.network != NetworkRequirement.ANY) }
+    val wifi = s.backupWifiOnly
     val automatic = s.policy?.enabled == true && s.policy.conditions.triggers.any { it != BackupTrigger.MANUAL }
     var sourcePurpose by remember(s.activeSession,s.backupProfile) { mutableStateOf("settings") }
     var charging by remember(s.policy) { mutableStateOf(s.policy?.conditions?.chargingOnly == true) }
@@ -55,7 +53,7 @@ import com.hea.cli.mobile.testhost.R
     Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            BackupQuantitySummary(progress, s.tasksLoaded, s.backupScanning, profileTasks, s.network?.hasNoNetwork() == true)
+            BackupQuantitySummary(progress, s.tasksLoaded, s.photoActivity?.scanning ?: s.backupScanning, s.photoActivity?.status)
             BackupGroup {
                 BackupRow(ImageVector.vectorResource(R.drawable.material_symbol_files), R.string.mobile_backup_target, com.hea.cli.mobile.client.SpacePaths.relativeDisplay(path), { location = true })
                 BackupRow(ImageVector.vectorResource(R.drawable.material_symbol_doc), R.string.mobile_backup_tag,
@@ -72,9 +70,8 @@ import com.hea.cli.mobile.testhost.R
                     { if(s.backupReady && !s.backupTagRequired && !s.busy) { sourcePurpose="settings"; sourceDraft = selected.toSet(); albums = true; model.photoSources() } })
                 BackupRow(ImageVector.vectorResource(R.drawable.material_symbol_photos), R.string.mobile_photo_permission,
                     stringResource(if(photoAccess.full) R.string.mobile_backup_access_full else if(photoAccess.denied) R.string.mobile_permission_denied else R.string.mobile_permission_selected),requestPhotos)
-                BackupToggle(ImageVector.vectorResource(R.drawable.material_symbol_wifi), R.string.mobile_wifi_only, wifi, s.backupReady && !s.backupTagRequired && !s.busy) {
-                    wifi = it; save(settings.copy(wifiOnly = it))
-                }
+                BackupToggle(ImageVector.vectorResource(R.drawable.material_symbol_wifi), R.string.mobile_wifi_only, wifi,
+                    s.backupReady && !s.busy, model::saveBackupWifiOnly)
                 BackupToggle(ImageVector.vectorResource(R.drawable.material_symbol_battery), R.string.mobile_charging_only, charging, s.backupReady && !s.backupTagRequired && !s.busy) {
                     charging = it; save(settings.copy(chargingOnly = it))
                 }
@@ -165,16 +162,11 @@ import com.hea.cli.mobile.testhost.R
 }
 
 /** Quantity slots exist from the first frame; transient scanning is not a new row. */
-@Composable internal fun BackupQuantitySummary(progress: BackupProgress, loaded: Boolean, scanning: Boolean, records: List<TaskRecord>, noNetwork: Boolean = false) {
+@Composable internal fun BackupQuantitySummary(progress: BackupProgress, loaded: Boolean, scanning: Boolean, headline: PhotoBackupStatus?) {
     val remaining = if (loaded && !scanning) (progress.total - progress.completed).toString() else "—"
-    val status = when {
-        noNetwork && progress.running == 0 -> stringResource(R.string.mobile_network_unavailable)
-        progress.failed > 0 -> stringResource(com.hea.cli.mobile.shared.R.string.hea_backup_failed_count, progress.failed)
-        records.any { it.state == TaskState.WAITING_AUTHENTICATION || it.state == TaskState.WAITING_PERMISSION } -> stringResource(R.string.mobile_backup_waiting_access)
-        backupWaitingForNetwork(progress.running, records.any { it.state == TaskState.WAITING_NETWORK }) -> stringResource(R.string.mobile_backup_waiting_network)
-        records.any { it.state == TaskState.PAUSED } -> stringResource(R.string.mobile_paused)
-        else -> ""
-    }
+    val status = if (headline == PhotoBackupStatus.FAILED && progress.failedItems > 0)
+        stringResource(com.hea.cli.mobile.shared.R.string.hea_backup_failed_count, progress.failedItems)
+    else headline?.let { stringResource(it.labelRes) }.orEmpty()
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             listOf(com.hea.cli.mobile.shared.R.string.hea_backup_completed_label to if(loaded) progress.completed.toString() else "—",
@@ -188,14 +180,13 @@ import com.hea.cli.mobile.testhost.R
         // Reserve only the height required by the localized statuses at this width/font scale.
         // Invisible measuring text is excluded from accessibility, not clipped to a pixel height.
         Box(Modifier.fillMaxWidth()) {
-            listOf(stringResource(com.hea.cli.mobile.shared.R.string.hea_backup_failed_count, Int.MAX_VALUE),
-                stringResource(R.string.mobile_backup_waiting_access), stringResource(R.string.mobile_backup_waiting_network),
-                stringResource(R.string.mobile_network_unavailable),
-                stringResource(R.string.mobile_paused)).forEach { candidate ->
+            val candidates = PhotoBackupStatus.entries.map { stringResource(it.labelRes) } +
+                stringResource(com.hea.cli.mobile.shared.R.string.hea_backup_failed_count, Int.MAX_VALUE)
+            candidates.forEach { candidate ->
                 Text(candidate, Modifier.fillMaxWidth().alpha(0f).clearAndSetSemantics {}, style = MaterialTheme.typography.bodySmall)
             }
             Text(status, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall,
-                color = if(progress.failed > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+                color = if(headline == PhotoBackupStatus.FAILED) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

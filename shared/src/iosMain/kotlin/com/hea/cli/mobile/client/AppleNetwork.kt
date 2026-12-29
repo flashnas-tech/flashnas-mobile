@@ -89,6 +89,18 @@ object IosClientAddresses {
     }
 }
 
+/** The task coroutine carries this only for photo backups, including nested recovery RPCs. */
+internal class ApplePhotoNetwork(
+    val wifiOnly: Boolean,
+    private val permitted: () -> Boolean,
+    val beginWrite: () -> (() -> Unit),
+) : kotlin.coroutines.AbstractCoroutineContextElement(Key) {
+    companion object Key : kotlin.coroutines.CoroutineContext.Key<ApplePhotoNetwork>
+    fun check() { if (!permitted()) throw ApplePhotoNetworkWait() }
+}
+
+internal class ApplePhotoNetworkWait : Exception()
+
 internal class AppleNetwork(
     private val gate: RpcPriorityGate,
     private val logs: IosDiagnosticLogs,
@@ -97,7 +109,16 @@ internal class AppleNetwork(
 ) : ClientWire {
     private var client = makeClient()
 
-    private fun makeClient() =
+    private var wifiClient: HttpClient? = null
+
+    private suspend fun requestClient(): HttpClient {
+        val photo = currentCoroutineContext()[ApplePhotoNetwork] ?: return client
+        photo.check()
+        if (!photo.wifiOnly) return client
+        return wifiClient ?: makeClient(wifiOnly = true).also { wifiClient = it }
+    }
+
+    private fun makeClient(wifiOnly: Boolean = false) =
         HttpClient(Darwin) {
             followRedirects = false
             expectSuccess = false
@@ -115,6 +136,7 @@ internal class AppleNetwork(
             }
             engine {
                 configureSession {
+                    if (wifiOnly) allowsCellularAccess = false
                     HTTPCookieStorage = null
                     URLCredentialStorage = null
                     URLCache = null
@@ -123,12 +145,14 @@ internal class AppleNetwork(
         }
 
     fun reset() {
-        client.coroutineContext.cancelChildren()
-        client.close()
+        close()
         client = makeClient()
     }
 
     fun close() {
+        wifiClient?.coroutineContext?.cancelChildren()
+        wifiClient?.close()
+        wifiClient = null
         client.coroutineContext.cancelChildren()
         client.close()
     }
@@ -213,6 +237,7 @@ internal class AppleNetwork(
         body: suspend (suspend (ByteArray) -> Unit) -> Unit = {},
         consume: suspend (AppleTailcatHttp.Response) -> T): T {
         if (!networkAllowed()) fail("consent_required")
+        currentCoroutineContext()[ApplePhotoNetwork]?.check()
         val headers = Headers.build {
             if (token != null) append(HttpHeaders.Authorization, "Bearer $token")
             append(HttpHeaders.AcceptEncoding, "identity")
@@ -248,7 +273,7 @@ internal class AppleNetwork(
                 readBounded(it.body, limit).decodeToString()
             }
         }
-        return client
+        return requestClient()
             .prepareRequest(url) {
                 this.method = method
                 configure(token)
@@ -408,11 +433,14 @@ internal class AppleNetwork(
     suspend fun upload(url: String, token: String, source: BinarySource, metadata: JsonObject, offset: Long, count: Long, idempotencyKey: String? = null): String {
         val json = metadata.toString().encodeToByteArray()
         val header = ByteArray(4) { index -> (json.size ushr (24 - index * 8)).toByte() } + json
+        val photo = currentCoroutineContext()[ApplePhotoNetwork]
         suspend fun writeBody(send: suspend (ByteArray) -> Unit) {
+            photo?.check()
             send(header)
             if (count == 0L) return
             val reader = source.open(offset)
             var position = offset
+            var endWrite: (() -> Unit)? = null
             try {
                 while (position < offset + count) {
                     awaitTransfer()
@@ -420,10 +448,15 @@ internal class AppleNetwork(
                     val bytes = reader.read(minOf(65536L, offset + count - position).toInt())
                         ?: fail("upload_source_changed")
                     if (bytes.isEmpty() || bytes.size > offset + count - position) fail("upload_source_changed")
+                    photo?.check()
                     send(bytes)
+                    if (endWrite == null) endWrite = photo?.beginWrite?.invoke()
                     position += bytes.size
                 }
-            } finally { withContext(NonCancellable) { reader.close() } }
+            } finally {
+                endWrite?.invoke()
+                withContext(NonCancellable) { reader.close() }
+            }
         }
         if (tailcat != null) return nativeExchange(url, HttpMethod.Post, token, length = header.size + count,
             mime = "application/octet-stream", idempotencyKey = idempotencyKey, timeoutMillis = 3_600_000, acceptJson = true,
@@ -435,7 +468,7 @@ internal class AppleNetwork(
                 writeBody { channel.writeFully(it) }
             }
         }
-        return client
+        return requestClient()
             .preparePost(url) {
                 configure(token)
                 idempotencyKey?.let { header("Idempotency-Key",it) }

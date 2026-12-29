@@ -46,6 +46,7 @@ internal suspend fun runAndroidTaskQueue(
                     override val store = task.store
                     override val executor = task.executor
                     private var lastCondition: String? = null
+                    override val conditionBlockCode get() = lastCondition?.takeUnless { it == "allowed" }
                     override suspend fun conditionsMet(record: TaskRecord) = taskConditions(record, task, context) { reason ->
                         if (lastCondition != reason) {
                             lastCondition = reason
@@ -54,7 +55,8 @@ internal suspend fun runAndroidTaskQueue(
                     }
                     override val conditionChanges = callbackFlow<Unit> {
                         val observer = launch { task.networks.observe { trySend(Unit) } }
-                        awaitClose { observer.cancel() }
+                        val policy = launch { task.taskNetwork.policyChanges(record).collect { trySend(Unit) } }
+                        awaitClose { observer.cancel(); policy.cancel() }
                     }
                     private var lastLogAt = 0L
                     override suspend fun changed(record: TaskRecord, progressOnly: Boolean) {

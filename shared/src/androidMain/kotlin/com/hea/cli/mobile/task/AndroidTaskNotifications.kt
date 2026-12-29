@@ -31,6 +31,7 @@ class AndroidTaskNotifications(context: Context, private val logger: Logger,
     private val connectionPath: (TaskRef) -> com.hea.cli.protocol.common.ConnectionPath? = { null },
     private val accountName: () -> String = { "" },
     private val backupCounts: (suspend () -> BackupProgress)? = null,
+    private val backupActivity: () -> PhotoBackupActivity? = { null },
     private val foregroundUpload: suspend (TaskRecord) -> Boolean = { false },
     private val isForeground: () -> Boolean = { true },
     private val backgroundRecordingReady: suspend (TaskRecord) -> Boolean = { false },
@@ -259,7 +260,8 @@ class AndroidTaskNotifications(context: Context, private val logger: Logger,
         else displays[sharedId(record.ref)]?.notification
         ?: buildNotice(record.ref, View(listOf(kind(record)), listOfNotNull(attention(record.state)), language(),
             detail = Item(kind(record), record.state, record), target = targetName(), account = accountName(),
-            route = if (record.state == TaskState.RUNNING) connectionPath(record.ref) else null))
+            route = if (record.state == TaskState.RUNNING) connectionPath(record.ref) else null,
+            photoStatus = if (record.isPhotoBackupTask()) backupActivity()?.status ?: PhotoBackupStatus.QUEUED else null))
 
     private fun buildNotice(ref: TaskRef, view: View, ticket: String? = null): Notification {
         if (R.string.hea_wait_auth in view.attention) return neutralNotice(ref)
@@ -275,8 +277,10 @@ class AndroidTaskNotifications(context: Context, private val logger: Logger,
                 .setSilent(true).setAutoCancel(true).setOnlyAlertOnce(true).setShowWhen(false)
                 .apply { attachOpen(this, ref, TRANSFER_SUMMARY, ticket) }.build()
         }
-        val title = view.kinds.joinToString(" · ") { localized.getString(it) }
-            .ifEmpty { localized.getString(view.detail?.kind ?: R.string.hea_needs_review) }
+        fun titleFor(kind: Int) = localized.getString(
+            if (kind == R.string.hea_backup) view.photoStatus?.labelRes ?: kind else kind)
+        val title = view.kinds.joinToString(" · ") { titleFor(it) }
+            .ifEmpty { titleFor(view.detail?.kind ?: R.string.hea_needs_review) }
         val detail = view.detail
         val row = detail?.record
         val running = row?.state == TaskState.RUNNING
@@ -298,7 +302,8 @@ class AndroidTaskNotifications(context: Context, private val logger: Logger,
             com.hea.cli.protocol.common.ConnectionPath.UNKNOWN -> R.string.hea_route_pending
         }) }.orEmpty()
         val failureCount = view.failedBackups.takeIf { it > 0 }?.let { localized.getString(R.string.hea_backup_failed_count, it) }
-        val attentionText = (view.attention.map { localized.getString(it) } + listOfNotNull(failureCount)).joinToString(" · ")
+        val attentionText = (view.attention.filterNot { backup && it == view.photoStatus?.labelRes }
+            .map { localized.getString(it) } + listOfNotNull(failureCount)).joinToString(" · ")
         val status = listOfNotNull(completed, if (backup) listOf(if (view.backupCounts?.finished == true && !view.planning && view.failedBackups > 0)
             localized.getString(R.string.hea_backup_count, view.backupCounts.completed, view.backupCounts.total)
         else localized.getString(R.string.hea_backup_quantity,
@@ -544,6 +549,15 @@ class AndroidTaskNotifications(context: Context, private val logger: Logger,
         }
         withContext(Dispatchers.Main.immediate) { update(ref, display) }
     }
+    /** Never create a notice for a scan or for merely reading the queue. */
+    internal suspend fun refreshBackupActivity(scope: AccountScope) = publicationLock.withLock {
+        withContext(Dispatchers.Main.immediate) {
+            if (!ownsGrant(scope)) return@withContext
+            val display = displays[scope] ?: return@withContext
+            if (display.entries.values.any { it.record.isPhotoBackupTask() })
+                update(TaskRef(scope, BACKUP_SUMMARY), display)
+        }
+    }
     suspend fun refreshLanguage(scope: AccountScope) = publicationLock.withLock {
         val ref = TaskRef(scope, TRANSFER_SUMMARY)
         withContext(Dispatchers.Main.immediate) {
@@ -577,23 +591,28 @@ class AndroidTaskNotifications(context: Context, private val logger: Logger,
             return View(emptyList(), listOf(R.string.hea_wait_auth), language())
         val detail = display.entries.values.sortedWith(compareBy<Item> { if (it.state == TaskState.RUNNING) 0 else 1 }
             .thenBy { if (it.record.ref.id == BACKUP_SUMMARY) 1 else 0 }.thenBy { it.record.ref.id }).firstOrNull()
-        val runningBackups = display.entries.values.count {
-            it.kind == R.string.hea_backup && it.state == TaskState.RUNNING && it.record.ref.id != BACKUP_SUMMARY
-        }
-        val attentionStates = display.entries.values.filter {
-            it.kind != R.string.hea_backup || it.state != TaskState.WAITING_NETWORK ||
-                backupWaitingForNetwork(runningBackups, true)
-        }
+        val photos = display.entries.values.filter { it.record.isPhotoBackupTask() }
+        val activity = if (photos.isEmpty()) null else backupActivity()
+        val planner = display.entries[BACKUP_SUMMARY]?.state
+        val planning = activity?.scanning ?: (planner == TaskState.RUNNING)
+        val main = if (photos.isEmpty()) null else activity?.status ?: photoBackupStatus(
+            photos.filterNot { it.record.ref.id == BACKUP_SUMMARY && it.state == TaskState.RUNNING }
+                .map { PhotoQueueItem(it.state, it.record.failureCode) },
+            planning, sending = false, online = null, wifiOnly = true, wifiAvailable = null)
+        val attention = display.entries.values.filterNot { it.record.isPhotoBackupTask() }
+            .mapNotNull { attention(it.state) }.toMutableList()
+        if (main != null && main != PhotoBackupStatus.TRANSFERRING && main != PhotoBackupStatus.CHECKING &&
+            main != PhotoBackupStatus.FINISHED) attention.add(main.labelRes)
         return View(
             listOf(R.string.hea_backup, R.string.hea_upload, R.string.hea_download)
                 .filter { kind -> display.entries.values.any { it.kind == kind && it.state == TaskState.RUNNING } },
-            attentionStates.filterNot { it.kind == R.string.hea_backup && it.state == TaskState.FAILED && it.record.ref.id != BACKUP_SUMMARY }.mapNotNull { attention(it.state) }.distinct().sorted(), language(), detail,
+            attention.distinct().sorted(), language(), detail,
             display.entries.values.count { it.state == TaskState.RUNNING && it.record.ref.id != BACKUP_SUMMARY },
-            targetName(), detail?.takeIf { it.state == TaskState.RUNNING }?.record?.ref?.let(connectionPath), accountName(), display.counts, display.entries[BACKUP_SUMMARY]?.state == TaskState.RUNNING, display.completion,
+            targetName(), detail?.takeIf { it.state == TaskState.RUNNING }?.record?.ref?.let(connectionPath), accountName(), display.counts, planning, display.completion,
             if (display.entries.values.any { it.kind == R.string.hea_backup })
                 maxOf(display.counts?.failedItems ?: 0, display.entries.values.count {
                     it.kind == R.string.hea_backup && it.state == TaskState.FAILED && it.record.ref.id != BACKUP_SUMMARY
-                }) else 0,
+                }) else 0, main,
         )
     }
     private fun update(ref: TaskRef, display: Display) {
@@ -728,7 +747,7 @@ class AndroidTaskNotifications(context: Context, private val logger: Logger,
     }
     private data class Completion(val taskId: String, val title: Int)
     private data class Item(val kind: Int, val state: TaskState, val record: TaskRecord)
-    private data class View(val kinds: List<Int>, val attention: List<Int>, val language: String, val detail: Item? = null, val activeCount: Int = 0, val target: String = "", val route: com.hea.cli.protocol.common.ConnectionPath? = null, val account: String = "", val backupCounts: BackupProgress? = null, val planning: Boolean = false, val completion: Completion? = null, val failedBackups: Int = 0)
+    private data class View(val kinds: List<Int>, val attention: List<Int>, val language: String, val detail: Item? = null, val activeCount: Int = 0, val target: String = "", val route: com.hea.cli.protocol.common.ConnectionPath? = null, val account: String = "", val backupCounts: BackupProgress? = null, val planning: Boolean = false, val completion: Completion? = null, val failedBackups: Int = 0, val photoStatus: PhotoBackupStatus? = null)
     private class Display {
         @Volatile var ticket: String? = null
         var loginRequired = false

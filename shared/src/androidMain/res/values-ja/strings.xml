@@ -32,6 +32,9 @@
     <string name="hea_phase_extract">メディア情報を抽出中</string>
     <string name="hea_phase_sync">アルバムを同期中</string>
     <string name="hea_retry">再試行</string>
+    <string name="hea_backup_checking">バックアップにチェック</string>
+    <string name="hea_backup_offline">ネットワーク未接続</string>
+    <string name="hea_backup_connection_failed">NAS に接続できません</string>
     <string name="hea_wait_wifi">Wi-Fi を待機中</string>
     <string name="hea_sync_failed">アルバムの同期が未完了です</string>
     <string name="hea_task_failed_detail">タスクが完了しませんでした。開いて確認または再試行してください。</string>

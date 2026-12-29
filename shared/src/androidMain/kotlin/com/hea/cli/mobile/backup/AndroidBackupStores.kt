@@ -32,14 +32,20 @@ class AndroidBackupRootStore(override val scope: AccountScope, private val datab
 }
 
 class AndroidBackupPolicyStore(override val scope: AccountScope, private val database: AccountDatabase, private val checkOpen: () -> Unit) : BackupPolicyStore {
+    internal val deviceName = android.os.Build.MODEL.replace(Regex("[<>:\"/\\\\|?* ]"), "_").trim().ifEmpty { "Unknown_Device" }
+    val photoNetwork = AndroidPhotoBackupNetwork(scope, database, deviceName, checkOpen)
+
     override suspend fun list() = androidIo {
         checkOpen(); val dao = database.records(); val result = mutableListOf<BackupPolicy>(); var offset = 0L
         while (true) { val batch = dao.page("backup_policy", 100, offset); if (batch.isEmpty()) break; result += batch.map { decode(JSONObject(it.json)) }; offset += batch.size }
-        result.toList()
+        val network = photoNetwork.current()
+        result.map { if (it.kind == BackupKind.PHOTO_BACKUP) it.copy(conditions = it.conditions.copy(network = network)) else it }
     }
     override suspend fun save(policy: BackupPolicy) = androidIo {
         checkOpen(); require(policy.scope == scope && policy.id.isNotBlank())
-        database.records().put(StoredRecord("backup_policy", policy.id, encode(policy).toString(), System.currentTimeMillis()))
+        val current = if (policy.kind == BackupKind.PHOTO_BACKUP)
+            policy.copy(conditions = policy.conditions.copy(network = photoNetwork.current())) else policy
+        database.records().put(StoredRecord("backup_policy", policy.id, encode(current).toString(), System.currentTimeMillis()))
     }
     override suspend fun remove(policyId: String) = androidIo { checkOpen(); database.records().delete("backup_policy", policyId) }
     private fun encode(policy: BackupPolicy): JSONObject = with(policy) {
@@ -54,9 +60,12 @@ class AndroidBackupPolicyStore(override val scope: AccountScope, private val dat
     }
     private fun decode(json: JSONObject): BackupPolicy {
         val sources = json.getJSONArray("sources"); val conditions = json.getJSONObject("conditions"); val limits = json.getJSONObject("limits"); val triggers = conditions.getJSONArray("triggers")
-        return BackupPolicy(scope, json.getString("id"), BackupKind.valueOf(json.getString("kind")), json.getBoolean("enabled"), (0 until sources.length()).map { sources.getJSONObject(it).let { source ->
+        val kind = BackupKind.valueOf(json.getString("kind"))
+        val network = if (kind == BackupKind.PHOTO_BACKUP) savedPhotoNetwork(conditions.optString("network"))
+            else NetworkRequirement.valueOf(conditions.getString("network"))
+        return BackupPolicy(scope, json.getString("id"), kind, json.getBoolean("enabled"), (0 until sources.length()).map { sources.getJSONObject(it).let { source ->
             when (source.getString("type")) { "directory" -> BackupSource.Directory(source.getString("id")); "media" -> BackupSource.MediaAlbum(source.getString("id")); "album" -> BackupSource.AlbumMetadata(source.getString("id")); else -> throw IllegalArgumentException("unknown backup source") }
-        } }, RemotePath(json.getString("destination")), BackupConditions(NetworkRequirement.valueOf(conditions.getString("network")), conditions.getBoolean("charging"), conditions.longOrNull("battery")?.toInt(), conditions.getBoolean("idle"),
+        } }, RemotePath(json.getString("destination")), BackupConditions(network, conditions.getBoolean("charging"), conditions.longOrNull("battery")?.toInt(), conditions.getBoolean("idle"),
             (0 until triggers.length()).map { BackupTrigger.valueOf(triggers.getString(it)) }.toSet()),
             TransferLimits(limits.longOrNull("speed"), limits.longOrNull("bytes"), limits.getInt("jobs"), limits.getBoolean("metered"), TrafficClass.valueOf(limits.getString("class"))),
             profile = json.optJSONObject("profile")?.let { BackupProfile(it.getString("model"), it.getString("tag")) })

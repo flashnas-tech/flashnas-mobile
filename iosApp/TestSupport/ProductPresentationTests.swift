@@ -164,6 +164,13 @@ struct ProductPresentationTests {
             precondition(indicator([state, "SUCCEEDED"]) == "product.backup_waiting_access")
         }
         precondition(indicator(["SUCCEEDED"]) == "product.backup_finished")
+        precondition(BackupIndicator.key(headline: "WAITING_WIFI", automatic: true) == "product.backup_waiting_wifi")
+        precondition(BackupIndicator.key(headline: "OFFLINE", automatic: false) == "product.network.offline")
+        precondition(BackupIndicator.key(headline: "CHECKING", automatic: false) == "product.backup_scanning")
+        precondition(BackupIndicator.key(headline: "TRANSFERRING", automatic: false) == "product.backup_running")
+        precondition(BackupIndicator.key(headline: "QUEUED", automatic: true) == "product.task.queued")
+        precondition(BackupIndicator.key(headline: nil, automatic: true) == "product.backup_on")
+        precondition(BackupIndicator.key(headline: nil, automatic: nil) == nil)
         print("PASS backup summary priority and unavailable local state")
         let owner = UUID()
         let anotherLogin = UUID()

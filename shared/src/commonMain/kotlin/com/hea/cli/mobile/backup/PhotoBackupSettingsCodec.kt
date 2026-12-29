@@ -10,6 +10,6 @@ object PhotoBackupSettingsCodec {
     fun decode(value: String): PhotoBackupSettings {
         val row=Json.parseToJsonElement(value).jsonObject
         return PhotoBackupSettings(row.getValue("albums").jsonArray.map {it.jsonPrimitive.content.also {id->require(id.isNotBlank())}}.toSet(),
-            row.getValue("wifiOnly").jsonPrimitive.boolean,row.getValue("automatic").jsonPrimitive.boolean,row.getValue("chargingOnly").jsonPrimitive.boolean)
+            row["wifiOnly"] != JsonPrimitive(false),row.getValue("automatic").jsonPrimitive.boolean,row.getValue("chargingOnly").jsonPrimitive.boolean)
     }
 }

@@ -485,6 +485,11 @@ public final class RemoteClientService {
         catch { account = backend.currentSession.map(ClientAccount.init); throw clientError(error) }
     }
     public var backupScanning: Bool { backend.backupScanning }
+    public var backupHeadline: String? { backend.backupHeadline }
+    public func savePhotoBackupNetwork(wifiOnly: Bool, session: UUID) async throws {
+        do { try await backend.savePhotoBackupNetwork(wifiOnly: wifiOnly, expectedSession: session.uuidString) }
+        catch { throw clientError(error) }
+    }
     public func localBackupAutomatic(session: UUID) async throws -> Bool {
         do { return try await backend.localBackupAutomatic(expectedSession: session.uuidString).boolValue }
         catch { throw clientError(error) }
@@ -500,8 +505,12 @@ public final class RemoteClientService {
     public func selectBackupTag(_ tag:String) async throws -> BackupConfiguration {
         do {return try await backend.selectBackupTag(tag:tag)} catch {throw clientError(error)}
     }
-    public func saveBackupConfiguration(root:String,albums:[String],wifiOnly:Bool,automatic:Bool,chargingOnly:Bool) async throws -> BackupConfiguration {
-        do {return try await backend.saveBackupConfiguration(root:root,albums:albums,wifiOnly:wifiOnly,automatic:automatic,chargingOnly:chargingOnly)} catch {throw clientError(error)}
+    public func saveBackupConfiguration(root:String,albums:[String],automatic:Bool,chargingOnly:Bool) async throws -> BackupConfiguration {
+        do {return try await backend.saveBackupConfiguration(root:root,albums:albums,automatic:automatic,chargingOnly:chargingOnly)} catch {throw clientError(error)}
+    }
+    @available(*, deprecated, message: "Use savePhotoBackupNetwork to change the account preference separately.")
+    public func saveBackupConfiguration(root:String,albums:[String],wifiOnly _:Bool,automatic:Bool,chargingOnly:Bool) async throws -> BackupConfiguration {
+        try await saveBackupConfiguration(root:root,albums:albums,automatic:automatic,chargingOnly:chargingOnly)
     }
     public var serverUpdatePlanBadge: String? { backend.serverInfo?.updatePlanBadge }
     public var serverName: String? { backend.serverInfo?.displayName }

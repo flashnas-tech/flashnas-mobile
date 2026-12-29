@@ -32,6 +32,9 @@
     <string name="hea_phase_extract">提取媒体信息</string>
     <string name="hea_phase_sync">同步相册</string>
     <string name="hea_retry">重试</string>
+    <string name="hea_backup_checking">正在检查待备份照片</string>
+    <string name="hea_backup_offline">网络未连接</string>
+    <string name="hea_backup_connection_failed">无法连接 NAS</string>
     <string name="hea_wait_wifi">等待 Wi-Fi</string>
     <string name="hea_sync_failed">相册同步未完成</string>
     <string name="hea_task_failed_detail">任务未完成，请打开查看或重试。</string>

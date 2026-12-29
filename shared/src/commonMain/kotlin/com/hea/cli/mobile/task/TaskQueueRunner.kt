@@ -19,6 +19,7 @@ interface TaskRunEnvironment {
     val store: ObservableTaskStore
     val executor: TaskExecutor
     suspend fun conditionsMet(record: TaskRecord): Boolean
+    val conditionBlockCode: String? get() = null
     val conditionChanges: Flow<Unit>
     suspend fun changed(record: TaskRecord, progressOnly: Boolean)
     suspend fun close()
@@ -145,9 +146,10 @@ class TaskAttemptRunner(private val host: TaskQueueHost, private val now: () -> 
             if (!environment.conditionsMet(record)) {
                 trace.event("blocked", mapOf("code" to "conditions_unmet"))
                 val waiting = record.copy(state = TaskState.WAITING_NETWORK, revision = record.revision + 1,
+                    failureCode = environment.conditionBlockCode,
                     nextAttemptAtEpochMillis = now() + TASK_QUEUE_CONDITION_RECHECK_MS)
                 when (val saved = environment.store.update(waiting, record.revision)) {
-                    is Outcome.Failure -> return saved
+                    is Outcome.Failure -> return if (saved.reason == ProtocolFailure.Conflict) Outcome.Success(Unit) else saved
                     is Outcome.Success -> environment.changed(waiting, false)
                 }
                 return Outcome.Success(Unit)
@@ -225,6 +227,7 @@ class TaskAttemptRunner(private val host: TaskQueueHost, private val now: () -> 
                     if (current?.state == TaskState.RUNNING) {
                         val next = current.copy(state = if (cancelled is ConditionsChanged) TaskState.WAITING_NETWORK else TaskState.QUEUED,
                             attempts = (current.attempts - 1).coerceAtLeast(0), revision = current.revision + 1,
+                            failureCode = if (cancelled is ConditionsChanged) environment.conditionBlockCode else current.failureCode,
                             nextAttemptAtEpochMillis = if (cancelled is ConditionsChanged) now() + TASK_QUEUE_CONDITION_RECHECK_MS else null)
                         if (save(next)) environment.changed(next, false)
                     }

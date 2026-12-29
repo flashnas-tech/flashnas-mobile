@@ -990,6 +990,8 @@
 "product.upload_done" = "Файл вивантажено";
 "product.backup_completed_label" = "Скопійовано";
 "product.backup_remaining_label" = "Залишилося";
+"product.backup_waiting_wifi" = "Очікування Wi-Fi";
+"product.backup_connection_failed" = "Не вдалося підключитися до NAS";
 "product.backup_waiting_network" = "Очікування мережі";
 
 "product.restoring_connection" = "Відновлення останнього з’єднання…";

@@ -45,7 +45,7 @@ class BackupQuantityLayoutTest {
                             LocalDensity provides Density(activity.resources.displayMetrics.density, scale)) {
                             MaterialTheme {
                                 Column(Modifier.width(320.dp)) {
-                                    BackupQuantitySummary(frame.progress, frame.loaded, frame.scanning, emptyList())
+                                    BackupQuantitySummary(frame.progress, frame.loaded, frame.scanning, null)
                                     val displayed = "$language-$scale-$frame"
                                     key(displayed) { Text("following-content", Modifier.onGloballyPositioned {
                                         measured.set(displayed to it.positionInRoot().y.toInt())

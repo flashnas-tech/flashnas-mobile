@@ -32,6 +32,9 @@
     <string name="hea_phase_extract">Extraherar mediainformation</string>
     <string name="hea_phase_sync">Synkar album</string>
     <string name="hea_retry">Försök igen</string>
+    <string name="hea_backup_checking">Kontrollerar bilder för säkerhetskopiering</string>
+    <string name="hea_backup_offline">Ingen nätverksanslutning</string>
+    <string name="hea_backup_connection_failed">Kan inte ansluta till NAS</string>
     <string name="hea_wait_wifi">Väntar på Wi-Fi</string>
     <string name="hea_sync_failed">Albumsynkronisering är ofullständig</string>
     <string name="hea_task_failed_detail">Uppgiften kunde inte slutföras. Öppna den för att granska eller försöka igen.</string>

@@ -990,6 +990,8 @@
 "product.upload_done" = "Przesłano plik";
 "product.backup_completed_label" = "W kopii zapasowej";
 "product.backup_remaining_label" = "Pozostało";
+"product.backup_waiting_wifi" = "Oczekiwanie na Wi-Fi";
+"product.backup_connection_failed" = "Nie można połączyć się z NAS";
 "product.backup_waiting_network" = "Oczekiwanie na sieć";
 
 "product.restoring_connection" = "Przywracanie ostatniego połączenia…";

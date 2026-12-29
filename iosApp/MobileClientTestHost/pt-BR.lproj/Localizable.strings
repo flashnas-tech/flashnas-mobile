@@ -786,6 +786,8 @@
 "product.upload_done" = "Arquivo enviado";
 "product.backup_completed_label" = "Salvos";
 "product.backup_remaining_label" = "Restantes";
+"product.backup_waiting_wifi" = "Aguardando Wi-Fi";
+"product.backup_connection_failed" = "Não foi possível conectar ao NAS";
 "product.backup_waiting_network" = "Aguardando rede";
 
 "product.restoring_connection" = "Restaurando a última conexão…";

@@ -990,6 +990,8 @@
 "product.upload_done" = "文件已上传";
 "product.backup_completed_label" = "已备份";
 "product.backup_remaining_label" = "待备份";
+"product.backup_waiting_wifi" = "等待 Wi-Fi";
+"product.backup_connection_failed" = "无法连接 NAS";
 "product.backup_waiting_network" = "等待网络";
 
 "product.restoring_connection" = "正在恢复上次连接…";

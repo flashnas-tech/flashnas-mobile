@@ -33,6 +33,7 @@ import com.hea.cli.mobile.storage.*
 import com.hea.cli.mobile.task.*
 import com.hea.cli.protocol.common.*
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.util.concurrent.atomic.AtomicBoolean
@@ -363,7 +364,7 @@ class AndroidAccountResources internal constructor(
     val backupPolicies = AndroidBackupPolicyStore(session.account.scope, database, ::checkOpen)
     val backupRoots = DefaultBackupRoots(
         scope = session.account.scope,
-        deviceName = android.os.Build.MODEL.replace(Regex("[<>:\"/\\\\|?* ]"), "_").trim().ifEmpty { "Unknown_Device" },
+        deviceName = backupPolicies.deviceName,
         local = AndroidBackupRootStore(session.account.scope, database, ::checkOpen),
         remote = authToken?.let { token -> AndroidBackupRootRemote(account = session.account,
             wire = AndroidAccountWire(session.account.scope, token, routeRouter, networkMonitor, routeHttp, Logger("mobile.wire", logs), authorization, persistVerified),
@@ -399,7 +400,17 @@ class AndroidAccountResources internal constructor(
     )
     val recorder = AndroidAudioRecorder(context, content, ::checkOpen)
     val networks = networkMonitor
-    val taskNetwork = AndroidTaskNetwork(networks, taskRoutes, routeHttp)
+    val taskNetwork = AndroidTaskNetwork(networks, taskRoutes, routeHttp, backupPolicies.photoNetwork)
+    val photoActivity by lazy {
+        observePhotoActivity(database, networks, backupPolicies.photoNetwork, taskRoutes,
+            syncRuntime?.backupPlanning ?: flowOf(emptyMap()))
+            .retryWhen { error, _ ->
+                if (error is CancellationException) throw error
+                Logger("mobile.backup", logs).warn("backup.status_read_failed", mapOf("type" to error.javaClass.simpleName))
+                delay(1_000)
+                true
+            }.stateIn(lifetime, SharingStarted.WhileSubscribed(), null)
+    }
     val traffic = DefaultTrafficController()
     val notifications = AndroidTaskNotifications(context, Logger("mobile.notifications", logs),
         localizedContext = locale::context, canExecute = canExecute, foregroundUpload = foregroundUpload,
@@ -414,7 +425,8 @@ class AndroidAccountResources internal constructor(
             id != null && !isForeground() && downloads.recordingCopy(id) != null && !isForeground()
         },
         targetName = { notificationName.orEmpty() }, connectionPath = { taskRoutes.route(it)?.endpoint?.entry?.connectionPath },
-        accountName = { session.account.user.userName }, backupCounts = tasks::backupProgress)
+        accountName = { session.account.user.userName }, backupCounts = tasks::backupProgress,
+        backupActivity = { syncRuntime?.currentPhotoActivity(session.account.scope) ?: photoActivity.value })
     val taskCenter = DefaultTaskCenter(tasks, scheduler, notifications, Logger("mobile.tasks", logs), canExecute = { !closed.get() && session.mode == com.hea.cli.common.session.SessionMode.ONLINE && canExecute() }, scanControl = scanControl)
     val backupCoordinator = DefaultBackupCoordinator(session.account.scope, backupPolicies, backupSources, backupPlanner, taskCenter, backupCatalog,
         Logger("mobile.backup", logs), ::checkOpen, now = System::currentTimeMillis, allowed = AndroidBackupConditions(context, networks, Logger("mobile.backup", logs))::allows,

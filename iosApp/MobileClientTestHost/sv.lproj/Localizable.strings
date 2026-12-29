@@ -990,6 +990,8 @@
 "product.upload_done" = "Fil uppladdad";
 "product.backup_completed_label" = "Säkerhetskopierat";
 "product.backup_remaining_label" = "Kvar";
+"product.backup_waiting_wifi" = "Väntar på Wi-Fi";
+"product.backup_connection_failed" = "Kan inte ansluta till NAS";
 "product.backup_waiting_network" = "Väntar på nätverk";
 
 "product.restoring_connection" = "Återställer din senaste anslutning…";

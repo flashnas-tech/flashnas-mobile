@@ -475,6 +475,8 @@ class AppModel(application: Application, private val savedState: androidx.lifecy
         val preparingFile: Boolean = false,
         val tasks: List<TaskRecord> = emptyList(), val tasksLoaded: Boolean = false, val policy: BackupPolicy? = null,
         val localAlbums: List<LocalAlbum> = emptyList(), val limited: Boolean = false,
+        val backupWifiOnly: Boolean = true,
+        val photoActivity: PhotoBackupActivity? = null,
         val backupProfile: BackupProfile? = null, val backupTags: Map<String, BackupRoot> = emptyMap(), val backupTagRequired: Boolean = false,
         val backupRoot: String? = null, val suggestedRoot: String = "", val backupReady: Boolean = false, val backupScanning: Boolean = false,
         val previewWall: com.hea.cli.mobile.client.AlbumTimeline? = null,
@@ -972,8 +974,9 @@ class AppModel(application: Application, private val savedState: androidx.lifecy
                 val resources = runtime.currentAccount()?.takeIf { it.session.account.scope == selected }
                 val profile = resources?.backupRoots?.profile()?.valueOrThrow()
                 val policy = resources?.backupPolicies?.list()?.valueOrThrow()?.firstOrNull { it.id == profile?.policyId }
+                val wifiOnly = resources?.backupPolicies?.photoNetwork?.load()?.valueOrThrow() != NetworkRequirement.ANY
                 ensureActive()
-                if(revision == overviewRevision && requestSession == mutable.value.activeSession && mutable.value.account?.scope == selected) mutable.update { it.copy(policy = policy) }
+                if(revision == overviewRevision && requestSession == mutable.value.activeSession && mutable.value.account?.scope == selected) mutable.update { it.copy(policy = policy, backupWifiOnly = wifiOnly) }
             } catch(e: CancellationException) { throw e }
             catch(_: Exception) { if(revision == overviewRevision && requestSession == mutable.value.activeSession && mutable.value.account?.scope == selected) mutable.update { it.copy(error = "operation_failed") } }
         }
@@ -1136,6 +1139,13 @@ class AppModel(application: Application, private val savedState: androidx.lifecy
     private fun observeAccountTasks(resources: com.hea.cli.mobile.app.AndroidAccountResources) {
         taskObserver?.cancel()
         taskObserver = viewModelScope.launch {
+            launch {
+                resources.photoActivity.collect { activity ->
+                    mutable.update { state ->
+                        if (state.activeSession == resources.session) state.copy(photoActivity = activity) else state
+                    }
+                }
+            }
             var completed: Set<String>? = null
             resources.tasks.presentationChanges().catch {
                 if (mutable.value.activeSession == resources.session) mutable.update { it.copy(error = "task_observation_failed") }
@@ -3698,10 +3708,13 @@ class AppModel(application: Application, private val savedState: androidx.lifecy
         applyBackupRoot(r)
     }
     private suspend fun applyBackupRoot(r: BackupRootInitialization) {
-        val policy = account().backupPolicies.list().valueOrThrow().firstOrNull { it.id == r.profile.policyId }
+        val owner = account()
+        val policy = owner.backupPolicies.list().valueOrThrow().firstOrNull { it.id == r.profile.policyId }
+        val wifiOnly = owner.backupPolicies.photoNetwork.load().valueOrThrow() != NetworkRequirement.ANY
+        if (owner.session != mutable.value.activeSession) return
         mutable.update { it.copy(backupRoot = r.root?.value, suggestedRoot = r.suggestedRoot.value,
             backupProfile = r.profile, backupTags = r.tags, backupTagRequired = r.selectionRequired,
-            policy = policy, backupReady = true) }
+            policy = policy, backupWifiOnly = wifiOnly, backupReady = true) }
     }
     fun backupTags() = run { val tags = runtime.availableBackupTags().valueOrThrow(); mutable.update { it.copy(backupTags = tags) } }
     fun selectBackupTag(tag: String) = run(operationName = "backup_profile") {
@@ -3717,6 +3730,18 @@ class AppModel(application: Application, private val savedState: androidx.lifecy
         val albums = resources.localMedia.listAlbums()
         com.hea.cli.common.logging.Logger("mobile.ui", runtime.logs).info("ui.backup.sources_loaded", mapOf("count" to albums.size.toString()))
         mutable.update { it.copy(localAlbums = albums, limited = permission == MediaAccessState.SELECTED) }
+    }
+    fun saveBackupWifiOnly(wifiOnly: Boolean) = run(operationName = "backup_network") {
+        val owner = account()
+        if (owner.session != mutable.value.activeSession) return@run
+        ++overviewRevision
+        runtime.savePhotoBackupNetwork(owner, wifiOnly).valueOrThrow()
+        val saved = owner.backupPolicies.photoNetwork.load().valueOrThrow()
+        mutable.update { state ->
+            if (state.activeSession != owner.session) state
+            else state.copy(backupWifiOnly = saved != NetworkRequirement.ANY,
+                policy = state.policy?.let { it.copy(conditions = it.conditions.copy(network = saved)) })
+        }
     }
     fun saveBackup(path: String, settings: PhotoBackupSettings, onSaved: () -> Unit = {}) = run(operationName = "backup_save") { if(settings.automatic) offerTransferNotifications(); persistBackup(path, settings); onSaved() }
     fun saveAndBackup(path: String, settings: PhotoBackupSettings, onSaved: () -> Unit = {}) = run(operationName = "backup_save_start") {

@@ -12,6 +12,13 @@ These are checks to run when validating the standalone mobile repository.
 4. Upgrade from an older catalog with extra entries, existing installation records, and a custom order. Search and sorting on both platforms must show only the default entries. Reject direct requests for details, loading, or updates for other IDs. Preserve user data on the device.
 5. Verify that Markdown files retain ordinary file operations, audio files can still be previewed, and administrators can still prepare the NAS components for the default features.
 
+## Changing the photo backup network setting
+
+1. With Wi-Fi required, queue photos from two tags. On reachable cellular IPv6, turn it off. Verify the original IDs and confirmed offsets continue without a rescan or a second upload. Retry, reopen and restart. Switch tags and accounts, including a fresh account with no saved preference.
+2. Turn the restriction back on during upload. Check that cellular sends stop, then reconnect over Wi-Fi, including LAN-only Wi-Fi. Recheck offline recovery, failed saves, charging rules, manual pause, cancellation and independent file transfers.
+3. While a scan is registering more photos, compare the notification, backup page and account overview during Wi-Fi wait, disconnection, actual transfer and completion. Switch pages and accounts. Check that a stale scan cannot replace the latest status.
+4. Change the Wi-Fi choice in both directions on a tag with no albums. Save sources, automatic backup and charging from an older form. Confirm the latest network choice survives and switching it alone never submits draft sources or a destination.
+
 ## Reinstalling and changing phones
 
 - Back up two albums, reinstall on the same phone, sign back in to the same NAS account and select both sources again. Verify the original album IDs, including a renamed album. Add one photo and check that only that file uploads.
@@ -118,6 +125,13 @@ Check entry points and outcomes on narrow screens, with large text, with a scree
 3. 在发布目录中缺一页、重复 ID、遗漏版本、混入额外页面，或共享包校验失败时应中止。Android 已安装的更高版本不因重装资源而降级。iOS 保留原记录但只运行随包版本。
 4. 用包含额外条目的旧目录、已装记录和自定义排序升级。两端搜索和排序只显示默认项，直接请求其他 ID 的详情、加载与更新均被拒绝，不清理设备上的用户数据。
 5. Markdown 文件保留普通文件操作，音频文件仍可预览。管理员仍可为默认功能准备 NAS 组件。
+
+## 切换相册备份网络条件
+
+1. 开启仅 Wi-Fi，保留两个标签的原任务。在蜂窝 IPv6 直连可用时关闭限制。核对原 ID 和已确认断点继续，不重扫或重复上传。覆盖重试、重进、重启、切标签和换账号，新账号默认仅 Wi-Fi。
+2. 传输中重新开启限制，确认蜂窝停止发送。恢复 Wi-Fi 后续传，含仅局域网可达的 Wi-Fi。再测断网恢复、保存失败、充电条件、手动暂停、取消和普通传输互不影响。
+3. 扫描仍在登记时，在等待 Wi-Fi、断网、真正传输和完成各阶段核对通知、备份页、「我的」。换页、换号和返回时不能出现旧扫描覆盖当前状态。
+4. 在没有来源的标签下分别开、关仅 Wi-Fi，再用旧表单保存来源、自动备份或充电条件。核对网络选择保持最新，单独切换网络也不会提交来源草稿或目录。
 
 ## 重装与换机备份
 

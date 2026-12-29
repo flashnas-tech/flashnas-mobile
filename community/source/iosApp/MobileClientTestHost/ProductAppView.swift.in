@@ -2136,10 +2136,10 @@ private struct ProductBackupSummary<Content: View>: View {
     let content: (String) -> Content
     @Environment(\.scenePhase) private var phase
     @State private var automatic: Bool?
-    @State private var scanning = false
+    @State private var headline: String?
 
     var body: some View {
-        let key = BackupIndicator.key(scanning: scanning, states: model.backupStates, automatic: automatic)
+        let key = BackupIndicator.key(headline: headline, automatic: automatic)
         content(key.map { ProductStrings.text($0) } ?? "—")
             .task(id: phase) {
                 guard phase == .active else { return }
@@ -2148,7 +2148,7 @@ private struct ProductBackupSummary<Content: View>: View {
                 automatic = enabled
                 // Observe the existing worker only. Opening Mine must never start a backup or initialize its location.
                 while !Task.isCancelled, model.account?.generation == session, model.service.account?.generation == session {
-                    scanning = model.service.backupScanning
+                    headline = model.service.backupHeadline
                     do { try await Task.sleep(for:.seconds(1)) } catch { return }
                 }
             }
@@ -6869,13 +6869,9 @@ private struct ProductBackupPage:View {
     }
     private var summaryMessage: String? {
         guard let status else { return nil }
+        if let key = BackupIndicator.key(headline: status.headline, automatic: nil) { return key }
         if status.error != nil || status.failed > 0 { return "product.backup_run_failed" }
-        switch status.waitingState {
-        case "WAITING_AUTHENTICATION": return "product.task.authentication"
-        case "WAITING_PERMISSION": return "product.task.permission"
-        case "WAITING_NETWORK": return "product.backup_waiting_network"
-        default: return status.paused ? "product.task.paused" : nil
-        }
+        return status.paused ? "product.task.paused" : nil
     }
 
     private func quantity(_ key: LocalizedStringKey, value: Int32?, id: String) -> some View {
@@ -6894,8 +6890,7 @@ private struct ProductBackupPage:View {
                          id: "backup-remaining-count")
             }
             ZStack(alignment: .topLeading) {
-                ForEach(["product.backup_run_failed", "product.task.authentication", "product.task.permission",
-                         "product.backup_waiting_network", "product.task.paused"], id: \.self) { key in
+                ForEach(BackupIndicator.headlines.values.sorted(), id: \.self) { key in
                     Text(LocalizedStringKey(key)).hidden().accessibilityHidden(true)
                 }
                 if let message = summaryMessage {
@@ -6919,7 +6914,7 @@ private struct ProductBackupPage:View {
                         ProductBackupToggle(title:"product.auto_backup",symbol:"icloud",isOn:Binding(get:{configuration.automatic},set:{value in if value { Task { await prepareSources(enable: true) } } else { Task { await save(automaticValue: false) } }})).disabled(busy)
                         Button {draft=selected;sources=true;Task {await loadSources()}} label:{field("product.source_albums","photo.on.rectangle",needsSources ? ProductStrings.text("product.choose_source_albums",comment:""):String(format:ProductStrings.text("product.selected_source_albums",comment:""),selected.count))}.buttonStyle(.plain).disabled(busy || configuration.selectionRequired)
                         Button {permissions=true} label:{field("product.backup_range","photo.on.rectangle",ProductStrings.text(host.access == .full ? "product.backup_access_full":"access.\(host.access.rawValue)",comment:""))}.buttonStyle(.plain)
-                        ProductBackupToggle(title:"product.wifi_only",symbol:"wifi",isOn:Binding(get:{wifi},set:{value in Task {await save(wifiValue:value)}})).disabled(busy || selected.isEmpty)
+                        ProductBackupToggle(title:"product.wifi_only",symbol:"wifi",isOn:Binding(get:{wifi},set:{value in Task {await saveNetwork(value)}})).disabled(busy)
                         ProductBackupToggle(title:"product.charging_backup",symbol:"battery.100",isOn:Binding(get:{charging},set:{value in Task {await save(chargingValue:value)}})).disabled(busy || selected.isEmpty)
                     }
                 }
@@ -6934,10 +6929,11 @@ private struct ProductBackupPage:View {
         }.task(id: scenePhase) {
             if scenePhase == .active { await refreshSourceList() }
         }.task(id:session) {
+            let owner = session
             configuration=nil;selected=[];status=nil;await load()
-            while !Task.isCancelled {
+            while !Task.isCancelled, owner == session {
                 let snapshot = try? await host.remote.service.backupStatus()
-                guard !Task.isCancelled else { return }
+                guard !Task.isCancelled, owner == session else { return }
                 status = snapshot
                 try? await Task.sleep(nanoseconds:1_000_000_000)
             }
@@ -7043,14 +7039,27 @@ private struct ProductBackupPage:View {
         if access.canRead { draft=selected }
         await refreshSourceList()
     }
-    @MainActor private func save(albums:Set<String>?=nil,wifiValue:Bool?=nil,chargingValue:Bool?=nil,automaticValue:Bool?=nil) async {
+    @MainActor private func saveNetwork(_ value: Bool) async {
+        guard !busy, let owner = session else { return }
+        busy = true
+        failed = false
+        defer { busy = false }
+        do {
+            try await host.remote.service.savePhotoBackupNetwork(wifiOnly: value, session: owner)
+            guard owner == session, !Task.isCancelled else { return }
+            wifi = value
+        } catch {
+            if owner == session { failed = true }
+        }
+    }
+    @MainActor private func save(albums:Set<String>?=nil,chargingValue:Bool?=nil,automaticValue:Bool?=nil) async {
         guard !busy,let owner=session else{return};busy=true;failed=false;defer {busy=false}
         do {
             if let albums {
                 guard await refreshSourceList(), owner==session, !Task.isCancelled else { return }
                 guard !albums.isEmpty, albums.isSubset(of: readableIDs ?? []) else { return }
             }
-            let value=try await host.remote.service.saveBackupConfiguration(root:path,albums:Array(albums ?? selected),wifiOnly:wifiValue ?? wifi,automatic:automaticValue ?? (pendingAuto || configuration?.automatic == true),chargingOnly:chargingValue ?? charging)
+            let value=try await host.remote.service.saveBackupConfiguration(root:path,albums:Array(albums ?? selected),automatic:automaticValue ?? (pendingAuto || configuration?.automatic == true),chargingOnly:chargingValue ?? charging)
             guard owner==session,!Task.isCancelled else{return}
             let shouldStart = pendingStart && albums != nil
             apply(value);pendingStart=false;pendingAuto=false;sources=false;ProductBackupBackground.shared.schedule()

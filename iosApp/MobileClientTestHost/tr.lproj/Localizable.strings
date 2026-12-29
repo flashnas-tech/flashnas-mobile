@@ -990,6 +990,8 @@
 "product.upload_done" = "Dosya yüklendi";
 "product.backup_completed_label" = "Yedeklendi";
 "product.backup_remaining_label" = "Kalan";
+"product.backup_waiting_wifi" = "Wi-Fi bekleniyor";
+"product.backup_connection_failed" = "NAS bağlantısı kurulamadı";
 "product.backup_waiting_network" = "Ağ bekleniyor";
 
 "product.restoring_connection" = "Son bağlantınız geri yükleniyor…";

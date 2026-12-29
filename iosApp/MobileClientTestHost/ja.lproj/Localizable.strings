@@ -786,6 +786,8 @@
 "product.upload_done" = "ファイルをアップロードしました";
 "product.backup_completed_label" = "バックアップ済み";
 "product.backup_remaining_label" = "残り";
+"product.backup_waiting_wifi" = "Wi-Fi を待機中";
+"product.backup_connection_failed" = "NAS に接続できません";
 "product.backup_waiting_network" = "ネットワークの待機";
 
 "product.restoring_connection" = "前回の接続を復元しています…";

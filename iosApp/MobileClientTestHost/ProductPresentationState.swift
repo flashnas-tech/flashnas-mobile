@@ -164,6 +164,21 @@ struct TaskRecordSelection: Equatable {
 
 /// The home row uses all photo-backup tasks for this account, independent of the open task filter.
 enum BackupIndicator {
+    // Only map the shared account status to existing native strings. Counts remain tag-specific.
+    static let headlines = [
+        "TRANSFERRING": "product.backup_running", "CHECKING": "product.backup_scanning",
+        "WAITING_WIFI": "product.backup_waiting_wifi", "OFFLINE": "product.network.offline",
+        "WAITING_NETWORK": "product.backup_waiting_network", "CONNECTION_FAILED": "product.backup_connection_failed",
+        "QUEUED": "product.task.queued", "PAUSED": "product.task.paused", "LOGIN": "product.task.authentication",
+        "PERMISSION": "product.task.permission", "FAILED": "product.backup_run_failed",
+        "FINISHED": "product.backup_finished"
+    ]
+
+    static func key(headline: String?, automatic: Bool?) -> String? {
+        if let headline, let key = headlines[headline] { return key }
+        return automatic.map { $0 ? "product.backup_on" : "product.backup_off" }
+    }
+
     static func key(scanning: Bool, states: Set<String>?, automatic: Bool?) -> String? {
         if scanning { return "product.backup_scanning" }
         guard let states else { return nil }

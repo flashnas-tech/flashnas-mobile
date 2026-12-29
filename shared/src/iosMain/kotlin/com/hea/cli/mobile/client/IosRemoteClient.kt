@@ -435,11 +435,20 @@ class IosRemoteClient(
         (backupConfiguration ?: fail("unauthenticated")).select(tag)
     }
     @Throws(Exception::class)
-    suspend fun saveBackupConfiguration(root:String,albums:List<String>,wifiOnly:Boolean,automatic:Boolean,chargingOnly:Boolean):IosBackupConfiguration = operation {
+    suspend fun saveBackupConfiguration(root:String,albums:List<String>,automatic:Boolean,chargingOnly:Boolean):IosBackupConfiguration = operation {
         downloadsOwner().backup?.stopScanning()
-        val value=(backupConfiguration ?: fail("unauthenticated")).save(root,albums,wifiOnly,automatic,chargingOnly)
+        val value=(backupConfiguration ?: fail("unauthenticated")).save(root,albums,automatic,chargingOnly)
         downloadsOwner().backup?.configurationSaved()
         value
+    }
+
+    @Throws(Exception::class)
+    suspend fun savePhotoBackupNetwork(wifiOnly: Boolean, expectedSession: String) = operation {
+        checkReadSession(expectedSession)
+        val backup = downloadsOwner().backup ?: fail("unauthenticated")
+        checkReadSession(expectedSession)
+        backup.saveNetwork(wifiOnly)
+        checkReadSession(expectedSession)
     }
 
     @Throws(Exception::class)
@@ -450,6 +459,7 @@ class IosRemoteClient(
     suspend fun backupStatus():IosBackupStatus = operation {downloadsOwner().backup?.status() ?: fail("unauthenticated")}
 
     val backupScanning: Boolean get() = downloadTasks?.backup?.scanning == true
+    val backupHeadline: String? get() = downloadTasks?.backup?.headline
 
     @Throws(Exception::class)
     suspend fun localBackupAutomatic(expectedSession: String): Boolean = operation {

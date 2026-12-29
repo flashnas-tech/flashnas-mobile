@@ -18,6 +18,14 @@ import java.io.Closeable
 import java.net.URI
 import java.util.concurrent.TimeUnit
 
+/** Propagate the backup restriction through nested root, album and recovery RPCs only. */
+internal class PhotoBackupRoutePolicy(val wifiOnly: suspend () -> Boolean) :
+    kotlin.coroutines.AbstractCoroutineContextElement(Key) {
+    companion object Key : kotlin.coroutines.CoroutineContext.Key<PhotoBackupRoutePolicy>
+}
+
+internal class PhotoBackupNetworkWait : java.io.IOException("wifi_required")
+
 /** Each verified route gets an isolated pool/DNS/socket binding; never bindProcessToNetwork. */
 class AndroidRouteHttp(private val networks: AndroidNetworkMonitor, private val reuseConnections: Boolean = false) : Closeable {
     internal val rpcPriority = com.hea.cli.fs.RpcPriorityGate()
@@ -69,7 +77,12 @@ class AndroidRouteHttp(private val networks: AndroidNetworkMonitor, private val 
         var opened: RouteHttpClient? = null
         try {
             return withContext(Dispatchers.IO) {
-                openOnIo(route, wifiOnly).also { opened = it }
+                val policy = currentCoroutineContext()[PhotoBackupRoutePolicy]
+                val restricted = wifiOnly || policy?.wifiOnly?.invoke() == true
+                if (policy != null && restricted && (!networks.hasWifi() ||
+                        route.endpoint.entry.transport == EndpointTransport.TAILCAT && !networks.isWifiDefault()))
+                    throw PhotoBackupNetworkWait()
+                openOnIo(route, restricted).also { opened = it }
             }
         } catch (cancelled: CancellationException) {
             // Cancellation at the dispatcher handoff must not leak a new lease.
@@ -91,7 +104,7 @@ class AndroidRouteHttp(private val networks: AndroidNetworkMonitor, private val 
             return synchronized(poolLock) {
                 if (closed || nativeAccount !== account) throw java.io.IOException("session_closed")
                 lease(route, native.newBuilder().dispatcher(okhttp3.Dispatcher())
-                    .connectionPool(okhttp3.ConnectionPool(0, 1, TimeUnit.NANOSECONDS)), true)
+                    .connectionPool(okhttp3.ConnectionPool(0, 1, TimeUnit.NANOSECONDS)), true, wifiOnly)
             }
         }
         val builder = OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS)
@@ -125,9 +138,9 @@ class AndroidRouteHttp(private val networks: AndroidNetworkMonitor, private val 
             // Sharing only ConnectionPool while recreating these objects never reuses sockets.
             clients.getOrPut(key) { builder.build() }.newBuilder().dispatcher(okhttp3.Dispatcher())
         } else builder
-        return lease(route, leaseBuilder, !reuseConnections)
+        return lease(route, leaseBuilder, !reuseConnections, wifiOnly)
     }
-    private fun lease(route: VerifiedRoute, leaseBuilder: OkHttpClient.Builder, ownsPool: Boolean): RouteHttpClient {
+    private fun lease(route: VerifiedRoute, leaseBuilder: OkHttpClient.Builder, ownsPool: Boolean, wifiOnly: Boolean): RouteHttpClient {
         val leaseClosed = java.util.concurrent.atomic.AtomicBoolean()
         // Dispatcher stops tracking an async Call after headers reach its callback. Keep
         // native calls until the body ends so closing a lease also cancels active media.
@@ -153,7 +166,7 @@ class AndroidRouteHttp(private val networks: AndroidNetworkMonitor, private val 
         }
         return synchronized(poolLock) {
             check(!closed) { "route HTTP closed" }
-            RouteHttpClient(route, leaseBuilder.build(), ownsPool, closed = leaseClosed, onClose = { client ->
+            RouteHttpClient(route, leaseBuilder.build(), ownsPool, wifiOnly = wifiOnly, closed = leaseClosed, onClose = { client ->
                 synchronized(poolLock) { leases.remove(client) }
             }, cancelOpenBodies = { nativeCalls.toList().forEach { it.cancel() } }).also { leases.add(it) }
         }
@@ -176,7 +189,8 @@ class AndroidRouteHttp(private val networks: AndroidNetworkMonitor, private val 
 class RouteHttpClient internal constructor(val route: VerifiedRoute, val native: OkHttpClient, private val ownsPool: Boolean = true,
     private val closed: java.util.concurrent.atomic.AtomicBoolean = java.util.concurrent.atomic.AtomicBoolean(),
     private val onClose: (RouteHttpClient) -> Unit = {},
-    private val cancelOpenBodies: () -> Unit = {}) : Closeable {
+    private val cancelOpenBodies: () -> Unit = {},
+    internal val wifiOnly: Boolean = false) : Closeable {
     private val closeObservers = mutableListOf<() -> Unit>()
     /** Register task ownership without retaining completed leases until account disposal. */
     internal fun invokeOnClose(observer: () -> Unit) {

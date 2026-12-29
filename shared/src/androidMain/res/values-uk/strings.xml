@@ -32,6 +32,9 @@
     <string name="hea_phase_extract">Отримання відомостей про медіа</string>
     <string name="hea_phase_sync">Синхронізація альбомів</string>
     <string name="hea_retry">Повторити</string>
+    <string name="hea_backup_checking">Перевірка фото для резервного копіювання</string>
+    <string name="hea_backup_offline">Немає підключення до мережі</string>
+    <string name="hea_backup_connection_failed">Не вдалося підключитися до NAS</string>
     <string name="hea_wait_wifi">Очікування Wi-Fi</string>
     <string name="hea_sync_failed">Синхронізація альбому не завершена</string>
     <string name="hea_task_failed_detail">Не вдалося завершити завдання. Відкрийте його для перевірки або повторної спроби.</string>

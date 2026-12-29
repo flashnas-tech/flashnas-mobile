@@ -198,8 +198,12 @@ private constructor(
                                 ) = if(record.request.payload is TaskPayload.Backup) backup?.execute(record,checkpoint) ?: TaskExecutionResult.Failed("backup_unavailable",true) else if (record.request.payload is TaskPayload.Upload) upload(record, checkpoint) else transfer(record, checkpoint)
                             }
 
-                        override suspend fun conditionsMet(record: TaskRecord) =
-                            !closed && foreground && canExecute() && (backup?.allows(record) ?: true)
+                        override var conditionBlockCode: String? = null
+                        override suspend fun conditionsMet(record: TaskRecord): Boolean {
+                            if (closed || !foreground || !canExecute()) return false
+                            conditionBlockCode = backup?.blockReason(record)
+                            return conditionBlockCode == null
+                        }
 
                         override val conditionChanges: Flow<Unit> get() = backup?.conditionChanges ?: emptyFlow()
 

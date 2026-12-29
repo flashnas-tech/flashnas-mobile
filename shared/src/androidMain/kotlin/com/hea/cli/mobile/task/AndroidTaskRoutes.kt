@@ -5,6 +5,7 @@ import com.hea.cli.common.routing.RouteStatus
 import com.hea.cli.common.routing.VerifiedRoute
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -14,6 +15,15 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** Executors publish the route actually used by this task, including each resume attempt. */
 class AndroidTaskRoutes {
+    // Distinguish real HTTP body writes from claiming a row, recovering an offset or scanning.
+    private val writers = MutableStateFlow<Map<Any, TaskRef>>(emptyMap())
+    internal val photoWriters = writers.asStateFlow()
+    internal fun beginPhotoWrite(ref: TaskRef): () -> Unit {
+        val token = Any()
+        writers.update { it + (token to ref) }
+        return { writers.update { it - token } }
+    }
+
     private val routes = ConcurrentHashMap<TaskRef, MutableStateFlow<ActiveRoute>>()
     fun status(ref: TaskRef): RouteStatus = object : RouteStatus {
         override val active = routes.getOrPut(ref) { MutableStateFlow(ActiveRoute(null)) }.asStateFlow()
@@ -25,6 +35,7 @@ class AndroidTaskRoutes {
     }
     fun clear(ref: TaskRef) { routes.remove(ref)?.value = ActiveRoute(null) }
     internal fun clearAccount(scope: com.hea.cli.common.scope.AccountScope) {
+        writers.update { active -> active.filterValues { it.scope != scope } }
         routes.keys.filter { it.scope == scope }.forEach(::clear)
     }
 }

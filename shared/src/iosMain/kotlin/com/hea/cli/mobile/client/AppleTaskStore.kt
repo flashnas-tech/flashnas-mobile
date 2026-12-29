@@ -99,6 +99,13 @@ internal interface AppleTaskDao {
     )
     suspend fun nextReadyAt(): Long?
 
+    @Query("""UPDATE tasks SET revision=revision+1, nextAt=NULL,
+        json=json_set(json,'$.revision',revision+1,'$.next',NULL)
+        WHERE state='WAITING_NETWORK' AND nextAt IS NOT NULL
+        AND ((json_extract(json,'$.payload.type')='backup' AND json_extract(json,'$.payload.kind')='PHOTO_BACKUP')
+             OR json_extract(json,'$.payload.type')='album')""")
+    suspend fun recheckPhotoNetwork(): Int
+
     @Query("SELECT state FROM tasks WHERE id=:id") fun observeState(id: String): Flow<String?>
 
     @Query("SELECT * FROM tasks WHERE id=:id") fun observeOne(id: String): Flow<AppleTaskRow?>
@@ -304,6 +311,8 @@ private constructor(override val scope: AccountScope, durable: String) : Observa
         }
 
     override suspend fun nextReadyAt(): Outcome<Long?> = attempt { dao.nextReadyAt() }
+
+    suspend fun recheckPhotoNetwork(): Outcome<Int> = attempt { dao.recheckPhotoNetwork() }
 
     override fun changes(): Flow<List<TaskRecord>> =
         dao.observeAll().map {

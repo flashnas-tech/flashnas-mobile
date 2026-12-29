@@ -21,6 +21,7 @@ internal data class ApplePath(
     val lan: Boolean,
     val metered: Boolean,
     val label: String,
+    val wifi: Boolean = label == "network.wifi",
 )
 
 internal class ApplePathMonitor(private val update: (ApplePath) -> Unit) {
@@ -49,6 +50,7 @@ internal class ApplePathMonitor(private val update: (ApplePath) -> Unit) {
                             else if (wifi) "network.wifi"
                             else if (mobile) "network.cellular"
                             else if (wired) "network.wired" else "network.available",
+                            wifi = wifi,
                         )
                     )
             }

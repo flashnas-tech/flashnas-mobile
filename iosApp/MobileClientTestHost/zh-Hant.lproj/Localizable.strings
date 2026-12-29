@@ -785,6 +785,8 @@
 "product.upload_done" = "檔案已上傳";
 "product.backup_completed_label" = "已備份";
 "product.backup_remaining_label" = "待備份";
+"product.backup_waiting_wifi" = "等待 Wi-Fi";
+"product.backup_connection_failed" = "無法連線至 NAS";
 "product.backup_waiting_network" = "等待網路";
 
 "product.restoring_connection" = "正在恢復上次連線…";

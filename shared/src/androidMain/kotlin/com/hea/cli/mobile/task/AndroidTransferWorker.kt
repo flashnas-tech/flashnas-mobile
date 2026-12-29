@@ -10,6 +10,7 @@ import androidx.work.*
 import com.hea.cli.common.logging.Logger
 import com.hea.cli.common.routing.RouteStatus
 import com.hea.cli.mobile.network.AndroidNetworkMonitor
+import com.hea.cli.mobile.backup.networkBlockReason
 import com.hea.cli.protocol.common.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collect
@@ -69,17 +70,20 @@ internal suspend fun taskConditions(record: TaskRecord, environment: AndroidTask
 private suspend fun taskConditionReason(record: TaskRecord, environment: AndroidTaskEnvironment, context: Context): String {
     val constraints = record.request.constraints
     val state = environment.networks.current()
-    if (!state.internetAvailable && !state.localNetworkAvailable) return "network_unavailable"
-    if (constraints.network == NetworkRequirement.WIFI_ONLY && !environment.networks.hasWifi()) return "wifi_required"
+    val network = environment.taskNetwork.requirement(record)
+    val wifiOnly = network == NetworkRequirement.WIFI_ONLY
     val route = environment.routes?.active?.value?.route
     // A LAN-only Wi-Fi can have no validated/default Internet network. The
     // route is still usable, and is unmetered when Android reports a local
     // network. Do not turn that case into a false metered-network block.
     val localRoute = route?.endpoint?.entry?.kind == AccessKind.LOCAL_NETWORK ||
-        constraints.network == NetworkRequirement.WIFI_ONLY ||
+        wifiOnly ||
         (route == null && state.localNetworkAvailable && !state.internetAvailable)
     val metered = environment.networks.isMetered(localRoute)
-    if ((constraints.network == NetworkRequirement.UNMETERED || !record.request.limits.allowMeteredNetwork) && metered) return "unmetered_required"
+    val wifiAllowed = !wifiOnly || (environment.networks.hasWifi() &&
+        (!record.isPhotoBackupTask() || !environment.taskNetwork.hasUnrestrictedLease()))
+    networkBlockReason(network, state.internetAvailable || state.localNetworkAvailable, wifiAllowed,
+        metered, record.request.limits.allowMeteredNetwork)?.let { return it }
     val battery = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
     if (constraints.chargingOnly && (battery?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) == 0) return "charging_required"
     val level = battery?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1

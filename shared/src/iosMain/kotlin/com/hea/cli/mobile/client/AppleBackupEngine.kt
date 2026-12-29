@@ -35,8 +35,35 @@ internal class AppleBackupEngine(
     private var configurationChanging=false
     private var path:ApplePath?=null
     private val conditions=MutableSharedFlow<Unit>(extraBufferCapacity=1)
-    val conditionChanges:Flow<Unit> get()=conditions
-    private val monitor=ApplePathMonitor {value ->path=value;conditions.tryEmit(Unit);wake();automatic()}
+    val conditionChanges:Flow<Unit> get()=conditions.onStart { emit(Unit) }
+    private val monitor=ApplePathMonitor { value ->
+        path = value
+        conditions.tryEmit(Unit)
+        lifetime.launch { recheckNetwork() }
+        automatic()
+    }
+    private var queue: Set<PhotoQueueItem> = emptySet()
+    private val writers = MutableStateFlow<Set<Any>>(emptySet())
+    private fun beginWrite(): () -> Unit {
+        val token = Any()
+        writers.update { it + token }
+        return { writers.update { it - token } }
+    }
+
+    val headline: String? get() = photoBackupStatus(queue, scanning, writers.value.isNotEmpty(),
+        path?.online, configuration.currentNetwork == NetworkRequirement.WIFI_ONLY, path?.wifi)?.name
+
+    private suspend fun recheckNetwork() {
+        if (store.recheckPhotoNetwork() is Outcome.Failure) logger?.warn("backup.network_wake_deferred")
+        wake()
+    }
+
+    suspend fun saveNetwork(wifiOnly: Boolean) {
+        check()
+        configuration.saveNetwork(wifiOnly)
+        conditions.tryEmit(Unit)
+        recheckNetwork()
+    }
     private val photos=AppleBackupPhotos(configuration.directory+"/work", configuration.scope)
     private val api=ServerAccountApi {method,params,replay -> remote.authenticated(method,params,replay)}
     private val backupAlbums = BackupAlbumRecovery(api, configuration::verifiedPhotoRoots)
@@ -69,6 +96,8 @@ internal class AppleBackupEngine(
     init {
         monitor.start()
         lifetime.launch { store.changes().collect { rows ->
+            queue = rows.asSequence().filter { it.isPhotoBackupTask() && !it.sourceRemoved() }
+                .map { PhotoQueueItem(it.state, it.failureCode) }.toSet()
             if(queueDrain.update(rows)) automatic()
         } }
         batteryObserver=NSNotificationCenter.defaultCenter.addObserverForName(UIDeviceBatteryStateDidChangeNotification,null,null) {
@@ -114,10 +143,24 @@ internal class AppleBackupEngine(
     private suspend fun <T> attempt(block:suspend ()->T):Outcome<T> = try {check();Outcome.Success(block())} catch(e:CancellationException){throw e} catch(e:ClientException){Outcome.Failure(ProtocolFailure.Remote(e.code))} catch(_:Exception){Outcome.Failure(ProtocolFailure.Unavailable)}
     private fun networkAllows(requirement:NetworkRequirement):Boolean {
         val current=path ?: return false
-        return current.online && (requirement!=NetworkRequirement.WIFI_ONLY || current.lan)
+        return current.online && (requirement!=NetworkRequirement.WIFI_ONLY || current.wifi)
     }
     private fun charged():Boolean = UIDevice.currentDevice.let {it.batteryMonitoringEnabled=true;it.batteryState==UIDeviceBatteryState.UIDeviceBatteryStateCharging || it.batteryState==UIDeviceBatteryState.UIDeviceBatteryStateFull}
-    fun allows(record:TaskRecord):Boolean = record.request.payload !is TaskPayload.Backup || (!paused && networkAllows(record.request.constraints.network) && (!record.request.constraints.chargingOnly || charged()))
+    suspend fun blockReason(record: TaskRecord): String? {
+        if (record.request.payload !is TaskPayload.Backup && !record.isPhotoBackupTask()) return null
+        val requirement = if (record.isPhotoBackupTask()) configuration.photoNetwork() else record.request.constraints.network
+        val current = path
+        return when {
+            paused -> "paused"
+            current?.online != true -> "network_unavailable"
+            record.isPhotoBackupTask() -> networkBlockReason(requirement, current.online, current.wifi,
+                current.metered, record.request.limits.allowMeteredNetwork)
+                ?: "charging_required".takeIf { record.request.constraints.chargingOnly && !charged() }
+            requirement == NetworkRequirement.WIFI_ONLY && !current.lan -> "wifi_required"
+            record.request.constraints.chargingOnly && !charged() -> "charging_required"
+            else -> null
+        }
+    }
     fun setForeground(value:Boolean) {
         foreground=value
         ticker?.cancel()
@@ -194,7 +237,7 @@ internal class AppleBackupEngine(
             else -> listOf(TaskState.WAITING_AUTHENTICATION, TaskState.WAITING_PERMISSION, TaskState.WAITING_NETWORK)
                 .firstOrNull { state -> backupTasks.any { it.state == state } }
         }
-        return IosBackupStatus(scanning,pendingScan!=null,paused,progress.total,progress.completed,progress.failed,summary?.skipped ?: 0,scanError,waiting?.name)
+        return IosBackupStatus(scanning,pendingScan!=null,paused,progress.total,progress.completed,progress.failed,summary?.skipped ?: 0,scanError,waiting?.name,headline)
     }
     private suspend fun run(requested:BackupTrigger,recreateRemoved:Boolean=requested.recreateRemovedSourceAlbum) {
         try {
@@ -241,6 +284,16 @@ internal class AppleBackupEngine(
     }
 
     suspend fun execute(record:TaskRecord,checkpoint:suspend (TaskCheckpoint,TransferProgress)->Unit):TaskExecutionResult {
+        if (!record.isPhotoBackupTask()) return executeUpload(record, checkpoint)
+        val wifiOnly = configuration.photoNetwork() == NetworkRequirement.WIFI_ONLY
+        val policy = ApplePhotoNetwork(wifiOnly, {
+            val required = configuration.currentNetwork
+            networkAllows(required) && (wifiOnly || required != NetworkRequirement.WIFI_ONLY)
+        }, ::beginWrite)
+        return withContext(policy) { executeUpload(record, checkpoint) }
+    }
+
+    private suspend fun executeUpload(record:TaskRecord,checkpoint:suspend (TaskCheckpoint,TransferProgress)->Unit):TaskExecutionResult {
         val payload=record.request.payload as? TaskPayload.Backup ?: return TaskExecutionResult.Failed("invalid_task",false)
         var photo:AppleBackupPhotos.Photo?=null
         var published=false
@@ -287,7 +340,10 @@ internal class AppleBackupEngine(
                     contentPublished()
                 }
             },checkpoint)
-        }catch(e:CancellationException){throw e}catch(e:ClientException){TaskExecutionResult.Failed(e.code,e.code !in setOf("permission_denied","upload_source_changed","backup_live_photo_unsupported"))}catch(_:Exception){TaskExecutionResult.Failed("backup_failed",true)}
+        }catch(e:CancellationException){throw e}
+        catch(_:ApplePhotoNetworkWait){TaskExecutionResult.Blocked(TaskState.WAITING_NETWORK,
+            if (path?.online == true) "wifi_required" else "network_unavailable")}
+        catch(e:ClientException){TaskExecutionResult.Failed(e.code,e.code !in setOf("permission_denied","upload_source_changed","backup_live_photo_unsupported"))}catch(_:Exception){TaskExecutionResult.Failed("backup_failed",true)}
         finally {photos.release(payload.source,payload.sourceRevision,published)}
     }
     suspend fun close() {
@@ -298,7 +354,7 @@ internal class AppleBackupEngine(
         lifetime.coroutineContext.job.cancelAndJoin()
     }
 }
-class IosBackupStatus(val scanning:Boolean,val discoveryPending:Boolean,val paused:Boolean,val total:Int,val completed:Int,val failed:Int,val skipped:Long,val error:String?,val waitingState:String?)
+class IosBackupStatus(val scanning:Boolean,val discoveryPending:Boolean,val paused:Boolean,val total:Int,val completed:Int,val failed:Int,val skipped:Long,val error:String?,val waitingState:String?,val headline:String?)
 private fun TaskState.terminal()=this in setOf(TaskState.SUCCEEDED,TaskState.FAILED,TaskState.CANCELLED,TaskState.ORPHANED)
 private suspend fun <K,V> MutableMap<K,V>.getOrPutSuspend(key:K,block:suspend ()->V):V=get(key) ?: block().also {put(key,it)}
 private fun <T> Outcome<T>.required():T=when(this){is Outcome.Success->value;is Outcome.Failure->fail((reason as? ProtocolFailure.Remote)?.code ?: "backup_failed")}

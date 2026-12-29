@@ -66,8 +66,11 @@ class AndroidCoreTaskExecutor(
         when (val payload = record.request.payload) {
             is TaskPayload.Upload -> upload(record, payload.source, payload.destination.value, payload.fileName,
                 false, checkpoint)
-            is TaskPayload.Backup -> upload(record, payload.source, payload.destination.value, payload.fileName,
-                true, checkpoint)
+            is TaskPayload.Backup -> if (record.isPhotoBackupTask()) {
+                withContext(PhotoBackupRoutePolicy { taskNetwork.requirement(record) == NetworkRequirement.WIFI_ONLY }) {
+                    upload(record, payload.source, payload.destination.value, payload.fileName, true, checkpoint)
+                }
+            } else upload(record, payload.source, payload.destination.value, payload.fileName, true, checkpoint)
             is TaskPayload.Download -> if (payload.albumItems == null) download(record, checkpoint)
                 else importAlbums(record, checkpoint)
             is TaskPayload.AlbumMetadataBackup -> TaskExecutionResult.Failed("album_metadata_sync_unavailable", false)
@@ -75,6 +78,7 @@ class AndroidCoreTaskExecutor(
         }
     } catch (cancelled: CancellationException) { throw cancelled }
     catch (error: AuthRequiredException) { if (!error.rejectedByGate) wire.rejectAuthorization(); TaskExecutionResult.Blocked(TaskState.WAITING_AUTHENTICATION, "authentication_required") }
+    catch (error: PhotoBackupNetworkWait) { TaskExecutionResult.Blocked(TaskState.WAITING_NETWORK, "wifi_required") }
     catch (error: UploadRefused) { TaskExecutionResult.Failed(error.code, false) }
     catch (error: HttpStatusException) {
         logger.warn("task.core_http_rejected", mapOf("taskId" to record.ref.id, "status" to error.statusCode.toString()))
@@ -161,7 +165,13 @@ class AndroidCoreTaskExecutor(
                 trace.started()
                 try {
                 wire.requireAuthorization()
-                val call = client().native.newCall(builder.header("Authorization", "Bearer $token").build())
+                val lease = client()
+                // Do not start another chunk on an unrestricted socket after the switch tightened.
+                if (record.isPhotoBackupTask() && taskNetwork.requirement(record) == NetworkRequirement.WIFI_ONLY &&
+                    (!lease.wifiOnly || lease.route.endpoint.entry.transport == EndpointTransport.TAILCAT &&
+                        networks.current().transport != com.hea.cli.common.routing.NetworkTransport.WIFI))
+                    throw PhotoBackupNetworkWait()
+                val call = lease.native.newCall(builder.header("Authorization", "Bearer $token").build())
                 val reply=kotlinx.coroutines.suspendCancellableCoroutine<JSONObject> { continuation ->
                     continuation.invokeOnCancellation { call.cancel() }
                     call.enqueue(object : okhttp3.Callback {
@@ -401,6 +411,7 @@ class AndroidCoreTaskExecutor(
                             writeUploadBody(job) {
                             sink.writeInt(header.size); sink.write(header)
                             val reader = if (count > 0) source.open(start) else null
+                            var endWrite: (() -> Unit)? = null
                             try {
                                 var sent = 0L
                                 while (sent < count) {
@@ -411,6 +422,8 @@ class AndroidCoreTaskExecutor(
                                     val bytes = requireNotNull(reader).read(length) ?: throw IOException("upload_source_truncated")
                                     if (bytes.isEmpty() || bytes.size > length) throw IOException("upload_source_invalid")
                                     sink.write(bytes); sent += bytes.size
+                                    if (endWrite == null && record.isPhotoBackupTask())
+                                        endWrite = taskNetwork.beginPhotoWrite(record.ref)
                                     val now = android.os.SystemClock.elapsedRealtime()
                                     if (now - lastProgressAt >= 1000) {
                                         val uploadSpeed = sent * 1000 / (now - chunkStarted).coerceAtLeast(1)
@@ -420,7 +433,10 @@ class AndroidCoreTaskExecutor(
                                         lastProgressAt = now
                                     }
                                 }
-                            } finally { withContext(kotlinx.coroutines.NonCancellable) { reader?.close() } }
+                            } finally {
+                                endWrite?.invoke()
+                                withContext(kotlinx.coroutines.NonCancellable) { reader?.close() }
+                            }
                             }
                         }
                     }

@@ -33,7 +33,8 @@ class DefaultTaskCenter(
                 "taskId" to inserted.value.ref.id,
                 "payload" to payloadKind(request.payload),
                 "userInitiated" to userInitiated.toString(),
-                "networkRequirement" to request.constraints.network.name,
+                "networkRequirement" to inserted.value.request.constraints.network.name,
+                "requestedNetwork" to request.constraints.network.name,
                 "trafficClass" to request.limits.trafficClass.name,
                 "state" to inserted.value.state.name,
             ))

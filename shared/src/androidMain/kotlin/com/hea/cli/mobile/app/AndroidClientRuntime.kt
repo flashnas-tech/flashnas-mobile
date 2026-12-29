@@ -917,7 +917,25 @@ class AndroidClientRuntime(context: Context, private val legalRequirements: List
                     "code" to (it.problem?.name?.lowercase() ?: "removed"), "accounts" to it.removed.size.toString()))
             }
         }
+    internal fun currentPhotoActivity(scope: AccountScope): PhotoBackupActivity? {
+        val selected = active?.takeIf { it.session.account.scope == scope }
+        return selected?.photoActivity?.value ?: executions.values.firstNotNullOfOrNull {
+            if (it.scope == scope && (it.planning || it.task?.id == TASK_QUEUE_REF)) it.resources.photoActivity.value else null
+        }
+    }
+
+    private fun observePhotoActivity(owner: AndroidAccountResources) {
+        val scope = owner.session.account.scope
+        owner.lifetime.launch {
+            owner.photoActivity.collect { activity ->
+                if (activity != null && (active === owner || active == null))
+                    owner.notifications.refreshBackupActivity(scope)
+            }
+        }
+    }
+
     private fun observeMedia(account: AndroidAccountResources) {
+        observePhotoActivity(account)
         if(foreground) account.resumeSync()
         account.lifetime.launch {
             if (account.session.mode == SessionMode.ONLINE) {
@@ -935,7 +953,14 @@ class AndroidClientRuntime(context: Context, private val legalRequirements: List
             }
         }
         account.lifetime.launch {
-            account.networks.observe { backupScheduling.trigger(account.session.account.scope, BackupTrigger.SYSTEM_BACKGROUND) }
+            val scope = account.session.account.scope
+            account.networks.observe { state ->
+                if ((state.internetAvailable || state.localNetworkAvailable) && executionAllowed(scope)) {
+                    val changed = account.backupPolicies.photoNetwork.recheck()
+                    if (changed is Outcome.Success && changed.value > 0) scheduler.wake(scope)
+                }
+                backupScheduling.trigger(scope, BackupTrigger.SYSTEM_BACKGROUND)
+            }
         }
         account.lifetime.launch {
             val drain = BackupQueueDrain()
@@ -950,6 +975,18 @@ class AndroidClientRuntime(context: Context, private val legalRequirements: List
             }
         }
     }
+    /** This switch is local. Never confirm a remote root, submit source drafts or start a scan here. */
+    suspend fun savePhotoBackupNetwork(owner: AndroidAccountResources, wifiOnly: Boolean): Outcome<Unit> {
+        if (currentAccount() !== owner) return Outcome.Failure(ProtocolFailure.Unauthenticated)
+        val scope = owner.session.account.scope
+        val network = if (wifiOnly) NetworkRequirement.WIFI_ONLY else NetworkRequirement.ANY
+        val saved = owner.backupPolicies.photoNetwork.save(network)
+        if (saved is Outcome.Failure) return saved
+        if (currentAccount() === owner && executionAllowed(scope) && scheduler.wake(scope) is Outcome.Failure)
+            Logger("mobile.backup", logs).warn("backup.network_wake_deferred")
+        return saved
+    }
+
     /** Explicit business entry; policy persistence and OS scheduling are updated together. */
     suspend fun saveBackupPolicy(policy: BackupPolicy): Outcome<Unit> = businessOutcome(Logger("mobile.backup", logs), "backup.settings",
         mapOf("count" to policy.sources.size.toString(), "enabled" to policy.enabled.toString())) { saveBackupPolicyObserved(policy, it) }
@@ -1173,6 +1210,7 @@ class AndroidClientRuntime(context: Context, private val legalRequirements: List
             }
             val remote = backupRemoteProbe?.invoke(resources) ?: resources.backupRemoteProbe(trigger = trigger, operationId = trace.id)
                 ?: return@coroutineScope Outcome.Failure(ProtocolFailure.Unauthenticated)
+            if (active == null) observePhotoActivity(resources)
             planningExecutions.update { it + (executionId to scope) }
             resources.notifications.planning(scope, TaskState.RUNNING)
             trace.stage("scan")
@@ -1270,6 +1308,7 @@ class AndroidClientRuntime(context: Context, private val legalRequirements: List
             }
         } catch (error: Exception) { withContext(NonCancellable) { resources.close() }; throw error }
         executions[executionId] = Execution(ref.scope, job, resources, task = ref)
+        if (ref.id == TASK_QUEUE_REF && active == null) observePhotoActivity(resources)
         Outcome.Success(object : AndroidTaskEnvironment {
             override val store = resources.tasks
             override val center = resources.taskCenter

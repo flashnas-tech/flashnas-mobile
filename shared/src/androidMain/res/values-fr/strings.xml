@@ -32,6 +32,9 @@
     <string name="hea_phase_extract">Extraction des informations multimédias</string>
     <string name="hea_phase_sync">Synchronisation des albums</string>
     <string name="hea_retry">Réessayer</string>
+    <string name="hea_backup_checking">Vérification des photos pour sauvegarde</string>
+    <string name="hea_backup_offline">Réseau indisponible</string>
+    <string name="hea_backup_connection_failed">Connexion au NAS impossible</string>
     <string name="hea_wait_wifi">En attente du Wi-Fi</string>
     <string name="hea_sync_failed">Synchronisation des albums incomplète</string>
     <string name="hea_task_failed_detail">Tâche inachevée. Ouvrez-la pour vérifier ou réessayer.</string>

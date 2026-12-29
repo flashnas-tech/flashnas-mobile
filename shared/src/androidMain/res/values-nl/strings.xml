@@ -32,6 +32,9 @@
     <string name="hea_phase_extract">Media-informatie extraheren</string>
     <string name="hea_phase_sync">Albums synchroniseren</string>
     <string name="hea_retry">Opnieuw proberen</string>
+    <string name="hea_backup_checking">Foto’s voor de back-up controleren</string>
+    <string name="hea_backup_offline">Geen netwerkverbinding</string>
+    <string name="hea_backup_connection_failed">Kan geen verbinding maken met de NAS</string>
     <string name="hea_wait_wifi">Wachten op Wi-Fi</string>
     <string name="hea_sync_failed">Albumsynchronisatie onvolledig</string>
     <string name="hea_task_failed_detail">De taak kon niet worden voltooid. Open deze om te beoordelen of opnieuw te proberen.</string>

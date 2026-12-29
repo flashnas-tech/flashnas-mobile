@@ -1,5 +1,6 @@
 package com.hea.cli.mobile.ui
 
+import com.hea.cli.mobile.task.labelRes
 import com.hea.cli.common.routing.hasNoNetwork
 import com.hea.cli.mobile.client.ConnectionDisplay
 import com.hea.cli.mobile.client.ConnectionIndicator
@@ -203,9 +204,8 @@ internal fun MineContent(page: MinePage, model: AppModel, state: AppModel.State,
                     Spacer(Modifier.height(14.dp))
                     GroupLabel(R.string.mobile_backup_group)
                     val automatic = state.policy?.let { it.enabled && it.conditions.triggers.any { trigger -> trigger != com.hea.cli.mobile.backup.BackupTrigger.MANUAL } } == true
-                    val backupState = backupPresentation(state.tasks, state.backupScanning)
                     MineRow(R.drawable.material_symbol_cloud, stringResource(R.string.mobile_album_backup),
-                        stringResource(backupState.label ?: if(automatic) R.string.mobile_enabled else R.string.mobile_disabled), true, backup)
+                        stringResource(state.photoActivity?.status?.labelRes ?: if(automatic) R.string.mobile_enabled else R.string.mobile_disabled), true, backup)
                     Spacer(Modifier.height(14.dp))
                 }
                 if(state.account == null) MineRow(R.drawable.material_symbol_download, stringResource(R.string.mobile_offline_storage)) { navigate(MinePage.STORAGE) }

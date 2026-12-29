@@ -786,6 +786,8 @@
 "product.upload_done" = "Файл загружен";
 "product.backup_completed_label" = "Сохранено";
 "product.backup_remaining_label" = "Осталось";
+"product.backup_waiting_wifi" = "Ожидание Wi-Fi";
+"product.backup_connection_failed" = "Не удалось подключиться к NAS";
 "product.backup_waiting_network" = "Ожидание сети";
 
 "product.restoring_connection" = "Восстановление последнего подключения…";

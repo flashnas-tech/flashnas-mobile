@@ -32,6 +32,9 @@
     <string name="hea_phase_extract">Medya bilgileri çıkarılıyor</string>
     <string name="hea_phase_sync">Albümler eşitleniyor</string>
     <string name="hea_retry">Yeniden dene</string>
+    <string name="hea_backup_checking">Yedeklenecek fotoğraflar kontrol ediliyor</string>
+    <string name="hea_backup_offline">Ağ bağlantısı yok</string>
+    <string name="hea_backup_connection_failed">NAS bağlantısı kurulamadı</string>
     <string name="hea_wait_wifi">Wi-Fi bekleniyor</string>
     <string name="hea_sync_failed">Albüm eşitlemesi tamamlanmadı</string>
     <string name="hea_task_failed_detail">Görev tamamlanamadı. İncelemek veya tekrar denemek için açın.</string>

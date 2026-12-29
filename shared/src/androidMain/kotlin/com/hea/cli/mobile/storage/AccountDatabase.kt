@@ -16,6 +16,7 @@ data class StoredTask(@PrimaryKey val id: String, val dedup: String, val state: 
 
 
 data class TaskVersion(val id: String, val revision: Long)
+data class PhotoQueueState(val state: String, val reason: String?)
 
 @Dao
 interface RecordDao {
@@ -23,6 +24,8 @@ interface RecordDao {
     suspend fun get(kind: String, key: String): StoredRecord?
     @Query("SELECT * FROM records WHERE kind=:kind AND recordKey IN (:keys)")
     suspend fun getMany(kind:String,keys:List<String>):List<StoredRecord>
+    @Query("SELECT json FROM records WHERE kind=:kind AND recordKey=:key")
+    fun observeJson(kind: String, key: String): Flow<String?>
     @Upsert suspend fun put(value: StoredRecord)
     @Query("DELETE FROM records WHERE kind=:kind AND recordKey=:key") suspend fun delete(kind: String, key: String)
     @Query("SELECT * FROM records WHERE kind=:kind ORDER BY recordKey LIMIT :limit OFFSET :offset")
@@ -40,6 +43,13 @@ interface TaskDao {
     @Query("SELECT MIN(COALESCE(json_extract(json,'$.next'),0)) FROM tasks WHERE state IN ('QUEUED','RETRY_SCHEDULED','WAITING_NETWORK')")
     suspend fun nextReadyAt(): Long?
 
+    // Reconsider only delayed network waits. Neither retry deadlines nor user controls are reset.
+    @Query("""UPDATE tasks SET revision=revision+1, json=json_set(json,'$.revision',revision+1,'$.next',NULL)
+        WHERE state='WAITING_NETWORK' AND json_extract(json,'$.next') IS NOT NULL
+        AND ((json_extract(json,'$.payload.type')='backup' AND json_extract(json,'$.payload.kind')='PHOTO_BACKUP')
+             OR json_extract(json,'$.payload.type')='album')""")
+    suspend fun recheckPhotoNetwork(): Int
+
     @Query("UPDATE tasks SET revision=revision+1, json=json_set(json,'$.limits.jobs',:maximum,'$.revision',revision+1) WHERE state NOT IN ('RUNNING','SUCCEEDED','CANCELLED') AND json_extract(json,'$.payload.policy')=:policyId AND json_extract(json,'$.limits.jobs')<>:maximum AND (json_extract(json,'$.payload.type')='backup' OR json_extract(json,'$.payload.type')='album')")
     suspend fun updatePendingBackupConcurrency(policyId: String, maximum: Int): Int
     @Query("SELECT id FROM tasks WHERE state IN (:states) AND ((json_extract(json,'$.payload.type')='backup' AND json_extract(json,'$.payload.kind')='PHOTO_BACKUP') OR json_extract(json,'$.payload.type')='album')")
@@ -51,6 +61,14 @@ interface TaskDao {
 
     @Query("UPDATE tasks SET state='QUEUED', revision=revision+1, json=json_set(json,'$.state','QUEUED','$.revision',revision+1,'$.attempts',0,'$.next',NULL,'$.failure',NULL) WHERE state IN (:states) AND ((json_extract(json,'$.payload.type')='backup' AND json_extract(json,'$.payload.kind')='PHOTO_BACKUP') OR json_extract(json,'$.payload.type')='album')")
     suspend fun resumePhotoBackup(states: List<String>): Int
+
+    // One account, all photo tags. Ignore byte checkpoints and other kinds of transfer.
+    @Query("""SELECT DISTINCT state,
+        CASE WHEN state IN ('RETRY_SCHEDULED','WAITING_NETWORK','FAILED') THEN json_extract(json,'$.failure') END AS reason
+        FROM tasks WHERE json_extract(json,'$.payload.type')='backup'
+        AND json_extract(json,'$.payload.kind')='PHOTO_BACKUP'
+        AND COALESCE(json_extract(json,'$.failure'),'')<>'backup_source_removed'""")
+    fun observePhotoQueue(): Flow<List<PhotoQueueState>>
 
     // Read only state strings for the aggregate; never decode every media metadata snapshot.
     @Query("SELECT state FROM tasks WHERE COALESCE(json_extract(json,'$.failure'),'')<>'backup_source_removed' AND (json_extract(json, '$.payload.type')='album' OR rowid IN (SELECT MAX(rowid) FROM tasks WHERE json_extract(json, '$.payload.type')='backup' AND json_extract(json, '$.payload.kind')='PHOTO_BACKUP' GROUP BY json_extract(json, '$.payload.policy'), json_extract(json, '$.payload.source'), json_extract(json, '$.payload.revision')))")

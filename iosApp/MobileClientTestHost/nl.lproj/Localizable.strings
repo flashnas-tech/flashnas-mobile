@@ -990,6 +990,8 @@
 "product.upload_done" = "Bestand geüpload";
 "product.backup_completed_label" = "Back-up gemaakt";
 "product.backup_remaining_label" = "Resterend";
+"product.backup_waiting_wifi" = "Wachten op Wi-Fi";
+"product.backup_connection_failed" = "Kan geen verbinding maken met de NAS";
 "product.backup_waiting_network" = "Wachten op netwerk";
 
 "product.restoring_connection" = "Laatste verbinding herstellen…";

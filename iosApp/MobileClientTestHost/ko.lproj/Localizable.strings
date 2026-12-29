@@ -786,6 +786,8 @@
 "product.upload_done" = "파일을 업로드했습니다";
 "product.backup_completed_label" = "백업 완료";
 "product.backup_remaining_label" = "남음";
+"product.backup_waiting_wifi" = "Wi-Fi 대기 중";
+"product.backup_connection_failed" = "NAS에 연결할 수 없음";
 "product.backup_waiting_network" = "네트워크 대기 중";
 
 "product.restoring_connection" = "마지막 연결을 복원하는 중…";

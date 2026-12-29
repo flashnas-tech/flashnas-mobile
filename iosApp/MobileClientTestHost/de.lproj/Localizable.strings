@@ -971,6 +971,8 @@
 "product.upload_done" = "Datei hochgeladen";
 "product.backup_completed_label" = "Gesichert";
 "product.backup_remaining_label" = "Ausstehend";
+"product.backup_waiting_wifi" = "Warten auf WLAN";
+"product.backup_connection_failed" = "Verbindung zum NAS fehlgeschlagen";
 "product.backup_waiting_network" = "Warten auf Netzwerk";
 
 "product.restoring_connection" = "Letzte Verbindung wird wiederhergestellt…";
