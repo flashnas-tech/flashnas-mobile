@@ -6,7 +6,7 @@
 
 - Read the [design](docs/design.md), [acceptance criteria](docs/acceptance.md) and affected modules. Check the repository root, branch and existing changes. Preserve other contributors’ work and device data.
 - Keep discussions and reviews read-only. Review your diff first. Run builds or device tests, commit, push or publish only when the task authorizes each action.
-- Edit community build inputs in [community/source](community/source/). Follow the build instructions to regenerate local project files. Keep generated files out of commits.
+- For files listed in [the input manifest](client/paths.json), edit the originals in [client/source](client/source/). Follow the [build instructions](client/README.md) to prepare a clean project. Keep generated files out of commits.
 
 ## Android and iOS
 
@@ -28,7 +28,7 @@
 
 - 阅读[设计](docs/design.md)、[验收条件](docs/acceptance.md)和受影响模块。核对仓库根目录、分支和已有改动，保护他人工作和设备数据。
 - 讨论和评审时只读。改动后先静态复核差异。构建、设备测试、提交、推送和发布均按本次任务对相应操作的授权执行。
-- 社区版构建输入位于 [community/source](community/source/)。按[构建说明](README.md#development)重新生成本机工程，勿将生成文件纳入提交。
+- [输入清单](client/paths.json)列出的文件只修改 [client/source](client/source/) 下的原件。按[构建说明](client/README.md#zh-hans)准备干净的本机工程，勿将生成文件纳入提交。
 
 ### Android 与 iOS
 

@@ -21,7 +21,7 @@ This guide identifies the main source inputs for Android and iOS. The tables giv
 
 ## Application libraries and assets
 
-The [version catalog](gradle/libs.versions.toml), [shared module](community/source/shared/build.gradle.kts.in), [Android app](community/source/androidApp/build.gradle.kts.in) and [Android SDK](platform-sdk/android-sdk/build.gradle.kts) give the dependency coordinates. Use the group, artifact and resolved version to find the matching source archive in [Google Maven or Maven Central](settings.gradle.kts). The Compose BOM sets versions across several modules.
+The [version catalog](gradle/libs.versions.toml), [shared module](client/source/shared/build.gradle.kts), [Android app](client/source/androidApp/build.gradle.kts) and [Android SDK](platform-sdk/android-sdk/build.gradle.kts) give the dependency coordinates. Use the group, artifact and resolved version to find the matching source archive in [Google Maven or Maven Central](settings.gradle.kts). The Compose BOM sets versions across several modules.
 
 | Scope | Components and declared versions | License or notice |
 | --- | --- | --- |
@@ -40,16 +40,16 @@ The [version catalog](gradle/libs.versions.toml), [shared module](community/sour
 ## Build and test tools
 
 - [Gradle 9.3.1](gradle/wrapper/gradle-wrapper.properties), the [Android Gradle plugin 9.1.1 and Kotlin plugins 2.4.20](build.gradle.kts), KSP 2.3.2 and the Room compiler 2.7.2 are build and code generation tools (Apache-2.0). Tests use JUnit 4.13.2 (EPL-1.0), AndroidX Test and Kotlin test libraries (Apache-2.0).
-- SwiftPM resolves Swift packages. [SKIE 0.10.15](community/source/shared/build.gradle.kts.in) supports Kotlin and Swift interoperability. The [Tailcat lock](native/locks/tailcat-lock.json) and [iOS native lock](native/locks/ios-mobile-native-lock.json) specify Go 1.27.4. Check the runtime code and Go modules linked for your target separately from the compilers and plugins.
+- SwiftPM resolves Swift packages. [SKIE 0.10.15](client/source/shared/build.gradle.kts) supports Kotlin and Swift interoperability. The [Tailcat lock](native/locks/tailcat-lock.json) and [iOS native lock](native/locks/ios-mobile-native-lock.json) specify Go 1.27.4. Check the runtime code and Go modules linked for your target separately from the compilers and plugins.
 - The [mini app project](miniapps/package.json) lists the Svelte compiler (MIT), esbuild 0.25.11 (MIT) and TypeScript 5.9.3 (Apache-2.0) as development dependencies. The compiled UI can still contain library code covered by the notices above.
 
 <a id="source"></a>
 
 ## Obtaining and distributing source
 
-For the Android ARM64 release client, see the [build instructions and modification notice](android-release/README.md) and [resolved dependency sources](android-release/dependencies.md). The Android build uses unmodified Syncthing source. AndroidX DataStore repackages [Protobuf Java Lite](third-party/Protobuf/LICENSE), and CameraX includes [libyuv](third-party/libyuv/LICENSE).
+For the Android ARM64 release client, see the [build instructions and modification notice](client/README.md) and [resolved dependency sources](client/dependencies.md). The Android build uses unmodified Syncthing source. AndroidX DataStore repackages [Protobuf Java Lite](third-party/Protobuf/LICENSE), and CameraX includes [libyuv](third-party/libyuv/LICENSE).
 
-The community build places [Tailcat notices](platform-sdk/android-tailcat/build.gradle.kts) in the Android asset directory `third-party/tailcat/` and [Syncthing notices](community/build.py), including `SOURCE.txt`, in `third-party/syncthing/`. The [iOS resource step](community/source/tools/native/ios_mobile_native.py.in) places `SOURCE.json` and `THIRD_PARTY/` in `NativeNotices/`. These locations cover the native dependencies prepared by those steps.
+The Android build places [Tailcat notices](platform-sdk/android-tailcat/build.gradle.kts) in the Android asset directory `third-party/tailcat/` and [Syncthing notices](tools/build_client.py), including `SOURCE.txt`, in `third-party/syncthing/`. The [iOS resource step](client/source/tools/native/ios_mobile_native.py) places `SOURCE.json` and `THIRD_PARTY/` in `NativeNotices/`. These locations cover the native dependencies prepared by those steps.
 
 1. Start with the source revision for your app version and its [build instructions](README.md#development). The KSCrash sources and patch are in [this repository](third-party/KSCrash/). Use the ZIPFoundation SwiftPM revision and the Tailcat repository and commit in the table above. For the mini apps, use the archive URLs and integrity values in the Yarn lock.
 2. For Syncthing, download the archive at `assets.source.url` in the [source lock](native/locks/syncthing-lock.json) and compare its SHA-256 digest with `assets.source.sha256`. Use the [Android build script](tools/native/build_syncthing_android.py) for Android. For iOS, apply the relay patch at the root of the extracted Syncthing source tree as in the [iOS preparation script](tools/native/prepare_ios_mobile_native.py). It retains the changed file alongside the native notices. MPL-2.0 continues to cover the affected files and their modifications.
@@ -63,7 +63,7 @@ The community build places [Tailcat notices](platform-sdk/android-tailcat/build.
 
 [组件版本与许可原文](#components) · [对应源码获取方式](#source-zh) · [English](#third-party-components-and-corresponding-source)
 
-Android ARM64 正式版客户端见[构建说明与修改声明](android-release/README.md#zh-hans)和[依赖源码表](android-release/dependencies.md)。Android 端使用未修改的 Syncthing 源码。AndroidX DataStore 重新打包了 [Protobuf Java Lite](third-party/Protobuf/LICENSE)，CameraX 包含 [libyuv](third-party/libyuv/LICENSE)。
+Android ARM64 正式版客户端见[构建说明与修改声明](client/README.md#zh-hans)和[依赖源码表](client/dependencies.md)。Android 端使用未修改的 Syncthing 源码。AndroidX DataStore 重新打包了 [Protobuf Java Lite](third-party/Protobuf/LICENSE)，CameraX 包含 [libyuv](third-party/libyuv/LICENSE)。
 
 除文件另有声明外，FlashNAS Mobile 自有代码适用[项目声明](NOTICE)和 [AGPL-3.0-only](LICENSE)。第三方代码、数据和素材各自保留原许可。FlashNAS 名称和标志见[商标政策](TRADEMARK.md)。
 
@@ -87,7 +87,7 @@ Android ARM64 正式版客户端见[构建说明与修改声明](android-release
 
 ## 获取和提供对应源码
 
-社区版 Android 的资源目录中，[Tailcat 声明](platform-sdk/android-tailcat/build.gradle.kts)位于 `third-party/tailcat/`，[Syncthing 声明](community/build.py)及 `SOURCE.txt` 位于 `third-party/syncthing/`。[iOS 打包步骤](community/source/tools/native/ios_mobile_native.py.in)将 `SOURCE.json` 和 `THIRD_PARTY/` 放入 `NativeNotices/`。这些路径仅涵盖相应步骤处理的原生依赖。
+Android 的资源目录中，[Tailcat 声明](platform-sdk/android-tailcat/build.gradle.kts)位于 `third-party/tailcat/`，[Syncthing 声明](tools/build_client.py)及 `SOURCE.txt` 位于 `third-party/syncthing/`。[iOS 打包步骤](client/source/tools/native/ios_mobile_native.py)将 `SOURCE.json` 和 `THIRD_PARTY/` 放入 `NativeNotices/`。这些路径仅涵盖相应步骤处理的原生依赖。
 
 1. 选取与应用版本匹配的源码修订和[构建说明](docs/readme/README.zh-Hans.md#development)。[KSCrash 目录](third-party/KSCrash/)包含保留的源码和补丁。ZIPFoundation 和 Tailcat 按上表所列仓库及修订获取。小程序依赖按锁文件中的地址和完整性信息获取。
 2. 按 [Syncthing 锁文件](native/locks/syncthing-lock.json)中的 `assets.source.url` 下载源包，将其 SHA-256 摘要与 `assets.source.sha256` 比对。Android 见[构建脚本](tools/native/build_syncthing_android.py)。iOS 按[准备脚本](tools/native/prepare_ios_mobile_native.py)在解压后的 Syncthing 源码根目录应用补丁。脚本将修改后的 `lib/relay/client/dynamic.go` 与原生依赖声明一同保留。

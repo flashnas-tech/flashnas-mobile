@@ -8,9 +8,9 @@ FlashNAS evde NAS kurmanızı sağlayan bir yazılımdır. Bilgisayarınıza kur
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <strong>Türkçe</strong> · <a href="README.uk.md">Українська</a></p>
 
-> **Topluluk sürümünün kaynak kodu**
+> **[FlashNAS’ı kaynak koddan derleme](../../client/README.md)**
 >
-> Bu depoda yalnızca Android ve iOS istemcilerinin topluluk sürümüne ait kaynak kodu bulunur. NAS sunucusunu ayrıca kurun. Kendi NAS’ınıza bağlanmak için de yerel bir hesap ve gerekli izinler gerekir. [AGPL-3.0-only](../../LICENSE) · [Ticari lisans](../../COMMERCIAL.md)
+> [AGPL-3.0-only](../../LICENSE) · [Ticari lisans](../../COMMERCIAL.md)
 
 <p align="center"><a href="#first-photo">Diskteki ilk fotoğrafınız</a> · <a href="#features">Özellikler</a> · <a href="#install">Kurulum ve güncellemeler</a> · <a href="#map">Depo rehberi</a> · <a href="#community">Topluluk ve geri bildirim</a></p>
 
@@ -183,10 +183,10 @@ Windows x64, Apple çipli Mac ve desteklenen Debian 13 ARM64 cihazları için su
 
 ### Güncellemeleri doğrulama
 
-Topluluk sürümünü güncellemek için kaynaktan yeniden derleyin. Yardım için web sitesini kullanın.
+Android güncellemeleri uyumlu bir imza gerektirir. Mevcut verilerinizi korumak için kendi derlemenizi FlashNAS yüklü olmayan bir cihazda deneyin.
 
 - **NAS sunucusu** Bilgisayarda 'Diğer → Yazılım güncellemeleri' bölümünü açın ve kontrolün tamamlanmasını bekleyin. Sayfa, yüklü sürümü ve güncelleme için kullanılabilir sürümü listeleyecektir. Bir güncelleme gerekiyorsa, önce telefondaki tüm yükleme veya yedekleme görevlerinin bitmesini bekleyin, ardından 'Güncelle ve yeniden başlat' düğmesine tıklayın. Sayfa, indirme ve kurulum ilerlemesini görüntüleyecektir.
-- **Resmî uygulama · Android APK** Telefonunuzda "Ben → Ayarlar → Hakkında" bölümünü açın ve "Güncellemeleri kontrol et" seçeneğine dokunun. Yeni bir sürüm bulunduğunda, sürüm bilgilerini ve güncelleme notlarını görüntüleyin, ardından "Güncellemeyi indir" seçeneğine dokunun. İndirme işleminin tamamlanmasını bekleyin.
+- **Android APK** Telefonunuzda "Ben → Ayarlar → Hakkında" bölümünü açın ve "Güncellemeleri kontrol et" seçeneğine dokunun. Yeni bir sürüm bulunduğunda, sürüm bilgilerini ve güncelleme notlarını görüntüleyin, ardından "Güncellemeyi indir" seçeneğine dokunun. İndirme işleminin tamamlanmasını bekleyin.
 - Doğrulama başarısız olursa kurulumu durdurun. Mağazadan veya TestFlight üzerinden kurduysanız aynı kanaldan güncelleyin.
 
 <a name="cost"></a>
@@ -229,9 +229,7 @@ FlashNAS günlük depolamaya yöneliktir. Sanal makineler, kapsayıcılar ve RAI
 
 ## Topluluk ve geri bildirim
 
-**Resmî uygulama** Telefonda “Ben → Bize ulaşın” bölümünü açın. Sorunun ne zaman oluştuğunu, ne yaptığınızı ve gördüğünüz mesajı yazın. Örneğin yedeklemenin hangi fotoğrafta durduğunu belirtin.
-
-**Topluluk sürümü** [Destek](https://flashnas.tech/tr/support/)
+Telefonda “Ben → Bize ulaşın” bölümünü açın. Sorunun ne zaman oluştuğunu, ne yaptığınızı ve gördüğünüz mesajı yazın. Örneğin yedeklemenin hangi fotoğrafta durduğunu belirtin.
 
 Bağlantı kodlarını, ham günlükleri veya özel fotoğrafları yayımlamayın. Güvenlik sorunlarını web sitesinden gizli olarak bildirin.
 
@@ -249,9 +247,9 @@ Medya (FFmpeg) · Eşitleme (Syncthing) · İndirmeler (Gopeed) · Kameralar (go
 
 <a name="development"></a>
 
-## Topluluk istemcisini derleme
+## FlashNAS’ı kaynak koddan derleme
 
-Topluluk sürümü yerel ağdaki NAS cihazınıza bağlanır. Uygulama kimliği `tech.flashnas.community` olarak belirlenmiştir.
+Android ve iOS aynı istemci kaynak kodunu ve `tech.flashnas.client` uygulama kimliğini kullanır. Resmî CI sistemi bulutta önceden kayıtlı bir yetkilendirmeyi seçer ve hedef sürüme ait bilgileri derlemeye ekler. Korunan hizmetler ilgili yetkilendirmeyi gerektirir. İstemcinin tamamını yerel olarak derleyebilirsiniz.
 
 Projeyi açmadan önce Apple çipli bir Mac üzerinde derleyin. Tam Xcode kurulumunu seçin ve Go’nun araç zincirini seçmesine izin verin. İlk derleme sabitlenmiş bağımlılıkları indirir.
 
@@ -261,7 +259,7 @@ Projeyi açmadan önce Apple çipli bir Mac üzerinde derleyin. Tam Xcode kurulu
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git
 cd flashnas-mobile
-python3.12 community/build.py both
+python3.12 tools/build_client.py both
 ```
 
 Tek platform için `both` yerine `android` veya `ios` yazın.
@@ -276,17 +274,17 @@ Tek platform için `both` yerine `android` veya `ios` yazın.
 **Android 8.0+ · ARM64**
 
 ```sh
-adb install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
-adb shell am start -n tech.flashnas.community/com.hea.cli.mobile.ui.MainActivity
+adb install androidApp/build/outputs/apk/debug/androidApp-debug.apk
+adb shell am start -n tech.flashnas.client/com.hea.cli.mobile.ui.MainActivity
 ```
 
 **iOS 16+ · Xcode · `MobileClientTestHost`**
 
 ```sh
-open iosApp/MobileClientTestHost.xcodeproj
+open -n -a Xcode --env FLASH_IOS_LOCAL_NATIVE_LOCK=1 iosApp/MobileClientTestHost.xcodeproj
 ```
 
-Xcode’da ekibinizi, uygun bir paket kimliği ve bir cihaz seçin. Kendi geliştirme sertifikanızı kullanın.
+Cihaza yüklemek için Xcode’da bu uygulama kimliğini destekleyen bir ekip ve sağlama profili seçin.
 
 **Kotlin Multiplatform** [`BackupCoordinatorTest`](../../shared/src/commonTest/kotlin/com/hea/cli/BackupCoordinatorTest.kt)
 
@@ -300,7 +298,7 @@ Xcode’da ekibinizi, uygun bir paket kimliği ve bir cihaz seçin. Kendi geliş
 yarn --cwd miniapps test
 ```
 
-Topluluk sürümüne özgü dosyalar için `community/source/` altındaki özgün `.in` dosyalarını düzenleyip `python3.12 community/setup.py` komutunu çalıştırın.
+`client/source/` içindeki kaynak dosyaları düzenleyip eksik dosyaları oluşturmak için `python3.12 tools/prepare_client.py` komutunu çalıştırın. Yerel dosyalar farklıysa işlem durur.
 
 İlk derlemeden sonra IDE’yi açın.
 
@@ -310,7 +308,7 @@ Topluluk sürümüne özgü dosyalar için `community/source/` altındaki özgü
 
 ### Bir fotoğrafın yedekleme yolculuğu
 
-1. **Albüm seçimi** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../community/source/iosApp/MobileClientTestHost/ProductAppView.swift.in#L6835)
+1. **Albüm seçimi** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
 2. **Yedeklemeyi planlama ve çalıştırma** [`DefaultBackupPlanner`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupPlanner.kt) → [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt)
 3. **Fotoğraf arşivine erişim** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
 
@@ -320,12 +318,12 @@ Topluluk sürümüne özgü dosyalar için `community/source/` altındaki özgü
 - **Ortak mantık** [`shared/`](../../shared/) · Kotlin Multiplatform
 - **Platform API’leri** [`platform-sdk/`](../../platform-sdk/)
 - **Yerleşik mini uygulamalar** [`miniapps/README.md`](../../miniapps/README.md) Bağlantı ve erişim · İndirilenler · Kameralar · Yönetim · Ağ paylaşımı · Eşitleme alanı
-- **Derleme betikleri ve girdileri** [`community/build.py`](../../community/build.py) · [`community/source/`](../../community/source/)
+- **Derleme betikleri ve girdileri** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
 - **Bağımlılık sürümleri** [`native/locks/`](../../native/locks/)
 
 ### Belgeler
 
-[Tasarım](../../docs/design.md) · [Kabul testleri](../../docs/acceptance.md) · [Katkıda bulunma](../../CONTRIBUTING.md) · [Katkıda bulunanlar sözleşmesi](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/community.yml)
+[Tasarım](../../docs/design.md) · [Kabul testleri](../../docs/acceptance.md) · [Katkıda bulunma](../../CONTRIBUTING.md) · [Katkıda bulunanlar sözleşmesi](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/client.yml)
 
 <p align="center"><a href="https://flashnas.tech/tr/">Web sitesi</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/server-desktop/tr/">NAS kurulumu</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/mobile-client/tr/">Mobil kullanım kılavuzu</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/tr/support/">Destek</a></p>
 

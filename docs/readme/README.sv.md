@@ -8,9 +8,9 @@ FlashNAS är ett NAS-program för hemmet. Installera det på datorn och välj en
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <strong>Svenska</strong> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-> **Källkod för communityversionen**
+> **[Bygg FlashNAS från källkoden](../../client/README.md)**
 >
-> Här finns endast källkoden till communityversionen av apparna för Android och iOS. Installera NAS-värden separat. Du behöver ett lokalt konto med rätt behörigheter även för din egen NAS. [AGPL-3.0-only](../../LICENSE) · [Kommersiell licens](../../COMMERCIAL.md)
+> [AGPL-3.0-only](../../LICENSE) · [Kommersiell licens](../../COMMERCIAL.md)
 
 <p align="center"><a href="#first-photo">Din första bild på disken</a> · <a href="#features">Funktioner</a> · <a href="#install">Installation och uppdateringar</a> · <a href="#map">Hitta i kodarkivet</a> · <a href="#community">Community och återkoppling</a></p>
 
@@ -183,10 +183,10 @@ Installationspaketet för Windows x64, Mac med Apple-chip eller enheter som stö
 
 ### Kontrollera uppdateringar
 
-Bygg om communityversionen för att uppdatera den. Kontakta oss via webbplatsen för hjälp.
+Android-uppdateringar kräver en kompatibel signatur. Skydda befintliga data genom att testa ditt eget bygge på en enhet utan FlashNAS.
 
 - **NAS-server** Öppna ”Mer → Programuppdateringar” på datorn och vänta tills kontrollen är klar. Sidan visar den installerade versionen och den version som finns tillgänglig för uppdatering. Om en uppdatering behövs väntar du först på att eventuella uppladdnings- eller säkerhetskopieringsuppgifter på telefonen ska slutföras, klicka sedan på ”Uppdatera och starta om”. Sidan visar förloppet för nedladdning och installation.
-- **Officiell app · Android APK** Öppna "Jag → Inställningar → Om" på din telefon och klicka på "Sök efter uppdateringar". När en ny version har hittats, visa versionsinformation och uppdateringsanteckningar, klicka sedan på "Ladda ner uppdatering". Vänta tills nedladdningen är klar.
+- **Android APK** Öppna "Jag → Inställningar → Om" på din telefon och klicka på "Sök efter uppdateringar". När en ny version har hittats, visa versionsinformation och uppdateringsanteckningar, klicka sedan på "Ladda ner uppdatering". Vänta tills nedladdningen är klar.
 - Avbryt installationen om verifieringen misslyckas. Uppdatera via samma butik eller TestFlight som du installerade från.
 
 <a name="cost"></a>
@@ -229,9 +229,7 @@ FlashNAS är till för vardagens lagring. Fortsätt använda dina vanliga verkty
 
 ## Community och återkoppling
 
-**Officiell app** Öppna ”Jag → Kontakta oss” på telefonen. Beskriv när problemet uppstod, vad du gjorde och vilket meddelande du såg. Ange till exempel vid vilket foto säkerhetskopieringen stannade.
-
-**Communityversion** [Support](https://flashnas.tech/sv/support/)
+Öppna ”Jag → Kontakta oss” på telefonen. Beskriv när problemet uppstod, vad du gjorde och vilket meddelande du såg. Ange till exempel vid vilket foto säkerhetskopieringen stannade.
 
 Publicera inte anslutningskoder, råloggar eller privata bilder. Rapportera säkerhetsproblem privat via webbplatsen.
 
@@ -249,9 +247,9 @@ Media (FFmpeg) · Synkronisering (Syncthing) · Nedladdningar (Gopeed) · Kamero
 
 <a name="development"></a>
 
-## Bygg klienten för communityn
+## Bygg FlashNAS från källkoden
 
-Communityversionen ansluter till din NAS via det lokala nätverket och har app-ID `tech.flashnas.community`.
+Android och iOS använder samma källkod för klienten och samma app-ID, `tech.flashnas.client`. Den officiella CI-tjänsten väljer en behörighet som redan är registrerad i molnet och lägger till motsvarande uppgifter för målversionen. Skyddade tjänster kräver tillhörande behörighet. Hela klienten kan byggas lokalt.
 
 Bygg först på en Mac med Apple-chip innan du öppnar projektet. Välj hela Xcode och låt Go välja verktygskedja. Första bygget hämtar låsta beroenden.
 
@@ -261,7 +259,7 @@ Bygg först på en Mac med Apple-chip innan du öppnar projektet. Välj hela Xco
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git
 cd flashnas-mobile
-python3.12 community/build.py both
+python3.12 tools/build_client.py both
 ```
 
 För en enda plattform ersätter du `both` med `android` eller `ios`.
@@ -276,17 +274,17 @@ För en enda plattform ersätter du `both` med `android` eller `ios`.
 **Android 8.0+ · ARM64**
 
 ```sh
-adb install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
-adb shell am start -n tech.flashnas.community/com.hea.cli.mobile.ui.MainActivity
+adb install androidApp/build/outputs/apk/debug/androidApp-debug.apk
+adb shell am start -n tech.flashnas.client/com.hea.cli.mobile.ui.MainActivity
 ```
 
 **iOS 16+ · Xcode · `MobileClientTestHost`**
 
 ```sh
-open iosApp/MobileClientTestHost.xcodeproj
+open -n -a Xcode --env FLASH_IOS_LOCAL_NATIVE_LOCK=1 iosApp/MobileClientTestHost.xcodeproj
 ```
 
-Välj team, ett ledigt paket-ID och en enhet i Xcode. Använd ditt eget utvecklarcertifikat.
+För installation på en enhet väljer du ett team och en etableringsprofil i Xcode som stöder detta app-ID.
 
 **Kotlin Multiplatform** [`BackupCoordinatorTest`](../../shared/src/commonTest/kotlin/com/hea/cli/BackupCoordinatorTest.kt)
 
@@ -300,7 +298,7 @@ Välj team, ett ledigt paket-ID och en enhet i Xcode. Använd ditt eget utveckla
 yarn --cwd miniapps test
 ```
 
-För communityspecifika ändringar redigerar du originalfilerna med ändelsen `.in` i `community/source/` och kör `python3.12 community/setup.py`.
+Redigera originalen i `client/source/` och kör `python3.12 tools/prepare_client.py` för att skapa filer som saknas. Skriptet stannar om lokala filer skiljer sig från originalen.
 
 Öppna utvecklingsmiljön efter första bygget.
 
@@ -310,7 +308,7 @@ För communityspecifika ändringar redigerar du originalfilerna med ändelsen `.
 
 ### Följ ett foto genom säkerhetskopieringen
 
-1. **Välj album** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../community/source/iosApp/MobileClientTestHost/ProductAppView.swift.in#L6835)
+1. **Välj album** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
 2. **Planera och kör säkerhetskopieringen** [`DefaultBackupPlanner`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupPlanner.kt) → [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt)
 3. **Öppna bildbiblioteket** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
 
@@ -320,12 +318,12 @@ För communityspecifika ändringar redigerar du originalfilerna med ändelsen `.
 - **Delad logik** [`shared/`](../../shared/) · Kotlin Multiplatform
 - **Plattforms-API:er** [`platform-sdk/`](../../platform-sdk/)
 - **Medföljande miniappar** [`miniapps/README.md`](../../miniapps/README.md) Anslutning & åtkomst · Hämtningar · Kameror · Hantering · Nätdelning · Synkroniseringsutrymme
-- **Byggskript och indata** [`community/build.py`](../../community/build.py) · [`community/source/`](../../community/source/)
+- **Byggskript och indata** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
 - **Beroendeversioner** [`native/locks/`](../../native/locks/)
 
 ### Dokumentation
 
-[Design](../../docs/design.md) · [Acceptanstester](../../docs/acceptance.md) · [Bidra](../../CONTRIBUTING.md) · [Avtal för bidragsgivare](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/community.yml)
+[Design](../../docs/design.md) · [Acceptanstester](../../docs/acceptance.md) · [Bidra](../../CONTRIBUTING.md) · [Avtal för bidragsgivare](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/client.yml)
 
 <p align="center"><a href="https://flashnas.tech/sv/">Webbplats</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/server-desktop/sv/">Konfigurera NAS</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/mobile-client/sv/">Mobilguide</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/sv/support/">Support</a></p>
 

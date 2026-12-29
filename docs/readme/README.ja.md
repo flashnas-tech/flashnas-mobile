@@ -8,9 +8,9 @@ FlashNAS は家庭用 NAS ソフトウェアです。パソコンにインスト
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <strong>日本語</strong> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-> **コミュニティ版のソースコード**
+> **[ソースから FlashNAS をビルドする](../../client/README.md)**
 >
-> このリポジトリには Android・iOS 向けコミュニティ版クライアントのソースコードのみが含まれます。NAS ホストは別途インストールしてください。ご自分の NAS に接続するには、その NAS のアカウントと権限が必要です。[AGPL-3.0-only](../../LICENSE) · [商用ライセンス](../../COMMERCIAL.md)
+> [AGPL-3.0-only](../../LICENSE) · [商用ライセンス](../../COMMERCIAL.md)
 
 <p align="center"><a href="#first-photo">パソコンに保存した最初の写真</a> · <a href="#features">機能</a> · <a href="#install">インストールと更新</a> · <a href="#map">リポジトリの構成</a> · <a href="#community">コミュニティとフィードバック</a></p>
 
@@ -183,10 +183,10 @@ NAS のアカウントでログインできます。FlashNAS のクラウドア�
 
 ### 更新の確認と検証
 
-コミュニティ版はソースから再ビルドして更新します。お問い合わせは公式サイトからお願いします。
+Android の更新には互換性のある署名が必要です。既存データを守るため、自分でビルドしたアプリは FlashNAS が入っていないテスト端末でお試しください。
 
 - **NAS サーバー** コンピュータの「その他 → ソフトウェア更新」を開き、チェック完了を待ってください。ページにはインストール済みバージョンと更新可能なバージョンがリストされます。 更新が必要な場合は、まず携帯電話のアップロードまたはバックアップ作業が完了しているのを待ち、その後「更新して再起動」をクリックしてください。ページにはダウンロードとインストールの進捗が表示されます。
-- **公式版 · Android APK** 「私 → 設定 → について」を開き、「更新の確認」をクリックします。 新しいバージョンが見つかった場合、バージョンと更新説明を確認し、「アップデートをダウンロード」をクリックします。ダウンロードが完了するのを待ちます。
+- **Android APK** 「私 → 設定 → について」を開き、「更新の確認」をクリックします。 新しいバージョンが見つかった場合、バージョンと更新説明を確認し、「アップデートをダウンロード」をクリックします。ダウンロードが完了するのを待ちます。
 - 検証に失敗した場合はインストールを中止してください。ストア版と TestFlight 版は入手先から更新します。
 
 <a name="cost"></a>
@@ -229,9 +229,7 @@ FlashNAS は日常のファイル保存に適しています。仮想マシン�
 
 ## コミュニティとフィードバック
 
-**公式版** スマートフォンで「私 → お問い合わせ」を開きます。発生時刻、操作内容、表示されたメッセージを記入します。例えば、どの写真でバックアップが止まったかをお知らせください。
-
-**コミュニティ版** [サポート](https://flashnas.tech/ja/support/)
+スマートフォンで「私 → お問い合わせ」を開きます。発生時刻、操作内容、表示されたメッセージを記入します。例えば、どの写真でバックアップが止まったかをお知らせください。
 
 接続コード、生のログ、個人の写真は公開しないでください。セキュリティの問題は公式サイトから非公開でご報告ください。
 
@@ -249,9 +247,9 @@ FlashNAS は日常のファイル保存に適しています。仮想マシン�
 
 <a name="development"></a>
 
-## コミュニティ版のビルド
+## ソースから FlashNAS をビルドする
 
-コミュニティ版は LAN 内の自分の NAS に接続します。アプリ ID は `tech.flashnas.community` です。
+Android と iOS は同じクライアントのソースを使い、アプリ ID はどちらも `tech.flashnas.client` です。公式 CI はクラウドに登録済みの認可情報を選択し、対象バージョン用のデータをビルドに組み込みます。保護されたサービスには対応する認証情報が必要です。ローカルでもクライアント全体をビルドできます。
 
 Apple シリコン搭載の Mac で一度ビルドしてからプロジェクトを開きます。完全版の Xcode を選び、Go のツールチェーン自動選択を有効にします。初回は固定バージョンの依存関係を取得します。
 
@@ -261,7 +259,7 @@ Apple シリコン搭載の Mac で一度ビルドしてからプロジェクト
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git
 cd flashnas-mobile
-python3.12 community/build.py both
+python3.12 tools/build_client.py both
 ```
 
 片方だけをビルドするには `both` を `android` または `ios` に変更します。
@@ -276,17 +274,17 @@ python3.12 community/build.py both
 **Android 8.0+ · ARM64**
 
 ```sh
-adb install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
-adb shell am start -n tech.flashnas.community/com.hea.cli.mobile.ui.MainActivity
+adb install androidApp/build/outputs/apk/debug/androidApp-debug.apk
+adb shell am start -n tech.flashnas.client/com.hea.cli.mobile.ui.MainActivity
 ```
 
 **iOS 16+ · Xcode · `MobileClientTestHost`**
 
 ```sh
-open iosApp/MobileClientTestHost.xcodeproj
+open -n -a Xcode --env FLASH_IOS_LOCAL_NATIVE_LOCK=1 iosApp/MobileClientTestHost.xcodeproj
 ```
 
-Xcode でチーム、利用可能なバンドル ID と端末を選択し、自分の開発用証明書で実行します。
+実機にインストールする場合は、Xcode でこの ID に対応する開発チームとプロビジョニングプロファイルを選びます。
 
 **Kotlin Multiplatform** [`BackupCoordinatorTest`](../../shared/src/commonTest/kotlin/com/hea/cli/BackupCoordinatorTest.kt)
 
@@ -300,7 +298,7 @@ Xcode でチーム、利用可能なバンドル ID と端末を選択し、自�
 yarn --cwd miniapps test
 ```
 
-コミュニティ版固有の変更は `community/source/` 内の `.in` ファイルを編集し、`python3.12 community/setup.py` を実行します。
+`client/source/` の元ファイルを編集し、`python3.12 tools/prepare_client.py` で不足分を作成します。既存ファイルと内容が異なる場合は処理が止まります。
 
 初回ビルド後に IDE を開きます。
 
@@ -310,7 +308,7 @@ yarn --cwd miniapps test
 
 ### 写真のバックアップ処理をたどる
 
-1. **アルバムを選ぶ** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../community/source/iosApp/MobileClientTestHost/ProductAppView.swift.in#L6835)
+1. **アルバムを選ぶ** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
 2. **バックアップを計画・実行する** [`DefaultBackupPlanner`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupPlanner.kt) → [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt)
 3. **写真ライブラリにアクセスする** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
 
@@ -320,12 +318,12 @@ yarn --cwd miniapps test
 - **共通ロジック** [`shared/`](../../shared/) · Kotlin Multiplatform
 - **プラットフォーム API** [`platform-sdk/`](../../platform-sdk/)
 - **同梱ミニアプリ** [`miniapps/README.md`](../../miniapps/README.md) 接続とアクセス · ダウンロード · カメラ · 管理 · ネットワーク共有 · 同期スペース
-- **ビルドスクリプトと入力** [`community/build.py`](../../community/build.py) · [`community/source/`](../../community/source/)
+- **ビルドスクリプトと入力** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
 - **依存関係のバージョン** [`native/locks/`](../../native/locks/)
 
 ### ドキュメント
 
-[設計](../../docs/design.md) · [受け入れテスト](../../docs/acceptance.md) · [貢献ガイド](../../CONTRIBUTING.md) · [貢献者ライセンス契約](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/community.yml)
+[設計](../../docs/design.md) · [受け入れテスト](../../docs/acceptance.md) · [貢献ガイド](../../CONTRIBUTING.md) · [貢献者ライセンス契約](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/client.yml)
 
 <p align="center"><a href="https://flashnas.tech/ja/">ウェブサイト</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/server-desktop/ja/">ホストの設定</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/mobile-client/ja/">スマホの使い方</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/ja/support/">サポート</a></p>
 

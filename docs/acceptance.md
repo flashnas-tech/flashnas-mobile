@@ -12,6 +12,12 @@ These are checks to run when validating the standalone mobile repository.
 4. Upgrade from an older catalog with extra entries, existing installation records, and a custom order. Search and sorting on both platforms must show only the default entries. Reject direct requests for details, loading, or updates for other IDs. Preserve user data on the device.
 5. Verify that Markdown files retain ordinary file operations, audio files can still be previewed, and administrators can still prepare the NAS components for the default features.
 
+## Client source and build authorization
+
+1. In a clean checkout, run `python3.12 tools/test_client.py` and `python3.12 tools/build_client.py both`. Check the Android APK and iOS app for the name FlashNAS and identifier `tech.flashnas.client`. Confirm that a second preparation leaves matching files untouched. A local edit must stop preparation before any missing file is copied.
+2. Without build authorization, verify that no phone feedback request is sent, NAS account permissions are unchanged and Android still offers the signed main update sources after leaving the test channel. Keep each channel’s saved choice separate.
+3. With synthetic data, verify that the shared module accepts the Android and iOS build-material formats and that a controlled Android build rejects missing material or the wrong platform or version. A subsequent local build must contain no previous material. Check actual service authorization separately on an approved build.
+
 ## Changing the photo backup network setting
 
 1. With Wi-Fi required, queue photos from two tags. On reachable cellular IPv6, turn it off. Verify the original IDs and confirmed offsets continue without a rescan or a second upload. Retry, reopen and restart. Switch tags and accounts, including a fresh account with no saved preference.
@@ -125,6 +131,12 @@ Check entry points and outcomes on narrow screens, with large text, with a scree
 3. 在发布目录中缺一页、重复 ID、遗漏版本、混入额外页面，或共享包校验失败时应中止。Android 已安装的更高版本不因重装资源而降级。iOS 保留原记录但只运行随包版本。
 4. 用包含额外条目的旧目录、已装记录和自定义排序升级。两端搜索和排序只显示默认项，直接请求其他 ID 的详情、加载与更新均被拒绝，不清理设备上的用户数据。
 5. Markdown 文件保留普通文件操作，音频文件仍可预览。管理员仍可为默认功能准备 NAS 组件。
+
+## 客户端源码与构建授权
+
+1. 在干净的仓库依次执行 `python3.12 tools/test_client.py` 和 `python3.12 tools/build_client.py both`。核对 Android APK 和 iOS 应用都叫 FlashNAS，标识均为 `tech.flashnas.client`。重复准备时相同文件保持不变，有本地差异时应在补齐任何缺件前停止。
+2. 无构建授权时，手机端不发送受保护的反馈请求，NAS 账号权限不受影响。Android 退出测试后仍可选择正式更新源，两个通道分别保留各自选择，按签名校验清单。
+3. 用合成数据验证共享模块可读取两端的构建材料格式，受控 Android 构建应拒绝缺件、平台或版本不符。切回本地构建后不残留旧材料。真实服务授权另用获准的安装包验证。
 
 ## 切换相册备份网络条件
 

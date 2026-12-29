@@ -1,6 +1,8 @@
 package com.hea.cli.mobile
 
 import androidx.test.platform.app.InstrumentationRegistry
+import com.hea.cli.common.scope.AccountScope
+import com.hea.cli.common.scope.ServerIdentity
 import com.hea.cli.fs.ContentRef
 import com.hea.cli.mobile.media.*
 import com.hea.cli.mobile.task.TaskJson
@@ -13,6 +15,8 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class MotionPhotoUploadMetadataTest {
+    private val backupScope = AccountScope(ServerIdentity("upload-metadata-test"), "fixture")
+
     private val known = MotionPhotoMetadata(MotionPhotoImageFormat.HEIC, "image/heic", "video/mp4",
         imageSizeBytes = 100, videoSizeBytes = 200, mergedSizeBytes = 308, videoOffsetBytes = 108)
 
@@ -35,7 +39,7 @@ class MotionPhotoUploadMetadataTest {
             override suspend fun split(artifact: MotionPhotoArtifact): Outcome<MotionPhotoParts> = error("must not split")
         }
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val snapshot = AndroidUploadMetadata(context, codec).read(ContentRef("file:///missing-known.heic"), "known.heic", 1, knownMotion = known)
+        val snapshot = AndroidUploadMetadata(context, codec, backupScope = backupScope).read(ContentRef("file:///missing-known.heic"), "known.heic", 1, knownMotion = known)
         val facts = snapshot.metadata.getJSONObject("fileMetadata")
         assertEquals(108L, facts.getJSONObject("media").getJSONObject("motionPhoto").getLong("videoOffset"))
     }

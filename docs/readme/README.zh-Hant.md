@@ -8,9 +8,9 @@ FlashNAS 是一套家用 NAS 軟體。在電腦上安裝後，選好硬碟上的
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-> **社群版原始碼**
+> **[從原始碼建置 FlashNAS](../../client/README.md)**
 >
-> 這個儲存庫只提供 Android 和 iOS 用戶端的社群版原始碼。NAS 主機軟體須另行安裝，連線到自己的 NAS 仍須使用本機帳號並取得權限。[AGPL-3.0-only](../../LICENSE) · [商業授權](../../COMMERCIAL.md)
+> [AGPL-3.0-only](../../LICENSE) · [商業授權](../../COMMERCIAL.md)
 
 <p align="center"><a href="#first-photo">存進電腦的第一張照片</a> · <a href="#features">功能</a> · <a href="#install">安裝與更新</a> · <a href="#map">儲存庫導覽</a> · <a href="#community">交流與回饋</a></p>
 
@@ -183,10 +183,10 @@ App 先嘗試區域網路，再使用已啟用的 Tailcat。Tailcat 優先嘗試
 
 ### 檢查與驗證更新
 
-社群版請從原始碼重新建置，若需協助請透過官網聯絡。
+Android 更新需要相容的簽章。請在尚未安裝 FlashNAS 的測試裝置上驗證自行建置的應用程式，以保護現有資料。
 
 - **NAS 服務端** 開啟電腦端「更多 → 軟體更新」，等待檢查完成。頁面會列出已安裝版本和可更新的版本。 需要更新時，先等待手機正在上傳或備份的任務完成，再點擊「更新並重新啟動」。頁面會顯示下載和安裝進度。
-- **官方版 · Android APK** 在手機開啟「我 → 設定 → 關於」，點擊「檢查更新」。 發現新版本後，查看版本和更新說明，點擊「下載更新」。等待下載完成。
+- **Android APK** 在手機開啟「我 → 設定 → 關於」，點擊「檢查更新」。 發現新版本後，查看版本和更新說明，點擊「下載更新」。等待下載完成。
 - 驗證失敗請停止安裝。透過商店或 TestFlight 安裝的版本，請從原管道更新。
 
 <a name="cost"></a>
@@ -229,9 +229,7 @@ FlashNAS 專注於日常儲存。虛擬機器、容器與 RAID 請繼續使用�
 
 ## 交流與回饋
 
-**官方版** 在手機開啟「我 → 聯絡我們」。說明發生時間、操作步驟與提示，例如備份停在哪張照片。
-
-**社群版** [支援](https://flashnas.tech/zh-Hant/support/)
+在手機開啟「我 → 聯絡我們」。說明發生時間、操作步驟與提示，例如備份停在哪張照片。
 
 請勿公開連線碼、原始記錄或私人照片。安全問題請透過官網私下回報。
 
@@ -249,9 +247,9 @@ FlashNAS 專注於日常儲存。虛擬機器、容器與 RAID 請繼續使用�
 
 <a name="development"></a>
 
-## 編譯社群版用戶端
+## 從原始碼建置 FlashNAS
 
-社群版透過區域網路連線至自己的 NAS，應用程式識別碼為 `tech.flashnas.community`。
+Android 和 iOS 共用同一份用戶端原始碼，安裝識別碼均為 `tech.flashnas.client`。官方 CI 選擇已由雲端登記的授權，並注入對應版本的授權資料。雲端會驗證受保護服務的請求。本機也能編譯完整用戶端。
 
 先在配備 Apple 晶片的 Mac 上完成首次建置，再開啟專案。選用完整的 Xcode，允許 Go 自動選擇工具鏈。首次建置會下載鎖定版本的相依套件。
 
@@ -261,7 +259,7 @@ FlashNAS 專注於日常儲存。虛擬機器、容器與 RAID 請繼續使用�
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git
 cd flashnas-mobile
-python3.12 community/build.py both
+python3.12 tools/build_client.py both
 ```
 
 若只建置一個平台，請將 `both` 改為 `android` 或 `ios`。
@@ -276,17 +274,17 @@ python3.12 community/build.py both
 **Android 8.0+ · ARM64**
 
 ```sh
-adb install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
-adb shell am start -n tech.flashnas.community/com.hea.cli.mobile.ui.MainActivity
+adb install androidApp/build/outputs/apk/debug/androidApp-debug.apk
+adb shell am start -n tech.flashnas.client/com.hea.cli.mobile.ui.MainActivity
 ```
 
 **iOS 16+ · Xcode · `MobileClientTestHost`**
 
 ```sh
-open iosApp/MobileClientTestHost.xcodeproj
+open -n -a Xcode --env FLASH_IOS_LOCAL_NATIVE_LOCK=1 iosApp/MobileClientTestHost.xcodeproj
 ```
 
-在 Xcode 選擇開發團隊、可用的套件識別碼及裝置，再使用自己的開發憑證執行。
+若要安裝到裝置，請在 Xcode 選擇支援此識別碼的開發團隊及描述檔。
 
 **Kotlin Multiplatform** [`BackupCoordinatorTest`](../../shared/src/commonTest/kotlin/com/hea/cli/BackupCoordinatorTest.kt)
 
@@ -300,7 +298,7 @@ open iosApp/MobileClientTestHost.xcodeproj
 yarn --cwd miniapps test
 ```
 
-修改社群版專用檔案時，請編輯 `community/source/` 下的 `.in` 原檔，然後執行 `python3.12 community/setup.py`。
+請編輯 `client/source/` 下的原始檔，再執行 `python3.12 tools/prepare_client.py` 補齊缺少的檔案。若本機檔案內容不同，指令碼會停止。
 
 首次建置後再開啟 IDE。
 
@@ -310,7 +308,7 @@ yarn --cwd miniapps test
 
 ### 從一張照片瞭解備份
 
-1. **選擇相簿** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../community/source/iosApp/MobileClientTestHost/ProductAppView.swift.in#L6835)
+1. **選擇相簿** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
 2. **規劃及執行備份** [`DefaultBackupPlanner`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupPlanner.kt) → [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt)
 3. **存取系統相簿** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
 
@@ -320,12 +318,12 @@ yarn --cwd miniapps test
 - **共用邏輯** [`shared/`](../../shared/) · Kotlin Multiplatform
 - **平台介面** [`platform-sdk/`](../../platform-sdk/)
 - **隨附小程式** [`miniapps/README.md`](../../miniapps/README.md) 連線與存取 · 遠端下載 · 攝影機 · 管理 · 網路共享 · 同步空間
-- **建置腳本與輸入** [`community/build.py`](../../community/build.py) · [`community/source/`](../../community/source/)
+- **建置腳本與輸入** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
 - **相依套件版本** [`native/locks/`](../../native/locks/)
 
 ### 文件
 
-[設計](../../docs/design.md) · [驗收](../../docs/acceptance.md) · [貢獻指南](../../CONTRIBUTING.md) · [貢獻者授權協議](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/community.yml)
+[設計](../../docs/design.md) · [驗收](../../docs/acceptance.md) · [貢獻指南](../../CONTRIBUTING.md) · [貢獻者授權協議](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/client.yml)
 
 <p align="center"><a href="https://flashnas.tech/zh-Hant/">官網</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/server-desktop/zh-Hant/">主機設定</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/mobile-client/zh-Hant/">手機使用手冊</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/zh-Hant/support/">支援</a></p>
 

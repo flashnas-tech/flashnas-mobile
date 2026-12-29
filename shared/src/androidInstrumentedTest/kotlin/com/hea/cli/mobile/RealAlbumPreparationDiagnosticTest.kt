@@ -29,7 +29,8 @@ class RealAlbumPreparationDiagnosticTest {
         org.junit.Assume.assumeTrue(args.getString("acceptanceRealMotion") == "diagnose")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val manifest = JSONObject(File(context.getExternalFilesDir(null), "real-motion-manifest.json").readText())
-        val locations = (AndroidPlatformStorage(context).locate(AccountScope(ServerIdentity("motion-diagnostic"), "fixture")) as Outcome.Success).value
+        val backupScope = AccountScope(ServerIdentity("motion-diagnostic"), "fixture")
+        val locations = (AndroidPlatformStorage(context).locate(backupScope) as Outcome.Success).value
         val content = AndroidContentAccess(context, locations)
         val codec = AndroidMotionPhotoCodec(content) {}
         val report = JSONObject().put("passed", false).put("samples", JSONArray())
@@ -46,7 +47,7 @@ class RealAlbumPreparationDiagnosticTest {
                     assertEquals("Source must match previously verified revision", sample.getString("revision"), "${cursor.getLong(0)}:${cursor.getLong(1)}")
                 }
                 val start = SystemClock.elapsedRealtimeNanos()
-                val facts = AndroidUploadMetadata(context, codec).read(source, sample.getString("name"), System.currentTimeMillis())
+                val facts = AndroidUploadMetadata(context, codec, backupScope = backupScope).read(source, sample.getString("name"), System.currentTimeMillis())
                 val elapsed = (SystemClock.elapsedRealtimeNanos() - start) / 1e6
                 val media = facts.metadata.getJSONObject("fileMetadata").getJSONObject("media")
                 assertTrue(media.getBoolean("isMotionPhoto"))
@@ -64,7 +65,8 @@ class RealAlbumPreparationDiagnosticTest {
         val ins = InstrumentationRegistry.getInstrumentation()
         require(InstrumentationRegistry.getArguments().getString("acceptanceTwoAlbums") == "diagnose")
         val context = ins.targetContext
-        val locations = (AndroidPlatformStorage(context).locate(AccountScope(ServerIdentity("preparation-diagnostic"), "fixture")) as Outcome.Success).value
+        val backupScope = AccountScope(ServerIdentity("preparation-diagnostic"), "fixture")
+        val locations = (AndroidPlatformStorage(context).locate(backupScope) as Outcome.Success).value
         val content = AndroidContentAccess(context, locations)
         val codec = AndroidMotionPhotoCodec(content) {}
         val result = JSONObject().put("passed", false).put("mode", "read_only_component_measurement")
@@ -83,7 +85,7 @@ class RealAlbumPreparationDiagnosticTest {
                         val row = JSONObject().put("album", album).put("sample", ++count).put("bytes", cursor.getLong(2))
                         cases.put(row); save()
                         var start = SystemClock.elapsedRealtimeNanos()
-                        val metadata = AndroidUploadMetadata(context).read(source, cursor.getString(1), System.currentTimeMillis())
+                        val metadata = AndroidUploadMetadata(context, backupScope = backupScope).read(source, cursor.getString(1), System.currentTimeMillis())
                         row.put("metadataWithoutMotionMs", (SystemClock.elapsedRealtimeNanos()-start)/1e6)
                         assertTrue(metadata.metadata.has("fileMetadata"))
                         start = SystemClock.elapsedRealtimeNanos()
@@ -98,7 +100,7 @@ class RealAlbumPreparationDiagnosticTest {
                             row.put("motionDetected", (detected as Outcome.Success).value != null)
                             if (InstrumentationRegistry.getArguments().getString("acceptanceFullPreparation") == "1") {
                                 start = SystemClock.elapsedRealtimeNanos()
-                                val full = AndroidUploadMetadata(context, codec).read(source, cursor.getString(1), System.currentTimeMillis())
+                                val full = AndroidUploadMetadata(context, codec, backupScope = backupScope).read(source, cursor.getString(1), System.currentTimeMillis())
                                 row.put("fullMetadataFromProviderMs", (SystemClock.elapsedRealtimeNanos()-start)/1e6)
                                 assertTrue(full.metadata.has("fileMetadata"))
                                 assertEquals(detected.value != null,

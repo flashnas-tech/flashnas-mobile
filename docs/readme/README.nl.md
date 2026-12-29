@@ -8,9 +8,9 @@ FlashNAS is NAS-software voor thuis. Installeer het op je computer en kies een m
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <strong>Nederlands</strong> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-> **Broncode van de communityversie**
+> **[FlashNAS bouwen vanuit de broncode](../../client/README.md)**
 >
-> Deze repository bevat alleen de broncode van de community-apps voor Android en iOS. Installeer de NAS-host apart. Ook op je eigen NAS heb je een lokaal account met de juiste rechten nodig. [AGPL-3.0-only](../../LICENSE) · [Commerciële licentie](../../COMMERCIAL.md)
+> [AGPL-3.0-only](../../LICENSE) · [Commerciële licentie](../../COMMERCIAL.md)
 
 <p align="center"><a href="#first-photo">Je eerste foto op schijf</a> · <a href="#features">Functies</a> · <a href="#install">Installatie en updates</a> · <a href="#map">Wegwijs in de repository</a> · <a href="#community">Community en feedback</a></p>
 
@@ -183,10 +183,10 @@ Het installatiebestand voor Windows x64, een Mac met Apple silicon of ondersteun
 
 ### Updates controleren
 
-Bouw de communityversie opnieuw om deze bij te werken. Hulp vind je op de website.
+Android-updates vereisen een compatibele ondertekening. Test je eigen build op een toestel zonder FlashNAS om je gegevens te beschermen.
 
 - **NAS-server** Open "Meer → Software-updates" op de computer en wacht tot de controle is voltooid. De pagina toont de geïnstalleerde versie en de beschikbare updateversie. Als er een update nodig is, wacht dan eerst tot alle upload- of back-uptaken op de telefoon zijn voltooid, klik vervolgens op "Bijwerken en opnieuw starten". De pagina toont de voortgang van het downloaden en installeren.
-- **Officiële app · Android APK** Open op uw telefoon 'Ik → Instellingen → Over' en klik op 'Controleren op updates'. Na het vinden van een nieuwe versie bekijkt u de versie en de update-opmerkingen, en klikt u op 'Update downloaden'. Wacht tot de download is voltooid.
+- **Android APK** Open op uw telefoon 'Ik → Instellingen → Over' en klik op 'Controleren op updates'. Na het vinden van een nieuwe versie bekijkt u de versie en de update-opmerkingen, en klikt u op 'Update downloaden'. Wacht tot de download is voltooid.
 - Stop de installatie als de controle mislukt. Werk een versie uit de store of TestFlight bij via hetzelfde kanaal.
 
 <a name="cost"></a>
@@ -229,9 +229,7 @@ FlashNAS is bedoeld voor dagelijkse opslag. Gebruik voor het beheer van virtuele
 
 ## Community en feedback
 
-**Officiële app** Open op uw telefoon ‘Ik → Contact opnemen’. Beschrijf wanneer het probleem optrad, wat u deed en welke melding u zag. Vermeld bijvoorbeeld bij welke foto de back-up stopte.
-
-**Communityversie** [Ondersteuning](https://flashnas.tech/nl/support/)
+Open op uw telefoon ‘Ik → Contact opnemen’. Beschrijf wanneer het probleem optrad, wat u deed en welke melding u zag. Vermeld bijvoorbeeld bij welke foto de back-up stopte.
 
 Publiceer geen verbindingscodes, onbewerkte logboeken of privéfoto’s. Meld beveiligingsproblemen vertrouwelijk via de website.
 
@@ -249,9 +247,9 @@ Media (FFmpeg) · Synchronisatie (Syncthing) · Downloads (Gopeed) · Camera’s
 
 <a name="development"></a>
 
-## De communityclient bouwen
+## FlashNAS bouwen vanuit de broncode
 
-De communityversie maakt via het lokale netwerk verbinding met je NAS. De app-ID is `tech.flashnas.community`.
+Android en iOS gebruiken dezelfde broncode voor de client en dezelfde app-ID `tech.flashnas.client`. De officiële CI kiest een autorisatie die al in de cloud is geregistreerd en voegt de bijbehorende gegevens voor de doelversie toe. Beveiligde diensten vereisen de bijbehorende autorisatie. Je kunt de volledige client lokaal bouwen.
 
 Bouw eerst op een Mac met Apple silicon voordat je het project opent. Selecteer de volledige Xcode-installatie en laat Go de toolchain kiezen. De eerste build downloadt vastgelegde afhankelijkheden.
 
@@ -261,7 +259,7 @@ Bouw eerst op een Mac met Apple silicon voordat je het project opent. Selecteer 
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git
 cd flashnas-mobile
-python3.12 community/build.py both
+python3.12 tools/build_client.py both
 ```
 
 Vervang `both` door `android` of `ios` voor één platform.
@@ -276,17 +274,17 @@ Vervang `both` door `android` of `ios` voor één platform.
 **Android 8.0+ · ARM64**
 
 ```sh
-adb install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
-adb shell am start -n tech.flashnas.community/com.hea.cli.mobile.ui.MainActivity
+adb install androidApp/build/outputs/apk/debug/androidApp-debug.apk
+adb shell am start -n tech.flashnas.client/com.hea.cli.mobile.ui.MainActivity
 ```
 
 **iOS 16+ · Xcode · `MobileClientTestHost`**
 
 ```sh
-open iosApp/MobileClientTestHost.xcodeproj
+open -n -a Xcode --env FLASH_IOS_LOCAL_NATIVE_LOCK=1 iosApp/MobileClientTestHost.xcodeproj
 ```
 
-Kies in Xcode je team, een beschikbare bundel-ID en een apparaat. Gebruik je eigen ontwikkelcertificaat.
+Kies voor installatie op een toestel in Xcode een team en een inrichtingsprofiel die deze app-ID ondersteunen.
 
 **Kotlin Multiplatform** [`BackupCoordinatorTest`](../../shared/src/commonTest/kotlin/com/hea/cli/BackupCoordinatorTest.kt)
 
@@ -300,7 +298,7 @@ Kies in Xcode je team, een beschikbare bundel-ID en een apparaat. Gebruik je eig
 yarn --cwd miniapps test
 ```
 
-Bewerk voor de communityversie de oorspronkelijke `.in`-bestanden in `community/source/` en voer `python3.12 community/setup.py` uit.
+Bewerk de originele bestanden in `client/source/`. Voer `python3.12 tools/prepare_client.py` uit om ontbrekende bestanden aan te maken. Het script stopt als lokale bestanden afwijken.
 
 Open de IDE na de eerste build.
 
@@ -310,7 +308,7 @@ Open de IDE na de eerste build.
 
 ### Volg een foto tijdens de back-up
 
-1. **Albums kiezen** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../community/source/iosApp/MobileClientTestHost/ProductAppView.swift.in#L6835)
+1. **Albums kiezen** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
 2. **Back-up plannen en uitvoeren** [`DefaultBackupPlanner`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupPlanner.kt) → [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt)
 3. **Fotobibliotheek openen** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
 
@@ -320,12 +318,12 @@ Open de IDE na de eerste build.
 - **Gedeelde logica** [`shared/`](../../shared/) · Kotlin Multiplatform
 - **Platform-API’s** [`platform-sdk/`](../../platform-sdk/)
 - **Meegeleverde mini-apps** [`miniapps/README.md`](../../miniapps/README.md) Verbinding & toegang · Downloads · Camera's · Beheer · Netwerk delen · Synchronisatieruimte
-- **Buildscripts en invoer** [`community/build.py`](../../community/build.py) · [`community/source/`](../../community/source/)
+- **Buildscripts en invoer** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
 - **Versies van afhankelijkheden** [`native/locks/`](../../native/locks/)
 
 ### Documentatie
 
-[Ontwerp](../../docs/design.md) · [Acceptatietests](../../docs/acceptance.md) · [Bijdragen](../../CONTRIBUTING.md) · [Bijdragersovereenkomst](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/community.yml)
+[Ontwerp](../../docs/design.md) · [Acceptatietests](../../docs/acceptance.md) · [Bijdragen](../../CONTRIBUTING.md) · [Bijdragersovereenkomst](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/client.yml)
 
 <p align="center"><a href="https://flashnas.tech/nl/">Website</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/server-desktop/nl/">NAS instellen</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/mobile-client/nl/">Mobiele handleiding</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/nl/support/">Ondersteuning</a></p>
 

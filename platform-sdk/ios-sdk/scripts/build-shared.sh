@@ -18,4 +18,8 @@ esac
 
 # Resolve through the existing project link; never recreate or move it.
 cd "${SRCROOT:?Xcode must supply SRCROOT}/../.."
-exec ./gradlew :shared:embedAndSignAppleFrameworkForXcode
+set -- :shared:embedAndSignAppleFrameworkForXcode
+if [ "${FLASH_CLIENT_OFFLINE:-0}" = "1" ]; then
+    set -- "$@" --offline
+fi
+exec ./gradlew "$@"

@@ -8,9 +8,9 @@ O FlashNAS é um software de NAS doméstico. Instale-o no computador e escolha u
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <strong>Português (Brasil)</strong> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-> **Código da versão comunitária**
+> **[Compilar o FlashNAS a partir do código-fonte](../../client/README.md)**
 >
-> Este repositório contém apenas o código dos aplicativos comunitários para Android e iOS. Instale o software do servidor NAS separadamente. Para acessar seu NAS, você precisa de uma conta local com as devidas permissões. [AGPL-3.0-only](../../LICENSE) · [Licença comercial](../../COMMERCIAL.md)
+> [AGPL-3.0-only](../../LICENSE) · [Licença comercial](../../COMMERCIAL.md)
 
 <p align="center"><a href="#first-photo">Sua primeira foto no disco</a> · <a href="#features">Recursos</a> · <a href="#install">Instalação e atualizações</a> · <a href="#map">Mapa do repositório</a> · <a href="#community">Comunidade e sugestões</a></p>
 
@@ -183,10 +183,10 @@ O instalador do servidor tem cerca de 16–32 MB para Windows x64, Mac com chip 
 
 ### Verificação de atualizações
 
-Para atualizar a versão da comunidade, compile o código novamente. Para obter ajuda, use o site.
+As atualizações do Android exigem uma assinatura compatível. Para proteger seus dados, teste a compilação em um dispositivo sem o FlashNAS instalado.
 
 - **Servidor NAS** Abra 'Mais → Atualizações' no computador, aguarde a verificação ser concluída. A página listará a versão instalada e as versões atualizáveis. Quando necessário, aguarde primeiro que as tarefas de envio ou backup no celular estejam concluídas, clique em 'Atualizar e reiniciar'. A página mostrará o progresso de download e instalação.
-- **Aplicativo oficial · Android APK** No celular, abra "Eu → Configurações → Sobre" e clique em "Verificar atualizações". Ao encontrar uma nova versão, consulte a versão e as informações de atualização, clique em "Baixar atualização". Aguarde o download ser concluído.
+- **Android APK** No celular, abra "Eu → Configurações → Sobre" e clique em "Verificar atualizações". Ao encontrar uma nova versão, consulte a versão e as informações de atualização, clique em "Baixar atualização". Aguarde o download ser concluído.
 - Se a verificação falhar, interrompa a instalação. Se instalou pela loja ou pelo TestFlight, atualize pelo mesmo canal.
 
 <a name="cost"></a>
@@ -229,9 +229,7 @@ O FlashNAS cuida do armazenamento diário. Continue usando suas ferramentas para
 
 ## Comunidade e sugestões
 
-**Aplicativo oficial** No celular, abra “Eu → Fale conosco”. Informe o horário, o que você fez e a mensagem exibida. Por exemplo, indique em qual foto o backup parou.
-
-**Versão comunitária** [Suporte](https://flashnas.tech/pt-BR/support/)
+No celular, abra “Eu → Fale conosco”. Informe o horário, o que você fez e a mensagem exibida. Por exemplo, indique em qual foto o backup parou.
 
 Não publique códigos de conexão, logs brutos ou fotos pessoais. Informe problemas de segurança em particular pelo site.
 
@@ -249,9 +247,9 @@ Mídia (FFmpeg) · Sincronização (Syncthing) · Downloads (Gopeed) · Câmeras
 
 <a name="development"></a>
 
-## Compilar o cliente da comunidade
+## Compilar o FlashNAS a partir do código-fonte
 
-A versão da comunidade se conecta ao seu NAS pela rede local. O ID do aplicativo é `tech.flashnas.community`.
+Android e iOS compartilham o código do cliente e o identificador `tech.flashnas.client`. A CI oficial seleciona uma autorização já registrada na nuvem e inclui os dados correspondentes à versão de destino. Os serviços protegidos exigem a autorização correspondente. É possível compilar o cliente completo localmente.
 
 Compile em um Mac com chip da Apple antes de abrir o projeto. Selecione o Xcode completo e permita que o Go escolha as ferramentas. A primeira compilação baixa as dependências nas versões fixadas.
 
@@ -261,7 +259,7 @@ Compile em um Mac com chip da Apple antes de abrir o projeto. Selecione o Xcode 
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git
 cd flashnas-mobile
-python3.12 community/build.py both
+python3.12 tools/build_client.py both
 ```
 
 Para uma plataforma, troque `both` por `android` ou `ios`.
@@ -276,17 +274,17 @@ Para uma plataforma, troque `both` por `android` ou `ios`.
 **Android 8.0+ · ARM64**
 
 ```sh
-adb install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
-adb shell am start -n tech.flashnas.community/com.hea.cli.mobile.ui.MainActivity
+adb install androidApp/build/outputs/apk/debug/androidApp-debug.apk
+adb shell am start -n tech.flashnas.client/com.hea.cli.mobile.ui.MainActivity
 ```
 
 **iOS 16+ · Xcode · `MobileClientTestHost`**
 
 ```sh
-open iosApp/MobileClientTestHost.xcodeproj
+open -n -a Xcode --env FLASH_IOS_LOCAL_NATIVE_LOCK=1 iosApp/MobileClientTestHost.xcodeproj
 ```
 
-No Xcode, selecione sua equipe, um identificador de pacote disponível e um dispositivo. Use seu certificado de desenvolvimento.
+Para instalar o app em um dispositivo, selecione no Xcode uma equipe e um perfil de provisionamento compatíveis com esse identificador.
 
 **Kotlin Multiplatform** [`BackupCoordinatorTest`](../../shared/src/commonTest/kotlin/com/hea/cli/BackupCoordinatorTest.kt)
 
@@ -300,7 +298,7 @@ No Xcode, selecione sua equipe, um identificador de pacote disponível e um disp
 yarn --cwd miniapps test
 ```
 
-Para alterar arquivos da versão comunitária, edite os originais `.in` em `community/source/` e execute `python3.12 community/setup.py`.
+Edite os originais em `client/source/` e execute `python3.12 tools/prepare_client.py` para criar os arquivos ausentes. O script para se algum arquivo local for diferente.
 
 Abra o IDE após a primeira compilação.
 
@@ -310,7 +308,7 @@ Abra o IDE após a primeira compilação.
 
 ### O caminho de uma foto no backup
 
-1. **Escolher álbuns** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../community/source/iosApp/MobileClientTestHost/ProductAppView.swift.in#L6835)
+1. **Escolher álbuns** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
 2. **Planejar e executar o backup** [`DefaultBackupPlanner`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupPlanner.kt) → [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt)
 3. **Acessar a fototeca** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
 
@@ -320,12 +318,12 @@ Abra o IDE após a primeira compilação.
 - **Lógica compartilhada** [`shared/`](../../shared/) · Kotlin Multiplatform
 - **APIs da plataforma** [`platform-sdk/`](../../platform-sdk/)
 - **Miniaplicativos incluídos** [`miniapps/README.md`](../../miniapps/README.md) Conexão e acesso · Downloads · Câmeras · Gerenciamento · Compartilhamento de rede · Espaço de sincronização
-- **Scripts e arquivos de compilação** [`community/build.py`](../../community/build.py) · [`community/source/`](../../community/source/)
+- **Scripts e arquivos de compilação** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
 - **Versões das dependências** [`native/locks/`](../../native/locks/)
 
 ### Documentação
 
-[Design](../../docs/design.md) · [Testes de aceitação](../../docs/acceptance.md) · [Como contribuir](../../CONTRIBUTING.md) · [Acordo de contribuição](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/community.yml)
+[Design](../../docs/design.md) · [Testes de aceitação](../../docs/acceptance.md) · [Como contribuir](../../CONTRIBUTING.md) · [Acordo de contribuição](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/client.yml)
 
 <p align="center"><a href="https://flashnas.tech/pt-BR/">Site</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/server-desktop/pt-BR/">Configurar o NAS</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/mobile-client/pt-BR/">Guia do celular</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/pt-BR/support/">Suporte</a></p>
 

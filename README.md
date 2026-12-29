@@ -8,9 +8,9 @@ Back up photos and videos from your phone to a drive at home. Install the FlashN
 
 <p align="center"><strong>English</strong> · <a href="docs/readme/README.zh-Hans.md">简体中文</a> · <a href="docs/readme/README.zh-Hant.md">繁體中文</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.ko.md">한국어</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.it.md">Italiano</a> · <a href="docs/readme/README.pt-BR.md">Português (Brasil)</a> · <a href="docs/readme/README.nl.md">Nederlands</a> · <a href="docs/readme/README.pl.md">Polski</a> · <a href="docs/readme/README.sv.md">Svenska</a> · <a href="docs/readme/README.ru.md">Русский</a> · <a href="docs/readme/README.tr.md">Türkçe</a> · <a href="docs/readme/README.uk.md">Українська</a></p>
 
-> **Community source**
+> **[Build FlashNAS from source](client/README.md)**
 >
-> The community app connects to your NAS over the local network using an account and permissions on that NAS. [AGPL-3.0-only](LICENSE) · [Commercial licensing](COMMERCIAL.md)
+> [AGPL-3.0-only](LICENSE) · [Commercial licensing](COMMERCIAL.md)
 
 <p align="center"><a href="#first-photo">Your first photo on disk</a> · <a href="#features">Features</a> · <a href="#install">Installation and updates</a> · <a href="#map">Repository map</a> · <a href="#community">Community and feedback</a></p>
 
@@ -183,10 +183,10 @@ The host installer is about 16–32 MB for Windows x64, macOS on Apple silicon o
 
 ### Checking updates
 
-Rebuild the community app from source to update it. For help, contact us through the website.
+Android updates require a compatible signing key. Test your own build on a device without FlashNAS to protect existing app data.
 
 - **NAS host** Open 'More → Software updates' on the computer, and wait for the check to complete. The page will list the installed version and the version available for update. If an update is needed, first wait for any upload or backup tasks on the phone to finish, then click 'Update and restart'. The page will display the download and installation progress.
-- **Official app · Android APK** Open 'Me → Settings → About' on your phone and click 'Check for updates'. After finding a new version, view the version and update notes, then click 'Download update'. Wait for the download to complete.
+- **Android APK** Open 'Me → Settings → About' on your phone and click 'Check for updates'. After finding a new version, view the version and update notes, then click 'Download update'. Wait for the download to complete.
 - Stop the installation if verification fails. For store or TestFlight builds, update through the same channel.
 
 <a name="cost"></a>
@@ -229,9 +229,7 @@ FlashNAS focuses on everyday storage. Keep using your existing tools for virtual
 
 ## Community and feedback
 
-**Official app** On your phone, open Me → Contact us. Describe what you did, when it happened and what you saw. For example, tell us which photo the backup stopped at.
-
-**Community build** [Contact us](https://flashnas.tech/en/support/)
+On your phone, open Me → Contact us. Describe what you did, when it happened and what you saw. For example, tell us which photo the backup stopped at.
 
 Keep connection codes, raw logs and personal photos private. Report security concerns privately through the website.
 
@@ -249,11 +247,9 @@ FlashNAS integrates FFmpeg for media, Syncthing for folder sync, Gopeed for down
 
 <a name="development"></a>
 
-## Build the community client
+## Build FlashNAS from source
 
-The community app connects to your NAS over the local network. Its app ID is `tech.flashnas.community`.
-
-For the Android release client, follow the [separate unsigned build instructions](android-release/README.md) in a fresh checkout of the commit linked from the release.
+Android and iOS use the same client source and app identifier, `tech.flashnas.client`. The official CI pipeline selects an authorization already registered with the cloud service and injects the material for the target version. Protected services require the corresponding authorization. Local builds include the full client code.
 
 Build once on an Apple silicon Mac before opening the project. Select the full Xcode installation and allow Go to select its toolchain. The first build downloads pinned dependencies.
 
@@ -263,7 +259,7 @@ Build once on an Apple silicon Mac before opening the project. Select the full X
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git
 cd flashnas-mobile
-python3.12 community/build.py both
+python3.12 tools/build_client.py both
 ```
 
 For one platform, replace `both` with `android` or `ios`.
@@ -278,17 +274,17 @@ For one platform, replace `both` with `android` or `ios`.
 **Android 8.0+ · ARM64**
 
 ```sh
-adb install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
-adb shell am start -n tech.flashnas.community/com.hea.cli.mobile.ui.MainActivity
+adb install androidApp/build/outputs/apk/debug/androidApp-debug.apk
+adb shell am start -n tech.flashnas.client/com.hea.cli.mobile.ui.MainActivity
 ```
 
 **iOS 16+ · Xcode · `MobileClientTestHost`**
 
 ```sh
-open iosApp/MobileClientTestHost.xcodeproj
+open -n -a Xcode --env FLASH_IOS_LOCAL_NATIVE_LOCK=1 iosApp/MobileClientTestHost.xcodeproj
 ```
 
-Choose your team, an available bundle identifier and a device in Xcode. Run with your own development certificate.
+For a device installation, select a team and a provisioning profile in Xcode that support this app identifier.
 
 **Kotlin Multiplatform** [`BackupCoordinatorTest`](shared/src/commonTest/kotlin/com/hea/cli/BackupCoordinatorTest.kt)
 
@@ -302,7 +298,7 @@ Choose your team, an available bundle identifier and a device in Xcode. Run with
 yarn --cwd miniapps test
 ```
 
-For community-specific changes, edit the `.in` originals in `community/source/` and run `python3.12 community/setup.py`.
+Edit the originals in `client/source/`. Run `python3.12 tools/prepare_client.py` to fill missing files. The script stops if local files differ.
 
 Build once before opening the IDE.
 
@@ -312,7 +308,7 @@ Build once before opening the IDE.
 
 ### Follow a photo through backup
 
-1. **Select albums** [`Android · BackupPage`](androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](community/source/iosApp/MobileClientTestHost/ProductAppView.swift.in#L6835)
+1. **Select albums** [`Android · BackupPage`](androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
 2. **Plan and run a backup** [`DefaultBackupPlanner`](shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupPlanner.kt) → [`DefaultBackupCoordinator`](shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt)
 3. **Access the photo library** [`AndroidPermissions`](shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
 
@@ -322,12 +318,12 @@ Build once before opening the IDE.
 - **Shared logic** [`shared/`](shared/) · Kotlin Multiplatform
 - **Platform APIs** [`platform-sdk/`](platform-sdk/)
 - **Bundled mini apps** [`miniapps/README.md`](miniapps/README.md) Connection & access · Downloads · Cameras · Management · Network sharing · Sync space
-- **Build scripts and inputs** [`community/build.py`](community/build.py) · [`community/source/`](community/source/)
+- **Build scripts and inputs** [`tools/build_client.py`](tools/build_client.py) · [`client/source/`](client/source/)
 - **Dependency versions** [`native/locks/`](native/locks/)
 
 ### Documentation
 
-[Design](docs/design.md) · [Acceptance checks](docs/acceptance.md) · [Contributing](CONTRIBUTING.md) · [Contributor agreement](CLA.md) · [Pull request](.github/pull_request_template.md) · [GitHub Actions](.github/workflows/community.yml)
+[Design](docs/design.md) · [Acceptance checks](docs/acceptance.md) · [Contributing](CONTRIBUTING.md) · [Contributor agreement](CLA.md) · [Pull request](.github/pull_request_template.md) · [GitHub Actions](.github/workflows/client.yml)
 
 <p align="center"><a href="https://flashnas.tech/en/">Website</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/server-desktop/en/">Host setup</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/mobile-client/en/">Mobile guide</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/en/support/">Contact us</a></p>
 

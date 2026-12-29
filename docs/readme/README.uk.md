@@ -8,9 +8,9 @@ FlashNAS — програма для домашнього мережевого �
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <strong>Українська</strong></p>
 
-> **Код версії для спільноти**
+> **[Збірка FlashNAS із вихідного коду](../../client/README.md)**
 >
-> Цей репозиторій містить лише код клієнтів для Android та iOS у версії для спільноти. Програму для NAS слід установити окремо. Для підключення до власного NAS потрібні локальний обліковий запис і відповідні права. [AGPL-3.0-only](../../LICENSE) · [Комерційна ліцензія](../../COMMERCIAL.md)
+> [AGPL-3.0-only](../../LICENSE) · [Комерційна ліцензія](../../COMMERCIAL.md)
 
 <p align="center"><a href="#first-photo">Перше фото на диску</a> · <a href="#features">Можливості</a> · <a href="#install">Встановлення й оновлення</a> · <a href="#map">Карта репозиторію</a> · <a href="#community">Спільнота та відгуки</a></p>
 
@@ -183,10 +183,10 @@ FlashNAS — програма для домашнього мережевого �
 
 ### Перевірка оновлень
 
-Щоб оновити версію спільноти, зберіть її з вихідного коду. Допомога доступна на сайті.
+Для оновлення Android потрібен сумісний підпис. Щоб зберегти дані, перевіряйте власну збірку на пристрої, де FlashNAS ще не встановлено.
 
 - **Сервер NAS** На комп’ютері відкрийте «Ще → Оновлення програми» й дочекайтеся перевірки. На сторінці відображаються встановлена версія та доступне оновлення. Перш ніж натиснути «Оновити й перезапустити», дочекайтеся завершення передавання й резервного копіювання з телефона. На сторінці відображатиметься перебіг завантаження й установлення.
-- **Офіційний застосунок · Android APK** На телефоні відкрийте «Я → Налаштування → Про програму» й натисніть «Перевірити наявність оновлень». Якщо доступна нова версія, перегляньте її номер і перелік змін. Натисніть «Завантажити оновлення» й дочекайтеся завершення.
+- **Android APK** На телефоні відкрийте «Я → Налаштування → Про програму» й натисніть «Перевірити наявність оновлень». Якщо доступна нова версія, перегляньте її номер і перелік змін. Натисніть «Завантажити оновлення» й дочекайтеся завершення.
 - Якщо перевірка не вдалася, припиніть установлення. Версію з магазину чи TestFlight оновлюйте через той самий канал.
 
 <a name="cost"></a>
@@ -229,9 +229,7 @@ FlashNAS призначений для щоденного зберігання �
 
 ## Спільнота та відгуки
 
-**Офіційний застосунок** На телефоні відкрийте «Я → Зв’язатися з нами». Укажіть час, свої дії та повідомлення на екрані. Наприклад, зазначте, на якій фотографії зупинилося резервне копіювання.
-
-**Версія для спільноти** [Підтримка](https://flashnas.tech/uk/support/)
+На телефоні відкрийте «Я → Зв’язатися з нами». Укажіть час, свої дії та повідомлення на екрані. Наприклад, зазначте, на якій фотографії зупинилося резервне копіювання.
 
 Не публікуйте коди підключення, необроблені журнали чи особисті фотографії. Про проблеми безпеки повідомляйте приватно через сайт.
 
@@ -249,9 +247,9 @@ FlashNAS призначений для щоденного зберігання �
 
 <a name="development"></a>
 
-## Збірка клієнта спільноти
+## Збірка FlashNAS із вихідного коду
 
-Версія спільноти підключається до вашого NAS через локальну мережу. Ідентифікатор застосунку — `tech.flashnas.community`.
+Android та iOS використовують спільний код клієнта й ідентифікатор `tech.flashnas.client`. Офіційна система CI вибирає вже зареєстрований у хмарі дозвіл і додає відповідні дані для цільової версії. Для захищених сервісів потрібна відповідна авторизація. Клієнт можна повністю зібрати локально.
 
 Спершу зберіть проєкт на Mac із чипом Apple, а потім відкривайте його в середовищі розробки. Виберіть повну версію Xcode й дозвольте Go вибирати інструменти автоматично. Під час першої збірки завантажуються залежності фіксованих версій.
 
@@ -261,7 +259,7 @@ FlashNAS призначений для щоденного зберігання �
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git
 cd flashnas-mobile
-python3.12 community/build.py both
+python3.12 tools/build_client.py both
 ```
 
 Для однієї платформи замініть `both` на `android` або `ios`.
@@ -276,17 +274,17 @@ python3.12 community/build.py both
 **Android 8.0+ · ARM64**
 
 ```sh
-adb install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
-adb shell am start -n tech.flashnas.community/com.hea.cli.mobile.ui.MainActivity
+adb install androidApp/build/outputs/apk/debug/androidApp-debug.apk
+adb shell am start -n tech.flashnas.client/com.hea.cli.mobile.ui.MainActivity
 ```
 
 **iOS 16+ · Xcode · `MobileClientTestHost`**
 
 ```sh
-open iosApp/MobileClientTestHost.xcodeproj
+open -n -a Xcode --env FLASH_IOS_LOCAL_NATIVE_LOCK=1 iosApp/MobileClientTestHost.xcodeproj
 ```
 
-У Xcode виберіть команду, вільний ідентифікатор застосунку та пристрій. Скористайтеся власним сертифікатом розробника.
+Для встановлення на пристрій виберіть у Xcode команду й профіль підготовки, які підтримують цей ідентифікатор застосунку.
 
 **Kotlin Multiplatform** [`BackupCoordinatorTest`](../../shared/src/commonTest/kotlin/com/hea/cli/BackupCoordinatorTest.kt)
 
@@ -300,7 +298,7 @@ open iosApp/MobileClientTestHost.xcodeproj
 yarn --cwd miniapps test
 ```
 
-Щоб змінити файли версії для спільноти, відредагуйте оригінали `.in` у `community/source/` і виконайте `python3.12 community/setup.py`.
+Змінюйте оригінали в `client/source/` і запускайте `python3.12 tools/prepare_client.py`, щоб створити відсутні файли. Якщо локальні файли відрізняються, скрипт зупиниться.
 
 Відкрийте IDE після першої збірки.
 
@@ -310,7 +308,7 @@ yarn --cwd miniapps test
 
 ### Як створюється резервна копія фотографії
 
-1. **Вибір альбомів** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../community/source/iosApp/MobileClientTestHost/ProductAppView.swift.in#L6835)
+1. **Вибір альбомів** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
 2. **Планування та виконання копіювання** [`DefaultBackupPlanner`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupPlanner.kt) → [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt)
 3. **Доступ до фототеки** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
 
@@ -320,12 +318,12 @@ yarn --cwd miniapps test
 - **Спільна логіка** [`shared/`](../../shared/) · Kotlin Multiplatform
 - **API платформ** [`platform-sdk/`](../../platform-sdk/)
 - **Вбудовані мінізастосунки** [`miniapps/README.md`](../../miniapps/README.md) Підключення й доступ · Завантаження · Камери · Керування · Мережевий спільний доступ · Простір синхронізації
-- **Сценарії та вхідні файли збирання** [`community/build.py`](../../community/build.py) · [`community/source/`](../../community/source/)
+- **Сценарії та вхідні файли збирання** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
 - **Версії залежностей** [`native/locks/`](../../native/locks/)
 
 ### Документація
 
-[Проєктування](../../docs/design.md) · [Приймальні тести](../../docs/acceptance.md) · [Як долучитися](../../CONTRIBUTING.md) · [Угода з учасниками](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/community.yml)
+[Проєктування](../../docs/design.md) · [Приймальні тести](../../docs/acceptance.md) · [Як долучитися](../../CONTRIBUTING.md) · [Угода з учасниками](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/client.yml)
 
 <p align="center"><a href="https://flashnas.tech/uk/">Сайт</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/server-desktop/uk/">Налаштування NAS</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/mobile-client/uk/">Посібник для телефона</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/uk/support/">Підтримка</a></p>
 

@@ -4,7 +4,9 @@
 
 ## Product scope
 
-This document describes the FlashNAS product. See the [build instructions](../README.md) for the scope of the community edition. On both Android and iOS, the community edition uses a separate app identifier, `tech.flashnas.community`. It discovers devices using `_flashnas._tcp` and supports `flashnas://` connection links. Building the app requires no brand selection.
+FlashNAS uses one [client source tree](../client/source/) for local and CI builds. Android and iOS both use `tech.flashnas.client`, discover devices with `_flashnas._tcp` and accept `flashnas://` links. The [build script](../tools/build_client.py) prepares the same files for both platforms.
+
+The official CI pipeline selects an authorization already registered with the cloud service and injects the material for the target version. The cloud verifies requests for protected services such as phone feedback. Without that material the same code still builds, local NAS accounts retain their own permissions, and Android can verify public update manifests independently. The installation identifier and version alone grant no access.
 
 ## Shared interactions
 
@@ -170,7 +172,9 @@ The app name is FlashNAS. Users do not choose the name, app identifier, discover
 
 ## 产品边界
 
-此处描述 FlashNAS 产品设计。社区版范围见[构建说明](../README.md)。社区版 Android 和 iOS 使用独立安装标识 `tech.flashnas.community`，用 `_flashnas._tcp` 发现设备，支持 `flashnas://` 连接。构建无需选择品牌。
+FlashNAS 本地构建和 CI 构建使用同一份[客户端源码](../client/source/)。Android 和 iOS 均使用 `tech.flashnas.client`，通过 `_flashnas._tcp` 发现设备，接受 `flashnas://` 连接。[构建脚本](../tools/build_client.py)为两端准备相同的工程输入。
+
+官方 CI 选择已由云端登记的授权，并在构建时注入对应版本的授权材料。手机反馈等受保护服务由云端核验请求。缺少材料时仍可编译完整客户端，NAS 账号的权限由 NAS 管理，Android 仍可独立验证公开更新清单。安装标识和版本号本身不授予云端访问权限。
 
 ## 双端操作约定
 

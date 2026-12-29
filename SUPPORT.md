@@ -10,9 +10,9 @@ Version 1.0 · Revised 2026-12-25 · [简体中文](#zh-hans)
 | --- | --- |
 | Connecting a phone or backing up photos | [Mobile guide](https://flashnas.tech/help/mobile-client/en/) · [Host setup](https://flashnas.tech/help/server-desktop/en/) |
 | Installing or updating the app | [Installation and updates](README.md#install) |
-| Building the community client | [Build instructions](README.md#development) · [Contributing](CONTRIBUTING.md) |
+| Building FlashNAS from source | [Build instructions](README.md#development) · [Contributing](CONTRIBUTING.md) |
 | A reproducible bug or a feature request | Search existing issues first. If Issues is available, choose the matching form and use fictional examples. |
-| A problem with my installation | In the official app, open **Me → Contact us**. For a community build, or if you cannot open the app, use [website support](https://flashnas.tech/en/support/). |
+| A problem with my installation | Open **Me → Contact us**. If you cannot submit feedback in the app, use [website support](https://flashnas.tech/en/support/). |
 | Licensing or brand use | [Commercial licensing](COMMERCIAL.md) · [Brand policy](TRADEMARK.md) |
 
 ## What helps us understand the problem
@@ -35,9 +35,9 @@ Keep personal photos, account names, device addresses, connection links and code
 | --- | --- |
 | 手机连接或相册备份 | [手机手册](https://flashnas.tech/help/mobile-client/zh/) · [主机设置](https://flashnas.tech/help/server-desktop/zh/) |
 | 安装或更新应用 | [安装与更新](docs/readme/README.zh-Hans.md#install) |
-| 构建社区版 | [构建说明](docs/readme/README.zh-Hans.md#development) · [参与贡献](CONTRIBUTING.md#zh-hans) |
+| 从源码构建 FlashNAS | [构建说明](docs/readme/README.zh-Hans.md#development) · [参与贡献](CONTRIBUTING.md#zh-hans) |
 | 可复现的问题或功能建议 | 请先搜索已有议题。若仓库已开放议题，请选用相应表单并使用虚构示例。 |
-| 自己设备上的问题 | 官方应用可打开**我的 → 联系我们**。使用社区版或无法打开应用时，可从[官网获取帮助](https://flashnas.tech/zh-Hans/support/)。 |
+| 自己设备上的问题 | 打开**我的 → 联系我们**。若无法在应用内提交反馈，可从[官网获取帮助](https://flashnas.tech/zh-Hans/support/)。 |
 | 商业授权或品牌使用 | [商业授权](COMMERCIAL.md#zh-hans) · [品牌政策](TRADEMARK.md#zh-hans) |
 
 ### 怎样说明问题

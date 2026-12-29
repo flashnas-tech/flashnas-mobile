@@ -8,7 +8,7 @@ Version 1.0 · Revised 2026-12-25 · [简体中文](#zh-hans) · [General suppor
 
 | If you use | Include in your report |
 | --- | --- |
-| Community source | The full commit ID. The current `main` branch is the reference for review. |
+| Source build | The release tag or full commit ID. The current `main` branch is the reference for review. |
 | Official Android or iOS app | The app version, build number and distribution channel. We use the latest available version in that channel for comparison. |
 | An older version or a fork | The affected version and any relevant changes. Mention whether the issue also affects the current project, if known. |
 
@@ -36,7 +36,7 @@ Maintainers review the affected versions and impact privately. They may ask for 
 
 | 使用的版本 | 请在报告中说明 |
 | --- | --- |
-| 社区源码 | 完整提交 ID。以当前 `main` 分支为核对基准。 |
+| 从源码构建 | 版本标签或完整提交 ID。以当前 `main` 分支为核对基准。 |
 | 官方 Android 或 iOS 应用 | 应用版本、构建号和分发渠道。以该渠道最新可用版本为对照。 |
 | 旧版或衍生版本 | 受影响的版本及相关改动。如已知，请说明当前项目是否也受影响。 |
 

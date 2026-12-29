@@ -4,6 +4,8 @@ import android.graphics.Bitmap
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.hea.cli.common.scope.AccountScope
+import com.hea.cli.common.scope.ServerIdentity
 import com.hea.cli.fs.ContentRef
 import com.hea.cli.mobile.media.AndroidUploadMetadata
 import kotlinx.coroutines.runBlocking
@@ -14,6 +16,8 @@ import kotlin.test.*
 
 @RunWith(AndroidJUnit4::class)
 class UploadMetadataTest {
+    private val backupScope = AccountScope(ServerIdentity("upload-metadata-test"), "fixture")
+
     @Test fun exifWithoutTimezoneKeepsOriginalMtimeFallbackAndDoesNotUploadEvidence() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val file = File.createTempFile("metadata-exif-", ".jpg", context.cacheDir)
@@ -28,7 +32,7 @@ class UploadMetadataTest {
             val originalMtime = 1_600_000_000_000L
             assertTrue(file.setLastModified(originalMtime))
             val before = file.readBytes()
-            val snapshot = AndroidUploadMetadata(context).read(ContentRef(Uri.fromFile(file).toString()), file.name, 1_800_000_000_000)
+            val snapshot = AndroidUploadMetadata(context, backupScope = backupScope).read(ContentRef(Uri.fromFile(file).toString()), file.name, 1_800_000_000_000)
             assertEquals(originalMtime, snapshot.metadata.getLong("modifiedAt"))
             assertFalse(snapshot.metadata.has("createdAt"))
             val media = snapshot.metadata.getJSONObject("fileMetadata").getJSONObject("media")
@@ -51,7 +55,7 @@ class UploadMetadataTest {
             bitmap.recycle()
             val sourceTime = 1_577_836_800_000L
             assertTrue(file.setLastModified(sourceTime))
-            val result = AndroidUploadMetadata(context).read(ContentRef(Uri.fromFile(file).toString()), file.name, 1_800_000_000_000)
+            val result = AndroidUploadMetadata(context, backupScope = backupScope).read(ContentRef(Uri.fromFile(file).toString()), file.name, 1_800_000_000_000)
             assertEquals(sourceTime, result.metadata.getLong("modifiedAt"))
             val media = result.metadata.getJSONObject("fileMetadata").getJSONObject("media")
             assertEquals(sourceTime, media.getLong("capturedAt"))

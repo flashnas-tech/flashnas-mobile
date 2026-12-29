@@ -8,9 +8,9 @@ FlashNAS는 가정용 NAS 소프트웨어입니다. 컴퓨터에 설치하고 �
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <strong>한국어</strong> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-> **커뮤니티 버전 소스 코드**
+> **[소스에서 FlashNAS 빌드하기](../../client/README.md)**
 >
-> 이 저장소에는 Android와 iOS용 커뮤니티 클라이언트 소스 코드만 있습니다. NAS 호스트는 별도로 설치하세요. 내 NAS에 연결할 때도 해당 NAS의 계정과 권한이 필요합니다. [AGPL-3.0-only](../../LICENSE) · [상업용 라이선스](../../COMMERCIAL.md)
+> [AGPL-3.0-only](../../LICENSE) · [상업용 라이선스](../../COMMERCIAL.md)
 
 <p align="center"><a href="#first-photo">컴퓨터에 저장한 첫 사진</a> · <a href="#features">기능</a> · <a href="#install">설치 및 업데이트</a> · <a href="#map">저장소 안내</a> · <a href="#community">커뮤니티 및 의견 보내기</a></p>
 
@@ -183,10 +183,10 @@ NAS 계정으로 로그인하세요. FlashNAS 클라우드 계정은 필요하�
 
 ### 업데이트 확인 및 검증
 
-커뮤니티 버전은 소스에서 다시 빌드해 업데이트하세요. 문의는 공식 웹사이트를 이용하세요.
+Android 업데이트에는 호환되는 서명이 필요합니다. 기존 데이터를 보호하려면 FlashNAS가 설치되지 않은 테스트 기기에서 직접 빌드한 앱을 확인하세요.
 
 - **NAS 서버** 컴퓨터의 '더 보기 → 소프트웨어 업데이트'를 클릭하고, 확인이 완료될 때까지 기다리십시오. 페이지에는 설치 버전과 업데이트 가능한 버전이 표시됩니다. 업데이트가 필요할 경우, 먼저 휴대폰에서 업로드 또는 백업 작업이 완료될 때까지 기다린 후 '업데이트 및 재시작'을 클릭하십시오. 페이지에는 다운로드 및 설치 진행 상황이 표시됩니다.
-- **공식 앱 · Android APK** 전화기에서 '나 → 설정 → 정보'를 열고 '업데이트 확인'을 클릭합니다. 새 버전이 발견되면 버전과 업데이트 설명을 확인한 후 '업데이트 다운로드'를 클릭합니다. 다운로드가 완료될 때까지 기다리세요.
+- **Android APK** 전화기에서 '나 → 설정 → 정보'를 열고 '업데이트 확인'을 클릭합니다. 새 버전이 발견되면 버전과 업데이트 설명을 확인한 후 '업데이트 다운로드'를 클릭합니다. 다운로드가 완료될 때까지 기다리세요.
 - 검증에 실패하면 설치를 중단하세요. 스토어 또는 TestFlight에서 설치했다면 같은 경로로 업데이트하세요.
 
 <a name="cost"></a>
@@ -229,9 +229,7 @@ FlashNAS는 일상적인 파일 저장에 초점을 둡니다. 가상 머신, �
 
 ## 커뮤니티 및 의견 보내기
 
-**공식 앱** 휴대폰에서 ‘나 → 문의하기’를 엽니다. 문제가 발생한 시간과 수행한 작업, 화면에 표시된 메시지를 적습니다. 예를 들어 어떤 사진에서 백업이 멈췄는지 알려 주세요.
-
-**커뮤니티 버전** [지원](https://flashnas.tech/ko/support/)
+휴대폰에서 ‘나 → 문의하기’를 엽니다. 문제가 발생한 시간과 수행한 작업, 화면에 표시된 메시지를 적습니다. 예를 들어 어떤 사진에서 백업이 멈췄는지 알려 주세요.
 
 연결 코드, 원본 로그, 개인 사진을 공개하지 마세요. 보안 문제는 공식 웹사이트에서 비공개로 신고하세요.
 
@@ -249,9 +247,9 @@ FlashNAS는 일상적인 파일 저장에 초점을 둡니다. 가상 머신, �
 
 <a name="development"></a>
 
-## 커뮤니티 클라이언트 빌드
+## 소스에서 FlashNAS 빌드하기
 
-커뮤니티 버전은 로컬 네트워크에서 내 NAS에 연결합니다. 앱 ID는 `tech.flashnas.community`입니다.
+Android와 iOS는 같은 클라이언트 소스와 앱 ID `tech.flashnas.client`를 사용합니다. 공식 CI는 클라우드에 이미 등록된 권한을 선택하고 대상 버전에 맞는 인증 정보를 빌드에 포함합니다. 보호된 서비스에는 해당 빌드의 인증 정보가 필요합니다. 로컬에서도 전체 클라이언트를 빌드할 수 있습니다.
 
 Apple Silicon Mac에서 먼저 빌드한 다음 프로젝트를 여세요. 정식 Xcode를 선택하고 Go의 자동 도구 체인 선택을 허용하세요. 첫 빌드에서는 고정된 버전의 의존성을 다운로드합니다.
 
@@ -261,7 +259,7 @@ Apple Silicon Mac에서 먼저 빌드한 다음 프로젝트를 여세요. 정�
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git
 cd flashnas-mobile
-python3.12 community/build.py both
+python3.12 tools/build_client.py both
 ```
 
 한 플랫폼만 빌드하려면 `both`를 `android` 또는 `ios`로 바꾸세요.
@@ -276,17 +274,17 @@ python3.12 community/build.py both
 **Android 8.0+ · ARM64**
 
 ```sh
-adb install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
-adb shell am start -n tech.flashnas.community/com.hea.cli.mobile.ui.MainActivity
+adb install androidApp/build/outputs/apk/debug/androidApp-debug.apk
+adb shell am start -n tech.flashnas.client/com.hea.cli.mobile.ui.MainActivity
 ```
 
 **iOS 16+ · Xcode · `MobileClientTestHost`**
 
 ```sh
-open iosApp/MobileClientTestHost.xcodeproj
+open -n -a Xcode --env FLASH_IOS_LOCAL_NATIVE_LOCK=1 iosApp/MobileClientTestHost.xcodeproj
 ```
 
-Xcode에서 팀, 사용 가능한 번들 ID와 기기를 선택한 후 본인 개발 인증서로 실행하세요.
+기기에 설치하려면 Xcode에서 이 앱 ID에 맞는 개발 팀과 프로비저닝 프로파일을 선택하세요.
 
 **Kotlin Multiplatform** [`BackupCoordinatorTest`](../../shared/src/commonTest/kotlin/com/hea/cli/BackupCoordinatorTest.kt)
 
@@ -300,7 +298,7 @@ Xcode에서 팀, 사용 가능한 번들 ID와 기기를 선택한 후 본인 �
 yarn --cwd miniapps test
 ```
 
-커뮤니티 버전 전용 파일은 `community/source/` 안의 `.in` 원본을 수정한 다음 `python3.12 community/setup.py`를 실행하세요.
+`client/source/`의 원본을 편집한 뒤 `python3.12 tools/prepare_client.py`를 실행해 누락된 파일을 생성하세요. 기존 파일 내용이 다르면 작업이 중단됩니다.
 
 처음 빌드한 후 IDE를 여세요.
 
@@ -310,7 +308,7 @@ yarn --cwd miniapps test
 
 ### 사진 한 장의 백업 과정 따라가기
 
-1. **앨범 선택** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../community/source/iosApp/MobileClientTestHost/ProductAppView.swift.in#L6835)
+1. **앨범 선택** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
 2. **백업 계획 및 실행** [`DefaultBackupPlanner`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupPlanner.kt) → [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt)
 3. **사진 보관함 접근** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
 
@@ -320,12 +318,12 @@ yarn --cwd miniapps test
 - **공유 로직** [`shared/`](../../shared/) · Kotlin Multiplatform
 - **플랫폼 API** [`platform-sdk/`](../../platform-sdk/)
 - **기본 미니 앱** [`miniapps/README.md`](../../miniapps/README.md) 연결 및 접근 · 다운로드 · 카메라 · 관리 · 네트워크 공유 · 동기화 공간
-- **빌드 스크립트와 입력 파일** [`community/build.py`](../../community/build.py) · [`community/source/`](../../community/source/)
+- **빌드 스크립트와 입력 파일** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
 - **의존성 버전** [`native/locks/`](../../native/locks/)
 
 ### 문서
 
-[설계](../../docs/design.md) · [인수 테스트](../../docs/acceptance.md) · [기여 가이드](../../CONTRIBUTING.md) · [기여자 라이선스 계약](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/community.yml)
+[설계](../../docs/design.md) · [인수 테스트](../../docs/acceptance.md) · [기여 가이드](../../CONTRIBUTING.md) · [기여자 라이선스 계약](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/client.yml)
 
 <p align="center"><a href="https://flashnas.tech/ko/">웹사이트</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/server-desktop/ko/">호스트 설정</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/mobile-client/ko/">모바일 사용 설명서</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/ko/support/">지원</a></p>
 

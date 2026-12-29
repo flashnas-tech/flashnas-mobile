@@ -8,9 +8,9 @@
 
 <p align="center"><a href="../../README.md">English</a> · <strong>简体中文</strong> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-> **社区版源码**
+> **[从源码构建 FlashNAS](../../client/README.md#zh-hans)**
 >
-> 社区版通过局域网连接自己的 NAS，使用主机上的账号和权限。[AGPL-3.0-only](../../LICENSE) · [商业授权](../../COMMERCIAL.md#zh-hans)
+> [AGPL-3.0-only](../../LICENSE) · [商业授权](../../COMMERCIAL.md#zh-hans)
 
 <p align="center"><a href="#first-photo">保存到电脑的第一张照片</a> · <a href="#features">功能</a> · <a href="#install">安装与更新</a> · <a href="#map">仓库地图</a> · <a href="#community">交流与反馈</a></p>
 
@@ -183,10 +183,10 @@ App 优先走局域网，再尝试已启用的 Tailcat。Tailcat 优先尝试 P2
 
 ### 更新与校验
 
-社区版请从源码重新编译，遇到问题可通过官网联系。
+Android 覆盖升级要求签名兼容。请在未安装 FlashNAS 的测试机上验证自行构建的应用，保护已有数据。
 
 - **NAS 主机** 打开电脑端“更多 → 软件更新”，等待检查完成。页面会列出已安装版本和可更新的版本。 需要更新时，先等待手机正在上传或备份的任务完成，再点击“更新并重启”。页面会显示下载和安装进度。
-- **官方版 · Android APK** 在手机打开“我的 → 设置 → 关于”，点击“检查更新”。 发现新版本后，查看版本和更新说明，点击“下载更新”。等待下载完成。
+- **Android APK** 在手机打开“我的 → 设置 → 关于”，点击“检查更新”。 发现新版本后，查看版本和更新说明，点击“下载更新”。等待下载完成。
 - 校验失败请停止安装。通过商店或 TestFlight 安装的版本，请在原渠道更新。
 
 <a name="cost"></a>
@@ -229,9 +229,7 @@ FlashNAS 专注备份、共享、同步与录像。虚拟机、容器商店和�
 
 ## 交流与反馈
 
-**官方版** 在手机上打开「我的 → 联系我们」。写下发生时间、操作和提示，例如备份停在哪张照片。
-
-**社区版** [联系我们](https://flashnas.tech/zh-Hans/support/)
+在手机上打开「我的 → 联系我们」。写下发生时间、操作和提示，例如备份停在哪张照片。
 
 请勿公开连接码、日志原件或私人照片。涉及安全的问题请通过官网私下报告。
 
@@ -249,9 +247,9 @@ FlashNAS 专注备份、共享、同步与录像。虚拟机、容器商店和�
 
 <a name="development"></a>
 
-## 编译社区版客户端
+## 从源码构建 FlashNAS
 
-社区版通过局域网连接自己的 NAS，应用标识为 `tech.flashnas.community`。
+Android 和 iOS 使用同一份客户端源码，安装标识均为 `tech.flashnas.client`。官方 CI 选择已由云端登记的授权，并注入对应版本的授权材料。云端核验受保护服务的请求。本地也能编译完整客户端。
 
 先在 Apple 芯片 Mac 上完成首次构建，再打开工程。选用完整 Xcode，允许 Go 自动选择工具链。首次构建会下载锁定的依赖。
 
@@ -261,7 +259,7 @@ FlashNAS 专注备份、共享、同步与录像。虚拟机、容器商店和�
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git
 cd flashnas-mobile
-python3.12 community/build.py both
+python3.12 tools/build_client.py both
 ```
 
 只编译一个平台时，把 `both` 换成 `android` 或 `ios`。
@@ -276,17 +274,17 @@ python3.12 community/build.py both
 **Android 8.0+ · ARM64**
 
 ```sh
-adb install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
-adb shell am start -n tech.flashnas.community/com.hea.cli.mobile.ui.MainActivity
+adb install androidApp/build/outputs/apk/debug/androidApp-debug.apk
+adb shell am start -n tech.flashnas.client/com.hea.cli.mobile.ui.MainActivity
 ```
 
 **iOS 16+ · Xcode · `MobileClientTestHost`**
 
 ```sh
-open iosApp/MobileClientTestHost.xcodeproj
+open -n -a Xcode --env FLASH_IOS_LOCAL_NATIVE_LOCK=1 iosApp/MobileClientTestHost.xcodeproj
 ```
 
-在 Xcode 里选择开发团队、可用的应用标识和设备，再用自己的证书运行。
+如需安装到设备，请在 Xcode 选择支持该应用标识的开发团队和描述文件。
 
 **Kotlin Multiplatform** [`BackupCoordinatorTest`](../../shared/src/commonTest/kotlin/com/hea/cli/BackupCoordinatorTest.kt)
 
@@ -300,7 +298,7 @@ open iosApp/MobileClientTestHost.xcodeproj
 yarn --cwd miniapps test
 ```
 
-修改社区版专用文件时，编辑 `community/source/` 中的 `.in` 原件，再执行 `python3.12 community/setup.py`。
+请编辑 `client/source/` 下的原件，再执行 `python3.12 tools/prepare_client.py` 补齐缺失文件。若本机文件内容不同，脚本会停止。
 
 首次构建后再打开 IDE。
 
@@ -310,7 +308,7 @@ yarn --cwd miniapps test
 
 ### 从一张照片读懂备份
 
-1. **选择相册** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../community/source/iosApp/MobileClientTestHost/ProductAppView.swift.in#L6835)
+1. **选择相册** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
 2. **规划并执行备份** [`DefaultBackupPlanner`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupPlanner.kt) → [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt)
 3. **访问系统相册** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
 
@@ -320,12 +318,12 @@ yarn --cwd miniapps test
 - **共享逻辑** [`shared/`](../../shared/) · Kotlin Multiplatform
 - **平台接口** [`platform-sdk/`](../../platform-sdk/)
 - **随包小程序** [`miniapps/README.md`](../../miniapps/README.md) 连接与访问 · 远程下载 · 摄像头 · 管理 · 网络共享 · 同步空间
-- **构建脚本与输入** [`community/build.py`](../../community/build.py) · [`community/source/`](../../community/source/)
+- **构建脚本与输入** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
 - **依赖版本** [`native/locks/`](../../native/locks/)
 
 ### 文档
 
-[设计](../design.md) · [验收](../acceptance.md) · [贡献指南](../../CONTRIBUTING.md#zh-hans) · [贡献者授权协议](../../CLA.md#zh-hans) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/community.yml)
+[设计](../design.md) · [验收](../acceptance.md) · [贡献指南](../../CONTRIBUTING.md#zh-hans) · [贡献者授权协议](../../CLA.md#zh-hans) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/client.yml)
 
 <p align="center"><a href="https://flashnas.tech/zh-Hans/">官网</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/server-desktop/zh/">主机设置</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/mobile-client/zh/">手机使用手册</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/zh-Hans/support/">联系我们</a></p>
 
