@@ -24,11 +24,13 @@ internal fun observePhotoActivity(
         database.tasks().observePhotoQueue().distinctUntilChanged(),
         links,
         preference.changes().map { preference.current() }.distinctUntilChanged(),
-        routes.photoWriters.map { writers -> writers.values.any { it.scope == scope } }.distinctUntilChanged(),
+        combine(routes.photoWriters, routes.photoWork.observe(scope)) { writers, phase ->
+            writers.values.any { it.scope == scope } to phase
+        }.distinctUntilChanged(),
         planning.map { scope in it.values }.distinctUntilChanged()
-    ) { rows, link, requirement, sending, scanning ->
+    ) { rows, link, requirement, work, scanning ->
         val items = rows.map { PhotoQueueItem(TaskState.valueOf(it.state), it.reason) }
-        PhotoBackupActivity(photoBackupStatus(items, scanning, sending, link.first,
-            requirement == NetworkRequirement.WIFI_ONLY, link.second), scanning)
+        PhotoBackupActivity(photoBackupStatus(items, scanning, work.first, link.first,
+            requirement == NetworkRequirement.WIFI_ONLY, link.second, work.second), scanning)
     }.distinctUntilChanged()
 }

@@ -422,6 +422,10 @@ internal fun feedbackLogRecord(line: String): JsonObject? = runCatching {
                 isWindowField(key, text)
         }
         when (key) {
+            "albumPages", "memberPages", "verifyBatches", "verifyItems", "planHits", "indexHits", "waitMs", "pageMs", "slowestMs" ->
+                event in setOf("backup.photo.page", "backup.photo.lookup") && text.matches(Regex("[0-9]{1,18}"))
+            "photoStatus" -> event in setOf("backup.photo.status", "notification.submitted", "notification.blocked", "notification.removed") &&
+                (text == "NONE" || com.hea.cli.mobile.task.PhotoBackupStatus.entries.any { it.name == text })
             "servers", "accounts", "count", "bytes", "totalBytes", "durationMs", "elapsedMs", "attempt", "offset", "page", "httpStatus", "completedBytes", "revision", "expectedRevision", "retries", "rawCount", "pairs", "eligible", "policyIndex", "sourceIndex", "policies", "queued", "skipped", "nextAttemptAt", "payloadBytes", "sizeBytes", "resumeBytes" -> text.matches(Regex("[0-9]{1,18}"))
             "method" -> text.matches(Regex("[A-Za-z][A-Za-z0-9]{0,40}(\\.[A-Za-z][A-Za-z0-9]{0,60}){1,5}"))
             "requestId", "operationId", "scanId" -> text.matches(Regex("[A-Za-z0-9_-]{1,80}"))

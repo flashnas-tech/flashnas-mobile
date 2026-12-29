@@ -66,7 +66,6 @@ internal class AppleBackupEngine(
     }
     private val photos=AppleBackupPhotos(configuration.directory+"/work", configuration.scope)
     private val api=ServerAccountApi {method,params,replay -> remote.authenticated(method,params,replay)}
-    private val backupAlbums = BackupAlbumRecovery(api, configuration::verifiedPhotoRoots)
     private val scope=configuration.scope
     private val controlFile = configuration.directory + "/control.plist"
     private val savedControl = AppleIO.readPlist(controlFile)
@@ -297,8 +296,6 @@ internal class AppleBackupEngine(
         val payload=record.request.payload as? TaskPayload.Backup ?: return TaskExecutionResult.Failed("invalid_task",false)
         var photo:AppleBackupPhotos.Photo?=null
         var published=false
-        var fullDigest: String? = null
-        suspend fun contentDigest(): String = fullDigest ?: sha256File(requireNotNull(photo).file).also { fullDigest = it }
         photos.retain(payload.source,payload.sourceRevision)
         return try {
             UploadSessionRunner(logger).run(record,object:UploadSessionIo {
@@ -307,18 +304,16 @@ internal class AppleBackupEngine(
                     configuration.verifyDestination(payload.backupRoot ?: fail("backup_root_missing"), payload.profile).required()
                     val value=photos.photo(payload.source,payload.sourceRevision,materialize=true);photo=value
                     val size = value.item.sizeBytes ?: fail("invalid_source")
-                    val target = if (record.checkpoint?.transferId == null)
-                        backupAlbums.resolve(value.album, payload.destination.value, payload.profile,
-                            payload.fileName, size, payload.recoverExisting,
-                            { matches -> photos.searchSiblings(payload.source, matches) }, ::contentDigest)
-                    else BackupAlbumTarget(record.checkpoint.albumId ?: fail("album_missing"))
-                    val album = target.albumId
-                    val saved=(record.checkpoint ?: TaskCheckpoint(0)).copy(sourceRevision=payload.sourceRevision,sourceMetadata=record.checkpoint?.sourceMetadata ?: value.metadata,albumId=album)
-                    return UploadPreparation.Ready(saved, size, target.existing)
-                }
-                override suspend fun recover(checkpoint:TaskCheckpoint,total:Long):UploadSessionStatus? {
-                    val digest=contentDigest()
-                    return api.recoverBackup(payload.destination.value.trimEnd('/')+"/"+payload.fileName,total,digest,checkpoint.albumId ?: fail("album_missing"))?.let(::decodeUploadSession)
+                    val target = if (record.checkpoint?.transferId == null) {
+                        val window = currentCoroutineContext()[BackupAlbumRecovery.Window] ?: BackupAlbumRecovery.Window(record.ref.scope)
+                        window.forTask(record.ref.scope, api, roots = configuration::verifiedPhotoRoots)
+                            .resolve(value.album, record, size)
+                    } else BackupAlbumTarget(record.checkpoint.albumId ?: fail("album_missing"), replaceRevision = record.checkpoint.remoteRevision)
+                    val saved = (record.checkpoint ?: TaskCheckpoint(0)).copy(sourceRevision = payload.sourceRevision,
+                        sourceMetadata = record.checkpoint?.sourceMetadata ?: value.metadata, albumId = target.albumId,
+                        remoteRevision = target.replaceRevision)
+                    target.existing?.let { return UploadPreparation.Reused(saved, it.itemId, it.path, it.size) }
+                    return UploadPreparation.Ready(saved, size)
                 }
                 override suspend fun verifyPrefix(status:UploadSessionStatus.Receiving):Boolean {
                     if(status.prefixBytes==0L)return true
@@ -330,12 +325,19 @@ internal class AppleBackupEngine(
                         override val sizeBytes=total
                         override suspend fun open(offset:Long):BinaryReader = error("published upload has no source")
                     }
-                    val metadata=if(checkpoint.transferId==null) fields("target" to fields("kind" to "path","target" to ServerContract.target(payload.destination.value.trimEnd('/')+"/"+payload.fileName)),"totalBytes" to total,"chunkBytes" to count,"metadata" to checkpoint.sourceMetadata,"album" to fields("albumId" to checkpoint.albumId))
-                        else fields("uploadId" to checkpoint.transferId,"offsetBytes" to checkpoint.completedBytes,"chunkBytes" to count)
+                    val metadata = if (checkpoint.transferId == null) JsonObject(photoBackupConflict(checkpoint.remoteRevision) +
+                        fields("target" to fields("kind" to "path", "target" to ServerContract.target(payload.destination.value.trimEnd('/') + "/" + payload.fileName)),
+                            "totalBytes" to total, "chunkBytes" to count, "metadata" to checkpoint.sourceMetadata,
+                            "album" to fields("albumId" to checkpoint.albumId)))
+                    else fields("uploadId" to checkpoint.transferId, "offsetBytes" to checkpoint.completedBytes, "chunkBytes" to count)
                     return decodeUploadSession(remote.backupUploadChunk(source,metadata,checkpoint.completedBytes,count,if(checkpoint.transferId==null)idempotencyKey else null))
                 }
-                override suspend fun recordPublication(receipt:UploadPublication) {
-                    catalog.save(BackupMapping(scope,payload.ledgerId(),payload.source,payload.sourceRevision,receipt.itemId,RemotePath(receipt.path),nowMillis(),receipt.sizeBytes)).required()
+                override suspend fun recordExisting(file: UploadPreparation.Reused) =
+                    saveMapping(file.itemId, file.path, file.sizeBytes)
+                override suspend fun recordPublication(receipt: UploadPublication) =
+                    saveMapping(requireNotNull(receipt.itemId), receipt.path, receipt.sizeBytes)
+                private suspend fun saveMapping(itemId: String, path: String, size: Long) {
+                    catalog.save(BackupMapping(scope,payload.ledgerId(),payload.source,payload.sourceRevision,itemId,RemotePath(path),nowMillis(),size)).required()
                     published=true
                     contentPublished()
                 }

@@ -46,11 +46,14 @@ internal suspend fun runAndroidTaskQueue(
                     override val store = task.store
                     override val executor = task.executor
                     private var lastCondition: String? = null
+                    private var lastNetwork: Map<String, String>? = null
                     override val conditionBlockCode get() = lastCondition?.takeUnless { it == "allowed" }
-                    override suspend fun conditionsMet(record: TaskRecord) = taskConditions(record, task, context) { reason ->
-                        if (lastCondition != reason) {
+                    override suspend fun conditionsMet(record: TaskRecord) = taskConditions(record, task, context) { reason, facts ->
+                        if (lastCondition != reason || lastNetwork != facts) {
+                            lastNetwork = facts
                             lastCondition = reason
-                            task.logger.info("task.conditions", mapOf("taskId" to record.ref.id, "code" to reason))
+                            task.logger.info(if (record.isPhotoBackupTask()) "backup.photo.conditions" else "task.conditions",
+                                facts + mapOf("taskId" to record.ref.id, "code" to reason))
                         }
                     }
                     override val conditionChanges = callbackFlow<Unit> {
@@ -80,7 +83,9 @@ internal suspend fun runAndroidTaskQueue(
             }
         }, System::currentTimeMillis)
         try {
-            val result = withTimeout(TASK_QUEUE_WINDOW_MS) { runner.drain(env.logger) }
+            val result = withTimeout(TASK_QUEUE_WINDOW_MS) {
+                runner.drain(env.logger)
+            }
             if (result is Outcome.Failure) {
                 env.logger.warn("task.queue_window_deferred", mapOf("stage" to "drain", "reason" to result.reason::class.simpleName.orEmpty()))
                 nextWake = System.currentTimeMillis() + TASK_QUEUE_INFRASTRUCTURE_RETRY_MS

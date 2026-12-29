@@ -32,6 +32,8 @@
     <string name="hea_phase_extract">미디어 정보 추출 중</string>
     <string name="hea_phase_sync">앨범 동기화 중</string>
     <string name="hea_retry">다시 시도</string>
+    <string name="hea_backup_preparing">사진 준비 중</string>
+    <string name="hea_backup_verifying">기존 백업 확인 중</string>
     <string name="hea_backup_checking">백업 확인 중</string>
     <string name="hea_backup_offline">네트워크 연결 없음</string>
     <string name="hea_backup_connection_failed">NAS에 연결할 수 없음</string>

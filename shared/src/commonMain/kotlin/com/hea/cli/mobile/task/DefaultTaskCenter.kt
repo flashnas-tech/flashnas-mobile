@@ -29,7 +29,9 @@ class DefaultTaskCenter(
             inserted
         }
         is Outcome.Success -> {
-            logger?.info("task.enqueued", mapOf(
+            // Append-only scans already report queued and skipped totals per page. Repeated
+            // discovery of the same rows must not crowd execution evidence out of feedback.
+            if (!(photoBackup && request.idempotencyKey.startsWith("append:"))) logger?.info("task.enqueued", mapOf(
                 "taskId" to inserted.value.ref.id,
                 "payload" to payloadKind(request.payload),
                 "userInitiated" to userInitiated.toString(),
@@ -74,7 +76,10 @@ class DefaultTaskCenter(
         if (target != TaskState.PAUSED && target != TaskState.CANCELLED) return Outcome.Failure(ProtocolFailure.InvalidInput)
         return when (val stopped = store.stopPhotoBackup(target)) {
             is Outcome.Failure -> stopped
-            is Outcome.Success -> scheduler.cancelPhotoBackup(scope, stopped.value)
+            is Outcome.Success -> {
+                logger?.info("backup.photo.control", mapOf("state" to target.name, "count" to stopped.value.size.toString()))
+                scheduler.cancelPhotoBackup(scope, stopped.value)
+            }
         }
     }
     override suspend fun pause(ref: TaskRef): Outcome<Unit> = transition(ref, TaskState.PAUSED, false)

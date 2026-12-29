@@ -47,28 +47,9 @@ enum class ClientMediaFilter(val wire: String) {
 class ServerAccountApi(private val transport: ServerAccountTransport) {
     internal suspend fun verifyBackup(items: JsonArray): JsonObject =
         read("gallery.verifyBackup", fields("items" to items))
-    internal suspend fun backupPage(album: String?, page: Int): JsonObject =
-        if (album == null) read(ServerContract.ALBUMS, fields("pagination" to ServerContract.page(page)))
-        else read(ServerContract.MEDIA, fields("albumId" to album, "favoritesOnly" to false,
-            "pagination" to ServerContract.page(page)))
+    internal suspend fun backupPage(page: Int): JsonObject =
+        read(ServerContract.ALBUMS, fields("pagination" to ServerContract.page(page)))
 
-    // Probing a candidate must never associate a file with an unconfirmed album.
-    internal suspend fun findBackupUpload(target: String, size: Long, digest: String, album: String): JsonObject? {
-        val value = read("storage.recoverBackup", fields("target" to ServerContract.target(target), "totalBytes" to size, "sha256" to digest, "albumId" to album))
-        if (!value.containsKey("upload")) fail("invalid_response")
-        if (value["upload"] == JsonNull) return null
-        val upload = value["upload"] as? JsonObject ?: fail("invalid_response")
-        if (upload.text("state") != "completed") fail("invalid_response")
-        val result = upload.obj("result"); val file = result.obj("file")
-        val id = file.text("itemId"); if (id.isBlank()) fail("invalid_response")
-        return upload
-    }
-    internal suspend fun recoverBackup(target: String, size: Long, digest: String, album: String): JsonObject? {
-        val upload = findBackupUpload(target, size, digest, album) ?: return null
-        val result = upload.obj("result"); val file = result.obj("file")
-        ensureAlbumMember(album, file.obj("location").text("spaceId"), file.text("itemId"))
-        return JsonObject(upload + ("result" to JsonObject(result + ("album" to fields("albumId" to album, "state" to "added")))))
-    }
     /** Role is a presentation fact, never a substitute for server authorization. */
     suspend fun currentRole(): ClientAccountRole = when ((read("users.me")["role"] as? JsonPrimitive)?.takeIf { it.isString }?.content) {
         "admin" -> ClientAccountRole.ADMIN

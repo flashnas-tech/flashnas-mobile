@@ -1,14 +1,16 @@
 package com.hea.cli.mobile.task
 
+import com.hea.cli.mobile.client.BackupAlbumRecovery
+import com.hea.cli.mobile.client.PhotoBackupTrace
+import com.hea.cli.mobile.client.photoBackupConflict
 import com.hea.cli.mobile.client.ServerContract
-import com.hea.cli.mobile.client.searchBackupSiblings
-import com.hea.cli.mobile.backup.BackupSourceReader
 import com.hea.cli.mobile.media.MediaTime
 import com.hea.cli.mobile.media.AndroidUploadMetadata
 import com.hea.cli.mobile.media.MotionPhotoCodec
 import com.hea.cli.mobile.media.putMotionPhoto
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import com.hea.cli.common.logging.Logger
 import com.hea.cli.common.routing.*
 import com.hea.cli.mobile.backup.AndroidBackupCatalog
@@ -56,21 +58,37 @@ class AndroidCoreTaskExecutor(
     private val motionSources: com.hea.cli.mobile.media.AndroidMotionPhotoSources,
     private val verifyBackupRoot: suspend (RemotePath, com.hea.cli.mobile.backup.BackupProfile?) -> Outcome<Unit>,
     private val verifiedRoots: suspend () -> Map<String, Set<String>>,
-    private val siblingReader: () -> BackupSourceReader,
 ) : TaskExecutor {
     private val backupApi = wire.accountApi()
-    private val backupAlbums = com.hea.cli.mobile.client.BackupAlbumRecovery(backupApi, verifiedRoots)
 
-    override suspend fun execute(record: TaskRecord, checkpoint: suspend (TaskCheckpoint, TransferProgress) -> Unit): TaskExecutionResult = try {
+    override suspend fun execute(record: TaskRecord, checkpoint: suspend (TaskCheckpoint, TransferProgress) -> Unit): TaskExecutionResult {
+        val photo = if (record.isPhotoBackupTask() && record.request.payload is TaskPayload.Backup)
+            PhotoBackupTrace(logger, record.ref.id, record.attempts) else null
+        return try {
+            executeAttempt(record, photo, checkpoint).also { photo?.finish(it) }
+        } catch (cancelled: CancellationException) {
+            photo?.finish(null)
+            throw cancelled
+        }
+    }
+
+    private suspend fun executeAttempt(record: TaskRecord, photo: PhotoBackupTrace?,
+        checkpoint: suspend (TaskCheckpoint, TransferProgress) -> Unit): TaskExecutionResult = try {
         wire.requireAuthorization()
         when (val payload = record.request.payload) {
             is TaskPayload.Upload -> upload(record, payload.source, payload.destination.value, payload.fileName,
-                false, checkpoint)
+                false, checkpoint = checkpoint)
             is TaskPayload.Backup -> if (record.isPhotoBackupTask()) {
                 withContext(PhotoBackupRoutePolicy { taskNetwork.requirement(record) == NetworkRequirement.WIFI_ONLY }) {
-                    upload(record, payload.source, payload.destination.value, payload.fileName, true, checkpoint)
+                    taskNetwork.photoWork.track(record.ref) { phase ->
+                        photo?.preparing()
+                        upload(record, payload.source, payload.destination.value, payload.fileName, true, photo = photo) { saved, progress ->
+                            phase(saved.phase)
+                            checkpoint(saved, progress)
+                        }
+                    }
                 }
-            } else upload(record, payload.source, payload.destination.value, payload.fileName, true, checkpoint)
+            } else upload(record, payload.source, payload.destination.value, payload.fileName, true, checkpoint = checkpoint)
             is TaskPayload.Download -> if (payload.albumItems == null) download(record, checkpoint)
                 else importAlbums(record, checkpoint)
             is TaskPayload.AlbumMetadataBackup -> TaskExecutionResult.Failed("album_metadata_sync_unavailable", false)
@@ -116,47 +134,10 @@ class AndroidCoreTaskExecutor(
     private suspend fun upload(
         record: TaskRecord, original: ContentRef, destination: String, fileName: String,
         backup: Boolean,
+        photo: PhotoBackupTrace? = null,
         checkpoint: suspend (TaskCheckpoint, TransferProgress) -> Unit,
     ): TaskExecutionResult {
         lateinit var source: BinarySource
-        var fullDigest: String? = null
-        suspend fun hashSource(source: BinarySource): String {
-            val hash = java.security.MessageDigest.getInstance("SHA-256")
-            val reader = source.open(0)
-            var bytesRead = 0L
-            try {
-                while (true) {
-                    currentCoroutineContext().ensureActive()
-                    val bytes = reader.read(65536) ?: break
-                    if (bytes.isEmpty()) break
-                    hash.update(bytes)
-                    bytesRead += bytes.size
-                }
-            } finally { withContext(kotlinx.coroutines.NonCancellable) { reader.close() } }
-            if (bytesRead != source.sizeBytes) throw IOException("source_truncated")
-            return hash.digest().joinToString("") { "%02x".format(it) }
-        }
-        suspend fun contentDigest() = fullDigest ?: hashSource(source).also { fullDigest = it }
-        suspend fun searchAlbum(album: JSONObject, matches: suspend (Long, suspend () -> String) -> Boolean) {
-            val id = album.getString("volume") + ":" + album.getString("bucketId")
-            siblingReader().searchBackupSiblings(id, original) { item ->
-                val motion = item.motionPhoto
-                if (motion == null && item.sizeBytes != null) {
-                    matches(item.sizeBytes) { hashSource(content.source(item.source)) }
-                } else {
-                    val merged = motion?.let {
-                        when (val result = motionPhotos.prepareUpload(it.source, item.fileName)) {
-                            is Outcome.Success -> result.value.merged
-                            is Outcome.Failure -> throw IOException("motion_prepare_failed")
-                        }
-                    }
-                    try {
-                        val candidate = content.source(merged ?: item.source)
-                        matches(candidate.sizeBytes) { hashSource(candidate) }
-                    } finally { merged?.let { content.privateFile(it)?.delete() } }
-                }
-            }
-        }
         var opened: RouteHttpClient? = null
         suspend fun client(): RouteHttpClient = opened ?: taskNetwork.open(record, route(record).second).also { opened = it }
         try {
@@ -301,6 +282,25 @@ class AndroidCoreTaskExecutor(
                     phase(TaskPhase.READING)
                     source = content.source(sourceRef)
                     val total = source.sizeBytes
+                    photo?.totalBytes = total
+                    var albumId = record.checkpoint?.albumId ?: (payload as? TaskPayload.Upload)?.albumId
+                    if (payload is TaskPayload.Backup && payload.kind == BackupKind.PHOTO_BACKUP &&
+                        record.checkpoint?.transferId == null) {
+                        val album = metadataReader.album(original)
+                            ?: return UploadPreparation.Failed(TaskExecutionResult.Failed("source_album_unavailable", false))
+                        phase(TaskPhase.SYNCING)
+                        val window = currentCoroutineContext()[BackupAlbumRecovery.Window] ?: BackupAlbumRecovery.Window(record.ref.scope)
+                        val target = window.forTask(record.ref.scope, backupApi, photo, verifiedRoots)
+                            .resolve(Json.parseToJsonElement(album.toString()).jsonObject, record, total)
+                        albumId = target.albumId
+                        phaseCheckpoint = phaseCheckpoint.copy(remoteRevision = target.replaceRevision)
+                        target.existing?.let { file ->
+                            photo?.existing = true
+                            return UploadPreparation.Reused(phaseCheckpoint.copy(albumId = albumId),
+                                file.itemId, file.path, file.size)
+                        }
+                    }
+                    // Only a real upload needs source consistency checks and EXIF extraction.
                     val digest = java.security.MessageDigest.getInstance("SHA-256")
                     val prefixReader = source.open(0)
                     try {
@@ -319,22 +319,9 @@ class AndroidCoreTaskExecutor(
                     phase(TaskPhase.EXTRACTING)
                     val extracted = if (record.checkpoint?.sourceMetadata == null && provided == null) metadataReader.read(
                         original, fileName, metadataObservedAt, knownMotion = motionMetadata,
-                        includeBackupAlbum = payload is TaskPayload.Backup && payload.kind == BackupKind.PHOTO_BACKUP
+                        includeBackupAlbum = false
                     ) else null
                     val snapshot = record.checkpoint?.sourceMetadata ?: provided ?: Json.parseToJsonElement(requireNotNull(extracted).metadata.toString()).jsonObject
-                    var albumId = record.checkpoint?.albumId ?: (payload as? TaskPayload.Upload)?.albumId
-                    var recovered: UploadPublication? = null
-                    if (payload is TaskPayload.Backup && payload.kind == BackupKind.PHOTO_BACKUP &&
-                        record.checkpoint?.transferId == null) {
-                        val album = extracted?.album ?: metadataReader.album(original)
-                            ?: return UploadPreparation.Failed(TaskExecutionResult.Failed("source_album_unavailable", false))
-                        phase(TaskPhase.SYNCING)
-                        val target = backupAlbums.resolve(Json.parseToJsonElement(album.toString()).jsonObject,
-                            destination, payload.profile, fileName, total, payload.recoverExisting,
-                            { matches -> searchAlbum(album, matches) }, ::contentDigest)
-                        albumId = target.albumId
-                        recovered = target.existing
-                    }
                     val completeMetadata = JSONObject(snapshot.toString())
                     // Original source fields are kept separately; older task snapshots may supply the fallback.
                     sourceFileTimes.createdAt?.let { if (!completeMetadata.has("createdAt")) completeMetadata.put("createdAt", it) }
@@ -359,12 +346,7 @@ class AndroidCoreTaskExecutor(
                     val frozen = Json.parseToJsonElement(completeMetadata.toString()).jsonObject
                     return UploadPreparation.Ready(phaseCheckpoint.copy(sourceRevision = fingerprint,
                         metadataObservedAt = metadataObservedAt, sourceMetadata = frozen, albumId = albumId,
-                        captureTimeEvidence = captureTimeEvidence, phase = TaskPhase.TRANSFERRING), total, recovered)
-                }
-                override suspend fun recover(checkpoint: TaskCheckpoint, total: Long): UploadSessionStatus? {
-                    val album = checkpoint.albumId ?: throw IOException("backup_album_missing")
-                    return backupApi.recoverBackup(destination.trimEnd('/') + "/" + fileName, total,
-                        contentDigest(), album)?.let { decode(JSONObject(it.toString())) }
+                        captureTimeEvidence = captureTimeEvidence, phase = TaskPhase.TRANSFERRING), total)
                 }
                 override suspend fun verifyPrefix(status: UploadSessionStatus.Receiving): Boolean {
                     if (status.prefixBytes == 0L) return true
@@ -393,6 +375,11 @@ class AndroidCoreTaskExecutor(
                         .put("metadata", JSONObject(frozen.toString()))
                     else JSONObject().put("uploadId", uploadId).put("offsetBytes", offset).put("chunkBytes", count)
                     if (uploadId == null) {
+                        if (record.isPhotoBackupTask()) {
+                            photoBackupConflict(checkpoint.remoteRevision).forEach { (key, value) ->
+                                metadata.put(key, value.jsonPrimitive.content)
+                            }
+                        }
                         (record.request.payload as? TaskPayload.Upload)?.keepBothOnConflict?.let { keep ->
                             metadata.put("conflict", if (keep) "autoRename" else "fail")
                         }
@@ -422,6 +409,7 @@ class AndroidCoreTaskExecutor(
                                     val bytes = requireNotNull(reader).read(length) ?: throw IOException("upload_source_truncated")
                                     if (bytes.isEmpty() || bytes.size > length) throw IOException("upload_source_invalid")
                                     sink.write(bytes); sent += bytes.size
+                                    photo?.wrote(bytes.size)
                                     if (endWrite == null && record.isPhotoBackupTask())
                                         endWrite = taskNetwork.beginPhotoWrite(record.ref)
                                     val now = android.os.SystemClock.elapsedRealtime()
@@ -445,11 +433,15 @@ class AndroidCoreTaskExecutor(
                     logger.debug("task.upload_started", mapOf("taskId" to record.ref.id, "payloadBytes" to count.toString()))
                     return decode(response(builder))
                 }
+                override suspend fun recordExisting(file: UploadPreparation.Reused) =
+                    saveMapping(file.itemId, file.path, file.sizeBytes)
                 override suspend fun recordPublication(receipt: UploadPublication) {
-                    if (!backup) return
+                    if (backup) saveMapping(requireNotNull(receipt.itemId), receipt.path, receipt.sizeBytes)
+                }
+                private suspend fun saveMapping(itemId: String, path: String, size: Long) {
                     val payload = record.request.payload as TaskPayload.Backup
                     val saved = backupCatalog.save(BackupMapping(record.ref.scope, payload.ledgerId(), payload.source,
-                        payload.sourceRevision, requireNotNull(receipt.itemId), RemotePath(receipt.path), System.currentTimeMillis(), publishedSizeBytes = receipt.sizeBytes))
+                        payload.sourceRevision, itemId, RemotePath(path), System.currentTimeMillis(), publishedSizeBytes = size))
                     if (saved is Outcome.Failure) throw IOException("backup_mapping_save_failed")
                 }
             }, checkpoint)

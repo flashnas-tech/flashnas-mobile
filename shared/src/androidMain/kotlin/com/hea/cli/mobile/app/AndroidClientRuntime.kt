@@ -927,9 +927,16 @@ class AndroidClientRuntime(context: Context, private val legalRequirements: List
     private fun observePhotoActivity(owner: AndroidAccountResources) {
         val scope = owner.session.account.scope
         owner.lifetime.launch {
+            val logger = Logger("mobile.backup", logs)
+            var previous: PhotoBackupStatus? = null
             owner.photoActivity.collect { activity ->
-                if (activity != null && (active === owner || active == null))
+                if (activity != null && (active === owner || active == null)) {
+                    if (activity.status != previous) {
+                        previous = activity.status
+                        logger.info("backup.photo.status", mapOf("photoStatus" to (activity.status?.name ?: "NONE")))
+                    }
                     owner.notifications.refreshBackupActivity(scope)
+                }
             }
         }
     }

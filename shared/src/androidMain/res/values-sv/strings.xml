@@ -32,6 +32,8 @@
     <string name="hea_phase_extract">Extraherar mediainformation</string>
     <string name="hea_phase_sync">Synkar album</string>
     <string name="hea_retry">Försök igen</string>
+    <string name="hea_backup_preparing">Förbereder foton</string>
+    <string name="hea_backup_verifying">Kontrollerar befintliga säkerhetskopior</string>
     <string name="hea_backup_checking">Kontrollerar bilder för säkerhetskopiering</string>
     <string name="hea_backup_offline">Ingen nätverksanslutning</string>
     <string name="hea_backup_connection_failed">Kan inte ansluta till NAS</string>

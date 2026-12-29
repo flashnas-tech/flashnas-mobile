@@ -1,6 +1,8 @@
 package com.hea.cli.mobile.task
 
 import com.hea.cli.protocol.common.*
+import com.hea.cli.mobile.client.BackupAlbumRecovery
+import com.hea.cli.mobile.client.BACKUP_VERIFY_BATCH_SIZE
 import com.hea.cli.common.logging.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
@@ -34,7 +36,17 @@ class TaskQueueRunner(
     private val host: TaskQueueHost,
     private val now: () -> Long,
 ) {
-    suspend fun drain(logger: Logger? = null): Outcome<Unit> = supervisorScope {
+    suspend fun drain(logger: Logger? = null): Outcome<Unit> {
+        val window = BackupAlbumRecovery.Window(store.scope) {
+            when (val ready = store.ready(now(), BACKUP_VERIFY_BATCH_SIZE)) {
+                is Outcome.Success -> ready.value
+                is Outcome.Failure -> emptyList() // Read-ahead is optional. Still check the active path.
+            }
+        }
+        return withContext(window) { drainWindow(logger) }
+    }
+
+    private suspend fun drainWindow(logger: Logger?): Outcome<Unit> = supervisorScope {
         val active = mutableMapOf<TaskRef, Pair<Job, Int>>()
         val completed = Channel<Pair<TaskRef, Outcome<Unit>>>(Channel.UNLIMITED)
         try {

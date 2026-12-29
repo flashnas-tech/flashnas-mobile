@@ -38,14 +38,19 @@ class TaskSessionTest {
         assertEquals(1000, backing.records.size); assertEquals(1000, scheduled)
         assertEquals(1000, events.size); assertTrue(events.all { it.event == "task.enqueued" })
         assertEquals(1000, events.map { it.fields["taskId"] }.toSet().size)
+        val photo = record(1000,TaskState.QUEUED).request.copy(idempotencyKey = "append:sample",
+            payload = TaskPayload.Backup(BackupKind.PHOTO_BACKUP, "p", LocalContentRef("sample"), "1", RemotePath("/photos"), "sample.jpg"))
+        assertIs<Outcome.Success<TaskRecord>>(center.enqueue(photo))
+        assertEquals(1001, scheduled)
+        assertEquals(1000, events.size)
         allowed = false
         assertIs<Outcome.Failure>(center.enqueue(record(1001,TaskState.QUEUED).request))
         assertEquals("task.enqueue.failed",events.last().event)
         assertEquals("unauthenticated",events.last().fields["code"])
-        assertEquals(1000, inserted)
+        assertEquals(1001, inserted)
         allowed = true; scheduleFailure = true
         assertIs<Outcome.Failure>(center.enqueue(record(1002,TaskState.QUEUED).request))
-        assertTrue(events.any { it.event == "task.schedule_failed" && it.fields["taskId"] == "1000" })
+        assertTrue(events.any { it.event == "task.schedule_failed" && it.fields["taskId"] == "1001" })
         assertFalse(events.any { it.event == "task.enqueue.completed" })
     }
 

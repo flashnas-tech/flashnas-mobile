@@ -1,34 +1,68 @@
 package com.hea.cli
 
+import com.hea.cli.common.scope.*
+import com.hea.cli.fs.ContentRef
 import com.hea.cli.mobile.client.*
+import com.hea.cli.mobile.task.*
+import com.hea.cli.protocol.common.RemotePath
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.*
 import kotlin.test.*
 
 class BackupRecoveryApiTest {
-    @Test fun malformedResponseCannotBecomeMissing()=runTest {
-        for(value in listOf(fields(),fields("upload" to false),fields("upload" to fields("state" to "receiving")))) {
-            val api=ServerAccountApi { _,_,_->value }
-            assertFailsWith<ClientException> {api.recoverBackup("/spaces/sp_user/files/a.jpg",4,"hash","album")}
+    private val owner = AccountScope(ServerIdentity("nas"), "user")
+    private val root = "/spaces/sp_user/files/Pictures"
+    private val path = "$root/p 1.jpg"
+    private val source = SourceAlbum.android("phone", "external", "1", "Photos", "Pictures/").json()
+    private val task = TaskRecord(TaskRef(owner, "job"), TaskRequest(owner,
+        TaskPayload.Backup(BackupKind.PHOTO_BACKUP, "p", ContentRef("photo"), "v", RemotePath(root),
+            "p 1.jpg", backupRoot = RemotePath(root)), "key"), TaskState.RUNNING, 3)
+    private val file = fields("itemId" to "id", "kind" to "file", "size" to 4, "location" to ServerContract.target(path))
+    private fun response(vararg rows: JsonObject) = fields("items" to JsonArray(rows.toList()))
+    private val present = fields("file" to file, "member" to true)
+    private suspend fun probe(api: ServerAccountApi) = BackupAlbumRecovery.Window(owner)
+        .forTask(owner, api) { mapOf(root to setOf("default")) }.resolve(source, task, 4)
+
+    @Test fun onlyExplicitAbsenceCanStartAnUpload() = runTest {
+        for (bad in listOf(fields(), response(), response(present, present), response(fields("member" to false)),
+            response(fields("file" to JsonNull, "member" to true)), response(fields("file" to file)),
+            response(fields("file" to file, "member" to false)), response(fields("file" to file, "member" to "true")),
+            response(fields("file" to JsonObject(file - "itemId"), "member" to true)),
+            response(fields("file" to JsonObject(file + fields("size" to -1)), "member" to true)),
+            response(fields("file" to JsonObject(file + fields("kind" to "directory")), "member" to true)),
+            response(fields("file" to JsonObject(file + fields("location" to ServerContract.target("$root/other"))), "member" to true)))) {
+            val api = ServerAccountApi { method, _, _ ->
+                assertEquals("gallery.verifyBackup", method)
+                bad
+            }
+            assertFailsWith<ClientException> { probe(api) }
         }
-        assertNull(ServerAccountApi { _,_,_->fields("upload" to JsonNull) }.recoverBackup("/spaces/sp_user/files/a.jpg",4,"hash","album"))
+        for (code in listOf("permission_denied", "offline", "invalid_response")) {
+            assertEquals(code, assertFailsWith<ClientException> {
+                probe(ServerAccountApi { _, _, _ -> throw ClientException(code) })
+            }.code)
+        }
     }
-    @Test fun recoveryAddsRequestedAlbumAndPropagatesAssociationFailure()=runTest {
-        for(failAssociation in listOf(false,true)) {
-            val calls=mutableListOf<String>()
-            val api=ServerAccountApi {method,params,_->
-                calls+=method
-                if(method=="storage.recoverBackup") fields("upload" to fields("state" to "completed","result" to fields(
-                    "file" to fields("itemId" to "item","location" to fields("spaceId" to "sp_user","path" to "a.jpg")),
-                    "album" to fields("albumId" to "old","state" to "added"))))
-                else {assertEquals("gallery.add",method);assertEquals("new",params["albumId"]?.jsonPrimitive?.content)
-                    if(failAssociation) throw ClientException("unavailable")
-                    fields("changed" to 1)
+
+    @Test fun changesBetweenPathAndMembershipChecksCannotTriggerRepairOrUpload() = runTest {
+        val alternatives = listOf(fields("itemId" to "new"), fields("size" to 8),
+            fields("location" to ServerContract.target("/spaces/sp_other/files/Pictures/p 1.jpg")))
+        for (changed in alternatives.map { JsonObject(file + it) } + JsonNull) {
+            val api = ServerAccountApi { method, params, _ ->
+                when (method) {
+                    "gallery.list" -> fields("pagination" to fields("hasMore" to false),
+                        "albums" to JsonArray(listOf(fields("albumId" to "a", "source" to source,
+                            "uploadDirectory" to ServerContract.target(root)))))
+                    "gallery.verifyBackup" -> {
+                        val item = params.rows("items").single()
+                        assertEquals(ServerContract.target(path), item.obj("expectedPath"))
+                        if ("mappedItemId" in item) response(fields("file" to changed, "member" to false))
+                        else response(present)
+                    }
+                    else -> error("Unexpected write $method")
                 }
             }
-            if(failAssociation) assertFailsWith<ClientException> {api.recoverBackup("/spaces/sp_user/files/a.jpg",4,"hash","new")}
-            else assertEquals("new",api.recoverBackup("/spaces/sp_user/files/a.jpg",4,"hash","new")?.get("result")?.jsonObject?.get("album")?.jsonObject?.get("albumId")?.jsonPrimitive?.content)
-            assertEquals(listOf("storage.recoverBackup","gallery.add"),calls)
+            assertEquals("backup_gallery_changed", assertFailsWith<ClientException> { probe(api) }.code)
         }
     }
 }

@@ -29,8 +29,10 @@ sealed interface UploadSessionStatus {
     data class Rejected(val code: String) : UploadSessionStatus
 }
 sealed interface UploadPreparation {
-    data class Ready(val checkpoint: TaskCheckpoint, val totalBytes: Long,
-        val recoveredMember: UploadPublication? = null) : UploadPreparation
+    data class Ready(val checkpoint: TaskCheckpoint, val totalBytes: Long) : UploadPreparation
+    /** A verified file does not imply an upload session or publication receipt. */
+    data class Reused(val checkpoint: TaskCheckpoint, val itemId: String, val path: String,
+        val sizeBytes: Long) : UploadPreparation
     data class Failed(val result: TaskExecutionResult) : UploadPreparation
 }
 
@@ -38,7 +40,7 @@ sealed interface UploadPreparation {
 interface UploadSessionIo {
     suspend fun query(uploadId: String): UploadSessionStatus
     suspend fun prepare(checkpoint: suspend (TaskCheckpoint, TransferProgress) -> Unit): UploadPreparation
-    suspend fun recover(checkpoint: TaskCheckpoint, total: Long): UploadSessionStatus? = null
+    suspend fun recordExisting(file: UploadPreparation.Reused): Unit = error("unexpected_existing_file")
     suspend fun verifyPrefix(status: UploadSessionStatus.Receiving): Boolean
     suspend fun send(checkpoint: TaskCheckpoint, total: Long, count: Long, idempotencyKey: String,
         progress: suspend (TransferProgress) -> Unit): UploadSessionStatus
@@ -75,6 +77,10 @@ class UploadSessionRunner(private val logger: Logger? = null) {
                 return TaskExecutionResult.Failed("upload_session_mismatch", false)
             if (total != null && total != receipt.sizeBytes)
                 return TaskExecutionResult.Failed("upload_size_mismatch", false)
+            val photo = record.request.payload as? TaskPayload.Backup
+            if (photo?.kind == BackupKind.PHOTO_BACKUP && saved.remoteRevision != null &&
+                receipt.path != photo.destination.value.trimEnd('/') + "/" + photo.fileName)
+                return TaskExecutionResult.Failed("backup_target_changed", false)
             trace.stage("publication")
             total = receipt.sizeBytes
             save(saved.copy(completedBytes = receipt.sizeBytes, transferId = receipt.uploadId,
@@ -125,16 +131,21 @@ class UploadSessionRunner(private val logger: Logger? = null) {
                         total = result.totalBytes
                         save(result.checkpoint)
                         prepared = true
-                        if (state == null && result.recoveredMember != null) {
-                            // Persist the resolved original album before consuming its verified file receipt.
-                            state = UploadSessionStatus.Published(result.recoveredMember)
-                            continue
-                        }
-                        if (state == null && (record.request.payload as? TaskPayload.Backup)?.recoverExisting == true) {
-                            trace.stage("ledger_recovery")
-                            state = io.recover(saved, result.totalBytes)
-                            if (state != null) continue
-                        }
+                    }
+                    is UploadPreparation.Reused -> {
+                        val payload = record.request.payload as? TaskPayload.Backup
+                        val next = result.checkpoint
+                        if (payload?.kind != BackupKind.PHOTO_BACKUP || state != null || saved.transferId != null ||
+                            next.transferId != null || next.publication != null || next.completedBytes != 0L ||
+                            result.itemId.isBlank() || next.albumId.isNullOrBlank() || result.sizeBytes < 0 ||
+                            result.path != payload.destination.value.trimEnd('/') + "/" + payload.fileName)
+                            return TaskExecutionResult.Failed("invalid_backup_match", false)
+                        total = result.sizeBytes
+                        save(next.copy(remotePath = result.path, phase = TaskPhase.SYNCING))
+                        trace.stage("mapping")
+                        io.recordExisting(result)
+                        trace.event("mapping_saved")
+                        return TaskExecutionResult.Completed
                     }
                 }
             }

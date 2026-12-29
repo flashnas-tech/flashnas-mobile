@@ -10,6 +10,8 @@ val PhotoBackupStatus.labelRes: Int get() = when (this) {
     PhotoBackupStatus.WAITING_NETWORK -> R.string.hea_wait_network
     PhotoBackupStatus.CONNECTION_FAILED -> R.string.hea_backup_connection_failed
     PhotoBackupStatus.CHECKING -> R.string.hea_backup_checking
+    PhotoBackupStatus.PREPARING -> R.string.hea_backup_preparing
+    PhotoBackupStatus.VERIFYING -> R.string.hea_backup_verifying
     PhotoBackupStatus.QUEUED -> R.string.hea_queued
     PhotoBackupStatus.PAUSED -> R.string.hea_paused
     PhotoBackupStatus.PERMISSION -> R.string.hea_wait_permission

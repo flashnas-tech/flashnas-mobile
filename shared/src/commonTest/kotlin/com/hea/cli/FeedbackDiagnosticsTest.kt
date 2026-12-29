@@ -3,6 +3,14 @@ import com.hea.cli.mobile.client.*
 import kotlinx.serialization.json.*
 import kotlin.test.*
 class FeedbackDiagnosticsTest {
+ @Test fun backupFieldsRequireClosedNamesEventsAndValues() {
+  fun project(event: String) = feedbackLogRecord("""{"event":"$event","fields":{"albumPages":"1","verifyBatches":"2","verifyItems":"199","memberPages":"paths","indexHits":"-1","planHits":"1","waitMs":"300","slowestMs":"1.23","photoStatus":"VERIFYING","profile":"private","path":"private","token":"private"}}""")!!.obj("fields")
+  assertEquals(setOf("albumPages","planHits","waitMs","verifyBatches","verifyItems"), project("backup.photo.lookup").keys)
+  assertEquals(setOf("photoStatus"), project("backup.photo.status").keys)
+  assertEquals(setOf("photoStatus"), project("notification.submitted").keys)
+  assertTrue(project("unrelated").isEmpty())
+  assertTrue(feedbackLogRecord("""{"event":"backup.photo.status","fields":{"photoStatus":"private"}}""")!!.obj("fields").isEmpty())
+ }
  @Test fun windowGeometrySurvivesOnlyTheClosedWindowProjection() {
   fun project(event: String = "window.layout", component: String = "mobile.window") =
    feedbackLogRecord("""{"component":"$component","event":"$event","fields":{

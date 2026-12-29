@@ -32,6 +32,8 @@
     <string name="hea_phase_extract">Извлечение сведений о медиа</string>
     <string name="hea_phase_sync">Синхронизация альбомов</string>
     <string name="hea_retry">Повторить</string>
+    <string name="hea_backup_preparing">Подготовка фотографий</string>
+    <string name="hea_backup_verifying">Проверка существующих резервных копий</string>
     <string name="hea_backup_checking">Проверка фотографий для резервного копирования</string>
     <string name="hea_backup_offline">Нет подключения к сети</string>
     <string name="hea_backup_connection_failed">Не удалось подключиться к NAS</string>

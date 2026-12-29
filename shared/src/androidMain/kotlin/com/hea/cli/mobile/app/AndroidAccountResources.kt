@@ -338,8 +338,7 @@ class AndroidAccountResources internal constructor(
         val delegate = AndroidCoreTaskExecutor(wire, token, routeRouter, networkMonitor, taskNetwork, content,
             downloads, traffic, backupCatalog, context.applicationInfo.loadLabel(context.packageManager).toString()
                 .replace(Regex("[/\\\\\\u0000]"), "_").trim().take(120), Logger("mobile.transfer", logs), com.hea.cli.mobile.media.AndroidUploadMetadata(context, motionPhotos, session.account.scope), motionPhotos, motionSources,
-            verifyBackupRoot = ::verifyBackupDestination, verifiedRoots = backupRoots::verifiedPhotoRoots,
-            siblingReader = { AndroidBackupSourceReader(context, photos, grants, motionSources) })
+            verifyBackupRoot = ::verifyBackupDestination, verifiedRoots = backupRoots::verifiedPhotoRoots)
         return object : TaskExecutor {
             override suspend fun execute(record: TaskRecord, checkpoint: suspend (TaskCheckpoint, com.hea.cli.protocol.common.TransferProgress) -> Unit): TaskExecutionResult =
                 if (record.request.payload is TaskPayload.Upload || record.request.payload is TaskPayload.Backup)

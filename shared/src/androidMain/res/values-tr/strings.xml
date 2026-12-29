@@ -32,6 +32,8 @@
     <string name="hea_phase_extract">Medya bilgileri çıkarılıyor</string>
     <string name="hea_phase_sync">Albümler eşitleniyor</string>
     <string name="hea_retry">Yeniden dene</string>
+    <string name="hea_backup_preparing">Fotoğraflar hazırlanıyor</string>
+    <string name="hea_backup_verifying">Mevcut yedekler kontrol ediliyor</string>
     <string name="hea_backup_checking">Yedeklenecek fotoğraflar kontrol ediliyor</string>
     <string name="hea_backup_offline">Ağ bağlantısı yok</string>
     <string name="hea_backup_connection_failed">NAS bağlantısı kurulamadı</string>

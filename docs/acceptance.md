@@ -27,8 +27,11 @@ These are checks to run when validating the standalone mobile repository.
 
 ## Reinstalling and changing phones
 
-- Back up two albums, reinstall on the same phone, sign back in to the same NAS account and select both sources again. Verify the original album IDs, including a renamed album. Add one photo and check that only that file uploads.
-- Repeat on another phone with a renamed copy of an existing photo. Verify content against the original album, including later pages. Check equal-size different bytes, distinct folders with the same name, custom tags, account switches, retry after an interrupted lookup, and two existing copies of the album. Never remove an album or its files.
+- Check the feedback projection under heavy enqueue traffic. Include a pending first request, a slow successful batch, a cache hit, a verified skip, a new upload and a pause. Check the byte budget and the absence of sensitive fields.
+
+- Reinstall and select both sources again. Repeat with a different device ID, phone model, shared directory, custom tag, and a pre-upgrade queued task with no transfer ID. The same directory, filename and byte count must result in zero file bytes sent, including different content of equal length. Preserve the original album ID and a changed NAS display name.
+- Rename one photo, change its directory or add a new photo. Upload only confirmed missing targets. For a different size at the same path, verify that the phone file replaces the NAS file in place with no extra copy. Missing or changed revisions must prevent an unchecked overwrite. A missing album membership requires only an association and confirmation. Check separate virtual albums pointing to one file. Never remove existing files or albums.
+- Check 4,095 eligible paths in 41 batches of at most 100, with separate batched membership checks, no album member pages, no sibling search and no content fingerprint. Verify cancellation, access denial, malformed results, stale IDs, task retry, root and account switches, and real transfer checkpoints. Check the three status surfaces against actual bytes sent.
 - An official test or stable build must include the matching phone feedback configuration. Check the final signed package and distinguish configuration from a successful submission.
 
 ## Platform coverage
@@ -147,8 +150,11 @@ Check entry points and outcomes on narrow screens, with large text, with a scree
 
 ## 重装与换机备份
 
-- 两端分别备份两本相册后卸载重装，重新登录同一 NAS 账号并重选来源。检查原册 ID 和 NAS 上改过的相册名保持不变。新增一张照片只上传一张。
-- 换手机后改名保存原图，核对原册后续分页的相同内容也可复用。覆盖同大小不同内容、不同目录同名相册、自定义标签、切换账号、查询中断重试和已有两本重复相册。不得删除相册或文件。
+- 用大量入队记录干扰反馈导出，覆盖首个请求未返回、慢查成功、缓存命中、跳过已核实原件、新上传和暂停。检查字节预算和敏感字段过滤。
+
+- 重装后重选两本相册，再换设备标识、机型，覆盖共用目录、自定义标签及升级前没有上传会话的旧任务。目标目录、文件名和字节数相同应发送零字节，包括内容不同但大小相同的样本。保留原相册 ID 和用户在 NAS 上改过的显示名。
+- 改名、换目录或新增一张照片，只上传确认缺失的目标。同路径大小不同，用手机文件覆盖 NAS 原文件，保持一份。缺少版本或覆盖前版本变化时不得直接覆盖。只缺相册关联时只补关联并复核。不同虚拟相册可共用同一文件，不删除原件和相册。
+- 4,095 个符合条件的目标路径分 41 批，每批最多 100 项，另按批核相册关联。整册成员翻页、查找本机其他照片、计算内容指纹均为零。覆盖取消、拒绝访问、异常响应、文件 ID 变化、重试、切换根目录或账号和已有断点，三处状态对照实际发送字节。
 - 官方测试包和正式包均须包含匹配的手机反馈配置。核实最终签名包，并分别记录配置和实际提交结果。
 
 ## 双端一致性

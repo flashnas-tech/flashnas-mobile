@@ -63,8 +63,17 @@ class RealBackupRecoveryIntegrationTest {
                 }
                 val after=account.tasks.changes().first()
                 completed.forEach { (id,old) -> val row=after.single { it.ref.id==id };assertEquals(TaskState.SUCCEEDED,row.state);assertEquals(old.attempts,row.attempts) }
-                val bytes=after.sumOf { it.progress?.completedBytes ?: 0L }-baseline.sumOf { it.progress?.completedBytes ?: 0L }
-                report.put("confirmedBytesDelta",bytes);save();assertTrue("Existing queue must actually transfer",bytes>0)
+                val observed = rows.map { old -> after.single { it.ref == old.ref } }
+                val reused = observed.filter { it.state == TaskState.SUCCEEDED && !it.sourceRemoved() &&
+                    it.checkpoint?.transferId == null && it.checkpoint?.remotePath != null }
+                val advanced = observed.count { current ->
+                    val prior = rows.single { it.ref == current.ref }
+                    (current.progress?.completedBytes ?: 0L) > (prior.progress?.completedBytes ?: 0L) ||
+                        current.state == TaskState.SUCCEEDED && current.checkpoint?.publication != null
+                }
+                report.put("verifiedExisting", reused.size).put("transfersAdvanced", advanced)
+                save()
+                assertTrue("Observed tasks must verify an existing file or advance a transfer", reused.isNotEmpty() || advanced > 0)
                 report.put("passed",true)
             }
         } finally { save() }

@@ -175,20 +175,6 @@ internal class AppleBackupPhotos(private val root:String, private val scope: Acc
             AppleIO.remove(file);published.remove(key)
         }
     }}
-    suspend fun searchSiblings(current: ContentRef, matches: suspend (Long, suspend () -> String) -> Boolean) {
-        // A private scratch file avoids modifying a different task's materialization or reader count.
-        val scratch = "$root/probe-" + uuid()
-        val reader = AppleBackupPhotos(scratch, scope)
-        try {
-            reader.searchBackupSiblings(parts(current).first(), current) { item ->
-                val photo = reader.photo(item.source, item.revision, materialize = true)
-                try {
-                    matches(requireNotNull(photo.item.sizeBytes)) { sha256File(photo.file) }
-                } finally { AppleIO.remove(photo.file) }
-            }
-        } finally { AppleIO.remove(scratch) }
-    }
-
     private val snapshots = mutableMapOf<String, PHFetchResult>()
     override suspend fun scan(source:BackupSource,page:PageRequest):Outcome<BackupScanPage> = try {
         val album=(source as? BackupSource.MediaAlbum)?.albumId ?: fail("invalid_source")

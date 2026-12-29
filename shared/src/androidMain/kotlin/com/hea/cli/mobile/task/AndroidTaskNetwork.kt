@@ -25,6 +25,7 @@ class AndroidTaskNetwork(private val networks: AndroidNetworkMonitor, private va
         if (record.isPhotoBackupTask() && record.ref.scope == photoNetwork?.scope)
             photoNetwork.changes() else emptyFlow()
 
+    internal val photoWork get() = routes.photoWork
     internal fun beginPhotoWrite(ref: TaskRef) = routes.beginPhotoWrite(ref)
 
     internal fun hasUnrestrictedLease() = synchronized(lock) { leases.any { !it.wifiOnly } }

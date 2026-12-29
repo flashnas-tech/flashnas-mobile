@@ -601,8 +601,9 @@ class AndroidTaskNotifications(context: Context, private val logger: Logger,
             planning, sending = false, online = null, wifiOnly = true, wifiAvailable = null)
         val attention = display.entries.values.filterNot { it.record.isPhotoBackupTask() }
             .mapNotNull { attention(it.state) }.toMutableList()
-        if (main != null && main != PhotoBackupStatus.TRANSFERRING && main != PhotoBackupStatus.CHECKING &&
-            main != PhotoBackupStatus.FINISHED) attention.add(main.labelRes)
+        if (main != null && main !in setOf(PhotoBackupStatus.TRANSFERRING, PhotoBackupStatus.CHECKING,
+                PhotoBackupStatus.PREPARING, PhotoBackupStatus.VERIFYING, PhotoBackupStatus.FINISHED))
+            attention.add(main.labelRes)
         return View(
             listOf(R.string.hea_backup, R.string.hea_upload, R.string.hea_download)
                 .filter { kind -> display.entries.values.any { it.kind == kind && it.state == TaskState.RUNNING } },
@@ -661,12 +662,13 @@ class AndroidTaskNotifications(context: Context, private val logger: Logger,
             noticeOwner = sharedId(ref)
             renderCurrent()
             val permission = state()
-            val facts = listOf(next.kinds, next.attention, next.detail?.state, next.detail?.record?.checkpoint?.phase, permission)
+            val facts = listOf(next.kinds, next.attention, next.detail?.state, next.detail?.record?.checkpoint?.phase, next.photoStatus, permission)
             if (facts != display.loggedFacts) {
                 display.loggedFacts = facts
                 logger.info(if (notice == null) "notification.removed" else if (permission.enabled) "notification.submitted" else "notification.blocked",
                     mapOf("taskId" to (next.detail?.record?.ref?.id ?: ref.id),
                         "state" to (next.detail?.state?.name ?: "NONE"),
+                        "photoStatus" to (next.photoStatus?.name ?: "NONE"),
                         "phase" to (next.detail?.record?.checkpoint?.phase?.name ?: "NONE"), "count" to next.activeCount.toString(),
                         "granted" to permission.permissionGranted.toString(), "channelEnabled" to permission.channelEnabled.toString()))
             }

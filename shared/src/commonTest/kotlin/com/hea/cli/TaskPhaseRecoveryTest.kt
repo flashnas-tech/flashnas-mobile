@@ -43,42 +43,67 @@ class TaskPhaseRecoveryTest {
         suspend fun run(record: TaskRecord = row) = UploadSessionRunner(Logger("test", LogSink { events += it })).run(record, this) { cp, _ -> last = cp }
     }
     private fun recoveryRow() = row.copy(request=row.request.copy(payload=(row.request.payload as TaskPayload.Backup).copy(recoverExisting=true)))
-    @Test fun originalMemberFinishesWithoutUploadOrSecondLookup() = runTest {
+    @Test fun exactFileFinishesWithoutSendingOrFabricatingAnUploadSession() = runTest {
+        for (task in listOf(row, recoveryRow())) {
+            val io = object : Io() {
+                override suspend fun prepare(checkpoint: suspend (TaskCheckpoint, TransferProgress) -> Unit) =
+                    UploadPreparation.Reused(frozen, "item", "/spaces/sp_user/a/a.jpg", 20)
+                override suspend fun recordExisting(file: UploadPreparation.Reused) {
+                    assertEquals("item", file.itemId)
+                    assertEquals(20L, file.sizeBytes)
+                    assertEquals(TaskPhase.SYNCING, last?.phase)
+                    assertNull(last?.publication)
+                    assertNull(last?.transferId)
+                    assertEquals(0L, last?.completedBytes)
+                    mappings++
+                }
+                override suspend fun recordPublication(receipt: UploadPublication) = error("No upload occurred")
+            }
+            assertEquals(TaskExecutionResult.Completed, io.run(task))
+            assertEquals(1, io.mappings)
+            assertEquals(0, io.sends)
+            assertEquals(0, io.queries)
+        }
+    }
+    @Test fun missingFileUploadsButFailedLookupDoesNot() = runTest {
+        val missing = Io()
+        assertEquals(TaskExecutionResult.Completed, missing.run(recoveryRow()))
+        assertEquals(1, missing.sends)
+        val unavailable = object : Io() {
+            override suspend fun prepare(checkpoint: suspend (TaskCheckpoint, TransferProgress) -> Unit): UploadPreparation =
+                error("NAS offline")
+        }
+        assertFailsWith<IllegalStateException> { unavailable.run(recoveryRow()) }
+        assertEquals(0, unavailable.sends)
+        assertEquals(0, unavailable.mappings)
+    }
+    @Test fun invalidReusedFileOrUndurableMappingCannotComplete() = runTest {
+        val file = UploadPreparation.Reused(frozen, "item", "/spaces/sp_user/a/a.jpg", 20)
+        for (invalid in listOf(file.copy(itemId = ""), file.copy(path = receipt.path), file.copy(sizeBytes = -1),
+            file.copy(checkpoint = frozen.copy(albumId = null)), file.copy(checkpoint = frozen.copy(transferId = "other")))) {
+            val io = object : Io() {
+                override suspend fun prepare(checkpoint: suspend (TaskCheckpoint, TransferProgress) -> Unit) = invalid
+            }
+            assertIs<TaskExecutionResult.Failed>(io.run())
+            assertEquals(0, io.sends)
+            assertEquals(0, io.mappings)
+        }
+        val unavailable = object : Io() {
+            override suspend fun prepare(checkpoint: suspend (TaskCheckpoint, TransferProgress) -> Unit) = file
+            override suspend fun recordExisting(file: UploadPreparation.Reused) = error("mapping failed")
+        }
+        assertFailsWith<IllegalStateException> { unavailable.run() }
+        assertEquals(0, unavailable.sends)
+        assertNull(unavailable.last?.publication)
+    }
+    @Test fun replacementCannotAcceptAnAutoRenamedReceipt() = runTest {
         val io = object : Io() {
             override suspend fun prepare(checkpoint: suspend (TaskCheckpoint, TransferProgress) -> Unit) =
-                UploadPreparation.Ready(frozen, 20, receipt)
-            override suspend fun recover(checkpoint: TaskCheckpoint, total: Long): UploadSessionStatus? =
-                error("the original album already confirmed this file")
+                UploadPreparation.Ready(frozen.copy(remoteRevision = "r1"), 20)
         }
-        assertEquals(TaskExecutionResult.Completed, io.run(recoveryRow()))
-        assertEquals(receipt, io.last?.publication)
-        assertEquals(1, io.mappings)
-        assertEquals(0, io.sends)
-    }
-    @Test fun lostLedgerUsesExactRecoveryWithoutSendingBytes() = runTest {
-        val io=object:Io() { override suspend fun recover(checkpoint:TaskCheckpoint,total:Long)=UploadSessionStatus.Published(receipt) }
-        assertEquals(TaskExecutionResult.Completed,io.run(recoveryRow()))
-        assertEquals(1,io.prepares);assertEquals(0,io.sends);assertEquals(1,io.mappings)
-        assertEquals(receipt,io.last?.publication)
-    }
-    @Test fun absentRecoveryUploadsButFailedRecoveryDoesNot() = runTest {
-        val missing=Io()
-        assertEquals(TaskExecutionResult.Completed,missing.run(recoveryRow()))
-        assertEquals(1,missing.sends)
-        val unavailable=object:Io() { override suspend fun recover(checkpoint:TaskCheckpoint,total:Long):UploadSessionStatus? = error("NAS offline") }
-        assertFailsWith<IllegalStateException> { unavailable.run(recoveryRow()) }
-        assertEquals(0,unavailable.sends);assertEquals(0,unavailable.mappings)
-    }
-    @Test fun recoveryCannotAcceptWrongSizeOrUnconfirmedAlbum() = runTest {
-        for (invalid in listOf(receipt.copy(sizeBytes=21),receipt.copy(albumId="other"),receipt.copy(albumState="pending"))) {
-            val io=object:Io() { override suspend fun recover(checkpoint:TaskCheckpoint,total:Long)=UploadSessionStatus.Published(invalid) }
-            assertIs<TaskExecutionResult.Failed>(io.run(recoveryRow()))
-            assertEquals(0,io.sends);assertEquals(0,io.mappings)
-        }
-    }
-    @Test fun normalNewPhotoNeverInvokesRecovery() = runTest {
-        val io=object:Io() { override suspend fun recover(checkpoint:TaskCheckpoint,total:Long):UploadSessionStatus? = error("must use local ledger") }
-        assertEquals(TaskExecutionResult.Completed,io.run());assertEquals(1,io.sends)
+        assertEquals(TaskExecutionResult.Failed("backup_target_changed", false), io.run())
+        assertEquals(1, io.sends)
+        assertEquals(0, io.mappings)
     }
     @Test fun restartAfterPublicationDoesNotOpenSourceOrQueryNetwork() = runTest {
         val io = Io()

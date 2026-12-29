@@ -22,13 +22,17 @@ Sign-out applies only to the account active at confirmation. If the phone and NA
 
 Recheck the saved setting and the actual route on a network or setting change, on restart and before sending more data. Resume eligible work from the server-confirmed offset. If Wi-Fi becomes required, stop sending over cellular at a safe boundary. The original task’s network field is historical. A network wait never consumes a retry.
 
-Use the same account-wide status in the notification, backup screen and account overview. Actual transfer takes precedence. When the entire pending queue is blocked, show the reason (Wi-Fi required, offline or NAS unavailable) even during scanning. Show checking only when appropriate and never report completion during a scan. Keep tag-specific counts separate.
+Use the same account-wide status in the notification, backup screen and account overview. Actual transfer takes precedence. When the entire pending queue is blocked, show the reason (Wi-Fi required, offline or NAS unavailable) even during scanning. Distinguish reading the source, checking destination files, writing file bytes and waiting in the queue. Never report completion during a scan. Keep tag-specific counts separate.
 
 ### Recovering a photo backup
 
-Reinstalling the app on the same phone must preserve its backup identity. The identifier is scoped to the signed-in NAS account. Android derives it from the system app identifier. iOS keeps a separate, device-only Keychain entry. Neither value grants access or restores a session.
+Android can include a short summary of photo backup in user-requested feedback. Link the effective network decision, preparation, first gallery request, page counts, cache hits and elapsed time to the random task reference. Count only file bytes written to the request body. Report verified reuse separately and aggregate scan results by page. Exclude names, paths, account and device identifiers, content and credentials.
 
-Before creating an album, check the account’s original backup sources, including albums renamed on the NAS. Recover a matching source and destination from older installations. Another phone may have a different folder or filename. Inspect the original album’s members and confirm the entire file by content before reusing it. A name or file size alone cannot establish a match. Preserve existing albums, files, custom backup tags and active transfer checkpoints. A failed lookup is retryable and must not be interpreted as an empty album.
+For each pending photo without an upload session, check the final directory, exact filename and byte count inside the signed-in NAS account and authorized storage space. This also applies to old queued tasks after an upgrade. A match counts as backed up even after reinstalling, switching phones or sharing a folder across devices. No content fingerprint or previous upload receipt is required. Two different files with the same path and byte count count as a match. A different directory or name is a different target. For the same path and name with a different size, replace the NAS file with the phone file. Recheck the destination revision and require that revision at commit. If it changes, check again. Never pre-delete or auto-rename.
+
+The phone identifier identifies a backup source, the model suggests a default root and the tag selects a configuration. None restricts reuse of a file at the confirmed destination. Keep the original album and its NAS display name where the source and directory still match. Separate virtual albums can reference the same file. Do not merge or remove existing albums.
+
+Within one account and queue run, check up to 100 destination paths at a time with gallery.verifyBackup. First send the expected paths alone, then check the returned file IDs against the intended album. Repair and confirm a missing membership only for a matching active task. Save the local mapping without sending file bytes or inventing a receipt. List album definitions as needed, never the entire album membership or other local photos. Reject incomplete, unauthorized or changed responses. Create a new file only after confirming absence. Preserve established upload sessions, resume integrity checks and completed receipts.
 
 ### Thumbnails and refresh
 
@@ -188,13 +192,17 @@ FlashNAS 本地构建和 CI 构建使用同一份[客户端源码](../client/sou
 
 网络或开关变化、重启、继续发送前均按最新设置和实际链路判断。放行后从服务器确认的断点继续，收紧时在安全边界停止蜂窝传输。任务创建时的网络值仅供追溯，条件等待不消耗重试次数。
 
-通知、备份页和「我的」共用账号级主状态。实际传输优先。全部待传项因网络受阻时，即使正在扫描也显示等待原因，区分等待 Wi-Fi、无网和 NAS 不可达。仅检查时显示检查中，扫描未结束不能报完成。标签明细单列。
+通知、备份页和「我的」共用账号级主状态。实际传输优先。全部待传项因网络受阻时，即使正在扫描也显示等待原因，区分等待 Wi-Fi、无网和 NAS 不可达。区分读取照片、核对目标文件、实际写入和排队。扫描未结束不能报完成。标签明细单列。
 
 ### 恢复相册备份
 
-同一部手机卸载重装应用后沿用同一 NAS 账号的备份身份。Android 从系统提供的应用标识派生，iOS 单独使用仅限本机的钥匙串记录。该身份不授予访问权限，也不恢复登录。
+用户主动提交含日志的反馈时，Android 可用随机任务编号关联实际网络判断、准备、首次相册请求、分页次数、缓存命中和耗时。仅统计写入请求体的文件字节，单独记录已核实的旧文件复用，按页汇总扫描结果。不记录名称、路径、账号和设备标识、内容或凭据。
 
-建册前先查当前账号的原备份相册，包括用户在 NAS 上改过名的相册。旧版按原来源与目标位置恢复。换机后目录和文件名可能变化，先查原册成员，核对完整文件内容后复用。不得单凭名称或大小认定相同。保留现存相册、原件、自定义标签和进行中传输的检查点。查询失败允许重试，不能当作空册。
+在当前 NAS、登录账号和已授权存储空间内，按最终目标目录、完整文件名和字节数判断是否已备份。三项相同就复用，重装、换手机、多台手机共用目录、升级前已排队但尚未开始上传的任务也一样。无需旧上传回执，不读取文件内容计算指纹。即使内容不同，只要三项相同也按已备份处理。改名或换目录按新目标检查，同目录同名但字节数不同时，用手机文件覆盖 NAS 原文件。覆盖前重查目标，提交时要求 NAS 版本仍一致，发生变化则重新核对。不先删文件，不自动改名。
+
+设备标识用于识别备份来源，机型用于建议默认根目录，标签用于选择配置。它们不限制已确认目标目录中的文件复用。来源与目标目录仍对应时沿用原相册和用户改过的相册名。不同虚拟相册可引用同一文件，不自动合并或删除已有相册。
+
+同一账号的一次队列运行内，每批最多 100 个目标路径。先通过 gallery.verifyBackup 只查完整路径，再用返回的文件 ID 核对目标相册。当前任务文件匹配而相册缺关联时，只补关联并确认，保存本机映射，文件发送量为零，不伪造上传回执。按需查询相册列表，不遍历整册成员，不查找手机上的其他照片。权限不足、查询中断、回复不完整或文件已变化时不当作缺失。只有确认缺失才新建文件。已开始的上传沿用原会话、断点校验和成功回执。
 
 - 月档的微图由手机生成。按设备、账号、媒体、版本和规格限额保存，回到可见区域先用内存，再按行或窗口批读本机微图。仅为缺失或失效的格子补图。清理目录要区分同名前缀的兄弟目录，账号变更后丢弃旧请求结果。
 - 文件和相册只在当前内容栏标题下沿显示一条高 2 dp（iOS 为 2 pt）的蓝线。起点固定在内容栏物理左缘，右到左布局也一样。相册两个菜单之间留空。下拉时蓝线跟手伸缩，达标最长占栏宽 24%。回拉至不足、未达标松手或系统取消时收起，不请求。

@@ -64,10 +64,8 @@ class AndroidTransferWorker(context: Context, parameters: WorkerParameters, priv
     }
 }
 
-internal suspend fun taskConditions(record: TaskRecord, environment: AndroidTaskEnvironment, context: Context, observed: (String) -> Unit = {}): Boolean =
-    (taskConditionReason(record, environment, context).also(observed) == "allowed")
-
-private suspend fun taskConditionReason(record: TaskRecord, environment: AndroidTaskEnvironment, context: Context): String {
+internal suspend fun taskConditions(record: TaskRecord, environment: AndroidTaskEnvironment, context: Context,
+    observed: (String, Map<String, String>) -> Unit): Boolean {
     val constraints = record.request.constraints
     val state = environment.networks.current()
     val network = environment.taskNetwork.requirement(record)
@@ -82,15 +80,21 @@ private suspend fun taskConditionReason(record: TaskRecord, environment: Android
     val metered = environment.networks.isMetered(localRoute)
     val wifiAllowed = !wifiOnly || (environment.networks.hasWifi() &&
         (!record.isPhotoBackupTask() || !environment.taskNetwork.hasUnrestrictedLease()))
+    fun decision(code: String): Boolean {
+        observed(code, mapOf("networkRequirement" to network.name, "transport" to state.transport.name,
+            "internet" to state.internetAvailable.toString(), "lan" to state.localNetworkAvailable.toString(),
+            "metered" to metered.toString(), "allowed" to (code == "allowed").toString()))
+        return code == "allowed"
+    }
     networkBlockReason(network, state.internetAvailable || state.localNetworkAvailable, wifiAllowed,
-        metered, record.request.limits.allowMeteredNetwork)?.let { return it }
+        metered, record.request.limits.allowMeteredNetwork)?.let { return decision(it) }
     val battery = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
-    if (constraints.chargingOnly && (battery?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) == 0) return "charging_required"
+    if (constraints.chargingOnly && (battery?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) == 0) return decision("charging_required")
     val level = battery?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
     val scale = battery?.getIntExtra(BatteryManager.EXTRA_SCALE, -1) ?: -1
-    if (constraints.minimumBatteryPercent != null && (level < 0 || scale <= 0 || level * 100 / scale < constraints.minimumBatteryPercent)) return "battery_required"
-    if (constraints.onlyWhenIdle && !context.getSystemService(PowerManager::class.java).isDeviceIdleMode) return "idle_required"
-    return "allowed"
+    if (constraints.minimumBatteryPercent != null && (level < 0 || scale <= 0 || level * 100 / scale < constraints.minimumBatteryPercent)) return decision("battery_required")
+    if (constraints.onlyWhenIdle && !context.getSystemService(PowerManager::class.java).isDeviceIdleMode) return decision("idle_required")
+    return decision("allowed")
 }
 
 class AndroidTaskCommandWorker(context: Context, parameters: WorkerParameters, private val host: AndroidTaskHost) : CoroutineWorker(context, parameters) {

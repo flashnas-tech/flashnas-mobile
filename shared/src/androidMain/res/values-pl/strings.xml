@@ -32,6 +32,8 @@
     <string name="hea_phase_extract">Wyodrębnianie informacji o multimediach</string>
     <string name="hea_phase_sync">Synchronizowanie albumów</string>
     <string name="hea_retry">Spróbuj ponownie</string>
+    <string name="hea_backup_preparing">Przygotowywanie zdjęć</string>
+    <string name="hea_backup_verifying">Sprawdzanie istniejących kopii zapasowych</string>
     <string name="hea_backup_checking">Sprawdzanie zdjęć do skopiowania</string>
     <string name="hea_backup_offline">Brak połączenia z siecią</string>
     <string name="hea_backup_connection_failed">Nie można połączyć się z NAS</string>
