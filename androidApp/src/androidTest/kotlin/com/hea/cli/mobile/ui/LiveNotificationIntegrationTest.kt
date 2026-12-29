@@ -102,7 +102,7 @@ class LiveNotificationIntegrationTest {
             instrumentation.uiAutomation.clearCache()
             assertTrue(keyguard.isKeyguardLocked)
             // The shade initially collapses each app to its header on this emulator.
-            // Expand the first (RecalQuera) card, keeping the secure keyguard active.
+            // Expand the first (FlashNAS) card, keeping the secure keyguard active.
             device.findObjects(By.res("android", "expand_button")).minByOrNull { it.visibleBounds.top }?.click()
             delay(800)
             instrumentation.uiAutomation.clearCache()

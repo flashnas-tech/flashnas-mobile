@@ -9,18 +9,21 @@ import com.hea.cli.mobile.app.AndroidClientApplication
 import com.hea.cli.mobile.app.ConsentState
 import com.hea.cli.mobile.client.BrandSupport
 import com.hea.cli.mobile.client.valueOrThrow
-import com.hea.cli.mobile.testhost.BuildConfig
 import com.hea.cli.mobile.testhost.R
 import kotlinx.coroutines.*
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Run against the separate test brand on the fixed emulator; never reset a product install. */
+/** Runs only in an explicitly designated secondary emulator user with separate app data. */
 @RunWith(AndroidJUnit4::class)
 class LegalFeedbackIntegrationTest {
     @Test fun localFeedbackDraftSurvivesConsentAndNoSubmissionIsReplayed() = runBlocking {
-        check(BuildConfig.DISCOVERY_BRAND_ID != "flashnas") { "Use the isolated test-brand APK" }
+        val user = android.os.Process.myUid() / 100000
+        val disposableUser = InstrumentationRegistry.getArguments().getString("disposableEmulatorUser")?.toIntOrNull()
+        check(android.os.Build.HARDWARE in setOf("ranchu", "goldfish") && user > 0 && user == disposableUser) {
+            "Run in the disposable secondary emulator user and pass its ID as disposableEmulatorUser"
+        }
         val ins = InstrumentationRegistry.getInstrumentation()
         val app = ins.targetContext.applicationContext as AndroidClientApplication
         val runtime = app.client

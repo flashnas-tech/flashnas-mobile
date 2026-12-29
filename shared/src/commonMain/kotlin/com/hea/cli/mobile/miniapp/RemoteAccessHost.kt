@@ -232,7 +232,7 @@ internal class RemoteAccessHost(private val wire: AccessWire, private val device
     }
     companion object {
         val PROVIDERS = setOf("zeronews", "tailcat", "cloudflare", "ngrok", "custom")
-        private val COMPONENTS = mapOf("zeronews" to setOf("zeronews-official", "zeronews-recalquera"), "cloudflare" to setOf("cloudflared"), "ngrok" to setOf("ngrok"), "tailcat" to setOf("tailcat"))
+        private val COMPONENTS = mapOf("zeronews" to setOf("zeronews-official"), "cloudflare" to setOf("cloudflared"), "ngrok" to setOf("ngrok"), "tailcat" to setOf("tailcat"))
         private val FAILURES = setOf("componentMissing", "componentInvalid", "configurationRequired", "invalidAddress", "portOccupied", "providerUnavailable", "providerNotReady", "identityMismatch", "responseInvalid", "rateLimited", "gatewayRejected", "cancelled", "unsupported", "stateSaveFailed", "auditUnavailable", "stopFailed")
         val PREPARATION_METHODS = setOf("remote.prepare", "remote.preparation", "remote.cancelPreparation")
         val METHODS = PREPARATION_METHODS + setOf("remote.view", "remote.configure", "remote.disable")

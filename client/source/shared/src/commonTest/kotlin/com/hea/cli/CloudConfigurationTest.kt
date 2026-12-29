@@ -7,7 +7,7 @@ import kotlinx.coroutines.test.runTest
 
 class CloudConfigurationTest {
     private fun setup(id: String, url: String? = "http://$id/api/rpc") = ClientConnectionSetup(
-        ClientEndpoint("http://$id", true, id), ClientServerInfo(id, "NAS", "recalquera", "1", null, url), ClientConnectionStep.LOGIN)
+        ClientEndpoint("http://$id", true, id), ClientServerInfo(id, "NAS", "flashnas", "1", null, url), ClientConnectionStep.LOGIN)
 
     @Test fun lateBootstrapCannotReplaceNewerAcceptedCloud() = runTest {
         val state = RuntimeCloudEndpoint()
@@ -49,7 +49,7 @@ class CloudConfigurationTest {
 
     @Test fun capturedTargetCannotResumeAfterSwitchingAwayAndBack() {
         val state = RuntimeCloudEndpoint()
-        val server = ClientServerInfo("nas-a", "NAS", "recalquera", "1", null, "http://localhost:61880/flash/api/rpc")
+        val server = ClientServerInfo("nas-a", "NAS", "flashnas", "1", null, "http://localhost:61880/flash/api/rpc")
         state.accept(server)
         val first = state.capture("")
         state.accept(server)
@@ -67,7 +67,7 @@ class CloudConfigurationTest {
 
     @Test fun runtimeServerAddressWinsAndMissingAddressRestoresAppDefault() {
         val state = RuntimeCloudEndpoint()
-        val server = ClientServerInfo("nas-a", "NAS", "recalquera", "1", null,
+        val server = ClientServerInfo("nas-a", "NAS", "flashnas", "1", null,
             "http://192.168.1.20:61880/flash/api/rpc")
         assertFailsWith<ClientException> { state.resolve("") }
         assertEquals("https://app/rpc", state.resolve("https://app/rpc"))
@@ -79,7 +79,7 @@ class CloudConfigurationTest {
         state.accept(server.copy(deviceId = "nas-b", cloudRpcUrl = null))
         assertEquals("https://app/rpc", state.resolve("https://app/rpc"))
         assertFailsWith<ClientException> { state.resolve("") }
-        assertTrue(ClientConfigurationRules.validBrand("recalquera", "_recalquera._tcp", null, null, false))
+        assertTrue(ClientConfigurationRules.validBrand("flashnas", "_flashnas._tcp", null, null, false))
     }
     @Test fun facadeDecodesOptionalCloudAddressAfterIdentityCheck() {
         val context = fields("server" to fields("deviceId" to "nas-a", "cloudRpcUrl" to "http://192.168.1.20/rpc"),
@@ -92,12 +92,13 @@ class CloudConfigurationTest {
     @Test fun explicitCloudSupportsHttpWithoutChangingBrandIdentity() {
         for (scheme in listOf("http", "https")) {
             for (host in listOf("192.168.1.20", "localhost", "::1", "cloud.example.invalid")) {
-                assertTrue(ClientConfigurationRules.validBrand("recalquera", "_recalquera._tcp", scheme, host, false))
+                assertTrue(ClientConfigurationRules.validBrand("flashnas", "_flashnas._tcp", scheme, host, false))
             }
         }
-        assertFalse(ClientConfigurationRules.validBrand("recalquera", "_other._tcp", "http", "192.168.1.20", false))
-        assertFalse(ClientConfigurationRules.validBrand("recalquera", "_recalquera._tcp", "ftp", "192.168.1.20", false))
-        assertFalse(ClientConfigurationRules.validBrand("recalquera", "_recalquera._tcp", "http", "", false))
-        assertFalse(ClientConfigurationRules.validBrand("recalquera", "_recalquera._tcp", "http", "192.168.1.20", true))
+        assertFalse(ClientConfigurationRules.validBrand("other", "_other._tcp", null, null, false))
+        assertFalse(ClientConfigurationRules.validBrand("flashnas", "_other._tcp", "http", "192.168.1.20", false))
+        assertFalse(ClientConfigurationRules.validBrand("flashnas", "_flashnas._tcp", "ftp", "192.168.1.20", false))
+        assertFalse(ClientConfigurationRules.validBrand("flashnas", "_flashnas._tcp", "http", "", false))
+        assertFalse(ClientConfigurationRules.validBrand("flashnas", "_flashnas._tcp", "http", "192.168.1.20", true))
     }
 }

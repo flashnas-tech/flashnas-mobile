@@ -68,7 +68,7 @@ final class LivePhotoPreparation: NSObject, IosLivePhotoPreparer {
         guard adaptor.append(group) else {reader.cancelReading();writer.cancelWriting();throw ClientFailure("motion_photo_metadata")}
         metadata.markAsFinished()
         let finished=DispatchGroup()
-        let queue=DispatchQueue(label:"com.recalquera.live-photo-mux")
+        let queue=DispatchQueue(label:"tech.flashnas.live-photo-mux")
         // One serial queue protects EOF state and the writer while preserving bounded sample IO.
         var failed=false
         for (output,input) in channels {

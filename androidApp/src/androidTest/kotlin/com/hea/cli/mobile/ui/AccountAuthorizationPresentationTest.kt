@@ -101,7 +101,7 @@ class AccountAuthorizationPresentationTest {
         val checkedIds = mutableSetOf<Int>()
         fun sample(index: Int) = samples[index % samples.size]
         val server = JSONObject().put("deviceId", scope.server.deviceId).put("displayName", "Fixture NAS")
-            .put("brandId", "recalquera").put("serverVersion", "fixture").put("channel", "test")
+            .put("brandId", "flashnas").put("serverVersion", "fixture").put("channel", "test")
         val pagination = JSONObject().put("page", 1).put("perPage", 100).put("total", 0).put("hasMore", false)
         val root = "/spaces/sp_${scope.userId}/files"
         threads.submit {

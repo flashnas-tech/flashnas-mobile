@@ -230,7 +230,7 @@ class AppModel(application: Application, private val savedState: androidx.lifecy
                 "type" to error.javaClass.simpleName));throw error
         }
     }
-    private val server = AndroidServerClient(runtime, BuildConfig.DISCOVERY_BRAND_ID == "flashnas")
+    private val server = AndroidServerClient(runtime, isFlashNas)
     val appUpdates = com.hea.cli.mobile.client.AndroidAppUpdates(application, runtime, viewModelScope, BuildConfig.UPDATE_CHECK_INTERVAL_MS) {
         server.appUpdates(BuildConfig.CLOUD_RPC_URL)
     }

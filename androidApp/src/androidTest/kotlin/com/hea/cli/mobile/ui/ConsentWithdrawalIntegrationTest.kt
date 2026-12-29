@@ -62,7 +62,7 @@ class ConsentWithdrawalIntegrationTest {
             finally { http.close() }
             assertTrue(runtime.openTaskEnvironment(task.ref) is Outcome.Failure)
             assertEquals("consent_required", runCatching { withTimeout(3000) {
-                runtime.discovery.discover("_recalquera._tcp").collect { error("Discovery must not start") }
+                runtime.discovery.discover("_flashnas._tcp").collect { error("Discovery must not start") }
             } }.exceptionOrNull()?.message)
             report.put("httpDiscoveryAndWorkerBlocked", true)
             val before = read(); delay(3000); val after = read()

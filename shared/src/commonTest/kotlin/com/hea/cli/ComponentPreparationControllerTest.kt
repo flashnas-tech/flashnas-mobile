@@ -229,7 +229,7 @@ class ComponentPreparationControllerTest {
         }
     }
     @Test fun accessBridgeSelectsNasSupplierAndDoesNotExposeSecretsOrTaskIds()=runTest {
-        val f=Fixture("zeronews-recalquera");val calls=mutableListOf<String>()
+        val f=Fixture("zeronews-official");val calls=mutableListOf<String>()
         val host=AccessHost(AccessWire { method,_,mutation ->
             calls+=method;assertFalse(mutation)
             fields("componentId" to f.component,"installed" to f.present,"token" to "server-secret")

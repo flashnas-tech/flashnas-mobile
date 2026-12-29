@@ -27,7 +27,7 @@ class ClientQuickAccessTest {
         var afterExchange: () -> Unit = {}
         val requests = mutableListOf<JsonObject>()
         val proofs = mutableListOf<JsonObject>()
-        override fun material() = fields("version" to "1.0.0", "keyId" to "key", "product" to "recalquera-flash", "platform" to "android", "architecture" to "arm64", "buildMaterial" to "01".repeat(32)).toString()
+        override fun material() = fields("version" to "1.0.0", "keyId" to "key", "product" to "flashnas", "platform" to "android", "architecture" to "arm64", "buildMaterial" to "01".repeat(32)).toString()
         override fun manufacturer() = "HONOR"
         override fun model() = "PNM-AN10"
         override fun osVersion() = "Android 15 (API 35)"
@@ -42,7 +42,7 @@ class ClientQuickAccessTest {
             val request=Json.parseToJsonElement(body.decodeToString()).jsonObject
             requests+=request; proofs+=Json.parseToJsonElement(proof).jsonObject
             val result=when(request.text("method")) {
-                "device.register" -> fields("id" to "app-install", "clientKind" to "mobileHost", "product" to "recalquera-flash")
+                "device.register" -> fields("id" to "app-install", "clientKind" to "mobileHost", "product" to "flashnas")
                 "device.reportClient" -> fields()
                 "discovery.resolve" -> response()
                 else -> error("unexpected method")
@@ -73,7 +73,7 @@ class ClientQuickAccessTest {
     @Test fun switchingCloudDuringRegistrationStopsSubsequentRequests() = runTest {
         val p = Platform()
         val state = RuntimeCloudEndpoint()
-        val server = ClientServerInfo("nas-a", "NAS", "recalquera", "1", null, "http://localhost:61880/local/api/rpc")
+        val server = ClientServerInfo("nas-a", "NAS", "flashnas", "1", null, "http://localhost:61880/local/api/rpc")
         state.accept(server)
         val target = state.capture("")
         p.afterExchange = { state.accept(server.copy(cloudRpcUrl = "http://localhost:61881/local/api/rpc")) }
@@ -87,7 +87,7 @@ class ClientQuickAccessTest {
     @Test fun lateResolutionCannotPublishCandidatesAfterCloudSwitch() = runTest {
         val p = Platform()
         val state = RuntimeCloudEndpoint()
-        val server = ClientServerInfo("nas-a", "NAS", "recalquera", "1", null, "http://localhost:61880/local/api/rpc")
+        val server = ClientServerInfo("nas-a", "NAS", "flashnas", "1", null, "http://localhost:61880/local/api/rpc")
         state.accept(server)
         val target = state.capture("")
         p.afterExchange = {

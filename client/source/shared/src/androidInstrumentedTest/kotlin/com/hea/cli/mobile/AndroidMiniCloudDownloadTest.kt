@@ -37,7 +37,7 @@ class AndroidMiniCloudDownloadTest {
         val runtime = AndroidClientRuntime(context)
         val native = AndroidFeedbackPlatform(context, runtime)
         val platform = object : FeedbackPlatform by native {
-            override fun material() = fields("version" to "1.0.0", "keyId" to "app-mini-key", "product" to "recalquera-flash",
+            override fun material() = fields("version" to "1.0.0", "keyId" to "app-mini-key", "product" to "flashnas",
                 "platform" to "android", "architecture" to "arm64", "buildMaterial" to "ab".repeat(32)).toString()
         }
         val plan = assertNotNull(ClientMiniUpdates(platform, RuntimeCloudEndpoint().capture(endpoint)).query("access", null))
@@ -127,7 +127,7 @@ class AndroidMiniCloudDownloadTest {
             networkAllowed = false
             assertFailsWith<ClientException> { switching.activate(candidate) }
             networkAllowed = true
-            otherState.accept(ClientServerInfo("other-nas", "", "recalquera", "1", null, "http://localhost:1/flash/api/rpc"))
+            otherState.accept(ClientServerInfo("other-nas", "", "flashnas", "1", null, "http://localhost:1/flash/api/rpc"))
             assertFailsWith<ClientException> { switching.activate(candidate) }
             assertContentEquals(committed, pointer.readBytes())
         } finally { switching.close() }

@@ -26,7 +26,7 @@ class ClientAppUpdatesTest {
             val q = Json.parseToJsonElement(body.decodeToString()).jsonObject
             requests += q
             val reply = when (q.text("method")) {
-                "device.register" -> fields("id" to "app-install", "clientKind" to "mobileHost", "product" to "recalquera-flash")
+                "device.register" -> fields("id" to "app-install", "clientKind" to "mobileHost", "product" to "flashnas")
                 "device.reportClient" -> fields()
                 "catalog.checkUpdate" -> result
                 else -> error("unexpected method")
@@ -97,7 +97,7 @@ class ClientAppUpdatesTest {
         val p = Platform()
         val endpoint = RuntimeCloudEndpoint()
         val selected = ClientAppUpdates(p, endpoint.capture(rpc), false) {}
-        p.after = { if (it == "catalog.checkUpdate") endpoint.accept(ClientServerInfo("nas-b", "", "recalquera", "1", null, "http://localhost:61881/flash/api/rpc")) }
+        p.after = { if (it == "catalog.checkUpdate") endpoint.accept(ClientServerInfo("nas-b", "", "flashnas", "1", null, "http://localhost:61881/flash/api/rpc")) }
         assertFailsWith<ClientException> { selected.query("1.0.0") }
         assertFailsWith<ClientException> { selected.checkCurrent() }
         for (changed in listOf("test", "consent")) {
@@ -114,10 +114,10 @@ class ClientAppUpdatesTest {
     }
     companion object {
         private const val rpc = "http://localhost:61880/flash/api/rpc"
-        private val materialJson = fields("version" to "1.0.0", "keyId" to "app-key", "product" to "recalquera-flash", "platform" to "android", "architecture" to "arm64", "buildMaterial" to "ab".repeat(32))
+        private val materialJson = fields("version" to "1.0.0", "keyId" to "app-key", "product" to "flashnas", "platform" to "android", "architecture" to "arm64", "buildMaterial" to "ab".repeat(32))
         private fun JsonObject.change(key: String, value: JsonElement) = JsonObject(this + (key to value))
         private fun response(test: Boolean = false) = fields("assignment" to if(test) "test" else "stable",
-            "recommendation" to fields("id" to "app-release", "kind" to "mobileHost", "componentId" to "android-client", "product" to "recalquera-flash",
+            "recommendation" to fields("id" to "app-release", "kind" to "mobileHost", "componentId" to "android-client", "product" to "flashnas",
                 "platform" to "android", "architecture" to "arm64", "version" to "1.0.1", "description" to "Release notes", "label" to if(test) "test" else "main",
                 "state" to "published", "minHostProtocol" to 1, "maxHostProtocol" to 1),
             "objects" to JsonArray(listOf(fields("name" to "App-1.0.1.apk", "url" to "http://localhost:61880/flash/pub/app-version-app-release", "sizeBytes" to 1024, "sha256" to "cd".repeat(32)))))

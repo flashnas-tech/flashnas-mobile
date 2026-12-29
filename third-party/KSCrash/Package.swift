@@ -7,5 +7,5 @@ let package = Package(name: "KSCrash", platforms: [.iOS(.v12)], products: [
 ], targets: [
     .target(name: "KSCrashCore", resources: [.copy("Resources/PrivacyInfo.xcprivacy")], cSettings: [.define("KSLogger_Level", to: "0")]),
     .target(name: "KSCrashRecordingCore", dependencies: ["KSCrashCore"], resources: [.copy("Resources/PrivacyInfo.xcprivacy")], cSettings: [.define("KSLogger_Level", to: "0")]),
-    .target(name: "KSCrashRecording", dependencies: ["KSCrashRecordingCore", "KSCrashCore"], resources: [.copy("Resources/PrivacyInfo.xcprivacy")], cSettings: [.define("RECALQUERA_MINIMAL_CAPTURE"), .define("KSLogger_Level", to: "0"), .headerSearchPath("."), .headerSearchPath("Monitors"), .headerSearchPath("../KSCrashRecordingCore/include")], cxxSettings: [.headerSearchPath("."), .headerSearchPath("Monitors"), .headerSearchPath("../KSCrashRecordingCore/include")])
+    .target(name: "KSCrashRecording", dependencies: ["KSCrashRecordingCore", "KSCrashCore"], resources: [.copy("Resources/PrivacyInfo.xcprivacy")], cSettings: [.define("FLASHNAS_MINIMAL_CAPTURE"), .define("KSLogger_Level", to: "0"), .headerSearchPath("."), .headerSearchPath("Monitors"), .headerSearchPath("../KSCrashRecordingCore/include")], cxxSettings: [.headerSearchPath("."), .headerSearchPath("Monitors"), .headerSearchPath("../KSCrashRecordingCore/include")])
 ], cxxLanguageStandard: .gnucxx11)

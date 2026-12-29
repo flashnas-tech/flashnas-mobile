@@ -16,7 +16,7 @@ class NativeDiscoveryTest {
         var httpResponse: (JsonObject) -> JsonObject = { it }
         val requests = mutableListOf<JsonObject>()
         val diagnostics = mutableListOf<String>()
-        override fun material() = fields("version" to "3.0.0", "keyId" to "key", "product" to "recalquera-flash",
+        override fun material() = fields("version" to "3.0.0", "keyId" to "key", "product" to "flashnas",
             "platform" to "ios", "architecture" to "arm64", "buildMaterial" to "01".repeat(32)).toString()
         override fun installationId() = "fixture-installation"
         override fun uuid() = "request-${++counter}"
@@ -32,7 +32,7 @@ class NativeDiscoveryTest {
             requests += request
             val operation = request.text("method")
             val result = when (operation) {
-                "device.register" -> fields("id" to "fixture-installation", "clientKind" to "mobileHost", "product" to "recalquera-flash")
+                "device.register" -> fields("id" to "fixture-installation", "clientKind" to "mobileHost", "product" to "flashnas")
                 "device.reportClient" -> fields()
                 "discovery.resolve" -> httpResponse(fields("deviceId" to "nas-a", "resolvedAt" to 900, "endpoints" to httpEndpoints))
                 DISCOVER_NATIVE_CONNECTION -> response()

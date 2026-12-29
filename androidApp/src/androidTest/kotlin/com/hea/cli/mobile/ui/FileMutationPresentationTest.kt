@@ -99,7 +99,7 @@ class FileMutationPresentationTest {
    .put("kind","directory").put("location",JSONObject().put("spaceId","sp_${scope.userId}").put("path",path))
   val pagination=JSONObject().put("page",1).put("perPage",100).put("hasMore",false)
   val server=JSONObject().put("deviceId",scope.server.deviceId).put("displayName","File fixture NAS")
-   .put("brandId","recalquera").put("channel","test").put("serverVersion","fixture")
+   .put("brandId","flashnas").put("channel","test").put("serverVersion","fixture")
   threads.submit {
    while(!socket.isClosed) {
     val client=try {socket.accept()} catch(_:Exception) {break};clients.add(client)

@@ -126,14 +126,14 @@ class AppleTailcatHttpNativeTest {
                     val base = IosFeedbackPlatform(storage, logs)
                     // This legacy fixture exercises the brands that still support Cloud discovery.
                     val cloud = object : FeedbackPlatform by base {
-                        override fun material() = fields("version" to "3.0.0", "keyId" to "fixture", "product" to "recalquera-flash",
+                        override fun material() = fields("version" to "3.0.0", "keyId" to "fixture", "product" to "flashnas",
                             "platform" to "ios", "architecture" to "arm64", "buildMaterial" to "01".repeat(32)).toString()
                         override suspend fun exchangeObserved(url: String, method: String, proof: String, body: ByteArray, requestId: String): String {
                             check(cloudOnline); cloudRequests++
                             assertEquals("https://discovery.invalid/flash/api/rpc", url)
                             val rpc = Json.parseToJsonElement(body.decodeToString()).jsonObject
                             val result = when (rpc.text("method")) {
-                                "device.register" -> fields("id" to installationId(), "clientKind" to "mobileHost", "product" to "recalquera-flash")
+                                "device.register" -> fields("id" to installationId(), "clientKind" to "mobileHost", "product" to "flashnas")
                                 "device.reportClient" -> fields()
                                 "discovery.resolve" -> fields("deviceId" to account.server.deviceId, "resolvedAt" to nowMillis(), "endpoints" to
                                     JsonArray(if (includeHttp) listOf(fields("validUntil" to null, "endpoint" to fields(

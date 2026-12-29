@@ -18,7 +18,7 @@ class ClientMiniUpdatesTest {
         override fun recordFailure(method: String, code: String) { failureCodes += code }
         var after: (String) -> Unit = {}
         val requests = mutableListOf<JsonObject>()
-        override fun material() = fields("version" to "1.0.0", "keyId" to "app-key", "product" to "recalquera-flash",
+        override fun material() = fields("version" to "1.0.0", "keyId" to "app-key", "product" to "flashnas",
             "platform" to os, "architecture" to "arm64", "buildMaterial" to "ab".repeat(32)).toString()
         override fun installationId() = "app-install"
         override fun uuid() = "request-${++counter}"
@@ -32,7 +32,7 @@ class ClientMiniUpdatesTest {
             val q = Json.parseToJsonElement(body.decodeToString()).jsonObject
             requests += q
             val reply = when(q.text("method")) {
-                "device.register" -> fields("id" to "app-install", "clientKind" to "mobileHost", "product" to "recalquera-flash")
+                "device.register" -> fields("id" to "app-install", "clientKind" to "mobileHost", "product" to "flashnas")
                 "device.reportClient" -> fields()
                 "catalog.checkUpdate" -> result
                 "catalog.searchMiniApps", "catalog.getMiniApp" -> directory
@@ -70,7 +70,7 @@ class ClientMiniUpdatesTest {
     }
     private fun target() = RuntimeCloudEndpoint()
     private fun client(p: Platform, state: RuntimeCloudEndpoint = target()) = ClientMiniUpdates(p, state.capture("http://localhost:61880/flash/api/rpc"))
-    private fun switch(state: RuntimeCloudEndpoint) = state.accept(ClientServerInfo("nas-b", "", "recalquera", "1", null, "http://localhost:61881/flash/api/rpc"))
+    private fun switch(state: RuntimeCloudEndpoint) = state.accept(ClientServerInfo("nas-b", "", "flashnas", "1", null, "http://localhost:61881/flash/api/rpc"))
 
     private fun directoryEntry() = Json.parseToJsonElement("""{"id":"download","releaseId":"release-download","version":"1.0.0","label":"main","metadata":{"name":"Downloads","names":{"zh":"远程下载"},"icon":"download","description":"Downloads","descriptions":{"en":"Downloads","zh":"下载到NAS","zh-Hant":"下載到NAS"},"keywords":["download"],"discoverable":true,"serverApiVersion":1,"modules":[{"moduleId":"remote-downloader","minVersion":"1.0.0","apiVersion":1}]}}""").jsonObject
     @Test fun directoryUsesAppIdentityLocalPreferenceAndPaging() = runTest {
@@ -273,7 +273,7 @@ class ClientMiniUpdatesTest {
         private fun response(): JsonObject {
             val names = listOf("access/descriptor.json", "access/1.0.0/bundle.zip", "shared-ui/2.0.0/bundle.zip")
             return fields("assignment" to "stable", "recommendation" to fields("id" to "release-main", "kind" to "miniApp",
-                "componentId" to "access", "product" to "recalquera-flash", "platform" to "any", "architecture" to "any",
+                "componentId" to "access", "product" to "flashnas", "platform" to "any", "architecture" to "any",
                 "version" to "1.0.0", "label" to "main", "state" to "published", "sha256" to "cd".repeat(32), "sizeBytes" to 1,
                 "minHostProtocol" to 1, "maxHostProtocol" to 1), "downloadUrl" to "http://localhost:61880/flash/packages/release-main",
                 "objects" to JsonArray(names.map { fields("name" to it, "url" to "http://localhost:61880/flash/packages/release-main/objects/0", "sha256" to "cd".repeat(32), "sizeBytes" to 1) }))

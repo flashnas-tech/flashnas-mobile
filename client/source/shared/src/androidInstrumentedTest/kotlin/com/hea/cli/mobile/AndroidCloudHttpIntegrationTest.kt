@@ -40,7 +40,7 @@ class AndroidCloudHttpIntegrationTest {
         val native = AndroidFeedbackPlatform(context, AndroidClientRuntime(context))
         val platform = object : FeedbackPlatform by native {
             override fun material() = fields("version" to "1.2.3", "keyId" to "android-http-key",
-                "product" to "recalquera-flash", "platform" to "android", "architecture" to "arm64",
+                "product" to "flashnas", "platform" to "android", "architecture" to "arm64",
                 "buildMaterial" to "ab".repeat(32)).toString()
             override suspend fun diagnosticLines() = listOf(fields("event" to "fixture.cloud.android", "fields" to fields("count" to 1)).toString())
             override suspend fun crashRecords() = emptyList<String>()

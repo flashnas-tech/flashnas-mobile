@@ -305,7 +305,7 @@ static void setMonitors(KSCrashMonitorType monitorTypes)
     // Infrastructure monitors (System, Lifecycle, UserInfo, Resource) are
     // always enabled. They collect context that every report depends on
     // and are not crash detectors, so there is no reason to disable them.
-#if defined(RECALQUERA_MINIMAL_CAPTURE)
+#if defined(FLASHNAS_MINIMAL_CAPTURE)
     // Local-only collector supplies its own safe metadata; do not persist system/user sidecars.
     const KSCrashMonitorType effectiveMonitorTypes = monitorTypes;
 #else
@@ -517,7 +517,7 @@ KSCrashInstallErrorCode kscrash_install(const char *appName, const char *const i
         return KSCrashInstallErrorNoActiveMonitors;
     }
     kscm_notifyPostMonitorsEnabled();
-#if !defined(RECALQUERA_MINIMAL_CAPTURE)
+#if !defined(FLASHNAS_MINIMAL_CAPTURE)
     ksruncontext_init(getRunSidecarPathForRunIDCallback);
 #endif
     kscm_notifyPostSystemEnable();

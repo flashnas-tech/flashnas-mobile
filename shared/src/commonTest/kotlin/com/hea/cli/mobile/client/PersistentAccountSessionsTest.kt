@@ -130,7 +130,7 @@ class PersistentAccountSessionsTest {
     @Test fun presentationSurvivesRestartAndRefreshWithoutChangingIdentity() = runTest {
         val file=File(); val secrets=Secrets(); val target=store(file,secrets)
         val first=target.remember(grant().copy(nickname="神农",
-            server=ClientServerInfo("server-A","电脑甲","recalquera","2.0.2",null)))
+            server=ClientServerInfo("server-A","电脑甲","flashnas","2.0.2",null)))
         val other=target.remember(grant(device="nas-b").copy(nickname="另一人"))
         val restarted=store(file,secrets)
         assertEquals(ClientAccountPresentation("神农","电脑甲"),restarted.find(first.scope)!!.presentation)

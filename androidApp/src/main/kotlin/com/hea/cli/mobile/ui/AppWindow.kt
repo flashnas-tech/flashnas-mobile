@@ -29,7 +29,6 @@ import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.window.layout.FoldingFeature
-import com.hea.cli.mobile.testhost.BuildConfig
 import com.hea.cli.mobile.testhost.R
 import com.hea.cli.mobile.client.WindowPartition
 import com.hea.cli.mobile.client.WindowPartition.Span
@@ -38,7 +37,7 @@ internal val LocalCompactNavigation = staticCompositionLocalOf { true }
 internal val LocalHasFold = staticCompositionLocalOf { false }
 internal val LocalDialogPane = staticCompositionLocalOf { IntRect.Zero }
 internal val LocalProductDark = staticCompositionLocalOf { false }
-internal val isFlashNas = BuildConfig.DISCOVERY_BRAND_ID == "flashnas"
+internal const val isFlashNas = true
 
 // The website's lime is a fill. Text, focus and unfilled actions need a darker ink in light mode.
 internal val FlashAction = Color(0xFFC8F751)

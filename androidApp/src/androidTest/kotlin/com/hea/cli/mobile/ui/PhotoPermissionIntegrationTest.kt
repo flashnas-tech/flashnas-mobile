@@ -46,7 +46,7 @@ class PhotoPermissionIntegrationTest {
                     if (mode == "selected") {
                         // Android always exposes media owned by this app as well as the one explicitly selected video.
                         assertEquals(2, count)
-                        assertEquals(mapOf("Videos-Test" to 1, "RecalQuera" to 1), albums.associate { it.name to it.imageCount + it.videoCount })
+                        assertEquals(mapOf("Videos-Test" to 1, "FlashNAS" to 1), albums.associate { it.name to it.imageCount + it.videoCount })
                     } else assertTrue(count >= 1014)
                     var scanned = 0
                     for (album in albums) {

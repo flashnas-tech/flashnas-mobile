@@ -344,7 +344,7 @@ class ClientFeedbackRecoveryTest {
         }
     }
 
-    private class Platform(val product: String = "recalquera-flash", val os: String = "android") : FeedbackPlatform {
+    private class Platform(val product: String = "flashnas", val os: String = "android") : FeedbackPlatform {
         val saved = mutableMapOf<String, String>()
         var counter = 0
         var failUpload = true
@@ -376,7 +376,7 @@ class ClientFeedbackRecoveryTest {
                 return fields("jsonrpc" to "2.0", "id" to if (wrongId) "other" else request.text("id"),
                     "error" to fields("code" to code, "message" to "NotFound", "data" to fields("reason" to "NOT_FOUND"))).toString()
             val result = when(request.text("method")) {
-                "device.register" -> fields("id" to "app-a", "product" to "recalquera-flash", "clientKind" to "mobileHost")
+                "device.register" -> fields("id" to "app-a", "product" to "flashnas", "clientKind" to "mobileHost")
                 "device.reportClient" -> fields()
                 "feedback.create" -> fields("id" to "app-feedback", "ownerId" to "app-a")
                 "feedback.prepareAttachment" -> {

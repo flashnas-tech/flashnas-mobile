@@ -242,7 +242,7 @@ private enum ProductTab: String, CaseIterable { case files, photos, apps, mine
 }
 private enum ProductPage: String, Hashable { case trash, favorites, management, network, access, sync, download, nvr, connect, direct, code, nearby, savedLogin, scan, computers, licensing, serverUpdates, tasks, backup, storage, devices, search, settings, language, about, help, feedback, unavailable }
 enum ProductPalette {
-    static let isFlashNAS = (Bundle.main.object(forInfoDictionaryKey: "MobileClientBrand") as? [String: Any])?["id"] as? String == "flashnas"
+    static let isFlashNAS = true
     private static func rgb(_ hex: Int) -> UIColor {
         UIColor(red: CGFloat((hex >> 16) & 255) / 255, green: CGFloat((hex >> 8) & 255) / 255,
                 blue: CGFloat(hex & 255) / 255, alpha: 1)

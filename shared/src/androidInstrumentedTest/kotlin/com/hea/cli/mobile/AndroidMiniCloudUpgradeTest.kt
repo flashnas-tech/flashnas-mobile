@@ -38,7 +38,7 @@ class AndroidMiniCloudUpgradeTest {
         val native = AndroidFeedbackPlatform(context, runtime)
         var query: JsonObject? = null
         val platform = object : FeedbackPlatform by native {
-            override fun material() = fields("version" to "1.0.0", "keyId" to "app-mini-key", "product" to "recalquera-flash",
+            override fun material() = fields("version" to "1.0.0", "keyId" to "app-mini-key", "product" to "flashnas",
                 "platform" to "android", "architecture" to "arm64", "buildMaterial" to "ab".repeat(32)).toString()
             override suspend fun exchange(url: String, method: String, proof: String, body: ByteArray): String {
                 val request = Json.parseToJsonElement(body.decodeToString()).jsonObject

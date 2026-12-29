@@ -67,8 +67,8 @@ object ClientConfigurationRules {
         host: String?,
         hasCredentials: Boolean,
     ): Boolean =
-        id.isNotEmpty() &&
-            serviceType == "_$id._tcp" &&
+        id == "flashnas" &&
+            serviceType == "_flashnas._tcp" &&
             ((scheme == null && host == null) ||
                 (scheme == "http" || scheme == "https") && !host.isNullOrEmpty()) &&
             !hasCredentials
