@@ -1,255 +1,55 @@
-<p align="center"><a href="https://flashnas.tech/fr/#overview"><img src="https://flashnas.tech/media/product/banner.png" alt="FlashNAS — Small on purpose. Fast by design." width="100%"></a></p>
+# FlashNAS Mobile
 
-<p align="center"><a href="https://flashnas.tech/fr/#overview">▶ Voir la présentation de FlashNAS (1:30)</a></p>
-
-<h1 align="center">FlashNAS Mobile · Android / iOS</h1>
-
-FlashNAS est un logiciel de NAS pour la maison. Installez-le sur votre ordinateur et choisissez un dossier sur votre disque. Chacun peut alors y sauvegarder les photos et vidéos de son iPhone ou téléphone Android via le Wi-Fi de la maison, sans boîtier NAS ni compte cloud.
-
-<p align="center"><strong><a href="https://flashnas.tech/fr/download/">Téléchargements</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/fr/#walkthrough">Guides illustrés</a> &nbsp;·&nbsp; <a href="#development">Compilation rapide</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/fr/">Site web</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">Composants tiers</a></p>
-
-<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <strong>Français</strong> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
-
-> **[Compiler FlashNAS à partir des sources](../../client/README.md)**
->
-> [AGPL-3.0-only](../../LICENSE) · [Licence commerciale](../../COMMERCIAL.md)
-
-<p align="center"><a href="#first-photo">Votre première photo sur le disque</a> · <a href="#features">Fonctionnalités</a> · <a href="#install">Installation et mises à jour</a> · <a href="#map">Plan du dépôt</a> · <a href="#community">Communauté et retours</a></p>
-
-<a name="first-photo"></a>
-
-## Où va votre première photo ?
-
-1. **Installer sur l’ordinateur** Sous Windows, choisissez x64. Sur un Mac avec puce Apple, ouvrez le DMG et glissez l’app dans Applications. Pour un nouveau système, choisissez un dossier système vide et attendez le démarrage du service. La destination des photos se choisit ensuite sur le téléphone.
-2. **Scanner le bon code** Sans l’app, choisissez « QR de téléchargement » sur le Mac et scannez avec l’appareil photo du téléphone. Après installation, connectez les deux appareils au même réseau. Sur le Mac, affichez « Code de connexion ». Dans FlashNAS APP, choisissez « Scanner le code QR » et scannez ce code. Créez le premier compte administrateur et son dossier personnel ou connectez-vous.
-3. **Sauvegarder un album** Dans « Moi → Sauvegarde d'album », autorisez l’accès, choisissez les albums et la destination, puis touchez « Sauvegarder maintenant ». Ouvrez ensuite l’original dans le Finder ou l’Explorateur.
-
-<p align="center"><a href="https://flashnas.tech/media/product/finder.webp"><img src="https://flashnas.tech/media/product/finder.webp" alt="Le fichier IMG_0428.jpg et ses informations dans le Finder." width="100%"></a></p>
-
-> **Et si je supprime une photo sur mon iPhone ?**
->
-> Une fois la sauvegarde terminée, effacer une photo de l’album de l’iPhone laisse sa copie dans le dossier de sauvegarde du NAS.
-
-[Où vont les photos ?](https://flashnas.tech/fr/#get-photo) · [Configurer le NAS](https://flashnas.tech/help/server-desktop/fr/) · [Guide mobile](https://flashnas.tech/help/mobile-client/fr/)
-
-<a name="features"></a>
-
-## Fonctionnalités
-
-**Small on purpose. Fast by design.** Stockez vos fichiers sur l’ordinateur de la maison et gérez-les depuis l’app mobile sans publicité. Une application web est en développement. Vos données restent sur votre disque. FlashNAS n’exploite ni stockage cloud ni relais de fichiers, ce qui permet de se passer d’abonnement.
-
-✓ Pris en charge · △ Sous conditions · [Fonctionnalités et téléchargements](https://flashnas.tech/fr/download/#features)
-
-| Fonctions du serveur NAS | Windows | macOS | Linux |
-| --- | :---: | :---: | :---: |
-| Serveur NAS | ✓ | ✓ | ✓ |
-| Réception des sauvegardes photo et vidéo | ✓ | ✓ | ✓ |
-| Stockage des albums et fichiers | ✓ | ✓ | ✓ |
-| Indexation en texte intégral | ✓ | ✓ | ✓ |
-| Synchronisation de fichiers | ✓ | ✓ | ✓ |
-| Comptes multiples et partage familial | ✓ | ✓ | ✓ |
-| SMB / WebDAV | △ | ✓ | ✓ |
-| Exécution des téléchargements à distance | ✓ | ✓ | ✓ |
-| Vidéo en direct et enregistrement | ✓ | ✓ | ✓ |
-| Accès à distance / P2P direct | △ | △ | △ |
-
-| Fonctions de l’app | Android | iOS |
-| --- | :---: | :---: |
-| Sauvegarde automatique des photos et vidéos | ✓ | △ |
-| Gestion des albums | ✓ | ✓ |
-| Vitesse de lecture et compatibilité vidéo | ✓ | ✓ |
-| Gestion des fichiers | ✓ | ✓ |
-| Recherche en texte intégral | ✓ | ✓ |
-| Consultation hors ligne | ✓ | ✓ |
-| Synchronisation de fichiers | ✓ | △ |
-| Comptes multiples et partage familial | ✓ | ✓ |
-| Accès à plusieurs NAS et comptes | ✓ | ✓ |
-| Lancement de téléchargements sur le NAS | ✓ | ✓ |
-| Vue en direct et lecture des enregistrements | ✓ | ✓ |
-| Accès à distance / P2P direct | △ | △ |
-
-**Des photos et vidéos faciles à lire** Lisez les Motion Photos d’Android sur iPhone et les Live Photos d’iPhone sur Android. Réglez la vitesse de lecture. FlashNAS adapte la vidéo à votre appareil pour une lecture plus fluide. Un geste suffit pour transformer le dossier ouvert en album.
-
-**△ Sauvegarde et synchronisation sur iPhone** iOS planifie les sauvegardes en arrière-plan. La synchronisation des fichiers s’interrompt en arrière-plan et reprend à la réouverture de l’app. Sur les deux plateformes, autorisez la lecture et l’écriture dans les dossiers à synchroniser.
-
-**△ Partage de fichiers Windows** Si le partage de fichiers Windows utilise le port 445, le service SMB de FlashNAS est indisponible. WebDAV reste accessible.
-
-<a name="remote"></a>
-
-### △ Accès à distance · Application officielle
-
-L’app essaie d’abord le réseau local, puis Tailcat s’il est activé. Tailcat privilégie le P2P direct et peut relayer le trafic chiffré via un serveur DERP public. Au besoin, l’app bascule automatiquement vers les autres connexions configurées. Gardez le NAS en ligne. Une fois le P2P activé par un administrateur, connectez-vous une fois au Wi-Fi de la maison ou importez un code de connexion complet de source fiable. En IPv6 direct, les deux réseaux doivent pouvoir communiquer.
-
-**Autres connexions** Choisissez ZeroNews, ngrok ou Cloudflare Tunnel. L’offre gratuite de ngrok inclut 1 GB de trafic sortant par mois. Cloudflare Tunnel nécessite un domaine que vous gérez dans Cloudflare. Utilisez votre propre compte ou jeton. Les tarifs et conditions du prestataire s’appliquent.
-
-[Tailcat](https://github.com/tailscale/tailcat) · [ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) · [ngrok](https://ngrok.com/docs/pricing-limits/free-plan-limits/) · [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/)
-
-### Plusieurs appareils et consultation hors ligne
-
-Connectez plusieurs NAS et changez de compte sur chacun. Hors ligne, consultez les aperçus en cache sur le téléphone pour le compte actif. Téléchargez les originaux à l’avance.
-
-**Rechercher dans les documents** La recherche couvre les fichiers DOCX, XLSX, PPTX, TXT et les PDF non chiffrés dont le texte est sélectionnable.
-
-**Partage et synchronisation** Accordez à vos proches l’accès aux dossiers partagés via leurs comptes NAS. FlashNAS ne crée pas de liens publics et ne conserve pas d’historique des versions. La synchronisation fonctionne entre téléphone et NAS. La synchronisation directe entre deux NAS est actuellement indisponible.
-
-**Choisissez un dossier sur le téléphone et un sur le NAS. Les modifications et les suppressions se synchronisent dans les deux sens.**
-
-<details>
-<summary><strong>Emplacement des photos · Condition de sauvegarde</strong></summary>
-
-- **Et les prochaines photos ?** Activez « Sauvegarde automatique ». Le transfert démarre quand le téléphone autorise l’exécution de l’app et que les critères de Wi-Fi ou de charge sont remplis. Un ordinateur éteint ou en veille ne reçoit rien.
-- Sur la page, vérifier le nombre terminé et total, ou cliquer sur "Enregistrements de sauvegarde" en haut à droite pour consulter les tâches spécifiques. Pour mettre en pause, cliquer sur "Mettre en pause", puis cliquer sur "Reprendre" après la pause.
-
-<p align="center"><a href="https://flashnas.tech/media/product/ios-backup.webp"><img src="https://flashnas.tech/media/product/ios-backup.webp" alt="Destination · Interface en anglais" width="44%"></a> &nbsp; <a href="https://flashnas.tech/media/product/android-backup.webp"><img src="https://flashnas.tech/media/product/android-backup.webp" alt="Albums et Wi-Fi · Interface en chinois" width="44%"></a></p>
-
-Destination · Interface en anglais · Albums et Wi-Fi · Interface en chinois
-
-</details>
-
-<details>
-<summary><strong>Partage et transfert de fichiers</strong></summary>
-
-- Ouvrez le dossier cible, puis sélectionnez le fichier via « Fichiers → Ajouter → Téléverser un fichier ». Vérifiez l’historique et ouvrez le fichier à destination.
-- Télécharger sur le téléphone : maintenez un fichier appuyé dans la liste des fichiers pour entrer en mode sélection, cochez les fichiers nécessaires et cliquez sur "Télécharger". Une fois la téléchargement terminé sur Android, vous pouvez le trouver dans la section "Télécharger" de votre application de gestion de fichiers ; lorsque le système demande de choisir un emplacement de sauvegarde, suivez les instructions.
-- Cliquez sur l'icône de transfert en haut de la page des fichiers, ou ouvrez "Moi → Enregistrements de tâche" pour consulter l'avancement et le résultat de chaque fichier. Les tâches en pause peuvent être reprises, les tâches échouées peuvent être réessayées.
-
-</details>
-
-<details>
-<summary><strong>Partage SMB · WebDAV</strong></summary>
-
-1. Dans le partage réseau, vérifiez que SMB est actif. Notez l’adresse de l’hôte et le nom du partage.
-2. Sur Mac, appuyez sur ⌘K dans le Finder et saisissez l’adresse SMB. Sous Windows, entrez le chemin dans la barre d’adresse de l’Explorateur.
-3. Connectez-vous avec votre compte NAS. Les droits de chaque personne déterminent les fichiers accessibles.
-
-Ouvrir "Plus → Partage réseau" dans l'application mobile, trouver WebDAV et copier l'adresse complète. Assurez d'abord que le téléphone, l'ordinateur qui accède aux fichiers et le NAS sont connectés au même réseau domestique.
-
-</details>
-
-<details>
-<summary><strong>Téléchargements à distance</strong></summary>
-
-- Dans les téléchargements à distance du téléphone, ajoutez le lien.
-- Choisissez la destination et envoyez la tâche. Quand le NAS l’accepte, vous pouvez fermer l’application. Gardez l’hôte en ligne.
-- Suivez la progression, suspendez ou reprenez le transfert puis ouvrez le fichier à destination.
-
-<p align="center"><a href="https://flashnas.tech/media/product/download-ui.webp"><img src="https://flashnas.tech/media/product/download-ui.webp" alt="Téléchargements à distance" width="60%"></a></p>
-
-</details>
-
-### Caméras
-
-Regardez le direct et les enregistrements avec le son si la caméra fournit une piste audio compatible. Enregistrez en continu ou selon un planning hebdomadaire dans le dossier NAS de votre choix. Réglez la durée de conservation et la limite de stockage par caméra. Le débit et l’espace libre influent aussi sur cette durée. L’app ne propose ni interphone, ni commande PTZ, ni alerte de mouvement.
-
-[Guide de connexion des caméras](https://flashnas.tech/fr/camera-compatibility/)
-
-<details>
-<summary><strong>Caméras</strong></summary>
-
-- Sur le téléphone, sélectionnez la caméra, la date et l’heure. L’espace libre et le débit influent sur la durée de conservation.
-- Gardez les vidéos de l’entrée dans un album dédié, à part des autres photos.
-
-<p align="center"><a href="https://flashnas.tech/media/product/nvr-ui.webp"><img src="https://flashnas.tech/media/product/nvr-ui.webp" alt="Caméras" width="60%"></a></p>
-
-</details>
-
-<details>
-<summary><strong>Connexion et comptes</strong></summary>
-
-- Copiez le lien de connexion sur l'ordinateur ou obtenez-le de quelqu'un de confiance. Choisissez Coller sur l'écran de connexion du téléphone et vérifiez l'appareil affiché.
-- Connectez-vous avec votre compte pour ce NAS. Si l'identité de l'appareil ne correspond pas, arrêtez-vous et vérifiez auprès du propriétaire. Ne saisissez pas votre mot de passe sur un appareil inconnu.
-
-</details>
-
-<a name="privacy"></a>
-
-## Sécurité et confidentialité
-
-Votre compte NAS suffit, sans compte cloud FlashNAS. L’assistance ne reçoit les journaux de diagnostic que si vous les envoyez.
-
-- Après la configuration, même sans Internet ou si le site FlashNAS est indisponible, vous pouvez sauvegarder et ouvrir vos fichiers si les appareils communiquent sur le réseau local.
-- Avant de libérer de la place, ouvrez l’original sur l’ordinateur. La sauvegarde laisse les photos sur le téléphone. Gardez aussi une copie indépendante des fichiers précieux.
-
-[Confidentialité](https://flashnas.tech/fr/privacy/) · [Conditions](https://flashnas.tech/fr/terms/)
+FlashNAS transforme votre ordinateur en NAS à la maison. Choisissez des albums sur votre iPhone ou votre téléphone Android pour sauvegarder leurs photos et vidéos dans le dossier de votre choix sur votre ordinateur. Vous pouvez ouvrir les originaux directement dans votre gestionnaire de fichiers.
 
 <a name="install"></a>
 
-## Installation et mises à jour
+**[Télécharger](https://flashnas.tech/fr/download/)** · [Site officiel](https://flashnas.tech/fr/) · [▶ Voir la présentation de FlashNAS](https://flashnas.tech/fr/#overview) · [Tutoriels vidéo](https://flashnas.tech/fr/tutorials/)
 
-Le programme d’installation du serveur pèse environ 16–32 MB pour Windows x64, les Mac avec puce Apple et les appareils Debian 13 ARM64 compatibles. L’app pèse environ 30 MB. Les composants requis sont téléchargés à l’installation, les autres à la demande. Gardez l’ordinateur allumé et hors veille, avec assez d’espace pour les sauvegardes et les enregistrements.
+<p align="center"><a href="https://flashnas.tech/fr/#overview"><img src="https://flashnas.tech/media/overview-brand.webp" width="400" alt="FlashNAS — Small on purpose. Fast by design."></a></p>
 
-**[Téléchargements officiels](https://flashnas.tech/fr/download/)** Consultez la page de téléchargement pour connaître les versions disponibles sur chaque plateforme.
+<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <strong>Français</strong> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-- **Application mobile** Android (ARM64 · APK) · iOS
-- **Serveur NAS** macOS (Apple silicon · DMG) · Windows (x64) · Linux (ARM64)
+[Plan du dépôt](#map) · [Compiler FlashNAS à partir des sources](#development) · [License · Licence](#license)
 
-### Vérification des mises à jour
+<a name="map"></a>
 
-Les mises à jour Android exigent une signature compatible. Pour préserver vos données, testez votre compilation sur un appareil où FlashNAS n’est pas installé.
+## Plan du dépôt
 
-- **Serveur NAS** Ouvrez l'option "Plus → Mises à jour" sur l'ordinateur. Attendez que la vérification soit terminée. La page listera la version installée et les versions mises à jour disponibles. Si une mise à jour est nécessaire, attendez d'abord que les tâches de téléchargement ou de sauvegarde en cours sur le téléphone soient terminées, puis cliquez sur "Mettre à jour et redémarrer". La page affichera les progrès du téléchargement et de l'installation.
-- **Android APK** Ouvrir "Moi → Paramètres → À propos" sur le téléphone, puis cliquer sur "Vérifier les mises à jour". Après avoir détecté une nouvelle version, consulter la version et les informations de mise à jour, puis cliquer sur "Télécharger la mise à jour". Attendre la fin du téléchargement.
-- Si la vérification échoue, arrêtez l’installation. Pour une version installée depuis une boutique ou TestFlight, utilisez le même canal pour les mises à jour.
+Les applications mobiles partagent leur logique de sauvegarde grâce à Kotlin Multiplatform. Pour accéder aux photos, les applications Android et iOS utilisent les interfaces natives et les API système de leur plateforme respective. Le logiciel hôte est distribué sous une licence distincte. Son code source ne figure pas dans ce dépôt.
 
-<a name="cost"></a>
+```mermaid
+flowchart LR
+  A[Android] --> C[DefaultBackupCoordinator]
+  B[iOS] --> C
+  C --> D[AppendOnlyBackup]
+  D --> E[DefaultTaskCenter]
+```
 
-### Serveur NAS · Essai de 30 jours · Achat unique
+### Suivre la sauvegarde d’une photo
 
-L’essai commence dès que l’administrateur termine la configuration. Aucun prépaiement ni prélèvement automatique. À la fin de l’essai, sans licence, vous pouvez toujours consulter, télécharger et exporter les fichiers auxquels vous avez accès. Les envois, modifications et nouvelles sauvegardes sont limités.
+1. **Choisir les albums** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
+2. **Accéder à la photothèque** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
+3. **Planifier et exécuter la sauvegarde** [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt) → [`AppendOnlyBackup`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/AppendOnlyBackup.kt) → [`DefaultTaskCenter`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/DefaultTaskCenter.kt)
 
-Chaque licence couvre un seul NAS à la fois. Vous pouvez utiliser la version achetée aussi longtemps que vous le souhaitez. Votre NAS vérifie le certificat hors ligne. Si vous le perdez, vous pouvez le récupérer par e-mail.
+### Rôle des dossiers
 
-[Tarifs et essai](https://flashnas.tech/fr/pricing/) · [Conditions](https://flashnas.tech/fr/terms/)
+- **Interfaces natives** [`androidApp/`](../../androidApp/) · [`iosApp/`](../../iosApp/)
+- **Logique partagée** [`shared/`](../../shared/) · Kotlin Multiplatform
+- **API de plateforme** [`platform-sdk/`](../../platform-sdk/)
+- **Mini-applications intégrées** [`miniapps/README.md`](../../miniapps/README.md) Connexion et accès · Téléchargements · Caméras · Gestion · Partage réseau · Espace de synchronisation
+- **Scripts et fichiers de compilation** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
+- **Versions des dépendances** [`native/locks/`](../../native/locks/)
 
-<a name="why"></a>
+### Documentation
 
-## Pourquoi avoir créé FlashNAS ?
-
-Nous avons créé FlashNAS pour utiliser l’ordinateur et les disques que nous avions à la maison.
-
-Sur nos disques, il restait de la place pour les documents, les photos et les vidéos.
-
-Installez l’application et choisissez un dossier. Continuez à utiliser votre ordinateur sans formater le disque, changer de système ni configurer de conteneur.
-
-<p align="center"><a href="https://flashnas.tech/media/crew/first-light.mp4?v=502865fbe41d"><img src="https://flashnas.tech/media/crew/first-light.webp" alt="Voir le film" width="52%"></a><br>
-<a href="https://flashnas.tech/media/crew/first-light.mp4?v=502865fbe41d">Voir le film</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/fr/#walkthrough">Guides illustrés · 6</a></p>
-
-<a name="compare"></a>
-
-## Où conserver vos fichiers en famille ?
-
-|  | NAS dédié | Stockage cloud | FlashNAS |
-| --- | --- | --- | --- |
-| Matériel | Boîtier et disques dédiés | Espace fourni par le prestataire | Votre ordinateur et votre disque |
-| Installation | Configurer l’appareil | Se connecter au service | Installer l’application et choisir un dossier |
-| Emplacement | Disques du NAS | Serveurs du prestataire | Dossier sur votre disque |
-| Frais courants | Électricité, disques et options | Selon la formule | Électricité et disques, sans abonnement FlashNAS |
-
-FlashNAS est conçu pour le stockage au quotidien. Gardez vos outils habituels pour gérer les machines virtuelles, les conteneurs et le RAID.
-
-<a name="community"></a>
-
-## Communauté et retours
-
-Sur votre téléphone, ouvrez « Moi → Nous contacter ». Précisez quand le problème est survenu, ce que vous avez fait et le message affiché, par exemple à quelle photo la sauvegarde s’est arrêtée.
-
-Ne publiez ni codes de connexion, ni journaux bruts, ni photos personnelles. Signalez les problèmes de sécurité en privé sur le site.
-
-[Signaler un problème de sécurité](../../SECURITY.md)
-
-<p><a href="https://flashnas.tech/fr/support/">Assistance</a> &nbsp;·&nbsp; <a href="https://www.reddit.com/user/FlashNAS/">Reddit</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/@FlashNAS">YouTube</a> &nbsp;·&nbsp; <a href="https://x.com/FlashNASTech">X</a></p>
-
-<a name="partners"></a>
-
-### Partenariats et composants tiers
-
-Multimédia (FFmpeg) · Synchronisation (Syncthing) · Téléchargements (Gopeed) · Caméras (go2rtc)
-
-[Assistance](https://flashnas.tech/fr/support/) · [Logiciels libres](https://flashnas.tech/fr/licenses/) · [Composants tiers](../../THIRD-PARTY.md)
+[Conception](../../docs/design.md) · [Tests de recette](../../docs/acceptance.md) · [Contribuer](../../CONTRIBUTING.md) · [Accord de contribution](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/client.yml)
 
 <a name="development"></a>
 
 ## Compiler FlashNAS à partir des sources
+
+[Compiler FlashNAS à partir des sources](../../client/README.md) · [Android 5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) · [Android 5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md)
 
 Android et iOS partagent le code source du client et l’identifiant `tech.flashnas.client`. La CI officielle sélectionne une autorisation déjà enregistrée dans le cloud et intègre les données correspondant à la version cible. Les services protégés exigent l’autorisation correspondante. Le client complet se compile aussi en local.
 
@@ -303,38 +103,6 @@ yarn --cwd miniapps test
 Modifiez les originaux dans `client/source/`, puis exécutez `python3.12 tools/prepare_client.py` pour créer les fichiers manquants. Le script s’arrête si les fichiers locaux diffèrent.
 
 Ouvrez l’IDE après la première compilation.
-
-<a name="map"></a>
-
-## Plan du dépôt
-
-### Suivre la sauvegarde d’une photo
-
-1. **Choisir les albums** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
-2. **Planifier et exécuter la sauvegarde** [`DefaultBackupPlanner`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupPlanner.kt) → [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt)
-3. **Accéder à la photothèque** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
-
-### Rôle des dossiers
-
-- **Interfaces natives** [`androidApp/`](../../androidApp/) · [`iosApp/`](../../iosApp/)
-- **Logique partagée** [`shared/`](../../shared/) · Kotlin Multiplatform
-- **API de plateforme** [`platform-sdk/`](../../platform-sdk/)
-- **Mini-applications intégrées** [`miniapps/README.md`](../../miniapps/README.md) Connexion et accès · Téléchargements · Caméras · Gestion · Partage réseau · Espace de synchronisation
-- **Scripts et fichiers de compilation** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
-- **Versions des dépendances** [`native/locks/`](../../native/locks/)
-
-### Documentation
-
-[Conception](../../docs/design.md) · [Tests de recette](../../docs/acceptance.md) · [Contribuer](../../CONTRIBUTING.md) · [Accord de contribution](../../CLA.md) · [Pull request](../../.github/pull_request_template.md) · [GitHub Actions](../../.github/workflows/client.yml)
-
-<p align="center"><a href="https://flashnas.tech/fr/">Site web</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/server-desktop/fr/">Configurer le NAS</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/help/mobile-client/fr/">Guide mobile</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/fr/support/">Assistance</a></p>
-
-### Dépannage
-
-- **Compilation rapide** Vérifiez les versions des outils et les chemins du SDK. Conservez vos modifications locales des fichiers générés.
-- **Connexion et comptes** Vous pouvez également saisir l'adresse complète affichée par le NAS, y compris le protocole et le port. Le nom vous aide à reconnaître l'appareil, mais ne peut pas remplacer l'adresse.
-- **Sauvegarde photo** Sélectionner selon vos besoins "Uniquement Wi-Fi" et "Uniquement charge". Activer "Uniquement Wi-Fi" nécessite une connexion Wi-Fi pour le transfert ; "Uniquement charge" limite uniquement la sauvegarde automatique.
-- **Mises à jour du logiciel** Si aucune mise à jour n'est disponible, aucune action n'est nécessaire. Si la mise à jour échoue, vérifiez Diagnostics et exportez les journaux si nécessaire. Vous n'avez pas besoin de réinitialiser le NAS.
 
 <a name="license"></a>
 
