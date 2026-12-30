@@ -1,4 +1,6 @@
-<p align="center"><a href="https://flashnas.tech/media/product/banner.png"><img src="https://flashnas.tech/media/product/banner.png" alt="FlashNAS — Small on purpose. Fast by design." width="100%"></a></p>
+<p align="center"><a href="https://flashnas.tech/zh-Hant/#overview"><img src="https://flashnas.tech/media/product/banner.png" alt="FlashNAS — Small on purpose. Fast by design." width="100%"></a></p>
+
+<p align="center"><a href="https://flashnas.tech/zh-Hant/#overview">▶ 觀看 FlashNAS 介紹影片 (1:30)</a></p>
 
 <h1 align="center">FlashNAS Mobile · Android / iOS</h1>
 
