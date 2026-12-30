@@ -3633,7 +3633,7 @@ class AppModel(application: Application, private val savedState: androidx.lifecy
         noticeRequestIdentity = java.util.UUID.randomUUID(); noticeResolution = java.util.UUID.randomUUID()
         savedState.remove<String>("noticeDevice"); savedState.remove<String>("noticeUser"); savedState.remove<String>("noticeTask")
         savedState.remove<String>("noticeWindow")
-        mutable.update { it.copy(noticeRequest = null, noticeNeedsAccount = false, noticeTarget = "") }
+        mutable.update { it.copy(noticeRequest = null, noticeNavigation = null, noticeNeedsAccount = false, noticeTarget = "") }
     }
     fun taskResult(record: TaskRecord, share: Boolean = false) = run {
         val owner=account()
@@ -3701,11 +3701,16 @@ class AppModel(application: Application, private val savedState: androidx.lifecy
         val center = account().taskCenter
         when(action) { "pause" -> center.pause(record.ref); "resume" -> center.resume(record.ref); "retry" -> center.retry(record.ref); else -> center.cancel(record.ref) }.valueOrThrow()
     }
+    var loadingBackupSettings = false
+        private set
     fun backupSettings() = run(operationName = "backup_settings") {
-        runtime.triggerBackup(BackupTrigger.APP_FOREGROUND)
-        mutable.update { it.copy(backupReady = false) }
-        val r = runtime.initializeBackupRoot().valueOrThrow()
-        applyBackupRoot(r)
+        loadingBackupSettings = true
+        try {
+            runtime.triggerBackup(BackupTrigger.APP_FOREGROUND)
+            mutable.update { it.copy(backupReady = false) }
+            val r = runtime.initializeBackupRoot().valueOrThrow()
+            applyBackupRoot(r)
+        } finally { loadingBackupSettings = false }
     }
     private suspend fun applyBackupRoot(r: BackupRootInitialization) {
         val owner = account()

@@ -163,7 +163,7 @@ import com.hea.cli.mobile.testhost.R
 
 /** Quantity slots exist from the first frame; transient scanning is not a new row. */
 @Composable internal fun BackupQuantitySummary(progress: BackupProgress, loaded: Boolean, scanning: Boolean, headline: PhotoBackupStatus?) {
-    val remaining = if (loaded && !scanning) (progress.total - progress.completed).toString() else "—"
+    val remaining = if (loaded) progress.remainingText(scanning) else "—"
     val status = if (headline == PhotoBackupStatus.FAILED && progress.failedItems > 0)
         stringResource(com.hea.cli.mobile.shared.R.string.hea_backup_failed_count, progress.failedItems)
     else headline?.let { stringResource(it.labelRes) }.orEmpty()

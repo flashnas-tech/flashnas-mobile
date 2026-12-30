@@ -3,6 +3,15 @@ package com.hea.cli.mobile.task
 /** One photo/video is one unit, never count chunks as completed media. */
 data class BackupProgress(val total: Int, val completed: Int, val failed: Int, val running: Int, val waiting: Int, val failedItems: Int = failed) {
     val finished: Boolean get() = total > 0 && completed + failed == total
+    /** During discovery the queue is only a lower bound. Failed items have their own status. */
+    fun remainingText(scanning: Boolean): String {
+        val pending = (total - completed - failed).coerceAtLeast(0)
+        return when {
+            !scanning -> pending.toString()
+            pending > 0 -> "≥$pending"
+            else -> "…"
+        }
+    }
     companion object {
         fun fromStates(states: List<TaskState>) = BackupProgress(states.size,
             states.count { it == TaskState.SUCCEEDED },

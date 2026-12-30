@@ -565,6 +565,7 @@ struct ProductAppView: View {
     @State private var createdAlbum:RemoteAlbum?
     @State private var albumCollectionEditor: AlbumCollectionPresentation?
     private var fileDocuments:Bool {get {model.fileDocuments} nonmutating set {model.fileDocuments=newValue}}
+    @State private var backupOwner: [String]?
     private var fileAccountScope:[String]? {model.account.map {[$0.deviceID,$0.userID]}}
     init(host: HostModel, model: RemoteTestModel) {
         self.host = host
@@ -784,7 +785,13 @@ struct ProductAppView: View {
         .onChange(of:model.account?.generation) {_ in model.completedUploadID=nil;endFavoriteJourneys();afterFileAdd=nil;fileMenu=nil;filePhotoPicker=false;selectedFilePhoto=nil;uploadPicker=false;uploadSession=nil;newFolder=nil;model.fileOperationMessage="";model.createdDirectory=nil;model.endFileSelection();model.fileBatchPresentation=nil}
         .onChange(of:model.account?.offline) {_ in endFavoriteJourneys()}
         .onChange(of:model.path) {_ in model.fileOperationMessage="";model.createdDirectory=nil;model.endFileSelection();model.fileBatchPresentation=nil}
-        .onChange(of:fileAccountScope) {_ in fileDocuments=false}
+        .onChange(of:fileAccountScope) { owner in
+            fileDocuments = false
+            if backupOwner != owner {
+                backupOwner = nil
+                if paths[tab]?.last == .backup { paths[tab] = [] }
+            }
+        }
     }
     @State private var pendingURL: URL?
     @State private var externalOpen = false
@@ -854,7 +861,10 @@ struct ProductAppView: View {
             if model.ready { paths = [:]; tab = .files }
         }
         .onChange(of: model.ready) { ready in
-            if ready { paths = [:]; tab = .files }
+            guard ready else { return }
+            if paths[tab]?.last == .backup, let backupOwner, backupOwner == fileAccountScope,
+               model.account?.offline == false { return }
+            paths = [:]; tab = .files
         }
         .onChange(of: model.busy) { busy in
             if !busy && consentAccepted && model.ready && model.currentListedPath.isEmpty { model.list() }
@@ -891,6 +901,7 @@ struct ProductAppView: View {
         }
     }
     private func go(_ page: ProductPage,trashOrigin:ProductTrashOrigin?=nil) {
+        if page == .backup { backupOwner = fileAccountScope }
         if page == .favorites {favoriteOrigins[tab]=ProductTrashOrigin(model)}
         if page == .trash {trashEntries[tab]=ProductTrashEntry(origin:trashOrigin ?? ProductTrashOrigin(model),followsFileNavigation:trashOrigin == nil)}
         if [.connect,.direct,.code,.nearby,.savedLogin,.scan].contains(page) {endFavoriteJourneys()}
@@ -6875,10 +6886,10 @@ private struct ProductBackupPage:View {
         return status.paused ? "product.task.paused" : nil
     }
 
-    private func quantity(_ key: LocalizedStringKey, value: Int32?, id: String) -> some View {
+    private func quantity(_ key: LocalizedStringKey, value: String?, id: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(key).font(.subheadline).foregroundStyle(.secondary)
-            Text(value.map { String($0) } ?? "—").font(.title2.monospacedDigit())
+            Text(value ?? "—").font(.title2.monospacedDigit())
                 .accessibilityIdentifier(id)
         }.frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -6886,8 +6897,8 @@ private struct ProductBackupPage:View {
     private var quantities: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .top, spacing: 16) {
-                quantity("product.backup_completed_label", value: status?.completed, id: "backup-completed-count")
-                quantity("product.backup_remaining_label", value: status.flatMap { ($0.scanning || $0.discoveryPending) ? nil : max(0, $0.total - $0.completed) },
+                quantity("product.backup_completed_label", value: status.map { String($0.completed) }, id: "backup-completed-count")
+                quantity("product.backup_remaining_label", value: status?.remainingText,
                          id: "backup-remaining-count")
             }
             ZStack(alignment: .topLeading) {

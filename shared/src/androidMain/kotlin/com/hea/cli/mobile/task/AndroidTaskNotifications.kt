@@ -296,11 +296,11 @@ class AndroidTaskNotifications(context: Context, private val logger: Logger,
         val albumItems = (row?.request?.payload as? TaskPayload.Download)?.albumItems
         val percent = if (albumItems != null && running) ((row?.checkpoint?.albumSaved ?: 0) * 100L / albumItems).toInt()
             else if (!backup && total != null && phase == null && running) ((progress.completedBytes.toDouble() / total) * 100).toInt().coerceIn(0, 100) else null
-        val route = view.route?.let { path -> localized.getString(when (path) {
-            com.hea.cli.protocol.common.ConnectionPath.DIRECT -> R.string.hea_route_direct
-            com.hea.cli.protocol.common.ConnectionPath.RELAY -> R.string.hea_route_relay
-            com.hea.cli.protocol.common.ConnectionPath.UNKNOWN -> R.string.hea_route_pending
-        }) }.orEmpty()
+        val route = when (view.route) {
+            com.hea.cli.protocol.common.ConnectionPath.DIRECT -> localized.getString(R.string.hea_route_direct)
+            com.hea.cli.protocol.common.ConnectionPath.RELAY -> localized.getString(R.string.hea_route_relay)
+            com.hea.cli.protocol.common.ConnectionPath.UNKNOWN, null -> ""
+        }
         val failureCount = view.failedBackups.takeIf { it > 0 }?.let { localized.getString(R.string.hea_backup_failed_count, it) }
         val attentionText = (view.attention.filterNot { backup && it == view.photoStatus?.labelRes }
             .map { localized.getString(it) } + listOfNotNull(failureCount)).joinToString(" · ")
@@ -308,7 +308,7 @@ class AndroidTaskNotifications(context: Context, private val logger: Logger,
             localized.getString(R.string.hea_backup_count, view.backupCounts.completed, view.backupCounts.total)
         else localized.getString(R.string.hea_backup_quantity,
             view.backupCounts?.completed?.toString() ?: "—",
-            view.backupCounts?.takeUnless { view.planning }?.let { (it.total - it.completed - it.failed).coerceAtLeast(0).toString() } ?: "—"), attentionText).filter(String::isNotBlank).joinToString(" · ")
+            view.backupCounts?.remainingText(view.planning) ?: "—"), attentionText).filter(String::isNotBlank).joinToString(" · ")
         else listOfNotNull(
             phase?.takeIf { running }?.let { localized.getString(it) },
             percent?.let { "$it%" },

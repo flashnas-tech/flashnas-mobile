@@ -285,7 +285,20 @@ fun App(model: AppModel, folds: List<androidx.window.layout.FoldingFeature> = em
     val importedTarget = model.importedLoginTarget
     val accountNavigationEvent = arrayListOf(s.account?.scope?.server?.deviceId.orEmpty(), s.account?.scope?.userId.orEmpty(),
         s.authenticationNavigation.toString(), s.loginNavigation.toString())
-    LaunchedEffect(accountNavigationEvent) {
+    val restoringOwner = !model.restoreAttempted || model.restoringAccount
+    LaunchedEffect(accountNavigationEvent, restoringOwner) {
+        if (page == Page.BACKUP || page == Page.BACKUP_RECORDS) {
+            when (backupNavigation(handledAccountNavigation, accountNavigationEvent, restoringOwner,
+                s.needsPassword || s.offlineBrowsing || importedTarget != null || model.incomingConnection != null)) {
+                BackupNavigation.WAIT_FOR_OWNER -> return@LaunchedEffect
+                BackupNavigation.KEEP -> {
+                    handledAccountNavigation = accountNavigationEvent
+                    lastAccount = s.account?.scope?.toString()
+                    return@LaunchedEffect
+                }
+                BackupNavigation.NORMAL -> Unit
+            }
+        }
         if(handledAccountNavigation == accountNavigationEvent) return@LaunchedEffect
         handledAccountNavigation = accountNavigationEvent
         if (model.incomingConnection != null && !s.needsPassword) return@LaunchedEffect
@@ -411,7 +424,18 @@ fun App(model: AppModel, folds: List<androidx.window.layout.FoldingFeature> = em
             if (label != null && receiptRow != null) model.taskResult(receiptRow) else transfers()
         }
     }
-    fun backup() { page = Page.BACKUP; model.backupSettings() }
+    fun backup() {
+        model.dismissTaskNotice()
+        page = Page.BACKUP
+        model.backupSettings()
+    }
+    // Also load the settings after restoring a saved page. Do not start a scan on every refresh.
+    LaunchedEffect(page, s.activeSession) {
+        if (page == Page.BACKUP && s.activeSession != null && !s.backupReady && !model.loadingBackupSettings) {
+            model.state.first { !it.busy }
+            if (!model.state.value.backupReady) model.backupSettings()
+        }
+    }
     var miniBack by remember { mutableStateOf<(() -> Unit)?>(null) }
     fun back() {
         if (page == Page.CONNECT && legalDocument == null) { model.showImportedLogin(null); model.cancelDeviceConnection() }

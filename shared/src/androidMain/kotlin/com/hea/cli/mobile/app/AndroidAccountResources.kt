@@ -423,7 +423,9 @@ class AndroidAccountResources internal constructor(
             val id = record.checkpoint?.transferId
             id != null && !isForeground() && downloads.recordingCopy(id) != null && !isForeground()
         },
-        targetName = { notificationName.orEmpty() }, connectionPath = { taskRoutes.route(it)?.endpoint?.entry?.connectionPath },
+        targetName = { notificationName.orEmpty() }, connectionPath = { ref ->
+            if (ref.scope == session.account.scope) taskRoutes.notificationPath(ref, networkMonitor.observedGeneration) else null
+        },
         accountName = { session.account.user.userName }, backupCounts = tasks::backupProgress,
         backupActivity = { syncRuntime?.currentPhotoActivity(session.account.scope) ?: photoActivity.value })
     val taskCenter = DefaultTaskCenter(tasks, scheduler, notifications, Logger("mobile.tasks", logs), canExecute = { !closed.get() && session.mode == com.hea.cli.common.session.SessionMode.ONLINE && canExecute() }, scanControl = scanControl)

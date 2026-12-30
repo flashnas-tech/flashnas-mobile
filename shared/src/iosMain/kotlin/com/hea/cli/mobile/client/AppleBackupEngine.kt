@@ -236,7 +236,7 @@ internal class AppleBackupEngine(
             else -> listOf(TaskState.WAITING_AUTHENTICATION, TaskState.WAITING_PERMISSION, TaskState.WAITING_NETWORK)
                 .firstOrNull { state -> backupTasks.any { it.state == state } }
         }
-        return IosBackupStatus(scanning,pendingScan!=null,paused,progress.total,progress.completed,progress.failed,summary?.skipped ?: 0,scanError,waiting?.name,headline)
+        return IosBackupStatus(scanning,pendingScan!=null,paused,progress.total,progress.completed,progress.failed,summary?.skipped ?: 0,scanError,waiting?.name,headline,progress.remainingText(scanning || pendingScan != null))
     }
     private suspend fun run(requested:BackupTrigger,recreateRemoved:Boolean=requested.recreateRemovedSourceAlbum) {
         try {
@@ -356,7 +356,7 @@ internal class AppleBackupEngine(
         lifetime.coroutineContext.job.cancelAndJoin()
     }
 }
-class IosBackupStatus(val scanning:Boolean,val discoveryPending:Boolean,val paused:Boolean,val total:Int,val completed:Int,val failed:Int,val skipped:Long,val error:String?,val waitingState:String?,val headline:String?)
+class IosBackupStatus(val scanning:Boolean,val discoveryPending:Boolean,val paused:Boolean,val total:Int,val completed:Int,val failed:Int,val skipped:Long,val error:String?,val waitingState:String?,val headline:String?,val remainingText:String)
 private fun TaskState.terminal()=this in setOf(TaskState.SUCCEEDED,TaskState.FAILED,TaskState.CANCELLED,TaskState.ORPHANED)
 private suspend fun <K,V> MutableMap<K,V>.getOrPutSuspend(key:K,block:suspend ()->V):V=get(key) ?: block().also {put(key,it)}
 private fun <T> Outcome<T>.required():T=when(this){is Outcome.Success->value;is Outcome.Failure->fail((reason as? ProtocolFailure.Remote)?.code ?: "backup_failed")}

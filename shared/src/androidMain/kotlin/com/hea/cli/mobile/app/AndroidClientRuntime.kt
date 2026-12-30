@@ -33,6 +33,7 @@ import com.hea.cli.protocol.common.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -1314,6 +1315,12 @@ class AndroidClientRuntime(context: Context, private val legalRequirements: List
                     else TaskExecutionResult.Failed("protocol_adapter_not_configured", false)
             }
         } catch (error: Exception) { withContext(NonCancellable) { resources.close() }; throw error }
+        val taskRoute = taskRoutes.status(ref)
+        if (online && ref.id != TASK_QUEUE_REF) resources.lifetime.launch {
+            observeTailcatPaths(ref.scope, taskRoute.active.map { it.route }, resources::tailcatPath).collect { sample ->
+                if (taskRoutes.observePath(ref, sample)) resources.notifications.refreshBackupActivity(ref.scope)
+            }
+        }
         executions[executionId] = Execution(ref.scope, job, resources, task = ref)
         if (ref.id == TASK_QUEUE_REF && active == null) observePhotoActivity(resources)
         Outcome.Success(object : AndroidTaskEnvironment {
@@ -1323,7 +1330,7 @@ class AndroidClientRuntime(context: Context, private val legalRequirements: List
             override val taskNetwork = resources.taskNetwork
             override val notifications = resources.notifications
             override val networks = resources.networks
-            override val routes = taskRoutes.status(ref)
+            override val routes = taskRoute
             override val logger = Logger("mobile.tasks", logs)
             override suspend fun close() { try { resources.close() } finally { taskRoutes.clear(ref); executions.remove(executionId) } }
         })

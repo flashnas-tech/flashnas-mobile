@@ -81,6 +81,8 @@ class AndroidNetworkMonitor(context: Context, private val logger: Logger,
                 "ipv6Available" to (it.ipv6Available == true).toString()))
         }
     }
+    // Notification rendering runs on the main thread. Reuse the background OS observation.
+    internal val observedGeneration get() = observations.latest?.generation
     override suspend fun observe(onChange: suspend (NetworkState) -> Unit) = observations.observe(onChange)
 
     fun localNetwork(): Network? = manager.allNetworks.firstOrNull { network ->

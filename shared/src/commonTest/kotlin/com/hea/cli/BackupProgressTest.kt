@@ -7,6 +7,16 @@ import com.hea.cli.protocol.common.RemotePath
 import kotlin.test.*
 
 class BackupProgressTest {
+    @Test fun scanningAndNetworkRecoveryReportOnlyKnownPendingItems() {
+        assertEquals("…", BackupProgress.fromStates(emptyList()).remainingText(true))
+        for (state in listOf(TaskState.WAITING_NETWORK, TaskState.QUEUED, TaskState.RUNNING)) {
+            val progress = BackupProgress.fromStates(listOf(TaskState.SUCCEEDED, state, TaskState.FAILED, TaskState.CANCELLED))
+            assertEquals("≥1", progress.remainingText(true))
+            assertEquals("1", progress.remainingText(false))
+        }
+        assertEquals("0", BackupProgress.fromStates(listOf(TaskState.SUCCEEDED)).remainingText(false))
+    }
+
     private val scope = AccountScope(ServerIdentity("nas"), "dev")
     private fun record(id: String, state: TaskState, source: String = id, revision: String = "r1") = TaskRecord(
         TaskRef(scope, id), TaskRequest(scope, TaskPayload.Backup(BackupKind.PHOTO_BACKUP, "photos", ContentRef(source), revision,

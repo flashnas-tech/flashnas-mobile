@@ -9,5 +9,6 @@ class SharedNetworkObservation(scope: CoroutineScope, source: Flow<NetworkState>
     private val states = source.distinctUntilChanged().onEach(changed).map { Result.success(it) }
         .catch { emit(Result.failure(it)) }
         .shareIn(scope, SharingStarted.WhileSubscribed(stopTimeoutMillis = 0, replayExpirationMillis = 0), replay = 1)
+    val latest: NetworkState? get() = states.replayCache.lastOrNull()?.getOrNull()
     suspend fun observe(consumer: suspend (NetworkState) -> Unit): Unit = states.collect { consumer(it.getOrThrow()) }
 }

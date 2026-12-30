@@ -4,6 +4,7 @@ import android.content.res.Configuration
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -25,11 +26,49 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.Locale
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
+import com.hea.cli.mobile.task.TaskState
 
 /** Product summary geometry, no fabricated uploads and no writes to a NAS. */
 @RunWith(AndroidJUnit4::class)
 class BackupQuantityLayoutTest {
     private data class Frame(val progress: BackupProgress, val loaded: Boolean, val scanning: Boolean)
+
+    @Test fun knownQueueSurvivesNetworkWaitAndResumesCounting() {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val device = UiDevice.getInstance(instrumentation)
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            var frame by mutableStateOf(Frame(BackupProgress.fromStates(emptyList()), true, true))
+            scenario.onActivity { activity ->
+                activity.setContent {
+                    MaterialTheme { Column(Modifier.padding(top = 100.dp)) { BackupQuantitySummary(frame.progress, frame.loaded, frame.scanning, null) } }
+                }
+            }
+            fun expectRemaining(expected: String) {
+                val deadline = android.os.SystemClock.elapsedRealtime() + 5000
+                while (android.os.SystemClock.elapsedRealtime() < deadline) {
+                    instrumentation.uiAutomation.clearCache()
+                    if (device.findObjects(By.pkg(instrumentation.targetContext.packageName)).any { it.text == expected }) return
+                    android.os.SystemClock.sleep(80)
+                }
+                error("Missing remaining quantity $expected")
+            }
+            expectRemaining("…")
+            for ((state, scanning, expected) in listOf(
+                Triple(TaskState.WAITING_NETWORK, true, "≥2"),
+                Triple(TaskState.RUNNING, true, "≥2"),
+                Triple(TaskState.RUNNING, false, "2"),
+                Triple(TaskState.SUCCEEDED, false, "0")
+            )) {
+                scenario.onActivity {
+                    frame = Frame(BackupProgress.fromStates(listOf(TaskState.SUCCEEDED, state, state)), true, scanning)
+                }
+                instrumentation.waitForIdleSync()
+                expectRemaining(expected)
+            }
+        }
+    }
 
     @Test fun unknownScanningDigitsAndFailuresKeepFollowingContentInPlace() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
