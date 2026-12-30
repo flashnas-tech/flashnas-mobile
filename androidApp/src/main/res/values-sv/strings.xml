@@ -493,6 +493,10 @@
   <string name="mobile_feedback_attachment_removed">Bilagan med NAS-diagnostik har tagits bort.</string>
   <string name="mobile_feedback_new">Ny feedback</string>
     <string name="mobile_source_primary">Primär webbplats</string>
+    <string name="mobile_local_apk">Installera lokal APK</string>
+    <string name="mobile_local_apk_hint">Välj en FlashNAS-APK med samma signatur och samma eller en senare version. Bekräfta i systemets installationsprogram.</string>
+    <string name="mobile_local_apk_error">Det gick inte att öppna APK-filen för installation. Kontrollera filen, signaturen och versionen.</string>
+    <string name="mobile_local_apk_permission">Tillåt installationer från den här appen, gå tillbaka och välj APK-filen igen.</string>
     <string name="mobile_source_backup">Reservwebbplats</string>
     <string name="mobile_source_label">Hämtningskälla</string>
     <string name="mobile_source_auto">Automatiskt</string>

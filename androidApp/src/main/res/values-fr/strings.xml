@@ -493,6 +493,10 @@
     <string name="mobile_feedback_attachment_removed">La pièce jointe de diagnostic du NAS a été supprimée.</string>
     <string name="mobile_feedback_new">Nouveau retour</string>
     <string name="mobile_source_primary">Site principal</string>
+    <string name="mobile_local_apk">Installer un APK local</string>
+    <string name="mobile_local_apk_hint">Choisissez un APK FlashNAS avec la même signature et une version identique ou plus récente. Confirmez dans le programme d’installation du système.</string>
+    <string name="mobile_local_apk_error">Impossible d’ouvrir cet APK pour l’installer. Vérifiez le fichier, la signature et la version.</string>
+    <string name="mobile_local_apk_permission">Autorisez les installations depuis cette application, puis revenez sélectionner à nouveau l’APK.</string>
     <string name="mobile_source_backup">Site de secours</string>
     <string name="mobile_source_label">Source de téléchargement</string>
     <string name="mobile_source_auto">Automatique</string>

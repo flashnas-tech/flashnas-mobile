@@ -493,6 +493,10 @@
   <string name="mobile_feedback_attachment_removed">The NAS diagnostic attachment was removed.</string>
   <string name="mobile_feedback_new">New feedback</string>
     <string name="mobile_source_primary">Primary site</string>
+    <string name="mobile_local_apk">Install local APK</string>
+    <string name="mobile_local_apk_hint">Choose a FlashNAS APK with the same signing key and the same or a newer version. Confirm in the system installer.</string>
+    <string name="mobile_local_apk_error">Could not open this APK for installation. Check the file, signing key and version.</string>
+    <string name="mobile_local_apk_permission">Allow installs from this app, then return and select the APK again.</string>
     <string name="mobile_source_backup">Backup site</string>
     <string name="mobile_source_label">Download source</string>
     <string name="mobile_source_auto">Automatic</string>

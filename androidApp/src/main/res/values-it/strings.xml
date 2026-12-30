@@ -493,6 +493,10 @@
     <string name="mobile_feedback_attachment_removed">Il file di diagnostica del NAS è stato rimosso.</string>
     <string name="mobile_feedback_new">Nuovo feedback</string>
     <string name="mobile_source_primary">Sito principale</string>
+    <string name="mobile_local_apk">Installa APK locale</string>
+    <string name="mobile_local_apk_hint">Scegli un APK FlashNAS con la stessa firma e una versione uguale o successiva. Conferma nella schermata di installazione del sistema.</string>
+    <string name="mobile_local_apk_error">Impossibile aprire questo APK per installarlo. Controlla il file, la firma e la versione.</string>
+    <string name="mobile_local_apk_permission">Consenti le installazioni da questa app, poi torna indietro e seleziona di nuovo l’APK.</string>
     <string name="mobile_source_backup">Sito di riserva</string>
     <string name="mobile_source_label">Origine del download</string>
     <string name="mobile_source_auto">Automatica</string>

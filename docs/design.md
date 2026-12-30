@@ -137,7 +137,9 @@ As long as a cancellation record exists, scanning must not create another task f
 
 ## Android update sources
 
-**Me → Settings** remembers separate download sources for stable and test releases. **About** shows a read-only copy of the current channel’s selection. If the user selects **Automatic**, keep that label whether a check or download uses the primary or backup site. A manual choice uses only the chosen site. List only enabled sites. If none are enabled, show **Not available yet** on both pages. Keep the selection and report the error if the site is temporarily unreachable.
+Only phones enrolled in testing show **Install local APK**. The system picker supplies one APK. Check its package name, signing certificates and version code against the installed app before asking Android to confirm. Allow the same version or a higher one. Online updates still require a newer version.
+
+**Me → Settings** remembers separate download sources for stable and test releases. **About** shows a read-only copy of the current channel’s selection. If the user selects **Automatic**, keep that label whether a check or download uses the primary or backup site. A manual choice uses only the chosen site. Stable updates use only the primary site (R2). GitHub hosts a separate mirror for manual installer downloads. Test updates use R2 and the VPS backup. With only one enabled site, both pages show that site and Settings has no picker. If none are enabled, show **Not available yet** on both pages. Keep the selection and report the error if the site is temporarily unreachable.
 
 ## Android remote access
 
@@ -265,7 +267,9 @@ NAS 接单后提示已提交后台任务。只有确认完成才能显示已删�
 
 ## Android 更新来源
 
-「我的 → 设置」按正式版和测试版分别记住下载来源。「关于」的下载来源只读，始终显示当前通道的选择。选「自动」时，检查或下载实际使用主站还是备用站，页面都显示「自动」。手动选择时只用所选站点。只列已启用的站点，没有启用站点时两页均显示「暂未开放」。暂时无法连接时保留选择并提示错误。
+只有本手机加入测试才显示「本地覆盖安装」。选取一个 APK，包名和签名证书必须一致，版本码不得降低，由 Android 系统确认安装。在线更新仍要求更高版本。
+
+「我的 → 设置」按正式版和测试版分别记住下载来源。「关于」的下载来源只读，始终显示当前通道的选择。选「自动」时，检查或下载实际使用主站还是备站，页面都显示「自动」。手动选择时只用所选站点。正式版只从主站 R2 更新，GitHub 单独提供安装包供手动下载。测试版使用 R2 主站及 VPS 备站。仅启用一个站点时，两页都显示该站点，设置不可展开。没有启用站点时两页均显示「暂未开放」。暂时无法连接时保留选择并提示错误。
 
 ## Android 远程访问
 

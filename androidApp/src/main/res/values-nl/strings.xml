@@ -493,6 +493,10 @@
   <string name="mobile_feedback_attachment_removed">De diagnostische bijlage van de NAS is verwijderd.</string>
   <string name="mobile_feedback_new">Nieuwe feedback</string>
     <string name="mobile_source_primary">Hoofdsite</string>
+    <string name="mobile_local_apk">Lokale APK installeren</string>
+    <string name="mobile_local_apk_hint">Kies een FlashNAS-APK met dezelfde ondertekening en dezelfde of een nieuwere versie. Bevestig in het installatieprogramma van het systeem.</string>
+    <string name="mobile_local_apk_error">Kan deze APK niet openen voor installatie. Controleer het bestand, de ondertekening en de versie.</string>
+    <string name="mobile_local_apk_permission">Sta installaties vanuit deze app toe, ga terug en selecteer de APK opnieuw.</string>
     <string name="mobile_source_backup">Reservesite</string>
     <string name="mobile_source_label">Downloadbron</string>
     <string name="mobile_source_auto">Automatisch</string>

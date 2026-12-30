@@ -10,11 +10,6 @@
         "id": "r2",
         "enabled": true,
         "root": "https://download.flashnas.tech/"
-      },
-      {
-        "id": "github",
-        "enabled": true,
-        "root": "https://raw.githubusercontent.com/flashnas-tech/flashnas-releases/main/"
       }
     ]
   },

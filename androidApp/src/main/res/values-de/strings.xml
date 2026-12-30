@@ -487,6 +487,10 @@
   <string name="mobile_feedback_attachment_removed">Der NAS-Diagnoseanhang wurde entfernt.</string>
   <string name="mobile_feedback_new">Neue Rückmeldung</string>
     <string name="mobile_source_primary">Hauptserver</string>
+    <string name="mobile_local_apk">Lokale APK installieren</string>
+    <string name="mobile_local_apk_hint">Eine FlashNAS-APK mit derselben Signatur und derselben oder einer neueren Version wählen. Die Installation im Systemdialog bestätigen.</string>
+    <string name="mobile_local_apk_error">APK konnte nicht zur Installation geöffnet werden. Datei, Signatur und Version prüfen.</string>
+    <string name="mobile_local_apk_permission">Installationen aus dieser App erlauben, dann zurückkehren und die APK erneut wählen.</string>
     <string name="mobile_source_backup">Ersatzserver</string>
     <string name="mobile_source_label">Downloadquelle</string>
     <string name="mobile_source_auto">Automatisch</string>

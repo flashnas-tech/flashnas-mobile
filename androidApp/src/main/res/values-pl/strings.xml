@@ -497,6 +497,10 @@
   <string name="mobile_feedback_attachment_removed">Usunięto załącznik z diagnostyką NAS.</string>
   <string name="mobile_feedback_new">Nowa opinia</string>
     <string name="mobile_source_primary">Serwer główny</string>
+    <string name="mobile_local_apk">Zainstaluj lokalny plik APK</string>
+    <string name="mobile_local_apk_hint">Wybierz plik APK FlashNAS z tym samym podpisem i w tej samej lub nowszej wersji. Potwierdź w instalatorze systemowym.</string>
+    <string name="mobile_local_apk_error">Nie można otworzyć pliku APK do instalacji. Sprawdź plik, podpis i wersję.</string>
+    <string name="mobile_local_apk_permission">Zezwól na instalowanie z tej aplikacji, wróć i ponownie wybierz plik APK.</string>
     <string name="mobile_source_backup">Serwer zapasowy</string>
     <string name="mobile_source_label">Źródło pobierania</string>
     <string name="mobile_source_auto">Automatycznie</string>

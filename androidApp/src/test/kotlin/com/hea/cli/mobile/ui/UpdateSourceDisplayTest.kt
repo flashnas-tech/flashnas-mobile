@@ -9,16 +9,22 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class UpdateSourceDisplayTest {
+    @Test fun localApkRequiresAnOutstandingRequestFromTheCurrentTestSession() {
+        assertTrue(acceptsLocalTestApk(true, 4L, 4L))
+        assertFalse(acceptsLocalTestApk(false, 4L, 4L))
+        assertFalse(acceptsLocalTestApk(true, null, 4L))
+        assertFalse(acceptsLocalTestApk(true, 4L, 6L))
+    }
+
     @Test fun aboutKeepsTheSettingsChoiceThroughChecksDownloadsAndFallbacks() {
-        for (sites in listOf(listOf("r2", "vps"), listOf("r2", "github"))) {
-            for (selected in listOf("auto") + sites) {
-                assertEquals(selected, downloadSourceSelection(selected, sites))
-                for (stage in AppUpdateStage.entries) {
-                    for (resolved in sites + listOf(null)) {
-                        val update = AppUpdatePresentation(stage, source = resolved)
-                        assertEquals(selected, update.aboutSource(true, selected, sites))
-                        assertEquals(resolved, update.aboutSource(false, selected, sites))
-                    }
+        val sites = listOf("r2", "vps")
+        for (selected in listOf("auto") + sites) {
+            assertEquals(selected, downloadSourceSelection(selected, sites))
+            for (stage in AppUpdateStage.entries) {
+                for (resolved in sites + listOf(null)) {
+                    val update = AppUpdatePresentation(stage, source = resolved)
+                    assertEquals(selected, update.aboutSource(true, selected, sites))
+                    assertEquals(resolved, update.aboutSource(false, selected, sites))
                 }
             }
         }
@@ -27,11 +33,12 @@ class UpdateSourceDisplayTest {
     @Test fun changingChannelsDoesNotDisplayThePreviousMirror() {
         val update = AppUpdatePresentation(AppUpdateStage.CURRENT, source = "vps")
         val test = listOf("r2", "vps")
-        val main = listOf("r2", "github")
+        val main = listOf("r2")
         assertEquals("vps", update.aboutSource(true, "vps", test))
         assertNull(update.aboutSource(true, "auto", emptyList()))
-        assertEquals("auto", update.aboutSource(true, "vps", main))
-        assertEquals("github", update.aboutSource(true, "github", main))
+        assertEquals("r2", update.aboutSource(true, "vps", main))
+        assertEquals("r2", update.aboutSource(true, "auto", main))
+        assertEquals("r2", update.aboutSource(true, "github", main))
         assertEquals("auto", update.aboutSource(true, "auto", test))
     }
 

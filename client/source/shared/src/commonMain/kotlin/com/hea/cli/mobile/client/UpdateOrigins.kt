@@ -6,8 +6,6 @@ import kotlinx.serialization.json.*
 
 internal const val MANIFEST_LIMIT = 700 * 1024
 private const val R2 = "https://download.flashnas.tech/"
-private const val GITHUB = "https://raw.githubusercontent.com/flashnas-tech/flashnas-releases/main/"
-private const val GITHUB_RELEASES = "https://github.com/flashnas-tech/flashnas-releases/releases/download/"
 private const val VPS = "https://cloud.flashnas.tech/"
 
 /** The only data exposed to the picker are the IDs enabled for the current label. */
@@ -17,21 +15,22 @@ object UpdateOrigins {
     }
     fun available(test: Boolean): List<String> = policy?.group(test)?.sources.orEmpty()
         .filter { it.enabled }.map { it.id }
-    fun selected(test: Boolean, saved: String): String = saved.takeIf { it in available(test) } ?: "auto"
+    fun selected(test: Boolean, saved: String): String {
+        val sites = available(test)
+        return sites.singleOrNull() ?: saved.takeIf { it in sites } ?: "auto"
+    }
 }
 
 @Serializable
 internal data class UpdateSite(val id: String, val enabled: Boolean, val root: String?) {
     fun asset(tag: String, name: String): String {
         require(segment(tag) && segment(name))
-        if (id == "github") return "$GITHUB_RELEASES$tag/$name"
         val file = if (tag.startsWith("miniapp-")) "$tag-$name" else name
         return "${requireNotNull(root)}releases/$file"
     }
     fun validate(test: Boolean) {
         when (id) {
             "r2" -> require(root == R2)
-            "github" -> require(!test && root == GITHUB)
             "vps" -> require(test && (root == null || root == VPS))
             else -> error("Unknown update source")
         }

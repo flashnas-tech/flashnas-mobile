@@ -1,5 +1,15 @@
 package com.hea.cli.mobile.ui
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -91,6 +101,9 @@ internal fun TestVersionSettings(model: AppModel, state: AppModel.State) {
             DownloadSourceRow(state.miniTestUpdates, state.updateSource, !state.busy && !saving) { source ->
                 model.chooseUpdateSource(state.miniTestUpdates, source)
             }
+            if (state.miniTestUpdates) {
+                LocalTestApkRow(model, enabled = !state.busy && !saving)
+            }
         }
         // Updates are last in Settings. A pending role can never push another section down.
         val admin = controller?.administrator ?: (state.currentRole == ClientAccountRole.ADMIN)
@@ -139,8 +152,64 @@ internal fun TestVersionSettings(model: AppModel, state: AppModel.State) {
     )
 }
 
+internal fun acceptsLocalTestApk(enabled: Boolean, request: Long?, generation: Long): Boolean =
+    enabled && request != null && request == generation
+
+@Composable
+private fun LocalTestApkRow(model: AppModel, enabled: Boolean) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val error = stringResource(R.string.mobile_local_apk_error)
+    val permissionHint = stringResource(R.string.mobile_local_apk_permission)
+    var request by rememberSaveable { mutableStateOf<Long?>(null) }
+    var opening by remember { mutableStateOf(false) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val generation = request
+        request = null
+        if (uri != null) scope.launch {
+            val latest = model.state.value
+            if (!acceptsLocalTestApk(latest.miniTestUpdates, generation, latest.sourceGeneration)) return@launch
+            opening = true
+            try {
+                installLocalTestApk(context, uri)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                Toast.makeText(context, error, Toast.LENGTH_LONG).show()
+            } finally {
+                opening = false
+            }
+        }
+    }
+    MineValueRow(
+        icon = R.drawable.material_symbol_download,
+        label = stringResource(R.string.mobile_local_apk),
+        detail = stringResource(R.string.mobile_local_apk_hint),
+        inlineDetail = false,
+        modifier = Modifier.clickable(enabled = enabled && request == null && !opening, role = Role.Button) {
+            val latest = model.state.value
+            if (latest.miniTestUpdates) {
+                try {
+                    if (Build.VERSION.SDK_INT >= 26 && !context.packageManager.canRequestPackageInstalls()) {
+                        context.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.fromParts("package", context.packageName, null)))
+                        Toast.makeText(context, permissionHint, Toast.LENGTH_LONG).show()
+                    } else {
+                        request = latest.sourceGeneration
+                        picker.launch(arrayOf("application/vnd.android.package-archive"))
+                    }
+                } catch (_: ActivityNotFoundException) {
+                    request = null
+                    Toast.makeText(context, error, Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+    )
+}
+
 internal fun downloadSourceSelection(selected: String, sites: List<String>): String? = when {
     sites.isEmpty() -> null
+    sites.size == 1 -> sites.single()
     selected in sites -> selected
     else -> "auto"
 }
@@ -149,7 +218,6 @@ internal fun downloadSourceSelection(selected: String, sites: List<String>): Str
 internal fun updateSourceName(id: String?) = when (id) {
     null -> stringResource(R.string.mobile_source_none)
     "auto" -> stringResource(R.string.mobile_source_auto)
-    "github" -> "GitHub"
     "r2" -> if (isFlashNas) stringResource(R.string.mobile_source_primary) else "R2"
     "vps" -> if (isFlashNas) stringResource(R.string.mobile_source_backup) else "VPS"
     else -> error("Unknown update source")
@@ -159,7 +227,7 @@ internal fun updateSourceName(id: String?) = when (id) {
 private fun DownloadSourceRow(test: Boolean, selected: String, enabled: Boolean, change: (String) -> Unit) {
     val sites = UpdateOrigins.available(test)
     val choice = downloadSourceSelection(selected, sites)
-    val ready = enabled && sites.isNotEmpty()
+    val ready = enabled && sites.size > 1
     var open by remember(test, selected, ready) { mutableStateOf(false) }
     Box(Modifier.fillMaxWidth()) {
         MineValueRow(
@@ -168,7 +236,7 @@ private fun DownloadSourceRow(test: Boolean, selected: String, enabled: Boolean,
             detail = updateSourceName(choice),
             inlineDetail = true,
             modifier = Modifier.clickable(enabled = ready, role = Role.Button) { open = true },
-            showChevron = sites.isNotEmpty()
+            showChevron = sites.size > 1
         )
         Box(Modifier.align(Alignment.BottomEnd)) {
             DropdownMenu(expanded = ready && open, onDismissRequest = { open = false }) {

@@ -491,6 +491,10 @@
     <string name="mobile_feedback_attachment_removed">NAS 진단 첨부 파일이 삭제되었습니다.</string>
     <string name="mobile_feedback_new">새 피드백</string>
     <string name="mobile_source_primary">기본 사이트</string>
+    <string name="mobile_local_apk">로컬 APK 덮어쓰기 설치</string>
+    <string name="mobile_local_apk_hint">현재 FlashNAS와 서명이 같고 버전이 같거나 더 높은 APK를 선택한 후 시스템 설치 화면에서 확인하세요.</string>
+    <string name="mobile_local_apk_error">설치할 APK를 열 수 없습니다. 파일, 서명 및 버전을 확인하세요.</string>
+    <string name="mobile_local_apk_permission">이 앱의 설치 권한을 허용한 후 돌아와 APK를 다시 선택하세요.</string>
     <string name="mobile_source_backup">예비 사이트</string>
     <string name="mobile_source_label">다운로드 출처</string>
     <string name="mobile_source_auto">자동</string>

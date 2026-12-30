@@ -127,17 +127,14 @@ class StaticDistributionTest {
     }
 
     @Test fun miniAppObjectsAreDistinctAcrossReleases() {
-        val git = UpdateSite("github", true, github)
         for (tag in listOf("miniapp-access-v4.5.1", "miniapp-sync-v4.5.1")) {
             for (name in listOf("descriptor.json", "app.zip", "shared-ui.zip")) {
                 for (site in group.sources) {
                     assertEquals("${site.root}releases/$tag-$name", site.asset(tag, name))
                 }
-                assertEquals("https://github.com/flashnas-tech/flashnas-releases/releases/download/$tag/$name",
-                    git.asset(tag, name))
             }
         }
-        for (site in group.sources + git) {
+        for (site in group.sources) {
             assertFails { site.asset("bad/tag", "app.apk") }
             assertFails { site.asset("miniapp-access-v4.5.1", "../app.zip") }
         }
@@ -165,20 +162,19 @@ class StaticDistributionTest {
     }
 
     @Test fun labelAndManualChoiceCannotBorrowAnotherSource() = runTest {
-        val main = group.copy(sources = listOf(UpdateSite("r2", true, "https://download.flashnas.tech/"),
-            UpdateSite("github", true, github)))
+        val main = group.copy(sources = listOf(UpdateSite("r2", true, r2)))
         val config = policy.copy(main = main, test = off)
         val release = signed(payload(label = "main"))
         io.serve = { release }
         for (unavailable in listOf(client(test = false), client("github"), client("unknown"),
-            client("vps", config, false))) {
+            client("vps", config, false), client("github", config, false))) {
             assertEquals("source_disabled", assertFailsWith<ClientException> { unavailable.query("4.4.7") }.code)
         }
         assertTrue(io.requests.isEmpty())
-        val manual = client("github", config, false)
+        val manual = client("r2", config, false)
         val apk = assertNotNull(manual.query("4.4.7"))
-        assertEquals(listOf(github + "manifests/main/android-arm64.json"), io.requests)
-        assertEquals("https://github.com/flashnas-tech/flashnas-releases/releases/download/android-v4.4.8/app.apk", apk.url)
+        assertEquals(listOf(r2 + "manifests/main/android-arm64.json"), io.requests)
+        assertEquals(r2 + "releases/app.apk", apk.url)
         assertTrue(apk.alternateUrls.isEmpty())
         io.serve = { throw SourceUnavailable() }
         assertEquals("source_unavailable", assertFailsWith<ClientException> { manual.query("4.4.7") }.code)
@@ -229,18 +225,20 @@ class StaticDistributionTest {
     @Test fun leavingTestKeepsTheBundledMainSourcesWithoutCloudMaterial() {
         val policy = assertNotNull(UpdateOrigins.policy)
         assertNotNull(policy.main.publicKey)
-        assertEquals(listOf("r2", "github"), UpdateOrigins.available(false))
+        assertEquals(listOf("r2"), UpdateOrigins.available(false))
         assertEquals(listOf("r2", "vps"), UpdateOrigins.available(true))
-        val enabled = AppState(miniTestUpdates = false).selectingSource("github")
+        val enabled = AppState(mainSource = "github")
             .copy(miniTestUpdates = true).selectingSource("vps")
         assertEquals("vps", enabled.updateSource)
-        assertEquals("github", enabled.copy(miniTestUpdates = false).updateSource)
-        assertEquals("auto", UpdateOrigins.selected(false, "vps"))
+        assertEquals("r2", enabled.copy(miniTestUpdates = false).updateSource)
+        assertEquals("r2", UpdateOrigins.selected(false, "vps"))
     }
 
     @Test fun policyAndPerLabelPreferences() {
         assertEquals(policy, UpdatePolicy.parse(Json.encodeToString(policy)))
-        for (bad in listOf(policy.copy(main = group), policy.copy(test = group.copy(sources = group.sources.reversed() + group.sources)),
+        for (bad in listOf(policy.copy(main = group),
+            policy.copy(main = group.copy(sources = listOf(UpdateSite("github", true, github)))),
+            policy.copy(test = group.copy(sources = group.sources.reversed() + group.sources)),
             policy.copy(test = group.copy(sources = listOf(UpdateSite("github", true, github)))),
             policy.copy(test = group.copy(sources = listOf(UpdateSite("vps", true, null)))),
             policy.copy(test = group.copy(sources = listOf(UpdateSite("r2", true, "https://invalid.test/")))))) {
@@ -249,15 +247,15 @@ class StaticDistributionTest {
         if (UpdateOrigins.policy != null) {
             for (test in listOf(true, false)) {
                 val sites = UpdateOrigins.available(test)
-                assertTrue(sites.all { it == "r2" || it == if (test) "vps" else "github" })
+                assertTrue(sites.all { it == "r2" || (test && it == "vps") })
                 val initial = AppState(miniTestUpdates = test)
                 assertFails { initial.selectingSource(if (test) "github" else "vps") }
                 for (site in sites) {
                     val next = initial.selectingSource(site)
                     assertEquals(site, next.updateSource)
-                    assertEquals("auto", next.copy(miniTestUpdates = !test).updateSource)
+                    assertEquals(if (test) "r2" else "auto", next.copy(miniTestUpdates = !test).updateSource)
                     assertEquals(1L, next.sourceGeneration)
-                    assertEquals("auto", next.selectingSource("auto").updateSource)
+                    assertEquals(if (test) "auto" else "r2", next.selectingSource("auto").updateSource)
                 }
             }
         }

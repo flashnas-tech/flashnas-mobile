@@ -227,7 +227,7 @@ val generateUpdatePolicy by tasks.registering {
                         "Unregistered shared distribution identity"
                     }
                 }
-                val allowed = if (label == "test") setOf("r2", "vps") else setOf("r2", "github")
+                val allowed = if (label == "test") setOf("r2", "vps") else setOf("r2")
                 val ids = mutableSetOf<String>()
                 for (site in (group["sources"] as List<*>)) {
                     site as Map<*, *>

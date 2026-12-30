@@ -491,7 +491,11 @@
     <string name="mobile_feedback_attachment_removed">NAS 診斷附件已移除。</string>
     <string name="mobile_feedback_new">新增反饋</string>
     <string name="mobile_source_primary">主站</string>
-    <string name="mobile_source_backup">備用站</string>
+    <string name="mobile_local_apk">本機覆蓋安裝</string>
+    <string name="mobile_local_apk_hint">選擇與目前 FlashNAS 簽章相同、版本相同或更新的 APK，並在系統安裝畫面確認。</string>
+    <string name="mobile_local_apk_error">無法開啟此 APK 進行安裝，請檢查檔案、簽章和版本。</string>
+    <string name="mobile_local_apk_permission">請允許此應用程式安裝未知應用程式，然後返回重新選擇 APK。</string>
+    <string name="mobile_source_backup">備站</string>
     <string name="mobile_source_label">下載來源</string>
     <string name="mobile_source_auto">自動</string>
     <string name="mobile_source_none">尚未開放</string>

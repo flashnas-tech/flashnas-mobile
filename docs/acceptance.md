@@ -108,9 +108,11 @@ Check entry points and outcomes on narrow screens, with large text, with a scree
 4. Pause all backups. From task history, resume two files individually from different checkpoints and retry a single failure. Each time, only the chosen item runs. Other paused items, scanning, and registration of new items stay paused. Check the list, details, reopening the queue, and process restart. Verify that other accounts on the same NAS and other NAS devices are unaffected. Separately confirm that resume and retry from the backup summary notification still apply to the batch.
 5. Interrupt the process while a batch pause or cancellation is being written. Reopen the app and confirm that it finishes the operation and can pause the batch again. Cancelled records cannot resume directly. Rescanning with a cancellation record present must not create a new task. Remove the individual record and verify that only readable originals still in selected sources with no successful backup mapping can be registered again. Ordinary uploads and saved files remain unaffected.
 
+Verify that leaving testing hides local installation. Check equal and higher versions with matching signatures, a downgrade, a different package, a mismatched signer and a damaged APK. Only the first two may reach Android confirmation. Cancel and deny permission separately. Verify that accounts, album selections and pending backups survive an approved replacement.
+
 ## Android update sources
 
-1. Under **Me → Settings**, select Automatic, the primary site, the backup site, and GitHub when enabled. Switch between stable and test channels, switch back, and reopen the app. Each channel must retain its choice. In all 16 languages, the read-only download source in About uses the same wording as Settings.
+1. Under **Me → Settings**, verify stable shows only the primary site with no picker, including after upgrading from a saved GitHub choice. On test releases, select Automatic, the primary site, and the backup site. Switch between stable and test channels, switch back, and reopen the app. Each channel must retain its choice. In all 16 languages, the read-only download source in About uses the same wording as Settings.
 2. Check the selection before and during an update check, when up to date, when an update is available, while downloading, during installation preparation, when requesting installation permission, and after failure. Automatic mode must display **Automatic** whether it reaches the primary site or falls back to the backup site. Manual mode requests only the selected site and retains the choice alongside any error.
 3. If the current channel has no enabled sites, the selector cannot expand and About displays **Not available yet** only once. Earlier requests must not override the new choice after a switch.
 
@@ -227,10 +229,12 @@ Android 与 iOS 均核对下文第 1 至 7 项，以及第 8 项中的通知与 
 4. 整批暂停后从任务记录逐条继续两份带不同断点的文件，再单独重试一条失败备份。每次核对只执行所选项，其他暂停项、扫描与新登记保持暂停。覆盖列表、详情、重新打开队列及进程重启，核对同一台 NAS 的其他账号和其他 NAS 不受影响。另验备份汇总通知的继续和重试仍作用于整批备份。
 5. 在整批暂停或取消写入期间中断，重开后补完操作，再次整批暂停仍有效。已取消记录不能直接继续。保留记录再扫描时不重建，单独移除后只重新登记仍可读取、在已选来源中且无成功映射的原件。普通上传和已保存文件不受影响。
 
+退出手机测试后不显示本地覆盖安装。验证同签同版、同签高版、低版、异包、异签和损坏 APK。仅前两项进入系统安装确认。分别取消和拒绝权限，核对原安装未变。确认覆盖后核对账号、相册选择和待备份队列。
+
 ## Android 更新来源
 
-1. 在「我的 → 设置」依次选择自动、主站、备用站，以及配置已启用时的 GitHub。切换正式版和测试版，再切回并重开应用，核对两种通道各自记住选择。16 种语言下，「关于」只读的下载来源与设置用词一致。
-2. 在检查前、检查中、已是最新、发现更新、下载中、准备安装、申请安装权限和失败时核对选择。自动模式命中主站或因不可用改用备用站时均显示「自动」。手动模式只请求所选站点，失败仍显示原选择及错误。
+1. 在「我的 → 设置」核对正式版只显示主站且不可展开，升级前保存的 GitHub 选择也显示主站。在测试版依次选择自动、主站、备站。切换正式版和测试版，再切回并重开应用，核对两种通道各自记住选择。16 种语言下，「关于」只读的下载来源与设置用词一致。
+2. 在检查前、检查中、已是最新、发现更新、下载中、准备安装、申请安装权限和失败时核对选择。自动模式命中主站或因不可用改用备站时均显示「自动」。手动模式只请求所选站点，失败仍显示原选择及错误。
 3. 当前通道没有启用站点时，设置不可展开，「关于」只显示一次「暂未开放」。切换后旧请求不得覆盖新选择。
 
 ## Android 远程访问

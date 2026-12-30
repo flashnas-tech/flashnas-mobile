@@ -497,6 +497,10 @@
     <string name="mobile_feedback_attachment_removed">Вложение с диагностикой NAS удалено.</string>
     <string name="mobile_feedback_new">Новая обратная связь</string>
     <string name="mobile_source_primary">Основной сайт</string>
+    <string name="mobile_local_apk">Установить локальный APK</string>
+    <string name="mobile_local_apk_hint">Выберите APK FlashNAS с той же подписью и такой же или более новой версией. Подтвердите установку в системном окне.</string>
+    <string name="mobile_local_apk_error">Не удалось открыть APK для установки. Проверьте файл, подпись и версию.</string>
+    <string name="mobile_local_apk_permission">Разрешите установку из этого приложения, затем вернитесь и снова выберите APK.</string>
     <string name="mobile_source_backup">Резервный сайт</string>
     <string name="mobile_source_label">Источник загрузки</string>
     <string name="mobile_source_auto">Автоматически</string>

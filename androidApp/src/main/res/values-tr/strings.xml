@@ -493,6 +493,10 @@
   <string name="mobile_feedback_attachment_removed">NAS tanılama eki kaldırıldı.</string>
   <string name="mobile_feedback_new">Yeni geri bildirim</string>
     <string name="mobile_source_primary">Ana site</string>
+    <string name="mobile_local_apk">Yerel APK yükle</string>
+    <string name="mobile_local_apk_hint">Aynı imzaya sahip ve sürümü mevcut sürümle aynı veya daha yeni olan bir FlashNAS APK dosyası seçin. Sistem yükleyicisinde onaylayın.</string>
+    <string name="mobile_local_apk_error">APK yükleme için açılamadı. Dosyayı, imzayı ve sürümü kontrol edin.</string>
+    <string name="mobile_local_apk_permission">Bu uygulamadan yüklemeye izin verin, ardından geri dönüp APK dosyasını yeniden seçin.</string>
     <string name="mobile_source_backup">Yedek site</string>
     <string name="mobile_source_label">İndirme kaynağı</string>
     <string name="mobile_source_auto">Otomatik</string>
