@@ -1,6 +1,6 @@
 # FlashNAS Mobile
 
-FlashNAS, evinizdeki bilgisayarı bir NAS cihazına dönüştürür. iPhone veya Android telefonunuzda albümleri seçtiğinizde fotoğraf ve videolarınız bilgisayarınızda belirlediğiniz klasöre yedeklenir. Özgün dosyaları doğrudan dosya yöneticisinde açabilirsiniz.
+FlashNAS, evinizdeki bilgisayarı bir NAS cihazına dönüştürür. iPhone veya Android telefonunuzdan dosyaları yönetebilir, albümlere göz atabilir, müzik ve video oynatabilir, fotoğraf ve videoları yedekleyebilirsiniz. Ağ paylaşımlarını, eşitlemeyi ve kameraları da yönetebilirsiniz. Dosyalar bilgisayarınızda seçtiğiniz klasöre kaydedilir.
 
 <a name="install"></a>
 
@@ -12,32 +12,48 @@ FlashNAS, evinizdeki bilgisayarı bir NAS cihazına dönüştürür. iPhone veya
 
 [Depo rehberi](#map) · [FlashNAS’ı kaynak koddan derleme](#development) · [License · Lisans](#license)
 
+## Aynı kaynak koddan derleme
+
+Resmî mobil kurulum paketleri ve yerel derlemeler, istemcinin aynı eksiksiz kaynak kodunu kullanır. Belirli bir sürümü derlemek için ilgili etikete geçin ve etiketteki yönergeleri izleyin. Ana bilgisayar yazılımı ayrı olarak lisanslanır. Kaynak kodu bu depoda yer almaz.
+
+[FlashNAS’ı kaynak koddan derleme](../../client/README.md) · [Android 5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) · [Android 5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md)
+
+**Bulut isteklerinin yetkilendirilmesi** Resmî derlemeler, ilgili sürüme özgü yetkilendirme bilgilerini içerir. Uygulama bu bilgileri, telefondan geri bildirim gönderme gibi korumalı bulut istekleri için kullanır. Uygulamayı kendiniz derlerken bu bilgilere ihtiyacınız yoktur. Kendi NAS cihazınıza bağlandığınızda istemci özellikleri ve hesap izin kuralları resmî sürümle aynıdır.
+
+**Uygulama imzalama** Depoda resmî sürümlerin imza anahtarları veya sertifikaları bulunmaz. Uygulamayı yüklemeden önce kendi imzalama bilgilerinizle imzalayın. Android’de yüklü uygulamayı güncellemek için uyumlu bir imza gerekir. Fiziksel bir iOS cihazına yükleme yapmak için ayrıca eşleşen bir provizyon profili gerekir.
+
 <a name="map"></a>
 
 ## Depo rehberi
 
-Mobil uygulamalar Kotlin Multiplatform ile aynı yedekleme mantığını paylaşır. Android ve iOS uygulamaları fotoğraflara erişmek için kendi platformlarının yerel arayüzlerini ve sistem API’lerini kullanır. Ana bilgisayar yazılımı ayrı olarak lisanslanır. Kaynak kodu bu depoda yer almaz.
+Android ve iOS uygulamaları yerel arayüzler kullanır. Cihaz bağlantıları, hesaplar, dosya ve medya yönetimi, aktarım görevleri ve yedeklemeye ilişkin mantık Kotlin Multiplatform ile paylaşılır. Pakete dahil altı mini uygulama, istemci API’si üzerinden ana bilgisayarın işlevlerine erişir.
 
 ```mermaid
-flowchart LR
-  A[Android] --> C[DefaultBackupCoordinator]
-  B[iOS] --> C
-  C --> D[AppendOnlyBackup]
-  D --> E[DefaultTaskCenter]
+flowchart TD
+  A["Android · androidApp"] --> K["Kotlin Multiplatform · shared"]
+  I["iOS · iosApp"] --> K
+  M["miniapps · Svelte"] --> B["mobile/miniapp"]
+  B --> K
+  K --> C["client · app"]
+  K --> F["fs · media"]
+  K --> T["task · backup"]
+  K --> P["protocol · MobileClient"]
+  P --> N["FlashNAS Host"]
+  K -.-> Q["ClientCloud · Bulut isteklerinin yetkilendirilmesi"]
 ```
-
-### Bir fotoğrafın yedekleme yolculuğu
-
-1. **Albüm seçimi** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
-2. **Fotoğraf arşivine erişim** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
-3. **Yedeklemeyi planlama ve çalıştırma** [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt) → [`AppendOnlyBackup`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/AppendOnlyBackup.kt) → [`DefaultTaskCenter`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/DefaultTaskCenter.kt)
 
 ### Dizinlerin işlevleri
 
 - **Yerel arayüzler** [`androidApp/`](../../androidApp/) · [`iosApp/`](../../iosApp/)
 - **Ortak mantık** [`shared/`](../../shared/) · Kotlin Multiplatform
+  - [`mobile/client/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/) [DeviceConnection](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/DeviceConnection.kt) · [PersistentAccountSessions](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/PersistentAccountSessions.kt) · [ClientSearch](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientSearch.kt) · [AlbumTimeline](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/AlbumTimeline.kt) · [ClientCloud](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientCloud.kt)
+  - [`fs/`](../../shared/src/commonMain/kotlin/com/hea/cli/fs/) [DirectoryPages](../../shared/src/commonMain/kotlin/com/hea/cli/fs/DirectoryPages.kt) · [PreviewFiles](../../shared/src/commonMain/kotlin/com/hea/cli/fs/PreviewFiles.kt) · [Streaming](../../shared/src/commonMain/kotlin/com/hea/cli/fs/Streaming.kt)
+  - [`mobile/media/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/) [Playback](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/Playback.kt) · [MotionPhoto](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/MotionPhoto.kt)
+  - [`mobile/task/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/) [DefaultTaskCenter](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/DefaultTaskCenter.kt) · [TaskQueueRunner](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/TaskQueueRunner.kt)
+  - [`mobile/backup/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/) [DefaultBackupCoordinator](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt) · [AppendOnlyBackup](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/AppendOnlyBackup.kt)
+  - [`protocol/`](../../shared/src/commonMain/kotlin/com/hea/cli/protocol/) [MobileClient](../../shared/src/commonMain/kotlin/com/hea/cli/protocol/MobileClient.kt)
 - **Platform API’leri** [`platform-sdk/`](../../platform-sdk/)
-- **Yerleşik mini uygulamalar** [`miniapps/README.md`](../../miniapps/README.md) Bağlantı ve erişim · İndirilenler · Kameralar · Yönetim · Ağ paylaşımı · Eşitleme alanı
+- **Yerleşik mini uygulamalar** [`miniapps/README.md`](../../miniapps/README.md) [Bağlantı ve erişim](../../miniapps/src/Access.svelte) · [İndirilenler](../../miniapps/src/Downloads.svelte) · [Kameralar](../../miniapps/src/Nvr.svelte) · [Ağ paylaşımı](../../miniapps/src/Network.svelte) · [Yönetim](../../miniapps/src/Management.svelte) · [Eşitleme alanı](../../miniapps/src/Sync.svelte)
 - **Derleme betikleri ve girdileri** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
 - **Bağımlılık sürümleri** [`native/locks/`](../../native/locks/)
 
@@ -49,14 +65,22 @@ flowchart LR
 
 ## FlashNAS’ı kaynak koddan derleme
 
-[FlashNAS’ı kaynak koddan derleme](../../client/README.md) · [Android 5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) · [Android 5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md)
-
-Android ve iOS aynı istemci kaynak kodunu ve `tech.flashnas.client` uygulama kimliğini kullanır. Resmî CI sistemi bulutta önceden kayıtlı bir yetkilendirmeyi seçer ve hedef sürüme ait bilgileri derlemeye ekler. Korunan hizmetler ilgili yetkilendirmeyi gerektirir. İstemcinin tamamını yerel olarak derleyebilirsiniz.
-
 Projeyi açmadan önce Apple çipli bir Mac üzerinde derleyin. Tam Xcode kurulumunu seçin ve Go’nun araç zincirini seçmesine izin verin. İlk derleme sabitlenmiş bağımlılıkları indirir.
 
 - macOS · Xcode · Python 3.12 · JDK 21 · Go · Node.js 22 · Yarn Classic 1.22
 - `ANDROID_HOME` · Android SDK 35 · Build Tools 35 / 36 · NDK 28.2.13676358 · CMake 3.22.1
+
+**Android 5.0.4 · ARM64 · `--unsigned-release`**
+
+```sh
+git clone --branch android-v5.0.4 --single-branch https://github.com/flashnas-tech/flashnas-mobile.git flashnas-5.0.4
+cd flashnas-5.0.4
+python3.12 tools/build_client.py android --unsigned-release
+```
+
+`androidApp/build/outputs/apk/release/androidApp-release-unsigned.apk`
+
+**`main` · Android + iOS · Debug**
 
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git

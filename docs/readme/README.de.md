@@ -1,6 +1,6 @@
 # FlashNAS Mobile
 
-FlashNAS macht deinen Computer zu Hause zum NAS. Wähle Alben auf deinem iPhone oder Android-Smartphone aus. Die Fotos und Videos werden in einem Ordner deiner Wahl auf deinem Computer gesichert. Die Originale kannst du direkt im Dateimanager öffnen.
+FlashNAS macht deinen Computer zu Hause zum NAS. Auf deinem iPhone oder Android-Smartphone kannst du Dateien verwalten, Alben durchsehen, Musik und Videos abspielen, Fotos und Videos sichern sowie Netzwerkfreigaben, Synchronisierung und Kameras verwalten. Deine Dateien liegen in einem Ordner deiner Wahl auf dem Computer.
 
 <a name="install"></a>
 
@@ -12,32 +12,48 @@ FlashNAS macht deinen Computer zu Hause zum NAS. Wähle Alben auf deinem iPhone 
 
 [Wegweiser zum Repository](#map) · [FlashNAS aus dem Quellcode erstellen](#development) · [License · Lizenz](#license)
 
+## Aus demselben Quellcode bauen
+
+Die offiziellen Installationspakete der mobilen Apps und lokale Builds verwenden denselben vollständigen Client-Quellcode. Um eine bestimmte Version zu bauen, checke das zugehörige Tag aus und folge der dort enthaltenen Anleitung. Die Hostsoftware ist separat lizenziert. Ihr Quellcode ist in diesem Repository nicht enthalten.
+
+[FlashNAS aus dem Quellcode erstellen](../../client/README.md) · [Android 5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) · [Android 5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md)
+
+**Autorisierung für Cloud-Anfragen** Offizielle Builds enthalten versionsspezifische Autorisierungsdaten. Die App verwendet sie für geschützte Cloud-Anfragen, etwa beim Senden von Feedback über das Smartphone. Für eigene Builds benötigen Sie diese Daten nicht. Bei der Verbindung mit Ihrem eigenen NAS stehen dieselben Clientfunktionen zur Verfügung und es gelten dieselben Kontoberechtigungen wie in der offiziellen Version.
+
+**App-Signierung** Das Repository enthält weder die Signaturschlüssel noch die Zertifikate der offiziellen Releases. Signieren Sie die App vor der Installation mit Ihren eigenen Anmeldedaten für die Codesignatur. Unter Android erfordert die Aktualisierung einer vorhandenen Installation eine kompatible Signatur. Für die Installation auf einem physischen iOS-Gerät benötigen Sie zusätzlich ein passendes Provisioning-Profil.
+
 <a name="map"></a>
 
 ## Wegweiser zum Repository
 
-Die mobilen Apps nutzen Kotlin Multiplatform für die gemeinsame Backup-Logik. Für den Zugriff auf Fotos verwenden die Android- und iOS-Apps die nativen Benutzeroberflächen und System-APIs der jeweiligen Plattform. Die Hostsoftware ist separat lizenziert. Ihr Quellcode ist in diesem Repository nicht enthalten.
+Die Android- und iOS-Apps verwenden native Benutzeroberflächen. Über Kotlin Multiplatform teilen sie sich die Logik für Geräteverbindungen, Konten, Dateien und Medien, Übertragungsaufgaben und Backups. Sechs mitgelieferte Mini-Apps greifen über die Client-API auf Hostfunktionen zu.
 
 ```mermaid
-flowchart LR
-  A[Android] --> C[DefaultBackupCoordinator]
-  B[iOS] --> C
-  C --> D[AppendOnlyBackup]
-  D --> E[DefaultTaskCenter]
+flowchart TD
+  A["Android · androidApp"] --> K["Kotlin Multiplatform · shared"]
+  I["iOS · iosApp"] --> K
+  M["miniapps · Svelte"] --> B["mobile/miniapp"]
+  B --> K
+  K --> C["client · app"]
+  K --> F["fs · media"]
+  K --> T["task · backup"]
+  K --> P["protocol · MobileClient"]
+  P --> N["FlashNAS Host"]
+  K -.-> Q["ClientCloud · Autorisierung für Cloud-Anfragen"]
 ```
-
-### Der Weg eines Fotos zur Sicherung
-
-1. **Alben wählen** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
-2. **Auf die Mediathek zugreifen** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
-3. **Sicherung planen und ausführen** [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt) → [`AppendOnlyBackup`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/AppendOnlyBackup.kt) → [`DefaultTaskCenter`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/DefaultTaskCenter.kt)
 
 ### Verzeichnisse
 
 - **Native Oberflächen** [`androidApp/`](../../androidApp/) · [`iosApp/`](../../iosApp/)
 - **Gemeinsame Logik** [`shared/`](../../shared/) · Kotlin Multiplatform
+  - [`mobile/client/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/) [DeviceConnection](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/DeviceConnection.kt) · [PersistentAccountSessions](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/PersistentAccountSessions.kt) · [ClientSearch](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientSearch.kt) · [AlbumTimeline](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/AlbumTimeline.kt) · [ClientCloud](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientCloud.kt)
+  - [`fs/`](../../shared/src/commonMain/kotlin/com/hea/cli/fs/) [DirectoryPages](../../shared/src/commonMain/kotlin/com/hea/cli/fs/DirectoryPages.kt) · [PreviewFiles](../../shared/src/commonMain/kotlin/com/hea/cli/fs/PreviewFiles.kt) · [Streaming](../../shared/src/commonMain/kotlin/com/hea/cli/fs/Streaming.kt)
+  - [`mobile/media/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/) [Playback](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/Playback.kt) · [MotionPhoto](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/MotionPhoto.kt)
+  - [`mobile/task/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/) [DefaultTaskCenter](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/DefaultTaskCenter.kt) · [TaskQueueRunner](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/TaskQueueRunner.kt)
+  - [`mobile/backup/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/) [DefaultBackupCoordinator](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt) · [AppendOnlyBackup](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/AppendOnlyBackup.kt)
+  - [`protocol/`](../../shared/src/commonMain/kotlin/com/hea/cli/protocol/) [MobileClient](../../shared/src/commonMain/kotlin/com/hea/cli/protocol/MobileClient.kt)
 - **Plattform-APIs** [`platform-sdk/`](../../platform-sdk/)
-- **Mitgelieferte Mini-Apps** [`miniapps/README.md`](../../miniapps/README.md) Verbindung und Zugriff · Downloads · Kameras · Verwaltung · Netzwerkfreigaben · Synchronisationsordner
+- **Mitgelieferte Mini-Apps** [`miniapps/README.md`](../../miniapps/README.md) [Verbindung und Zugriff](../../miniapps/src/Access.svelte) · [Downloads](../../miniapps/src/Downloads.svelte) · [Kameras](../../miniapps/src/Nvr.svelte) · [Netzwerkfreigaben](../../miniapps/src/Network.svelte) · [Verwaltung](../../miniapps/src/Management.svelte) · [Synchronisationsordner](../../miniapps/src/Sync.svelte)
 - **Build-Skripte und Eingaben** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
 - **Abhängigkeitsversionen** [`native/locks/`](../../native/locks/)
 
@@ -49,14 +65,22 @@ flowchart LR
 
 ## FlashNAS aus dem Quellcode erstellen
 
-[FlashNAS aus dem Quellcode erstellen](../../client/README.md) · [Android 5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) · [Android 5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md)
-
-Android und iOS verwenden denselben Client-Quellcode und die App-ID `tech.flashnas.client`. Die offizielle CI wählt eine bereits in der Cloud registrierte Autorisierung aus und bindet die zugehörigen Daten für die Zielversion ein. Geschützte Dienste benötigen die zugehörige Autorisierung. Der vollständige Client lässt sich lokal erstellen.
-
 Erstelle den ersten Build auf einem Mac mit Apple-Chip, bevor du das Projekt öffnest. Wähle das vollständige Xcode und erlaube Go die automatische Toolchain-Auswahl. Der Build lädt festgelegte Abhängigkeiten herunter.
 
 - macOS · Xcode · Python 3.12 · JDK 21 · Go · Node.js 22 · Yarn Classic 1.22
 - `ANDROID_HOME` · Android SDK 35 · Build Tools 35 / 36 · NDK 28.2.13676358 · CMake 3.22.1
+
+**Android 5.0.4 · ARM64 · `--unsigned-release`**
+
+```sh
+git clone --branch android-v5.0.4 --single-branch https://github.com/flashnas-tech/flashnas-mobile.git flashnas-5.0.4
+cd flashnas-5.0.4
+python3.12 tools/build_client.py android --unsigned-release
+```
+
+`androidApp/build/outputs/apk/release/androidApp-release-unsigned.apk`
+
+**`main` · Android + iOS · Debug**
 
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git

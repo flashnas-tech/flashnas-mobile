@@ -1,6 +1,6 @@
 # FlashNAS Mobile
 
-FlashNAS перетворює домашній комп’ютер на мережеве сховище NAS. Виберіть альбоми на iPhone чи смартфоні з Android, і резервні копії фотографій та відео збережуться у вказаній вами папці на комп’ютері. Оригінали можна відкрити безпосередньо у файловому менеджері.
+FlashNAS перетворює домашній комп’ютер на мережеве сховище NAS. З iPhone чи смартфона з Android можна керувати файлами, переглядати альбоми, слухати музику й дивитися відео, створювати резервні копії фото й відео та керувати спільними мережевими ресурсами, синхронізацією й камерами. Файли зберігаються у вибраній вами папці на комп’ютері.
 
 <a name="install"></a>
 
@@ -12,32 +12,48 @@ FlashNAS перетворює домашній комп’ютер на мере
 
 [Карта репозиторію](#map) · [Збірка FlashNAS із вихідного коду](#development) · [License · Ліцензія](#license)
 
+## Збирання з одного вихідного коду
+
+Офіційні інсталяційні пакети мобільних застосунків і локальні збірки використовують той самий повний вихідний код клієнта. Щоб зібрати певний випуск, перейдіть на відповідний тег і дотримуйтеся вказівок у ньому. Програма для комп’ютера має окрему ліцензію. Її вихідного коду немає в цьому репозиторії.
+
+[Збірка FlashNAS із вихідного коду](../../client/README.md) · [Android 5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) · [Android 5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md)
+
+**Авторизація хмарних запитів** До офіційних збірок додаються дані авторизації для відповідного випуску. Застосунок використовує їх для захищених хмарних запитів, наприклад під час надсилання відгуку з телефона. Для самостійного збирання ці дані не потрібні. Під час підключення до власного NAS функції клієнта й правила доступу для облікових записів такі самі, як в офіційній версії.
+
+**Підписування застосунку** Репозиторій не містить ключів або сертифікатів для підписування офіційних випусків. Перед установленням підпишіть застосунок власним ключем. Для оновлення встановленого застосунку на Android потрібен сумісний підпис. Для встановлення на фізичний пристрій iOS також потрібен відповідний профіль підготовки.
+
 <a name="map"></a>
 
 ## Карта репозиторію
 
-Завдяки Kotlin Multiplatform мобільні застосунки використовують спільну логіку резервного копіювання. Для доступу до фотографій застосунки для Android та iOS використовують власні інтерфейси й системні API відповідних платформ. Програма для комп’ютера має окрему ліцензію. Її вихідного коду немає в цьому репозиторії.
+Застосунки для Android та iOS використовують нативні інтерфейси. Завдяки Kotlin Multiplatform вони мають спільну логіку підключення до пристроїв, роботи з обліковими записами, файлами й медіаданими, керування завданнями передавання та резервного копіювання. Шість вбудованих мінізастосунків отримують доступ до функцій хоста через API клієнта.
 
 ```mermaid
-flowchart LR
-  A[Android] --> C[DefaultBackupCoordinator]
-  B[iOS] --> C
-  C --> D[AppendOnlyBackup]
-  D --> E[DefaultTaskCenter]
+flowchart TD
+  A["Android · androidApp"] --> K["Kotlin Multiplatform · shared"]
+  I["iOS · iosApp"] --> K
+  M["miniapps · Svelte"] --> B["mobile/miniapp"]
+  B --> K
+  K --> C["client · app"]
+  K --> F["fs · media"]
+  K --> T["task · backup"]
+  K --> P["protocol · MobileClient"]
+  P --> N["FlashNAS Host"]
+  K -.-> Q["ClientCloud · Авторизація хмарних запитів"]
 ```
-
-### Як створюється резервна копія фотографії
-
-1. **Вибір альбомів** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
-2. **Доступ до фототеки** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
-3. **Планування та виконання копіювання** [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt) → [`AppendOnlyBackup`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/AppendOnlyBackup.kt) → [`DefaultTaskCenter`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/DefaultTaskCenter.kt)
 
 ### Призначення каталогів
 
 - **Власні інтерфейси платформ** [`androidApp/`](../../androidApp/) · [`iosApp/`](../../iosApp/)
 - **Спільна логіка** [`shared/`](../../shared/) · Kotlin Multiplatform
+  - [`mobile/client/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/) [DeviceConnection](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/DeviceConnection.kt) · [PersistentAccountSessions](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/PersistentAccountSessions.kt) · [ClientSearch](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientSearch.kt) · [AlbumTimeline](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/AlbumTimeline.kt) · [ClientCloud](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientCloud.kt)
+  - [`fs/`](../../shared/src/commonMain/kotlin/com/hea/cli/fs/) [DirectoryPages](../../shared/src/commonMain/kotlin/com/hea/cli/fs/DirectoryPages.kt) · [PreviewFiles](../../shared/src/commonMain/kotlin/com/hea/cli/fs/PreviewFiles.kt) · [Streaming](../../shared/src/commonMain/kotlin/com/hea/cli/fs/Streaming.kt)
+  - [`mobile/media/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/) [Playback](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/Playback.kt) · [MotionPhoto](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/MotionPhoto.kt)
+  - [`mobile/task/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/) [DefaultTaskCenter](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/DefaultTaskCenter.kt) · [TaskQueueRunner](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/TaskQueueRunner.kt)
+  - [`mobile/backup/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/) [DefaultBackupCoordinator](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt) · [AppendOnlyBackup](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/AppendOnlyBackup.kt)
+  - [`protocol/`](../../shared/src/commonMain/kotlin/com/hea/cli/protocol/) [MobileClient](../../shared/src/commonMain/kotlin/com/hea/cli/protocol/MobileClient.kt)
 - **API платформ** [`platform-sdk/`](../../platform-sdk/)
-- **Вбудовані мінізастосунки** [`miniapps/README.md`](../../miniapps/README.md) Підключення й доступ · Завантаження · Камери · Керування · Мережевий спільний доступ · Простір синхронізації
+- **Вбудовані мінізастосунки** [`miniapps/README.md`](../../miniapps/README.md) [Підключення й доступ](../../miniapps/src/Access.svelte) · [Завантаження](../../miniapps/src/Downloads.svelte) · [Камери](../../miniapps/src/Nvr.svelte) · [Мережевий спільний доступ](../../miniapps/src/Network.svelte) · [Керування](../../miniapps/src/Management.svelte) · [Простір синхронізації](../../miniapps/src/Sync.svelte)
 - **Сценарії та вхідні файли збирання** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
 - **Версії залежностей** [`native/locks/`](../../native/locks/)
 
@@ -49,14 +65,22 @@ flowchart LR
 
 ## Збірка FlashNAS із вихідного коду
 
-[Збірка FlashNAS із вихідного коду](../../client/README.md) · [Android 5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) · [Android 5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md)
-
-Android та iOS використовують спільний код клієнта й ідентифікатор `tech.flashnas.client`. Офіційна система CI вибирає вже зареєстрований у хмарі дозвіл і додає відповідні дані для цільової версії. Для захищених сервісів потрібна відповідна авторизація. Клієнт можна повністю зібрати локально.
-
 Спершу зберіть проєкт на Mac із чипом Apple, а потім відкривайте його в середовищі розробки. Виберіть повну версію Xcode й дозвольте Go вибирати інструменти автоматично. Під час першої збірки завантажуються залежності фіксованих версій.
 
 - macOS · Xcode · Python 3.12 · JDK 21 · Go · Node.js 22 · Yarn Classic 1.22
 - `ANDROID_HOME` · Android SDK 35 · Build Tools 35 / 36 · NDK 28.2.13676358 · CMake 3.22.1
+
+**Android 5.0.4 · ARM64 · `--unsigned-release`**
+
+```sh
+git clone --branch android-v5.0.4 --single-branch https://github.com/flashnas-tech/flashnas-mobile.git flashnas-5.0.4
+cd flashnas-5.0.4
+python3.12 tools/build_client.py android --unsigned-release
+```
+
+`androidApp/build/outputs/apk/release/androidApp-release-unsigned.apk`
+
+**`main` · Android + iOS · Debug**
 
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git

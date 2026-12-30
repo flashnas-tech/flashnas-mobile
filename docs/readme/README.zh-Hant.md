@@ -1,6 +1,6 @@
 # FlashNAS Mobile
 
-FlashNAS 把家裡的電腦變成 NAS。在 iPhone 或 Android 手機上選擇相簿，照片和影片就會備份到你指定的電腦資料夾。你可以直接用檔案管理員開啟原始檔。
+FlashNAS 把家裡的電腦變成 NAS。你可以用 iPhone 或 Android 手機管理檔案、瀏覽相簿、播放影音、備份照片和影片，也能管理網路共享、同步和攝影機。檔案會存在你指定的電腦資料夾中。
 
 <a name="install"></a>
 
@@ -12,32 +12,48 @@ FlashNAS 把家裡的電腦變成 NAS。在 iPhone 或 Android 手機上選擇�
 
 [儲存庫導覽](#map) · [從原始碼建置 FlashNAS](#development) · [License · 使用授權](#license)
 
+## 使用同一份原始碼建置
+
+官方行動版安裝套件與本機建置均使用同一份完整的用戶端原始碼。若要建置特定發行版本，請簽出對應的標籤，並依照該標籤中的說明操作。主機軟體獨立授權，原始碼未收錄於本儲存庫。
+
+[從原始碼建置 FlashNAS](../../client/README.md) · [Android 5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) · [Android 5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md)
+
+**雲端授權** 官方版本在建置時會加入與該版本相符的授權資料，供應用程式發送受保護的雲端請求，例如從手機提交意見回饋。自行建置無需這些資料。連線至自己的 NAS 時，用戶端功能與帳號權限規則均與官方版本相同。
+
+**應用程式簽署** 儲存庫未包含官方發行版的簽署金鑰或憑證。請使用自己的簽署憑證簽署應用程式後再安裝。Android 就地更新需要相容的簽章，在 iOS 實體裝置上安裝還需要相符的佈建描述檔。
+
 <a name="map"></a>
 
 ## 儲存庫導覽
 
-行動版透過 Kotlin Multiplatform 共用備份邏輯。Android 和 iOS 版各自使用原生介面和系統 API 存取照片。主機軟體獨立授權，原始碼未收錄於本儲存庫。
+Android 和 iOS 版採用原生介面，透過 Kotlin Multiplatform 共用裝置連線、帳號、檔案與媒體、傳輸任務及備份邏輯。六個內建小程式透過用戶端介面存取主機功能。
 
 ```mermaid
-flowchart LR
-  A[Android] --> C[DefaultBackupCoordinator]
-  B[iOS] --> C
-  C --> D[AppendOnlyBackup]
-  D --> E[DefaultTaskCenter]
+flowchart TD
+  A["Android · androidApp"] --> K["Kotlin Multiplatform · shared"]
+  I["iOS · iosApp"] --> K
+  M["miniapps · Svelte"] --> B["mobile/miniapp"]
+  B --> K
+  K --> C["client · app"]
+  K --> F["fs · media"]
+  K --> T["task · backup"]
+  K --> P["protocol · MobileClient"]
+  P --> N["FlashNAS Host"]
+  K -.-> Q["ClientCloud · 雲端授權"]
 ```
-
-### 從一張照片瞭解備份
-
-1. **選擇相簿** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
-2. **存取系統相簿** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
-3. **規劃及執行備份** [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt) → [`AppendOnlyBackup`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/AppendOnlyBackup.kt) → [`DefaultTaskCenter`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/DefaultTaskCenter.kt)
 
 ### 目錄分工
 
 - **原生介面** [`androidApp/`](../../androidApp/) · [`iosApp/`](../../iosApp/)
 - **共用邏輯** [`shared/`](../../shared/) · Kotlin Multiplatform
+  - [`mobile/client/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/) [DeviceConnection](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/DeviceConnection.kt) · [PersistentAccountSessions](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/PersistentAccountSessions.kt) · [ClientSearch](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientSearch.kt) · [AlbumTimeline](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/AlbumTimeline.kt) · [ClientCloud](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientCloud.kt)
+  - [`fs/`](../../shared/src/commonMain/kotlin/com/hea/cli/fs/) [DirectoryPages](../../shared/src/commonMain/kotlin/com/hea/cli/fs/DirectoryPages.kt) · [PreviewFiles](../../shared/src/commonMain/kotlin/com/hea/cli/fs/PreviewFiles.kt) · [Streaming](../../shared/src/commonMain/kotlin/com/hea/cli/fs/Streaming.kt)
+  - [`mobile/media/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/) [Playback](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/Playback.kt) · [MotionPhoto](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/MotionPhoto.kt)
+  - [`mobile/task/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/) [DefaultTaskCenter](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/DefaultTaskCenter.kt) · [TaskQueueRunner](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/TaskQueueRunner.kt)
+  - [`mobile/backup/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/) [DefaultBackupCoordinator](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt) · [AppendOnlyBackup](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/AppendOnlyBackup.kt)
+  - [`protocol/`](../../shared/src/commonMain/kotlin/com/hea/cli/protocol/) [MobileClient](../../shared/src/commonMain/kotlin/com/hea/cli/protocol/MobileClient.kt)
 - **平台介面** [`platform-sdk/`](../../platform-sdk/)
-- **隨附小程式** [`miniapps/README.md`](../../miniapps/README.md) 連線與存取 · 遠端下載 · 攝影機 · 管理 · 網路共享 · 同步空間
+- **隨附小程式** [`miniapps/README.md`](../../miniapps/README.md) [連線與存取](../../miniapps/src/Access.svelte) · [遠端下載](../../miniapps/src/Downloads.svelte) · [攝影機](../../miniapps/src/Nvr.svelte) · [網路共享](../../miniapps/src/Network.svelte) · [管理](../../miniapps/src/Management.svelte) · [同步空間](../../miniapps/src/Sync.svelte)
 - **建置腳本與輸入** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
 - **相依套件版本** [`native/locks/`](../../native/locks/)
 
@@ -49,14 +65,22 @@ flowchart LR
 
 ## 從原始碼建置 FlashNAS
 
-[從原始碼建置 FlashNAS](../../client/README.md) · [Android 5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) · [Android 5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md)
-
-Android 和 iOS 共用同一份用戶端原始碼，安裝識別碼均為 `tech.flashnas.client`。官方 CI 選擇已由雲端登記的授權，並注入對應版本的授權資料。雲端會驗證受保護服務的請求。本機也能編譯完整用戶端。
-
 先在配備 Apple 晶片的 Mac 上完成首次建置，再開啟專案。選用完整的 Xcode，允許 Go 自動選擇工具鏈。首次建置會下載鎖定版本的相依套件。
 
 - macOS · Xcode · Python 3.12 · JDK 21 · Go · Node.js 22 · Yarn Classic 1.22
 - `ANDROID_HOME` · Android SDK 35 · Build Tools 35 / 36 · NDK 28.2.13676358 · CMake 3.22.1
+
+**Android 5.0.4 · ARM64 · `--unsigned-release`**
+
+```sh
+git clone --branch android-v5.0.4 --single-branch https://github.com/flashnas-tech/flashnas-mobile.git flashnas-5.0.4
+cd flashnas-5.0.4
+python3.12 tools/build_client.py android --unsigned-release
+```
+
+`androidApp/build/outputs/apk/release/androidApp-release-unsigned.apk`
+
+**`main` · Android + iOS · Debug**
 
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git

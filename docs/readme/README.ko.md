@@ -1,6 +1,6 @@
 # FlashNAS Mobile
 
-FlashNAS로 집에 있는 컴퓨터를 NAS로 사용할 수 있습니다. iPhone이나 Android 휴대폰에서 앨범을 선택하면 사진과 동영상이 컴퓨터에서 지정한 폴더에 백업됩니다. 원본 파일은 파일 관리자에서 바로 열 수 있습니다.
+FlashNAS로 집에 있는 컴퓨터를 NAS로 사용할 수 있습니다. iPhone이나 Android 휴대폰에서 파일 관리, 앨범 탐색, 음악 및 동영상 재생, 사진과 동영상 백업을 할 수 있으며 네트워크 공유, 동기화, 카메라도 관리할 수 있습니다. 파일은 컴퓨터에서 지정한 폴더에 저장됩니다.
 
 <a name="install"></a>
 
@@ -12,32 +12,48 @@ FlashNAS로 집에 있는 컴퓨터를 NAS로 사용할 수 있습니다. iPhone
 
 [저장소 안내](#map) · [소스에서 FlashNAS 빌드하기](#development) · [License · 라이선스](#license)
 
+## 동일한 소스 코드로 빌드
+
+공식 모바일 설치 패키지와 로컬 빌드는 동일한 클라이언트 소스 코드 전체를 사용합니다. 특정 릴리스를 빌드하려면 해당 태그를 체크아웃한 뒤 태그에 포함된 안내를 따르세요. 호스트 소프트웨어에는 별도 라이선스가 적용되며 소스 코드는 이 저장소에 포함되어 있지 않습니다.
+
+[소스에서 FlashNAS 빌드하기](../../client/README.md) · [Android 5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) · [Android 5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md)
+
+**클라우드 요청 권한** 공식 빌드에는 해당 버전에 맞는 권한 부여 자료가 포함됩니다. 앱은 휴대폰에서 피드백을 제출하는 등 보호된 클라우드 요청을 보낼 때 이 자료를 사용합니다. 직접 빌드할 때는 이 자료가 필요하지 않습니다. 자신의 NAS에 연결하면 공식 버전과 동일한 클라이언트 기능과 계정 권한 규칙이 적용됩니다.
+
+**앱 서명** 저장소에는 공식 릴리스의 서명 키나 인증서가 포함되어 있지 않습니다. 본인의 서명 자격 증명으로 앱에 서명한 후 설치하세요. Android에서 기존 앱을 업데이트하려면 호환되는 서명이 필요합니다. iOS 실기기에 설치하려면 일치하는 프로비저닝 프로파일도 필요합니다.
+
 <a name="map"></a>
 
 ## 저장소 안내
 
-모바일 앱은 Kotlin Multiplatform으로 백업 로직을 공유합니다. Android와 iOS 앱은 각 플랫폼의 네이티브 인터페이스와 시스템 API를 사용해 사진에 접근합니다. 호스트 소프트웨어에는 별도 라이선스가 적용되며 소스 코드는 이 저장소에 포함되어 있지 않습니다.
+Android와 iOS 앱은 네이티브 인터페이스를 사용합니다. 기기 연결, 계정, 파일 및 미디어, 전송 작업, 백업 로직은 Kotlin Multiplatform으로 공유합니다. 앱에 포함된 미니 앱 6개는 클라이언트 API를 통해 호스트 기능에 접근합니다.
 
 ```mermaid
-flowchart LR
-  A[Android] --> C[DefaultBackupCoordinator]
-  B[iOS] --> C
-  C --> D[AppendOnlyBackup]
-  D --> E[DefaultTaskCenter]
+flowchart TD
+  A["Android · androidApp"] --> K["Kotlin Multiplatform · shared"]
+  I["iOS · iosApp"] --> K
+  M["miniapps · Svelte"] --> B["mobile/miniapp"]
+  B --> K
+  K --> C["client · app"]
+  K --> F["fs · media"]
+  K --> T["task · backup"]
+  K --> P["protocol · MobileClient"]
+  P --> N["FlashNAS Host"]
+  K -.-> Q["ClientCloud · 클라우드 요청 권한"]
 ```
-
-### 사진 한 장의 백업 과정 따라가기
-
-1. **앨범 선택** [`Android · BackupPage`](../../androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](../../client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
-2. **사진 보관함 접근** [`AndroidPermissions`](../../shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](../../shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
-3. **백업 계획 및 실행** [`DefaultBackupCoordinator`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt) → [`AppendOnlyBackup`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/AppendOnlyBackup.kt) → [`DefaultTaskCenter`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/DefaultTaskCenter.kt)
 
 ### 디렉터리별 역할
 
 - **네이티브 화면** [`androidApp/`](../../androidApp/) · [`iosApp/`](../../iosApp/)
 - **공유 로직** [`shared/`](../../shared/) · Kotlin Multiplatform
+  - [`mobile/client/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/) [DeviceConnection](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/DeviceConnection.kt) · [PersistentAccountSessions](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/PersistentAccountSessions.kt) · [ClientSearch](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientSearch.kt) · [AlbumTimeline](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/AlbumTimeline.kt) · [ClientCloud](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientCloud.kt)
+  - [`fs/`](../../shared/src/commonMain/kotlin/com/hea/cli/fs/) [DirectoryPages](../../shared/src/commonMain/kotlin/com/hea/cli/fs/DirectoryPages.kt) · [PreviewFiles](../../shared/src/commonMain/kotlin/com/hea/cli/fs/PreviewFiles.kt) · [Streaming](../../shared/src/commonMain/kotlin/com/hea/cli/fs/Streaming.kt)
+  - [`mobile/media/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/) [Playback](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/Playback.kt) · [MotionPhoto](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/MotionPhoto.kt)
+  - [`mobile/task/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/) [DefaultTaskCenter](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/DefaultTaskCenter.kt) · [TaskQueueRunner](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/TaskQueueRunner.kt)
+  - [`mobile/backup/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/) [DefaultBackupCoordinator](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt) · [AppendOnlyBackup](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/AppendOnlyBackup.kt)
+  - [`protocol/`](../../shared/src/commonMain/kotlin/com/hea/cli/protocol/) [MobileClient](../../shared/src/commonMain/kotlin/com/hea/cli/protocol/MobileClient.kt)
 - **플랫폼 API** [`platform-sdk/`](../../platform-sdk/)
-- **기본 미니 앱** [`miniapps/README.md`](../../miniapps/README.md) 연결 및 접근 · 다운로드 · 카메라 · 관리 · 네트워크 공유 · 동기화 공간
+- **기본 미니 앱** [`miniapps/README.md`](../../miniapps/README.md) [연결 및 접근](../../miniapps/src/Access.svelte) · [다운로드](../../miniapps/src/Downloads.svelte) · [카메라](../../miniapps/src/Nvr.svelte) · [네트워크 공유](../../miniapps/src/Network.svelte) · [관리](../../miniapps/src/Management.svelte) · [동기화 공간](../../miniapps/src/Sync.svelte)
 - **빌드 스크립트와 입력 파일** [`tools/build_client.py`](../../tools/build_client.py) · [`client/source/`](../../client/source/)
 - **의존성 버전** [`native/locks/`](../../native/locks/)
 
@@ -49,14 +65,22 @@ flowchart LR
 
 ## 소스에서 FlashNAS 빌드하기
 
-[소스에서 FlashNAS 빌드하기](../../client/README.md) · [Android 5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) · [Android 5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md)
-
-Android와 iOS는 같은 클라이언트 소스와 앱 ID `tech.flashnas.client`를 사용합니다. 공식 CI는 클라우드에 이미 등록된 권한을 선택하고 대상 버전에 맞는 인증 정보를 빌드에 포함합니다. 보호된 서비스에는 해당 빌드의 인증 정보가 필요합니다. 로컬에서도 전체 클라이언트를 빌드할 수 있습니다.
-
 Apple Silicon Mac에서 먼저 빌드한 다음 프로젝트를 여세요. 정식 Xcode를 선택하고 Go의 자동 도구 체인 선택을 허용하세요. 첫 빌드에서는 고정된 버전의 의존성을 다운로드합니다.
 
 - macOS · Xcode · Python 3.12 · JDK 21 · Go · Node.js 22 · Yarn Classic 1.22
 - `ANDROID_HOME` · Android SDK 35 · Build Tools 35 / 36 · NDK 28.2.13676358 · CMake 3.22.1
+
+**Android 5.0.4 · ARM64 · `--unsigned-release`**
+
+```sh
+git clone --branch android-v5.0.4 --single-branch https://github.com/flashnas-tech/flashnas-mobile.git flashnas-5.0.4
+cd flashnas-5.0.4
+python3.12 tools/build_client.py android --unsigned-release
+```
+
+`androidApp/build/outputs/apk/release/androidApp-release-unsigned.apk`
+
+**`main` · Android + iOS · Debug**
 
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git

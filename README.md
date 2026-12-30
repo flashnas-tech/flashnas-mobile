@@ -1,6 +1,6 @@
 # FlashNAS Mobile
 
-FlashNAS turns a computer at home into a NAS. Pick albums on your iPhone or Android phone and a folder on your computer. FlashNAS backs up the photos and videos there, so you can open the originals in Finder or File Explorer.
+FlashNAS turns a computer at home into a NAS. Use your iPhone or Android phone to browse files and albums, stream music and video, and back up photos to a folder you choose. You can also manage network shares, sync folders and view cameras.
 
 <a name="install"></a>
 
@@ -12,32 +12,48 @@ FlashNAS turns a computer at home into a NAS. Pick albums on your iPhone or Andr
 
 [Repository map](#map) · [Build FlashNAS from source](#development) · [License](#license)
 
+## Build from the same source
+
+Official mobile packages and local builds use the same complete client source code. To build a specific release, check out its tag and follow the instructions included there. The host software is licensed separately. Its source code is outside this repository.
+
+[Build FlashNAS from source](client/README.md) · [Android 5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) · [Android 5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md)
+
+**Cloud authorization** The official build pipeline supplies version-specific build material for protected cloud requests such as sending feedback. You can build the full client without it. When you connect to your own NAS, you get the same local features and account permissions as in the official app.
+
+**App signing** Official signing keys and certificates are not included. Use your own signing identity for installation. Android requires a compatible signature to update an existing installation. Installing on an iOS device also requires a matching provisioning profile.
+
 <a name="map"></a>
 
 ## Repository map
 
-The mobile apps share backup logic through Kotlin Multiplatform. The Android and iOS apps each use native interfaces and system APIs to access photos. The host software is licensed separately. Its source code is outside this repository.
+The Android and iOS apps use native interfaces. Kotlin Multiplatform shares the logic for device connections, accounts, files and media, transfer tasks, and backups. Six bundled mini apps access host features through the client API.
 
 ```mermaid
-flowchart LR
-  A[Android] --> C[DefaultBackupCoordinator]
-  B[iOS] --> C
-  C --> D[AppendOnlyBackup]
-  D --> E[DefaultTaskCenter]
+flowchart TD
+  A["Android · androidApp"] --> K["Kotlin Multiplatform · shared"]
+  I["iOS · iosApp"] --> K
+  M["miniapps · Svelte"] --> B["mobile/miniapp"]
+  B --> K
+  K --> C["client · app"]
+  K --> F["fs · media"]
+  K --> T["task · backup"]
+  K --> P["protocol · MobileClient"]
+  P --> N["FlashNAS Host"]
+  K -.-> Q["ClientCloud · Cloud authorization"]
 ```
-
-### Follow a photo through backup
-
-1. **Select albums** [`Android · BackupPage`](androidApp/src/main/kotlin/com/hea/cli/mobile/ui/BackupPage.kt) · [`iOS · ProductBackupPage`](client/source/iosApp/MobileClientTestHost/ProductAppView.swift#L6836)
-2. **Access the photo library** [`AndroidPermissions`](shared/src/androidMain/kotlin/com/hea/cli/mobile/interaction/AndroidPermissions.kt) · [`AppleBackupPhotos`](shared/src/iosMain/kotlin/com/hea/cli/mobile/client/AppleBackupPhotos.kt)
-3. **Plan and run a backup** [`DefaultBackupCoordinator`](shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt) → [`AppendOnlyBackup`](shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/AppendOnlyBackup.kt) → [`DefaultTaskCenter`](shared/src/commonMain/kotlin/com/hea/cli/mobile/task/DefaultTaskCenter.kt)
 
 ### Directory guide
 
 - **Native interfaces** [`androidApp/`](androidApp/) · [`iosApp/`](iosApp/)
 - **Shared logic** [`shared/`](shared/) · Kotlin Multiplatform
+  - [`mobile/client/`](shared/src/commonMain/kotlin/com/hea/cli/mobile/client/) [DeviceConnection](shared/src/commonMain/kotlin/com/hea/cli/mobile/client/DeviceConnection.kt) · [PersistentAccountSessions](shared/src/commonMain/kotlin/com/hea/cli/mobile/client/PersistentAccountSessions.kt) · [ClientSearch](shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientSearch.kt) · [AlbumTimeline](shared/src/commonMain/kotlin/com/hea/cli/mobile/client/AlbumTimeline.kt) · [ClientCloud](shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientCloud.kt)
+  - [`fs/`](shared/src/commonMain/kotlin/com/hea/cli/fs/) [DirectoryPages](shared/src/commonMain/kotlin/com/hea/cli/fs/DirectoryPages.kt) · [PreviewFiles](shared/src/commonMain/kotlin/com/hea/cli/fs/PreviewFiles.kt) · [Streaming](shared/src/commonMain/kotlin/com/hea/cli/fs/Streaming.kt)
+  - [`mobile/media/`](shared/src/commonMain/kotlin/com/hea/cli/mobile/media/) [Playback](shared/src/commonMain/kotlin/com/hea/cli/mobile/media/Playback.kt) · [MotionPhoto](shared/src/commonMain/kotlin/com/hea/cli/mobile/media/MotionPhoto.kt)
+  - [`mobile/task/`](shared/src/commonMain/kotlin/com/hea/cli/mobile/task/) [DefaultTaskCenter](shared/src/commonMain/kotlin/com/hea/cli/mobile/task/DefaultTaskCenter.kt) · [TaskQueueRunner](shared/src/commonMain/kotlin/com/hea/cli/mobile/task/TaskQueueRunner.kt)
+  - [`mobile/backup/`](shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/) [DefaultBackupCoordinator](shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/DefaultBackupCoordinator.kt) · [AppendOnlyBackup](shared/src/commonMain/kotlin/com/hea/cli/mobile/backup/AppendOnlyBackup.kt)
+  - [`protocol/`](shared/src/commonMain/kotlin/com/hea/cli/protocol/) [MobileClient](shared/src/commonMain/kotlin/com/hea/cli/protocol/MobileClient.kt)
 - **Platform APIs** [`platform-sdk/`](platform-sdk/)
-- **Bundled mini apps** [`miniapps/README.md`](miniapps/README.md) Connection & access · Downloads · Cameras · Management · Network sharing · Sync space
+- **Bundled mini apps** [`miniapps/README.md`](miniapps/README.md) [Connection & access](miniapps/src/Access.svelte) · [Downloads](miniapps/src/Downloads.svelte) · [Cameras](miniapps/src/Nvr.svelte) · [Network sharing](miniapps/src/Network.svelte) · [Management](miniapps/src/Management.svelte) · [Sync space](miniapps/src/Sync.svelte)
 - **Build scripts and inputs** [`tools/build_client.py`](tools/build_client.py) · [`client/source/`](client/source/)
 - **Dependency versions** [`native/locks/`](native/locks/)
 
@@ -49,14 +65,22 @@ flowchart LR
 
 ## Build FlashNAS from source
 
-[Build FlashNAS from source](client/README.md) · [Android 5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) · [Android 5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md)
-
-Android and iOS use the same client source and app identifier, `tech.flashnas.client`. The official CI pipeline selects an authorization already registered with the cloud service and injects the material for the target version. Protected services require the corresponding authorization. Local builds include the full client code.
-
 Build once on an Apple silicon Mac before opening the project. Select the full Xcode installation and allow Go to select its toolchain. The first build downloads pinned dependencies.
 
 - macOS · Xcode · Python 3.12 · JDK 21 · Go · Node.js 22 · Yarn Classic 1.22
 - `ANDROID_HOME` · Android SDK 35 · Build Tools 35 / 36 · NDK 28.2.13676358 · CMake 3.22.1
+
+**Android 5.0.4 · ARM64 · `--unsigned-release`**
+
+```sh
+git clone --branch android-v5.0.4 --single-branch https://github.com/flashnas-tech/flashnas-mobile.git flashnas-5.0.4
+cd flashnas-5.0.4
+python3.12 tools/build_client.py android --unsigned-release
+```
+
+`androidApp/build/outputs/apk/release/androidApp-release-unsigned.apk`
+
+**`main` · Android + iOS · Debug**
 
 ```sh
 git clone https://github.com/flashnas-tech/flashnas-mobile.git
