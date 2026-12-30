@@ -26,9 +26,7 @@ The local iOS build records the rebuilt native library digest in `native/prepare
 
 To prepare files without compiling or downloading dependencies, run `python3.12 tools/prepare_client.py`. For each path in [paths.json](paths.json), edit the original under [source/](source/). The script checks the full list before creating missing files. It leaves matching files untouched and stops on differences. Preserve any local edits before preparing a fresh checkout. Other sources live in [shared](../shared/src/), [androidApp](../androidApp/), [iosApp](../iosApp/), [platform-sdk](../platform-sdk/) and [miniapps](../miniapps/).
 
-## Cloud authorization and updates
-
-The official CI pipeline selects an authorization already registered with the cloud service and supplies the shared module with the material for the target version via `FLASH_CLOUD_BUILD_MATERIAL_FILE`. Protected requests such as phone feedback require the matching authorization. The local build command excludes publisher credentials. The full client code, NAS access controls, public update sources and signature verification stay in place. A package name, version, build ID or public verification key alone cannot authorize protected requests.
+## Signing and installation
 
 Android requires a compatible signing identity for upgrades. Use a test device without another installation of FlashNAS. Uninstalling an existing app can remove its local data. For iOS installation, use an appropriate provisioning profile and signing certificate. Keep credentials and generated files out of commits. Before redistributing a modified build, review the [trademark policy](../TRADEMARK.md).
 
@@ -62,9 +60,7 @@ Android 和 iOS 均使用名称 **FlashNAS** 和安装标识 `tech.flashnas.clie
 
 构建会自动准备工程。只准备文件时执行 `python3.12 tools/prepare_client.py`，无需下载依赖。[清单](paths.json)所列文件只修改 [source/](source/) 下的原件。脚本先检查全部路径，只补齐缺失文件，已有相同文件保持原样。如有差异则停止，请先保留本地修改，再用干净的工作目录构建。
 
-### 云端授权与更新
-
-官方 CI 选择已由云端登记的授权，通过 `FLASH_CLOUD_BUILD_MATERIAL_FILE` 向共享模块注入对应版本的授权材料。手机反馈等受保护请求需要云端核验。本地构建命令排除发行方凭据，保留完整代码、NAS 权限控制、公开更新源和验签逻辑。仅有包名、版本号、BuildID 或公开验签密钥无法取得受保护服务的授权。
+### 签名与安装
 
 Android 覆盖升级要求签名兼容。请在未安装 FlashNAS 的测试机上验证，卸载已有应用可能清除本地数据。可按上文使用自己的密钥签名并校验 APK。安装到 iOS 设备需匹配的描述文件和签名证书。请勿提交凭据和生成文件，分发修改版前请阅读[品牌政策](../TRADEMARK.md#zh-hans)。
 

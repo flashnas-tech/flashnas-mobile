@@ -18,8 +18,6 @@ FlashNAS로 집에 있는 컴퓨터를 NAS로 사용할 수 있습니다. iPhone
 
 [소스에서 FlashNAS 빌드하기](../../client/README.md) · [Android 5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) · [Android 5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md)
 
-**클라우드 요청 권한** 공식 빌드에는 해당 버전에 맞는 권한 부여 자료가 포함됩니다. 앱은 휴대폰에서 피드백을 제출하는 등 보호된 클라우드 요청을 보낼 때 이 자료를 사용합니다. 직접 빌드할 때는 이 자료가 필요하지 않습니다. 자신의 NAS에 연결하면 공식 버전과 동일한 클라이언트 기능과 계정 권한 규칙이 적용됩니다.
-
 **앱 서명** 저장소에는 공식 릴리스의 서명 키나 인증서가 포함되어 있지 않습니다. 본인의 서명 자격 증명으로 앱에 서명한 후 설치하세요. Android에서 기존 앱을 업데이트하려면 호환되는 서명이 필요합니다. iOS 실기기에 설치하려면 일치하는 프로비저닝 프로파일도 필요합니다.
 
 <a name="map"></a>
@@ -39,14 +37,14 @@ flowchart TD
   K --> T["task · backup"]
   K --> P["protocol · MobileClient"]
   P --> N["FlashNAS Host"]
-  K -.-> Q["ClientCloud · 클라우드 요청 권한"]
+  K --> Q["Feedback"]
 ```
 
 ### 디렉터리별 역할
 
 - **네이티브 화면** [`androidApp/`](../../androidApp/) · [`iosApp/`](../../iosApp/)
 - **공유 로직** [`shared/`](../../shared/) · Kotlin Multiplatform
-  - [`mobile/client/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/) [DeviceConnection](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/DeviceConnection.kt) · [PersistentAccountSessions](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/PersistentAccountSessions.kt) · [ClientSearch](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientSearch.kt) · [AlbumTimeline](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/AlbumTimeline.kt) · [ClientCloud](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientCloud.kt)
+  - [`mobile/client/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/) [DeviceConnection](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/DeviceConnection.kt) · [PersistentAccountSessions](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/PersistentAccountSessions.kt) · [ClientSearch](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientSearch.kt) · [AlbumTimeline](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/client/AlbumTimeline.kt) · [Feedback](../../client/source/shared/src/commonMain/kotlin/com/hea/cli/mobile/client/ClientFeedback.kt)
   - [`fs/`](../../shared/src/commonMain/kotlin/com/hea/cli/fs/) [DirectoryPages](../../shared/src/commonMain/kotlin/com/hea/cli/fs/DirectoryPages.kt) · [PreviewFiles](../../shared/src/commonMain/kotlin/com/hea/cli/fs/PreviewFiles.kt) · [Streaming](../../shared/src/commonMain/kotlin/com/hea/cli/fs/Streaming.kt)
   - [`mobile/media/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/) [Playback](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/Playback.kt) · [MotionPhoto](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/media/MotionPhoto.kt)
   - [`mobile/task/`](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/) [DefaultTaskCenter](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/DefaultTaskCenter.kt) · [TaskQueueRunner](../../shared/src/commonMain/kotlin/com/hea/cli/mobile/task/TaskQueueRunner.kt)
