@@ -6,7 +6,7 @@
 
 FlashNAS evde NAS kurmanızı sağlayan bir yazılımdır. Bilgisayarınıza kurup diskinizde bir klasör seçin. Aileniz iPhone veya Android telefonlarındaki fotoğraf ve videoları evdeki Wi-Fi ağı üzerinden doğrudan bu klasöre yedekleyebilir. Ayrı bir NAS cihazı veya bulut hesabı gerekmez.
 
-<p align="center"><strong><a href="https://github.com/flashnas-tech/flashnas-releases">İndirmeler</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/tr/#walkthrough">Görselli kılavuzlar</a> &nbsp;·&nbsp; <a href="#development">Hızlı derleme</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/tr/">Web sitesi</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">Üçüncü taraf bileşenleri</a></p>
+<p align="center"><strong><a href="https://flashnas.tech/tr/download/">İndirmeler</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/tr/#walkthrough">Görselli kılavuzlar</a> &nbsp;·&nbsp; <a href="#development">Hızlı derleme</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/tr/">Web sitesi</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">Üçüncü taraf bileşenleri</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <strong>Türkçe</strong> · <a href="README.uk.md">Українська</a></p>
 
@@ -178,10 +178,10 @@ NAS hesabınız yeterlidir. FlashNAS bulut hesabına gerek yoktur. Destek ekibi 
 
 Windows x64, Apple çipli Mac ve desteklenen Debian 13 ARM64 cihazları için sunucu kurulum paketi yaklaşık 16–32 MB, mobil uygulama yaklaşık 30 MB’tır. Gerekli bileşenler kurulum sırasında, isteğe bağlı olanlar ihtiyaç duyulduğunda indirilir. Bilgisayarı açık tutun, uyku moduna geçmesini önleyin ve yedekler ile kayıtlar için yeterli yer bırakın.
 
-**[Resmî indirmeler](https://github.com/flashnas-tech/flashnas-releases)** En son sürüm notlarından cihazınıza uygun yükleyiciyi, mağaza veya TestFlight bağlantısını seçin.
+**[Resmî indirmeler](https://flashnas.tech/tr/download/)** Her platformun güncel sürümünü ve kullanılabilirliğini indirme sayfasında kontrol edin.
 
-- **Mobil istemci** [Android (ARM64 · APK)](https://github.com/flashnas-tech/flashnas-releases) · [iOS (App Store)](https://github.com/flashnas-tech/flashnas-releases) · [TestFlight (iOS)](https://github.com/flashnas-tech/flashnas-releases)
-- **NAS sunucusu** [Windows (x64 · EXE)](https://github.com/flashnas-tech/flashnas-releases) · [Microsoft Store (Windows x64)](https://github.com/flashnas-tech/flashnas-releases) · [macOS (Apple silicon · DMG)](https://github.com/flashnas-tech/flashnas-releases) · [Linux (ARM64 · RUN)](https://github.com/flashnas-tech/flashnas-releases)
+- **Mobil istemci** Android (ARM64 · APK) · iOS
+- **NAS sunucusu** macOS (Apple silicon · DMG) · Windows (x64) · Linux (ARM64)
 
 ### Güncellemeleri doğrulama
 

@@ -6,7 +6,7 @@
 
 FlashNAS to oprogramowanie do domowego serwera NAS. Zainstaluj je na komputerze i wybierz folder na dysku. Cała rodzina może tam zapisywać zdjęcia i filmy z iPhone’a lub telefonu z Androidem przez domowe Wi-Fi. Nie trzeba kupować osobnego urządzenia NAS ani zakładać konta w chmurze.
 
-<p align="center"><strong><a href="https://github.com/flashnas-tech/flashnas-releases">Pobieranie</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/pl/#walkthrough">Instrukcje ilustrowane</a> &nbsp;·&nbsp; <a href="#development">Szybka kompilacja</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/pl/">Witryna</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">Komponenty innych firm</a></p>
+<p align="center"><strong><a href="https://flashnas.tech/pl/download/">Pobieranie</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/pl/#walkthrough">Instrukcje ilustrowane</a> &nbsp;·&nbsp; <a href="#development">Szybka kompilacja</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/pl/">Witryna</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">Komponenty innych firm</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <strong>Polski</strong> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
@@ -178,10 +178,10 @@ Wystarczy konto na serwerze NAS. Konto w chmurze FlashNAS nie jest potrzebne. Po
 
 Instalator serwera ma ok. 16–32 MB. Obsługuje Windows x64, komputery Mac z układem Apple i zgodne urządzenia z systemem Debian 13 ARM64. Aplikacja ma ok. 30 MB. Wymagane składniki pobierają się przy instalacji, a opcjonalne w razie potrzeby. Komputer musi być włączony i nie może przejść w tryb uśpienia. Zostaw miejsce na kopie i nagrania.
 
-**[Oficjalne pliki do pobrania](https://github.com/flashnas-tech/flashnas-releases)** W informacjach o najnowszym wydaniu wybierz instalator lub odnośnik do sklepu albo TestFlight dla swojego urządzenia.
+**[Oficjalne pliki do pobrania](https://flashnas.tech/pl/download/)** Na stronie pobierania znajdziesz aktualne wersje i informacje o dostępności na każdej platformie.
 
-- **Klient mobilny** [Android (ARM64 · APK)](https://github.com/flashnas-tech/flashnas-releases) · [iOS (App Store)](https://github.com/flashnas-tech/flashnas-releases) · [TestFlight (iOS)](https://github.com/flashnas-tech/flashnas-releases)
-- **Serwer NAS** [Windows (x64 · EXE)](https://github.com/flashnas-tech/flashnas-releases) · [Microsoft Store (Windows x64)](https://github.com/flashnas-tech/flashnas-releases) · [macOS (Apple silicon · DMG)](https://github.com/flashnas-tech/flashnas-releases) · [Linux (ARM64 · RUN)](https://github.com/flashnas-tech/flashnas-releases)
+- **Klient mobilny** Android (ARM64 · APK) · iOS
+- **Serwer NAS** macOS (Apple silicon · DMG) · Windows (x64) · Linux (ARM64)
 
 ### Weryfikacja aktualizacji
 

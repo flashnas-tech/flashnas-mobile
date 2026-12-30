@@ -6,7 +6,7 @@
 
 FlashNAS is NAS-software voor thuis. Installeer het op je computer en kies een map op je schijf. Iedereen in huis kan via wifi foto’s en video’s van een iPhone of Android-telefoon opslaan. Je hebt geen aparte NAS of cloudaccount nodig.
 
-<p align="center"><strong><a href="https://github.com/flashnas-tech/flashnas-releases">Downloads</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/nl/#walkthrough">Handleidingen met afbeeldingen</a> &nbsp;·&nbsp; <a href="#development">Snel bouwen</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/nl/">Website</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">Onderdelen van derden</a></p>
+<p align="center"><strong><a href="https://flashnas.tech/nl/download/">Downloads</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/nl/#walkthrough">Handleidingen met afbeeldingen</a> &nbsp;·&nbsp; <a href="#development">Snel bouwen</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/nl/">Website</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">Onderdelen van derden</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <strong>Nederlands</strong> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
@@ -178,10 +178,10 @@ Je NAS-account volstaat. Je hebt geen FlashNAS-cloudaccount nodig. De ondersteun
 
 Het installatiebestand voor Windows x64, een Mac met Apple silicon of ondersteunde apparaten met Debian 13 ARM64 is ongeveer 16–32 MB groot. De app is ongeveer 30 MB. Vereiste onderdelen worden bij de installatie gedownload, extra onderdelen wanneer je ze nodig hebt. Houd de computer aan en uit de slaapstand, met genoeg ruimte voor back-ups en opnames.
 
-**[Officiële downloads](https://github.com/flashnas-tech/flashnas-releases)** Kies in de nieuwste releaseopmerkingen het installatiebestand of de link naar de winkel of TestFlight voor je apparaat.
+**[Officiële downloads](https://flashnas.tech/nl/download/)** Bekijk de downloadpagina voor de huidige versies en beschikbaarheid per platform.
 
-- **Mobiele client** [Android (ARM64 · APK)](https://github.com/flashnas-tech/flashnas-releases) · [iOS (App Store)](https://github.com/flashnas-tech/flashnas-releases) · [TestFlight (iOS)](https://github.com/flashnas-tech/flashnas-releases)
-- **NAS-server** [Windows (x64 · EXE)](https://github.com/flashnas-tech/flashnas-releases) · [Microsoft Store (Windows x64)](https://github.com/flashnas-tech/flashnas-releases) · [macOS (Apple silicon · DMG)](https://github.com/flashnas-tech/flashnas-releases) · [Linux (ARM64 · RUN)](https://github.com/flashnas-tech/flashnas-releases)
+- **Mobiele client** Android (ARM64 · APK) · iOS
+- **NAS-server** macOS (Apple silicon · DMG) · Windows (x64) · Linux (ARM64)
 
 ### Updates controleren
 

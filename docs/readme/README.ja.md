@@ -6,7 +6,7 @@
 
 FlashNAS は家庭用 NAS ソフトウェアです。パソコンにインストールし、ドライブ上のフォルダを選ぶと、家族の iPhone や Android スマートフォンから自宅の Wi-Fi 経由で写真や動画を直接バックアップできます。専用の NAS 機器もクラウドアカウントも不要です。
 
-<p align="center"><strong><a href="https://github.com/flashnas-tech/flashnas-releases">ダウンロード</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/ja/#walkthrough">図解ガイド</a> &nbsp;·&nbsp; <a href="#development">クイックビルド</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/ja/">ウェブサイト</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">サードパーティ製コンポーネント</a></p>
+<p align="center"><strong><a href="https://flashnas.tech/ja/download/">ダウンロード</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/ja/#walkthrough">図解ガイド</a> &nbsp;·&nbsp; <a href="#development">クイックビルド</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/ja/">ウェブサイト</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">サードパーティ製コンポーネント</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <strong>日本語</strong> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
@@ -178,10 +178,10 @@ NAS のアカウントでログインできます。FlashNAS のクラウドア�
 
 ホストのインストーラーは約 16–32 MB で、Windows x64、Apple シリコン搭載 Mac、対応する Debian 13 ARM64 端末向けです。スマホアプリは約 30 MB です。必須コンポーネントは初期設定時に、オプションは必要なときにダウンロードします。パソコンの電源を入れたままスリープを避け、バックアップと録画に十分な空き容量を確保してください。
 
-**[公式ダウンロード](https://github.com/flashnas-tech/flashnas-releases)** 最新のリリースノートで、お使いの端末に合うインストーラ、ストア、または TestFlight のリンクを選びます。
+**[公式ダウンロード](https://flashnas.tech/ja/download/)** 各プラットフォームの最新バージョンと提供状況はダウンロードページでご確認ください。
 
-- **モバイルアプリ** [Android (ARM64 · APK)](https://github.com/flashnas-tech/flashnas-releases) · [iOS (App Store)](https://github.com/flashnas-tech/flashnas-releases) · [TestFlight (iOS)](https://github.com/flashnas-tech/flashnas-releases)
-- **NAS サーバー** [Windows (x64 · EXE)](https://github.com/flashnas-tech/flashnas-releases) · [Microsoft Store (Windows x64)](https://github.com/flashnas-tech/flashnas-releases) · [macOS (Apple silicon · DMG)](https://github.com/flashnas-tech/flashnas-releases) · [Linux (ARM64 · RUN)](https://github.com/flashnas-tech/flashnas-releases)
+- **モバイルアプリ** Android (ARM64 · APK) · iOS
+- **NAS サーバー** macOS (Apple silicon · DMG) · Windows (x64) · Linux (ARM64)
 
 ### 更新の確認と検証
 

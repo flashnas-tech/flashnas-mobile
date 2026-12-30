@@ -6,7 +6,7 @@
 
 FlashNAS — программа для домашнего сетевого хранилища. Установите её на компьютер и выберите папку на диске. Теперь вся семья сможет сохранять туда фото и видео с iPhone и устройств Android по домашней сети Wi-Fi. Покупать отдельный NAS и регистрироваться в облаке не нужно.
 
-<p align="center"><strong><a href="https://github.com/flashnas-tech/flashnas-releases">Загрузки</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/ru/#walkthrough">Иллюстрированные инструкции</a> &nbsp;·&nbsp; <a href="#development">Быстрая сборка</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/ru/">Сайт</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">Сторонние компоненты</a></p>
+<p align="center"><strong><a href="https://flashnas.tech/ru/download/">Загрузки</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/ru/#walkthrough">Иллюстрированные инструкции</a> &nbsp;·&nbsp; <a href="#development">Быстрая сборка</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/ru/">Сайт</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">Сторонние компоненты</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <strong>Русский</strong> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
@@ -178,10 +178,10 @@ FlashNAS — программа для домашнего сетевого хр�
 
 Установщик сервера для Windows x64, Mac с чипом Apple и поддерживаемых устройств на Debian 13 ARM64 занимает около 16–32 MB. Приложение занимает около 30 MB. Обязательные компоненты загружаются при установке, дополнительные — по мере необходимости. Оставьте компьютер включённым, отключите спящий режим и освободите место для копий и записей.
 
-**[Официальные загрузки](https://github.com/flashnas-tech/flashnas-releases)** В описании последнего выпуска выберите установщик или ссылку на магазин либо TestFlight для своего устройства.
+**[Официальные загрузки](https://flashnas.tech/ru/download/)** На странице загрузок указаны текущие версии и доступность для каждой платформы.
 
-- **Мобильное приложение** [Android (ARM64 · APK)](https://github.com/flashnas-tech/flashnas-releases) · [iOS (App Store)](https://github.com/flashnas-tech/flashnas-releases) · [TestFlight (iOS)](https://github.com/flashnas-tech/flashnas-releases)
-- **Сервер NAS** [Windows (x64 · EXE)](https://github.com/flashnas-tech/flashnas-releases) · [Microsoft Store (Windows x64)](https://github.com/flashnas-tech/flashnas-releases) · [macOS (Apple silicon · DMG)](https://github.com/flashnas-tech/flashnas-releases) · [Linux (ARM64 · RUN)](https://github.com/flashnas-tech/flashnas-releases)
+- **Мобильное приложение** Android (ARM64 · APK) · iOS
+- **Сервер NAS** macOS (Apple silicon · DMG) · Windows (x64) · Linux (ARM64)
 
 ### Проверка обновлений
 

@@ -6,7 +6,7 @@
 
 FlashNAS 是一套家用 NAS 軟體。在電腦上安裝後，選好硬碟上的資料夾，全家人的 iPhone 和 Android 手機就能透過家裡的 Wi-Fi 直接把照片和影片備份進去。不必另買 NAS 主機，也不用註冊雲端帳號。
 
-<p align="center"><strong><a href="https://github.com/flashnas-tech/flashnas-releases">下載</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/zh-Hant/#walkthrough">操作圖解</a> &nbsp;·&nbsp; <a href="#development">快速建置</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/zh-Hant/">官網</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">第三方元件</a></p>
+<p align="center"><strong><a href="https://flashnas.tech/zh-Hant/download/">下載</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/zh-Hant/#walkthrough">操作圖解</a> &nbsp;·&nbsp; <a href="#development">快速建置</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/zh-Hant/">官網</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">第三方元件</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
@@ -178,10 +178,10 @@ App 先嘗試區域網路，再使用已啟用的 Tailcat。Tailcat 優先嘗試
 
 主機安裝程式約 16–32 MB，適用於 Windows x64、搭載 Apple 晶片的 Mac 和支援的 Debian 13 ARM64 裝置。手機 App 約 30 MB。首次安裝會下載必要元件，選用元件則依需要下載。請讓主機保持開機且不進入睡眠，並為備份與錄影保留足夠空間。
 
-**[官方安裝檔](https://github.com/flashnas-tech/flashnas-releases)** 在最新發行說明中選擇適合裝置的安裝檔、商店或 TestFlight 連結。
+**[官方安裝檔](https://flashnas.tech/zh-Hant/download/)** 請在下載頁查看各平台的最新版本與開放狀態。
 
-- **用戶端** [Android (ARM64 · APK)](https://github.com/flashnas-tech/flashnas-releases) · [iOS (App Store)](https://github.com/flashnas-tech/flashnas-releases) · [TestFlight (iOS)](https://github.com/flashnas-tech/flashnas-releases)
-- **NAS 服務端** [Windows (x64 · EXE)](https://github.com/flashnas-tech/flashnas-releases) · [Microsoft Store (Windows x64)](https://github.com/flashnas-tech/flashnas-releases) · [macOS (Apple silicon · DMG)](https://github.com/flashnas-tech/flashnas-releases) · [Linux (ARM64 · RUN)](https://github.com/flashnas-tech/flashnas-releases)
+- **用戶端** Android (ARM64 · APK) · iOS
+- **NAS 服務端** macOS (Apple silicon · DMG) · Windows (x64) · Linux (ARM64)
 
 ### 檢查與驗證更新
 

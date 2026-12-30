@@ -6,7 +6,7 @@
 
 FlashNAS är ett NAS-program för hemmet. Installera det på datorn och välj en mapp på disken. Hela familjen kan sedan säkerhetskopiera foton och videor från iPhone och Android via hemmets wifi. Du behöver varken köpa en separat NAS eller skapa ett molnkonto.
 
-<p align="center"><strong><a href="https://github.com/flashnas-tech/flashnas-releases">Nedladdningar</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/sv/#walkthrough">Bildguider</a> &nbsp;·&nbsp; <a href="#development">Snabbbygge</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/sv/">Webbplats</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">Tredjepartskomponenter</a></p>
+<p align="center"><strong><a href="https://flashnas.tech/sv/download/">Nedladdningar</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/sv/#walkthrough">Bildguider</a> &nbsp;·&nbsp; <a href="#development">Snabbbygge</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/sv/">Webbplats</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">Tredjepartskomponenter</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <strong>Svenska</strong> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
@@ -178,10 +178,10 @@ Ditt NAS-konto räcker. Du behöver inget molnkonto hos FlashNAS. Supporten får
 
 Installationspaketet för Windows x64, Mac med Apple-chip eller enheter som stöds med Debian 13 ARM64 är cirka 16–32 MB. Appen är cirka 30 MB. Nödvändiga komponenter hämtas vid installationen och valfria vid behov. Håll datorn på och vaken och lämna tillräckligt med plats för säkerhetskopior och inspelningar.
 
-**[Officiella nedladdningar](https://github.com/flashnas-tech/flashnas-releases)** Välj installationsfil eller länk till butiken eller TestFlight för din enhet i den senaste versionsinformationen.
+**[Officiella nedladdningar](https://flashnas.tech/sv/download/)** På nedladdningssidan ser du aktuella versioner och tillgänglighet för varje plattform.
 
-- **Mobilklient** [Android (ARM64 · APK)](https://github.com/flashnas-tech/flashnas-releases) · [iOS (App Store)](https://github.com/flashnas-tech/flashnas-releases) · [TestFlight (iOS)](https://github.com/flashnas-tech/flashnas-releases)
-- **NAS-server** [Windows (x64 · EXE)](https://github.com/flashnas-tech/flashnas-releases) · [Microsoft Store (Windows x64)](https://github.com/flashnas-tech/flashnas-releases) · [macOS (Apple silicon · DMG)](https://github.com/flashnas-tech/flashnas-releases) · [Linux (ARM64 · RUN)](https://github.com/flashnas-tech/flashnas-releases)
+- **Mobilklient** Android (ARM64 · APK) · iOS
+- **NAS-server** macOS (Apple silicon · DMG) · Windows (x64) · Linux (ARM64)
 
 ### Kontrollera uppdateringar
 

@@ -6,7 +6,7 @@
 
 O FlashNAS é um software de NAS doméstico. Instale-o no computador e escolha uma pasta no disco. Assim, toda a família pode fazer backup de fotos e vídeos do iPhone ou Android pelo Wi-Fi de casa. Não é preciso comprar um NAS dedicado nem criar uma conta na nuvem.
 
-<p align="center"><strong><a href="https://github.com/flashnas-tech/flashnas-releases">Downloads</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/pt-BR/#walkthrough">Guias ilustrados</a> &nbsp;·&nbsp; <a href="#development">Compilação rápida</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/pt-BR/">Site</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">Componentes de terceiros</a></p>
+<p align="center"><strong><a href="https://flashnas.tech/pt-BR/download/">Downloads</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/pt-BR/#walkthrough">Guias ilustrados</a> &nbsp;·&nbsp; <a href="#development">Compilação rápida</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/pt-BR/">Site</a> &nbsp;·&nbsp; <a href="../../LICENSE">License · AGPLv3</a> &nbsp;·&nbsp; <a href="../../THIRD-PARTY.md">Componentes de terceiros</a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <strong>Português (Brasil)</strong> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
@@ -178,10 +178,10 @@ Basta usar a conta do NAS, sem precisar de uma conta na nuvem do FlashNAS. O sup
 
 O instalador do servidor tem cerca de 16–32 MB para Windows x64, Mac com chip da Apple ou dispositivos compatíveis com Debian 13 ARM64. O app tem cerca de 30 MB. Os componentes necessários são baixados na instalação e os opcionais, conforme o uso. Mantenha o computador ligado, sem entrar em suspensão e com espaço para backups e gravações.
 
-**[Downloads oficiais](https://github.com/flashnas-tech/flashnas-releases)** Nas notas da versão mais recente, escolha o instalador ou o link da loja ou do TestFlight para seu dispositivo.
+**[Downloads oficiais](https://flashnas.tech/pt-BR/download/)** Consulte as versões disponíveis para cada plataforma na página de downloads.
 
-- **Aplicativo móvel** [Android (ARM64 · APK)](https://github.com/flashnas-tech/flashnas-releases) · [iOS (App Store)](https://github.com/flashnas-tech/flashnas-releases) · [TestFlight (iOS)](https://github.com/flashnas-tech/flashnas-releases)
-- **Servidor NAS** [Windows (x64 · EXE)](https://github.com/flashnas-tech/flashnas-releases) · [Microsoft Store (Windows x64)](https://github.com/flashnas-tech/flashnas-releases) · [macOS (Apple silicon · DMG)](https://github.com/flashnas-tech/flashnas-releases) · [Linux (ARM64 · RUN)](https://github.com/flashnas-tech/flashnas-releases)
+- **Aplicativo móvel** Android (ARM64 · APK) · iOS
+- **Servidor NAS** macOS (Apple silicon · DMG) · Windows (x64) · Linux (ARM64)
 
 ### Verificação de atualizações
 
