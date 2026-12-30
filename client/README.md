@@ -2,7 +2,7 @@
 
 [简体中文](#zh-hans) · [Client source](source/) · [Build inputs](paths.json) · [Android dependency sources](dependencies.md) · [License](../LICENSE) · [Notice](../NOTICE) · [Third-party notices](../THIRD-PARTY.md)
 
-Both platforms use the name **FlashNAS** and the identifier `tech.flashnas.client`. Local builds and the official build service use the same source. For the exact Android 5.0.1 release, open [android-v5.0.1](https://github.com/flashnas-tech/flashnas-mobile/tree/android-v5.0.1) and follow the build instructions at that tag. Later changes in this branch are not part of that release.
+Both platforms use the name **FlashNAS** and the identifier `tech.flashnas.client`. Local builds and the official build service use the same source. For an official Android release, check out the matching tag and follow its build guide. Android [5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) uses `client/` and [5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md) uses `android-release/`. The default branch may contain later changes.
 
 ## Prepare a clean checkout
 
@@ -50,7 +50,7 @@ On 2026-12-28 FlashNAS Tech updated backup identity, album recovery, the Android
 
 ## 从源码构建 FlashNAS
 
-Android 和 iOS 均使用名称 **FlashNAS** 和安装标识 `tech.flashnas.client`。本地与官方 CI 使用同一份源码。要查看已发布的 Android 5.0.1，请打开 [android-v5.0.1](https://github.com/flashnas-tech/flashnas-mobile/tree/android-v5.0.1)，按标签内的构建说明操作。当前分支后续改动不包含在该版本中。
+Android 和 iOS 均使用名称 **FlashNAS** 和安装标识 `tech.flashnas.client`。本地与官方 CI 使用同一份源码。构建已发布的 Android 版本时，请检出对应标签并按该版本的指南操作。[5.0.4](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.4/client/README.md) 使用 `client/`，[5.0.1](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md) 使用 `android-release/`。默认分支可能包含发布后的改动。
 
 ### 准备和构建
 
