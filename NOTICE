@@ -1,5 +1,5 @@
 FlashNAS Mobile
-Project notice 1.0 · Revised 2026-12-25 · 简体中文见下文
+Project notice 1.0 · Revised 2026-12-30 · 简体中文见下文
 
 FlashNAS Mobile is an Android and iOS client for a NAS you control.
 
@@ -11,9 +11,8 @@ License as published by the Free Software Foundation. See LICENSE for
 the complete terms. The example at the end of LICENSE illustrates how
 to apply the license. It does not grant a choice of later versions here.
 
-The individual who holds copyright in FlashNAS Mobile's own code is
-credited as “FlashNAS Tech”. Contributors retain copyright in their
-contributions.
+Copyright © 2026 FlashNAS Tech
+Contributors retain copyright in their contributions.
 
 The software is provided without warranty to the extent permitted by
 applicable law. See sections 15 and 16 of LICENSE for the warranty
@@ -24,7 +23,7 @@ See TRADEMARK.md for brand use and COMMERCIAL.md for separate licensing.
 This notice adds no conditions to the license.
 
 FlashNAS Mobile 项目声明
-版本 1.0 · 修订日期 2026-12-25
+版本 1.0 · 修订日期 2026-12-30
 
 FlashNAS Mobile 是用于连接自管 NAS 的 Android 和 iOS 客户端。
 
@@ -33,7 +32,7 @@ FlashNAS Mobile 是用于连接自管 NAS 的 Android 和 iOS 客户端。
 和修改。完整条款见 LICENSE。该文件末尾的通用示例用于说明如何采用许可，
 不表示本项目允许选用后续版本。
 
-FlashNAS Mobile 自有代码的著作权归个人所有，公开署名为「FlashNAS Tech」。
+版权所有 © 2026 FlashNAS Tech
 贡献者保留其贡献的著作权。
 
 在适用法律允许的范围内，本软件不附担保。担保免责与责任限制见 LICENSE
