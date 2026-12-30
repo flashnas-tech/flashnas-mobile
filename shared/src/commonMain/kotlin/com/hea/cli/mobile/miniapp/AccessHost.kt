@@ -26,11 +26,37 @@ class AccessHost(private val wire: AccessWire, updates: com.hea.cli.mobile.clien
             put("address", status["publicUrl"] ?: JsonNull)
         })
     }
+    // Only filter the presentation. Keep the NAS receipt intact for operation reconciliation.
+    private fun JsonObject.visibleRemoteView(): JsonObject {
+        val rows = this["providers"] as? JsonArray ?: return this // component preparation receipt
+        return buildJsonObject {
+            this@visibleRemoteView.forEach { (key, value) -> put(key, value) }
+            put("providers", JsonArray(rows.filterNot { it.jsonObject.text("provider") == "cloudflare" }))
+            put("channels", JsonObject(this@visibleRemoteView.getValue("channels").jsonObject - "cloudflare"))
+            if (text("selected") == "cloudflare") {
+                put("selected", JsonNull)
+                put("active", JsonNull)
+                put("connectionFailure", JsonNull)
+                put("autoStart", false)
+                put("enabled", false)
+                put("canDisable", false)
+            }
+            if (text("pending") == "cloudflare") put("pending", JsonNull)
+            if (text("lastFailureProvider") == "cloudflare") {
+                put("lastFailureProvider", JsonNull)
+                put("lastFailure", JsonNull)
+            }
+        }
+    }
     override suspend fun invoke(operation: String, params: JsonObject): JsonElement {
         if (operation == "context") return buildJsonObject { put("preview", false) }
         require(operation == "rpc") { "capability_denied" }
         val method = params.text("method")
-        if (method in RemoteAccessHost.METHODS) return (remote ?: error("service_unavailable")).invoke(method, params)
+        if (method in RemoteAccessHost.METHODS) {
+            // Cached pages must not be able to prepare, configure or stop a hidden provider.
+            require(params.text("provider") != "cloudflare") { "capability_denied" }
+            return (remote ?: error("service_unavailable")).invoke(method, params).visibleRemoteView()
+        }
         if (method in setOf("access.get", "access.save", "access.disable")) return discovery.invoke(method, params)
         if (method in PREPARATION_METHODS) return (preparation ?: error("service_unavailable")).invoke(method,params)
         require(method in setOf("access.status", "relay.save", "relay.stop")) { "capability_denied" }

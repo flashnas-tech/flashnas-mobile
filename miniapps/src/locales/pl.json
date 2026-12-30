@@ -573,7 +573,7 @@
   "remote.stopFailed": "Nie udało się zatrzymać. Ponów próbę",
   "remote.linkFailed": "Nie można otworzyć strony. Spróbuj ponownie.",
   "remote.suggest.mainland": "Do przesyłania kilku plików w Chinach kontynentalnych rozważ ZeroNews. Sprawdź limity przepustowości i danych w bezpłatnym planie.",
-  "remote.suggest.overseas": "Poza Chinami kontynentalnymi najpierw wypróbuj bezpośrednie połączenie Tailcat. Cloudflare sprawdzi się przy sporadycznym przeglądaniu.",
+  "remote.suggest.overseas": "Poza Chinami kontynentalnymi najpierw wypróbuj bezpośrednie połączenie Tailcat.",
   "remote.suggest.crossborder": "W przypadku połączeń międzynarodowych wypróbuj Tailcat. Gdy połączenie bezpośrednie zawiedzie, użyje przekaźnika. Sprawdź rzeczywistą szybkość.",
   "remote.suggest.large": "Do filmów i dużych transferów najpierw wypróbuj bezpośrednie połączenie Tailcat. Przekaźniki mogą ograniczać przepustowość i ilość danych.",
   "remote.suggest.sync": "Najpierw wypróbuj Tailcat. Tunele HTTP nie obsługują połączeń do synchronizacji plików.",

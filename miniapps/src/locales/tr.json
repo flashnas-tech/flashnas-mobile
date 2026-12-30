@@ -573,7 +573,7 @@
   "remote.stopFailed": "Durdurulamadı. Tekrar dene",
   "remote.linkFailed": "Sayfa açılamadı. Tekrar deneyin.",
   "remote.suggest.mainland": "Çin ana karasında birkaç dosya için ZeroNews’i düşünebilirsiniz. Ücretsiz planın dar bant genişliğini ve veri kotasını kontrol edin.",
-  "remote.suggest.overseas": "Çin ana karası dışında önce Tailcat ile doğrudan erişimi deneyin. Geçici göz atma için Cloudflare kullanılabilir.",
+  "remote.suggest.overseas": "Çin ana karası dışında önce Tailcat ile doğrudan erişimi deneyin.",
   "remote.suggest.crossborder": "Sınır ötesi erişim için Tailcat’i deneyin. Doğrudan bağlanamazsa aktarıcı kullanır. Gerçek hızı kontrol edin.",
   "remote.suggest.large": "Video ve büyük aktarımlar için önce Tailcat ile doğrudan erişimi deneyin. Aktarıcıların bant genişliği ve veri sınırları olabilir.",
   "remote.suggest.sync": "Önce Tailcat’i deneyin. HTTP tünelleri dosya eşitleme bağlantılarını taşıyamaz.",

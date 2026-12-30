@@ -180,7 +180,8 @@ internal class RemoteAccessHost(private val wire: AccessWire, private val device
                 "installed" to row.boolean("installed"), "configured" to row.boolean("configured"),
                 "retryAfterMillis" to (row.optionalLong("retryAfterMillis") ?: 0).also { check(it >= 0) { "invalid_response" } })
         } ?: error("invalid_response")
-        check(providers.map { it.requiredText("provider") }.toSet() == PROVIDERS && providers.size == PROVIDERS.size) { "invalid_response" }
+        val ids = providers.map { it.requiredText("provider") }.toSet()
+        check(ids.containsAll(PROVIDERS - "cloudflare") && providers.size == ids.size) { "invalid_response" }
         val selected = raw.optionalText("selected").also { check(it == null || it in PROVIDERS) { "invalid_response" } }
         val pending = raw.optionalText("pending").also { check(it == null || it in PROVIDERS) { "invalid_response" } }
         val active = raw["active"].takeUnless { it == null || it == JsonNull }?.let {

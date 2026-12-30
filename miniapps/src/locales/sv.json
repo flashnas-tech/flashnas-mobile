@@ -573,7 +573,7 @@
   "remote.stopFailed": "Det gick inte att stoppa. Försök igen",
   "remote.linkFailed": "Det gick inte att öppna sidan. Försök igen.",
   "remote.suggest.mainland": "För ett fåtal filer inom Fastlandskina kan ZeroNews passa. Kontrollera begränsningarna för bandbredd och data i gratisplanen.",
-  "remote.suggest.overseas": "Utanför Fastlandskina kan du först prova direktanslutning med Tailcat. Cloudflare kan användas för tillfällig åtkomst.",
+  "remote.suggest.overseas": "Utanför Fastlandskina kan du först prova direktanslutning med Tailcat.",
   "remote.suggest.crossborder": "Prova Tailcat över landsgränser. En reläserver används om direktanslutning misslyckas. Kontrollera den faktiska hastigheten.",
   "remote.suggest.large": "Prova direktanslutning med Tailcat först för video och stora överföringar. Reläservrar kan ha gränser för bandbredd och data.",
   "remote.suggest.sync": "Prova Tailcat först. HTTP-tunnlar kan inte användas för filsynkronisering.",

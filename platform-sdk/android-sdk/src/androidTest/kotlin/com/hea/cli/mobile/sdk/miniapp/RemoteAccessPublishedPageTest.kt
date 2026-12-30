@@ -35,7 +35,7 @@ class RemoteAccessPublishedPageTest {
         packages.stage(app.release.app, MiniPackageSource.BUNDLED)
         val installed = AtomicBoolean(false)
         val reachable = AtomicBoolean(true)
-        val channels = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+        val channels = java.util.concurrent.ConcurrentHashMap<String, Boolean>().apply { put("cloudflare", true) }
         val calls = CopyOnWriteArrayList<String>()
         val console = CopyOnWriteArrayList<String>()
         val providers = listOf("zeronews", "tailcat", "cloudflare", "ngrok", "custom")
@@ -128,8 +128,9 @@ class RemoteAccessPublishedPageTest {
             until("document.querySelector('[data-testid=remote-access] button')?.disabled === false")
             screenshot("remote-entry.png")
             touch("[data-testid=remote-access] button")
-            until("document.querySelectorAll('.remote-option').length === 5")
-            assertEquals("4", js("document.querySelectorAll('.remote-official').length"))
+            until("document.querySelectorAll('.remote-option').length === 4")
+            assertEquals("3", js("document.querySelectorAll('.remote-official').length"))
+            assertEquals("false", js("!!document.querySelector('[data-provider=cloudflare]') || /cloudflare/i.test(document.body.innerText)"))
             screenshot("remote-overview.png")
             touch("[data-provider=zeronews] button")
             until("document.querySelector('#remote-token') && document.querySelector('[data-testid=remote-download]')")
@@ -153,8 +154,8 @@ class RemoteAccessPublishedPageTest {
             until("!document.querySelector('[data-testid=remote-enable]').disabled")
             assertEquals(1, calls.count { it == "remote.prepare" }); assertFalse(calls.contains("remote.configure"))
             click("[data-testid=remote-enable]"); until("document.querySelector('.remote-saved')")
-            for (id in listOf("cloudflare", "tailcat")) {
-                click(".remote-back"); click("[data-provider=$id] button"); click("[data-testid=remote-enable]")
+            run {
+                click(".remote-back"); click("[data-provider=tailcat] button"); click("[data-testid=remote-enable]")
                 until("document.querySelector('[data-testid=remote-stop]')")
             }
             assertEquals(3, channels.values.count { it })

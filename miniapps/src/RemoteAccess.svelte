@@ -16,7 +16,7 @@
  import {reconcileReceipt,type Receipt as Preparation,type PreparationUi} from './downloadPreparation';
  let installAction=$state<'install'|'cancel'|null>(null);
  type Draft={token:string;address:string;auto:boolean;autoEdited:boolean;editing:boolean;retry:boolean};
- const providers:Provider[]=['zeronews','tailcat','cloudflare','ngrok','custom'];
+ const providers:Provider[]=['zeronews','tailcat','ngrok','custom'];
  const label=(id:Provider)=>id==='custom'?t('remote.custom'):({zeronews:'ZeroNews',tailcat:'Tailcat',cloudflare:'Cloudflare Tunnel',ngrok:'ngrok'})[id];
  let {onOpenChange=(_:boolean)=>{},preparationUi}:{onOpenChange?:(open:boolean)=>void;preparationUi?:PreparationUi}=$props();
  let data=$state<View|null>(null),busy=$state(false),loading=$state(false),open=$state(false),screen=$state<'overview'|'edit'|'help'|'stop'>('overview');
@@ -40,7 +40,7 @@
  const progress=$derived(preparation?.progress?.stage==='downloading'&&preparation.progress.totalBytes?preparation.progress.completedBytes/preparation.progress.totalBytes:undefined);
  const channel=$derived(data?.channels[chosen]);
  const connected=$derived(providers.filter(id=>isConnected(id)));
- const currentState=$derived(!data?t('状态未知'):data.pending?t('正在连接…'):connected.length?t('已连接'):t('未连接'));
+ const currentState=$derived(!data?t('状态未知'):data.pending&&providers.includes(data.pending)?t('正在连接…'):connected.length?t('已连接'):t('未连接'));
  function isConnected(id:Provider){const c=data?.channels[id];return !!(c?.enabled&&c.active&&!c.connectionFailure)}
  function channelState(id:Provider){const c=data?.channels[id];return data?.pending===id?t('正在连接…'):c?.connectionFailure==='stopFailed'?t('remote.stopFailed'):isConnected(id)?t('已连接'):c?.enabled?t('未连接'):t('未启用')}
 
@@ -133,7 +133,7 @@
   catch{if(alive&&request===readGeneration){clearCloudflare();notice=t('连接信息暂不可用');if(data)data={...data,reachable:false,canManage:false,canDisable:false}}}
   finally{if(request===readGeneration)loading=false}
  }
- function show(){ensureDraft(data?.selected||'zeronews');chosen=data?.selected||'zeronews';generation++;screen='overview';open=true;onOpenChange(true);notice='';pasteNotice='';if(!preparationUi)preparations={};cancelWaiting=false;}
+ function show(){chosen=data?.selected&&providers.includes(data.selected)?data.selected:'zeronews';ensureDraft(chosen);generation++;screen='overview';open=true;onOpenChange(true);notice='';pasteNotice='';if(!preparationUi)preparations={};cancelWaiting=false;}
  function close(){clearCloudflare();generation++;pasteGeneration++;readGeneration++;loading=false;open=false;screen='overview';drafts={};if(!preparationUi)preparations={};installAction=null;preparationBusy=false;preparationWriting=false;pasteBusy=false;pasteNotice='';notice='';cancelWaiting=false;onOpenChange(false)}
  async function navigate(next:typeof screen){
   if(next!=='edit'){clearCloudflare();pasteGeneration++;pasteBusy=false;pasteNotice=''}
@@ -150,7 +150,7 @@
   else void navigate(screen==='edit'?'overview':'edit');
  }
  async function choose(id:Provider){
-  if(busy||preparationWriting)return;
+  if(!providers.includes(id)||busy||preparationWriting)return;
   if(chosen==='cloudflare'&&id!==chosen)clearCloudflare();
   generation++;pasteGeneration++;pasteBusy=false;pasteNotice='';notice='';cancelWaiting=false;
   chosen=id;preparationBusy=false;preparationReadFailed=false;ensureDraft(id);await navigate('edit');void observe();
@@ -166,7 +166,7 @@
   }else await prepare(action==='install'?'remote.prepare':'remote.cancelPreparation');
  }
  async function prepare(method:string){
-  if(!open||preparationWriting||!alive||(preparationBusy&&method==='remote.preparation'))return;
+  if(!providers.includes(chosen)||!open||preparationWriting||!alive||(preparationBusy&&method==='remote.preparation'))return;
   if(method==='remote.prepare'&&(!writable||!row?.canPrepare||preparing))return;
   if(method==='remote.cancelPreparation'&&(!writable||!preparation?.canCancel||cancelWaiting))return;
   const action=method==='remote.prepare'?'install':method==='remote.cancelPreparation'?'cancel':'read';
@@ -258,7 +258,7 @@
   finally{if(p===pasteGeneration)pasteBusy=false}
  }
  async function control(method:'remote.configure'|'remote.disable'){
-  if(!open||busy||!writable||preparing||pasteBusy||!draft||(method==='remote.configure'?!canConfigure:!row?.canDisable))return;
+  if(!providers.includes(chosen)||!open||busy||!writable||preparing||pasteBusy||!draft||(method==='remote.configure'?!canConfigure:!row?.canDisable))return;
   const g=generation,id=chosen;const params:Record<string,unknown>=method==='remote.disable'?{provider:id}:{provider:id,autoStart:draft.auto};
   if(method==='remote.configure'){
    if(id==='custom')params.address=draft.address.trim();
@@ -344,7 +344,7 @@
     <h3 tabindex="-1">{label(chosen)} · {t('remote.stopQuestion')}</h3><p>{t('remote.stopHint')}</p>
     <button class="danger primary full" disabled={!writable||!row?.canDisable} onclick={()=>control('remote.disable')}>{t('remote.stop')}</button>
     <button class="subtle full" onclick={()=>navigate('edit')}>{t('取消')}</button>
-   {:else if data&&draft}
+   {:else if data&&draft&&providers.includes(chosen)}
     <button class="subtle remote-back" disabled={busy||preparationWriting} onclick={()=>navigate('overview')}>{t('remote.allMethods')}</button>
     <div class="remote-current">
      <h3 tabindex="-1">{label(chosen)}</h3><span>{data.reachable?channelState(chosen):t('上次状态')}</span>

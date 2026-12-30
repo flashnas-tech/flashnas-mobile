@@ -573,7 +573,7 @@
   "remote.stopFailed": "Stop failed — retry",
   "remote.linkFailed": "Could not open the page. Try again.",
   "remote.suggest.mainland": "For a few files within mainland China, consider ZeroNews. Check its small free bandwidth and data allowance.",
-  "remote.suggest.overseas": "Outside mainland China, try Tailcat direct access first. Cloudflare can serve temporary browsing.",
+  "remote.suggest.overseas": "Outside mainland China, try Tailcat direct access first.",
   "remote.suggest.crossborder": "Try Tailcat for cross-border access. It relays when direct access fails; check actual speed.",
   "remote.suggest.large": "For video and large transfers, try Tailcat direct access first. Relays may have bandwidth and data limits.",
   "remote.suggest.sync": "Try Tailcat first. HTTP tunnels cannot carry file sync connections.",

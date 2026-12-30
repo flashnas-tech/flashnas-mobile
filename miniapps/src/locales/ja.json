@@ -573,7 +573,7 @@
   "remote.stopFailed": "停止できませんでした。再試行してください",
   "remote.linkFailed": "ページを開けませんでした。再試行してください。",
   "remote.suggest.mainland": "中国本土内で少量のファイルを扱うなら ZeroNews。無料枠の帯域と通信量を確認してください。",
-  "remote.suggest.overseas": "中国本土以外では Tailcat の直接接続を試してください。一時的な閲覧には Cloudflare も使えます。",
+  "remote.suggest.overseas": "中国本土以外では Tailcat の直接接続を試してください。",
   "remote.suggest.crossborder": "国をまたぐ場合は Tailcat を試してください。直接接続できなければ中継します。実際の速度を確認してください。",
   "remote.suggest.large": "動画や大容量転送は Tailcat の直接接続を試してください。中継では帯域や通信量が制限される場合があります。",
   "remote.suggest.sync": "まず Tailcat を試してください。HTTP トンネルではファイル同期できません。",

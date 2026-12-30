@@ -573,7 +573,7 @@
   "remote.stopFailed": "Stoppen fehlgeschlagen – erneut versuchen",
   "remote.linkFailed": "Seite konnte nicht geöffnet werden. Erneut versuchen.",
   "remote.suggest.mainland": "Für wenige Dateien innerhalb Festlandchinas eignet sich ZeroNews. Bandbreite und kleines Freikontingent prüfen.",
-  "remote.suggest.overseas": "Außerhalb Festlandchinas zuerst Tailcat direkt versuchen. Cloudflare eignet sich für vorübergehenden Zugriff.",
+  "remote.suggest.overseas": "Außerhalb Festlandchinas zuerst Tailcat direkt versuchen.",
   "remote.suggest.crossborder": "Grenzüberschreitend Tailcat versuchen. Ohne Direktverbindung wird weitergeleitet; tatsächliche Geschwindigkeit prüfen.",
   "remote.suggest.large": "Für Videos und große Dateien zuerst Tailcat direkt versuchen. Relays können Bandbreite und Datenmenge begrenzen.",
   "remote.suggest.sync": "Zuerst Tailcat versuchen. HTTP-Tunnel können keine Dateisynchronisierung übertragen.",

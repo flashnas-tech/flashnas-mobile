@@ -57,7 +57,7 @@ async function uninstalled(){
 }
 test('switching methods during an observation isolates occupation and idle never installs',async()=>{
  const {h,data}=await uninstalled();
- await h.run("choose('cloudflare')");const late=h.requests.at(-1);
+ await h.run("choose('zeronews')");const late=h.requests.at(-1);
  await h.run("choose('ngrok')");const read=h.requests.at(-1);
  assert.equal(read.params.provider,'ngrok');read.resolve({phase:'uncertain',reason:'otherOperation',canCancel:false});await settle();
  late.resolve({phase:'preparing',canCancel:true});await settle();
@@ -180,13 +180,37 @@ test('server name survives a failed refresh and edits require a fresh read',asyn
  assert.match(src,/\{#if !localServerName\}<label class="check">/);
 });
 
+test('mobile hides Cloudflare even for an active, pending or missing installation and ignores direct actions',async()=>{
+ for(const installed of [true,false]){
+  const h=harness(),data=view();
+  data.providers.find(p=>p.provider==='cloudflare').installed=installed;
+  data.pending='cloudflare';
+  h.mount();h.requests[0].resolve(data);await settle();h.run('show()');
+  assert.deepEqual([...h.run('providers')],['zeronews','tailcat','ngrok','custom']);
+  assert.deepEqual([...h.run('connected')],['tailcat']);
+  assert.equal(h.run('chosen'),'zeronews');
+  assert.equal(h.run('currentState'),'已连接');
+  await h.run("choose('cloudflare')");
+  assert.equal(h.run('screen'),'overview');
+  h.run("chosen='cloudflare';ensureDraft(chosen)");
+  for(const op of ['prepare','preparation','cancelPreparation'])await h.run(`prepare('remote.${op}')`);
+  for(const op of ['configure','disable'])await h.run(`control('remote.${op}')`);
+  assert.deepEqual(h.requests.map(r=>r.method),['remote.view']);
+  assert.equal(data.channels.cloudflare.enabled,true);
+  h.destroy();
+ }
+});
+// Keep the dormant managed editor's protocol tests separate from the shipped provider list.
+async function legacyEditor(){
+ const h=await opened();h.run("providers.push('cloudflare');show()");return h;
+}
 async function edit(h,id){
  await h.run(`choose('${id}')`);
  const read=h.requests.at(-1);
  if(read.method==='remote.preparation'){read.resolve({phase:'idle',canCancel:false});await settle()}
 }
 test('Cloudflare address failures point to the dashboard route, never to a local address field',async()=>{
- const h=await opened();await edit(h,'cloudflare');
+ const h=await legacyEditor();await edit(h,'cloudflare');
  const failed=view();
  Object.assign(failed.channels.cloudflare,{active:null,connectionFailure:'invalidAddress'});
  async function read(value){
@@ -215,7 +239,7 @@ test('Cloudflare address failures point to the dashboard route, never to a local
 });
 test('a rejected Cloudflare start uses route help only when available, leaving the token editor intact',async()=>{
  for(const variant of ['channel','receipt','member','legacy','uncertain']){
-  const h=await opened();await edit(h,'cloudflare');
+  const h=await legacyEditor();await edit(h,'cloudflare');
   const submit=h.run("control('remote.configure')"),write=h.requests.at(-1);
   assert.deepEqual({...write.params},{provider:'cloudflare',autoStart:true});
   const failed=view();failed.operationFailed=true;failed.channels.cloudflare.active=null;
@@ -241,7 +265,7 @@ test('a rejected Cloudflare start uses route help only when available, leaving t
  }
 });
 test('ready timeout is terminal after pending clears, without hiding a live provider or replaying a write',async()=>{
- const h=await opened();await edit(h,'cloudflare');
+ const h=await legacyEditor();await edit(h,'cloudflare');
  const failed=view();
  Object.assign(failed.channels.cloudflare,{active:null,connectionFailure:'providerNotReady',lastFailure:'providerNotReady'});
  async function read(value){
@@ -266,7 +290,7 @@ test('ready timeout is terminal after pending clears, without hiding a live prov
 });
 test('the same terminal result is shown for a rejected start, an uncertain receipt stays locked',async()=>{
  for(const uncertain of [false,true]){
-  const h=await opened();await edit(h,'cloudflare');
+  const h=await legacyEditor();await edit(h,'cloudflare');
   const submit=h.run("control('remote.configure')"),write=h.requests.at(-1);
   assert.equal(write.method,'remote.configure');
   const failed=view();Object.assign(failed.channels.cloudflare,{active:null,lastFailure:'providerNotReady'});
@@ -294,7 +318,7 @@ test('the official help copies only the NAS origin and the shared editor submits
   assert.match(row.guide,/Published application/);assert.match(row.guide,/HTTP/);
   assert.ok(row.help&&row.paste&&row.originOnly.includes('Cloudflare'));
  }
- const h=await opened();await edit(h,'cloudflare');
+ const h=await legacyEditor();await edit(h,'cloudflare');
  h.run("row.configured=false;navigator.clipboard.writeText=async text=>globalThis.copied=text");
  h.run(`setToken(${JSON.stringify(installLines[1]+tunnel)})`);
  assert.equal(h.run('setupOpen'),false);
@@ -317,7 +341,7 @@ test('the official help copies only the NAS origin and the shared editor submits
  h.requests.at(-1).resolve(view());await settle();h.destroy();
 });
 test('setup disclosure never reads the clipboard or restores a stale copy result',async()=>{
- const h=await opened();await edit(h,'cloudflare');
+ const h=await legacyEditor();await edit(h,'cloudflare');
  h.run("draft.editing=true;draft.token='sample';setSetup(true);let finish; navigator.clipboard.writeText=()=>new Promise(resolve=>finish=resolve);let reads=0;host=()=>reads++");
  const copy=h.run('copyOrigin()');
  assert.equal(h.run('reads'),0);
@@ -329,7 +353,7 @@ test('setup disclosure never reads the clipboard or restores a stale copy result
  h.destroy();
 });
 test('button, native paste and input-only WebViews all retain only one complete tunnel token',async()=>{
- const h=await opened();await edit(h,'cloudflare');h.run('draft.editing=true');
+ const h=await legacyEditor();await edit(h,'cloudflare');h.run('draft.editing=true');
  for(const prefix of installLines){
   const text=JSON.stringify('  '+prefix+tunnel+'\r\n');
   h.run(`host=async method=>method==='clipboard.readText'?${text}:null;draft.token=''`);
@@ -343,7 +367,7 @@ test('button, native paste and input-only WebViews all retain only one complete 
  assert.equal(h.requests.some(x=>x.method==='remote.configure'),false);h.destroy();
 });
 test('invalid, joined, extra, masked, partial or non-tunnel clipboard text is rejected locally',async()=>{
- const h=await opened();await edit(h,'cloudflare');h.run('draft.editing=true');
+ const h=await legacyEditor();await edit(h,'cloudflare');h.run('draft.editing=true');
  const line=installLines[1]+tunnel;
  const invalid=[line+' --extra',line+'\n'+line,line+' && echo',line+';','other '+line,'sudo '+line,
   line.slice(0,-5)+'*****',tunnel+tunnel,tunnel.slice(0,-4),'api-token','A'.repeat(16388),
@@ -363,7 +387,7 @@ test('invalid, joined, extra, masked, partial or non-tunnel clipboard text is re
 test('clipboard denial and empty text do not replace an edit, and late returns respect edit and session boundaries',async()=>{
  for(const transition of ['clearCloudflare()', "navigate('overview')", "choose('ngrok')", 'close()',
   "syncDrafts({...data,canManage:false})","window.dispatchEvent(new Event('pagehide'))", "setToken('A',true)",'unmount']){
-  const h=await opened();await edit(h,'cloudflare');
+  const h=await legacyEditor();await edit(h,'cloudflare');
   h.run("draft.editing=true;draft.token='A';host=async()=>''");await h.run('paste()');
   assert.equal(h.run('pasteNotice'),'剪贴板中没有文本');
   h.run("host=async()=>{throw Error()}");await h.run('paste()');
@@ -385,7 +409,7 @@ for(const id of ['ngrok','zeronews'])test(id+' retains its original multi-line p
  assert.equal(req.params.token,'first\nsecond');req.resolve(view());await settle();
  assert.equal(h.run('draft.token'),'');assert.equal(h.run('draft.editing'),false);h.destroy();
 });
-for(const provider of ['cloudflare','ngrok','zeronews','tailcat','custom'])test(provider+' Android back goes from details to methods, then access, then host',async()=>{
+for(const provider of ['ngrok','zeronews','tailcat','custom'])test(provider+' Android back goes from details to methods, then access, then host',async()=>{
  const h=await opened();attachSheets(h);await edit(h,provider);
  if(['cloudflare','ngrok','zeronews'].includes(provider))h.run("draft.editing=true;draft.token='sample'");
  if(provider==='cloudflare')h.run("setSetup(true)");
@@ -403,7 +427,7 @@ for(const provider of ['cloudflare','ngrok','zeronews','tailcat','custom'])test(
  h.destroy();
 });
 test('top dialog, stop confirmation and comparison return one level at a time, close still dismisses everything',async()=>{
- const h=await opened();attachSheets(h);await edit(h,'cloudflare');
+ const h=await legacyEditor();attachSheets(h);await edit(h,'cloudflare');
  h.run('nested=true');assert.equal(h.run(androidBack),true);
  assert.equal(h.run('nested'),false);assert.equal(h.run('screen'),'edit');
  for(const page of ['stop','help']){
@@ -417,7 +441,7 @@ test('top dialog, stop confirmation and comparison return one level at a time, c
  assert.equal(h.run(androidBack),false);h.destroy();
 });
 for(const failed of [true,false])test('late control result cannot undo back, failed='+failed,async()=>{
- const h=await opened();attachSheets(h);await edit(h,'cloudflare');
+ const h=await legacyEditor();attachSheets(h);await edit(h,'cloudflare');
  await h.run("navigate('stop')");const done=h.run("control('remote.disable')");
  assert.equal(h.requests.at(-1).method,'remote.disable');
  h.run(androidBack);await settle();h.run(androidBack);await settle();
@@ -427,16 +451,16 @@ for(const failed of [true,false])test('late control result cannot undo back, fai
  assert.equal(h.requests.filter(x=>x.method==='remote.disable').length,1);h.destroy();
 });
 test('unmount releases the back listener and clears drafts before another session',async()=>{
- const h=await opened();attachSheets(h);await edit(h,'cloudflare');
+ const h=await legacyEditor();attachSheets(h);await edit(h,'cloudflare');
  h.run("draft.editing=true;draft.token='sample';setSetup(true)");h.destroy();
  assert.equal(h.run('Object.keys(drafts).length'),0);
  assert.equal(h.run("window.dispatchEvent(new Event('mini-back',{cancelable:true}))"),true);
- const next=await opened();await edit(next,'cloudflare');
+ const next=await legacyEditor();await edit(next,'cloudflare');
  assert.equal(next.run('draft.token'),'');assert.equal(next.run('setupOpen'),false);
  next.destroy();
 });
 test('legacy NAS cannot accept credentials or trigger a download and an existing connection can stop',async()=>{
- const h=await opened();
+ const h=await legacyEditor();
  h.run("data.providers.find(p=>p.provider==='cloudflare').cloudflareOrigin=null");
  await edit(h,'cloudflare');
  assert.equal(h.requests.length,1);assert.equal(h.run('unsupported'),true);
@@ -447,7 +471,7 @@ test('legacy NAS cannot accept credentials or trigger a download and an existing
  h.destroy();
 });
 test('failed editing, permission loss, switching methods and closing do not retain the Cloudflare token',async()=>{
- const h=await opened();await edit(h,'cloudflare');
+ const h=await legacyEditor();await edit(h,'cloudflare');
  const initial=h.requests.length;
  await h.run("draft.editing=true;draft.token='invalid';control('remote.configure')");
  assert.equal(h.requests.length,initial);
@@ -463,7 +487,7 @@ test('failed editing, permission loss, switching methods and closing do not reta
  assert.equal(h.run('draft.token'),'');assert.equal(h.run('manager'),false);
  h.run('close()');assert.equal(h.run('Object.keys(drafts).length'),0);h.destroy();
 });
-for(const id of ['cloudflare','ngrok','zeronews'])test(id+' stop takes the confirmed auto-start value without changing another draft',async()=>{
+for(const id of ['ngrok','zeronews'])test(id+' stop takes the confirmed auto-start value without changing another draft',async()=>{
  const h=await opened(),initial=view();
  initial.channels[id]={enabled:true,autoStart:true,active:{provider:id,url:'https://nas.invalid'}};
  initial.providers.find(p=>p.provider===id).canDisable=true;
@@ -482,7 +506,7 @@ for(const id of ['cloudflare','ngrok','zeronews'])test(id+' stop takes the confi
  h.requests.at(-1).resolve(result);await settle();h.destroy();
 });
 test('after an uncertain stop only a confirmed read can update the box, stale replies do not escape',async()=>{
- const h=await opened();await edit(h,'cloudflare');
+ const h=await legacyEditor();await edit(h,'cloudflare');
  h.run("draft.autoEdited=true;control('remote.disable')");
  h.requests.at(-1).resolve({...view(),uncertain:true});await settle();
  assert.equal(h.run('writable'),false);assert.equal(h.run('draft.auto'),true);

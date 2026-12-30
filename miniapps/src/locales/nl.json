@@ -573,7 +573,7 @@
   "remote.stopFailed": "Stoppen mislukt — opnieuw proberen",
   "remote.linkFailed": "Kan de pagina niet openen. Probeer het opnieuw.",
   "remote.suggest.mainland": "Voor enkele bestanden binnen vasteland China, overweeg ZeroNews. Controleer de kleine gratis bandbreedte en datalimiet.",
-  "remote.suggest.overseas": "Buiten vasteland China, probeer eerst Tailcat directe toegang. Cloudflare kan tijdelijk browsen ondersteunen.",
+  "remote.suggest.overseas": "Buiten vasteland China, probeer eerst Tailcat directe toegang.",
   "remote.suggest.crossborder": "Probeer Tailcat voor grensoverschrijdende toegang. Het gebruikt een relay als directe toegang faalt; controleer de werkelijke snelheid.",
   "remote.suggest.large": "Voor video en grote overdrachten, probeer eerst Tailcat directe toegang. Relays kunnen bandbreedte- en datalimieten hebben.",
   "remote.suggest.sync": "Probeer eerst Tailcat. HTTP-tunnels kunnen geen bestandssynchronisatieverbindingen ondersteunen.",

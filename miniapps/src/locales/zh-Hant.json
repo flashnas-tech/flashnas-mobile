@@ -573,7 +573,7 @@
   "remote.stopFailed": "停止未完成，請重試",
   "remote.linkFailed": "無法開啟網頁，請稍後重試",
   "remote.suggest.mainland": "大陸內少量檔案可選 ZeroNews；免費額度較小，先確認頻寬和流量。",
-  "remote.suggest.overseas": "海外可先試 Tailcat 直連；臨時瀏覽也可用 Cloudflare。",
+  "remote.suggest.overseas": "海外可先試 Tailcat 直連。",
   "remote.suggest.crossborder": "跨境先試 Tailcat，直連不通會中繼；速度以實際使用為準。",
   "remote.suggest.large": "影片和大量檔案先試 Tailcat 直連；中繼需留意頻寬和流量額度。",
   "remote.suggest.sync": "優先嘗試 Tailcat；HTTP 通道不能用作檔案同步通道。",

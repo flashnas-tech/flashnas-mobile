@@ -43,11 +43,35 @@ class RemoteAccessHostTest {
             if(commit){selected=if(method=="remoteAccessor.disable")null else params["provider"]!!.jsonPrimitive.content;operation="op-$writes"}
             writeFailure?.let{throw it};return view()
         }
-        fun host(api:ServerUpdatesApi?=null)=AccessHost(this,api,"nas",CloudflareTokenSealer { challenge,_,auto ->
+        // Exercise the underlying NAS protocol independently of the mobile visibility policy.
+        fun host(api:ServerUpdatesApi?=null):MiniHost {
+            val protocol=RemoteAccessHost(this,"nas",api,CloudflareTokenSealer { challenge,_,auto ->
             assertEquals("synthetic",challenge.getValue("challengeId").jsonPrimitive.content)
             assertTrue(auto)
             fields("challengeId" to "synthetic","clientKey" to "ephemeral","nonce" to "once","sealed" to "opaque")
-        })
+            })
+            return MiniHost { _, params -> protocol.invoke(params.getValue("method").jsonPrimitive.content,params) }
+        }
+    }
+    @Test fun mobileHidesCloudflareWithoutChangingSavedConnections()=runTest {
+        for (installed in listOf(false,true)) for (selected in listOf(null,"cloudflare","ngrok")) {
+            val w=Wire().apply { this.installed=installed;this.selected=selected }
+            val host=AccessHost(w,null,"nas")
+            val view=host.invoke("rpc",req("remote.view")).jsonObject
+            assertEquals(setOf("zeronews","tailcat","ngrok","custom"),
+                view.getValue("providers").jsonArray.map { it.jsonObject.getValue("provider").jsonPrimitive.content }.toSet())
+            assertFalse(view.getValue("channels").jsonObject.containsKey("cloudflare"))
+            assertEquals(selected?.takeUnless { it=="cloudflare" },view.getValue("selected").jsonPrimitive.contentOrNull)
+            if(selected=="cloudflare")assertEquals(JsonNull,view["active"])
+            for(method in AccessHost.REMOTE_METHODS-"remote.view") {
+                val request=if(method=="remote.configure")withToken() else req(method,"cloudflare")
+                assertEquals("capability_denied",assertFailsWith<IllegalArgumentException>{host.invoke("rpc",request)}.message)
+            }
+            assertEquals(selected,w.selected)
+            assertEquals(listOf("remoteAccessor.view"),w.calls.map { it.first })
+            host.invoke("rpc",JsonObject(configure("custom")+fields("address" to "https://nas.invalid/")))
+            assertEquals("custom",w.calls.last().second["provider"]?.jsonPrimitive?.content)
+        }
     }
     private fun req(method:String,provider:String?=null)=if(provider==null)fields("method" to method)else fields("method" to method,"provider" to provider)
     private fun configure(provider:String="cloudflare")=fields("method" to "remote.configure","provider" to provider,"autoStart" to true)
@@ -87,7 +111,7 @@ class RemoteAccessHostTest {
             assertEquals("remoteAccessor.disable",w.calls.single{it.third}.first)
         }
         val w=Wire()
-        assertEquals("server_upgrade_required",assertFailsWith<IllegalStateException>{AccessHost(w,null,"nas").invoke("rpc",withToken())}.message)
+        assertEquals("capability_denied",assertFailsWith<IllegalArgumentException>{AccessHost(w,null,"nas").invoke("rpc",withToken())}.message)
         assertFalse(w.calls.any{it.third})
     }
     @Test fun badCredentialsAndExtraFieldsFailLocallyWithNoEcho()=runTest {
@@ -190,7 +214,7 @@ class RemoteAccessHostTest {
     }
     @Test fun cooldownRejectionKeepsItsSafeCodeAcrossTheMiniBridge()=runTest{
         val w=Wire();w.cooldown=1000
-        val bridge=MiniBridge("access","nas:user",{"nas:user"},w.host())
+        val bridge=MiniBridge("access","nas:user",{"nas:user"},AccessHost(w,null,"nas"))
         val response=Json.parseToJsonElement(bridge.handle(fields("id" to "cooldown", "operation" to "rpc", "params" to configure("ngrok")).toString())).jsonObject
         assertEquals("rate_limited",response.getValue("error").jsonObject.getValue("code").jsonPrimitive.content)
         assertEquals(0,w.writes)

@@ -573,7 +573,7 @@
   "remote.stopFailed": "Arrêt échoué, réessayer",
   "remote.linkFailed": "Impossible d’ouvrir la page. Réessayez.",
   "remote.suggest.mainland": "Pour quelques fichiers en Chine continentale, envisagez ZeroNews. Vérifiez son débit et son petit quota gratuit.",
-  "remote.suggest.overseas": "Hors de Chine continentale, essayez Tailcat en direct. Cloudflare convient à un accès temporaire.",
+  "remote.suggest.overseas": "Hors de Chine continentale, essayez Tailcat en direct.",
   "remote.suggest.crossborder": "Entre pays, essayez Tailcat. Sans connexion directe, un relais est utilisé ; vérifiez le débit réel.",
   "remote.suggest.large": "Pour les vidéos et gros fichiers, essayez Tailcat en direct. Les relais peuvent limiter débit et volume.",
   "remote.suggest.sync": "Essayez Tailcat en priorité. Les tunnels HTTP ne permettent pas la synchronisation de fichiers.",

@@ -573,7 +573,7 @@
   "remote.stopFailed": "No se pudo detener. Reintenta",
   "remote.linkFailed": "No se pudo abrir la página. Reintenta.",
   "remote.suggest.mainland": "Para pocos archivos dentro de China continental, considera ZeroNews. Revisa su ancho de banda y cuota gratuita.",
-  "remote.suggest.overseas": "Fuera de China continental, prueba primero Tailcat directo. Cloudflare sirve para acceso temporal.",
+  "remote.suggest.overseas": "Fuera de China continental, prueba primero Tailcat directo.",
   "remote.suggest.crossborder": "Para acceso internacional, prueba Tailcat. Si no conecta directamente, usa un relé; comprueba la velocidad real.",
   "remote.suggest.large": "Para vídeos y archivos grandes, prueba Tailcat directo. Los relés pueden limitar ancho de banda y datos.",
   "remote.suggest.sync": "Prueba Tailcat primero. Los túneles HTTP no sirven para sincronizar archivos.",
